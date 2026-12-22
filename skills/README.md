@@ -1,6 +1,6 @@
 # Clinical Quantum® Open Agent Skills Pack (`skills/`)
 
-This directory provides **13 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) following the open [`agentskills.io`](https://agentskills.io/specification) specification — compatible with **Google Antigravity**, **OpenClaw** (`https://docs.openclaw.ai/`), **Hermes Agent by Nous Research** (`https://hermes-agent.nousresearch.com/`), **OpenCode** (`https://opencode.ai/docs/skills/`), **Claude Code**, **OpenAI Codex**, and **Cursor**. Every skill enforces:
+This directory provides **14 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) following the open [`agentskills.io`](https://agentskills.io/specification) specification — compatible with **Google Antigravity**, **OpenClaw** (`https://docs.openclaw.ai/`), **Hermes Agent by Nous Research** (`https://hermes-agent.nousresearch.com/`), **OpenCode** (`https://opencode.ai/docs/skills/`), **Claude Code**, **OpenAI Codex**, and **Cursor**. Every skill enforces:
 
 1. **Zero-PHI Firewall (`H-MEDQ-05`):** Never pass patient-identifiable data into external quantum APIs or agent prompts.
 2. **Default `$0.00` Simulator-First FinOps Lock:** Block paid QPUs and non-zero cloud simulators (`sirius:mock` 0.67 cr/s) unless explicitly authorized.
@@ -35,7 +35,7 @@ mkdir -p ~/.agents/skills && cp -R skills/* ~/.agents/skills/
 - **[`../PERSONA.md`](../PERSONA.md):** Dual-mode operating persona switching cleanly between Primary/Secondary Care Clinical Safety Partner and Quantum Systems Architect.
 - **[`../AGENTS.md`](../AGENTS.md):** Deterministic repo verification, Privacy Firewall, and zero-dependency mobile-first engineering rules.
 
-## Included Skills (13)
+## Included Skills (14)
 
 | Skill | Category | Primary Stack & Clinical Safety Focus |
 | :--- | :--- | :--- |
@@ -45,6 +45,7 @@ mkdir -p ~/.agents/skills && cp -R skills/* ~/.agents/skills/
 | [`cq-iqm`](cq-iqm/SKILL.md) | **Superconducting Grid/Star** | `emerald:mock`/`garnet:mock` (`0.00 cr`), hard block on `sirius:mock` (`0.67 cr/s`), `HAZ-IQM-BATCH-001` split |
 | [`cq-ionq`](cq-ionq/SKILL.md) | **Trapped-Ion All-to-All** | Calibrated noise twins (`$0.00`), GPI/GPI2/ZZ compilation, OpenQASM 3 no-dynamic-branching guard |
 | [`cq-pasqal`](cq-pasqal/SKILL.md) | **Analog Neutral Atom** | Pulser, local `emu-sv`/`emu-mps` + `EMU_FREE` (`$0.00`), mandatory `SciPy HiGHS MILP` Gate G4 check |
+| [`cq-infleqtion`](cq-infleqtion/SKILL.md) | **Digital Neutral Atom** | Superstaq (`method="dry-run"` `$0.00` lock), `cq_sqale_simulator`, `qLDPC` (`BBCode`/`HGPCode`), `Supermarq` & atomic sensing split |
 | [`cq-google-quantum`](cq-google-quantum/SKILL.md) | **Planar SC + Formal FTQC** | Cirq QVM, `qsimcirq`, Stim + PyMatching, Qualtran, Lean 4 formal safety proofs, SafeCQ P09 TFQ guard |
 | [`cq-xanadu-pennylane`](cq-xanadu-pennylane/SKILL.md) | **Universal MLIR / Chemistry** | PennyLane 2 / Lightning / Catalyst MLIR / QMProt / TrotterCDF / SafeCQ P09 QML firewall |
 | [`cq-psiquantum`](cq-psiquantum/SKILL.md) | **Photonic FBQC QRE** | Construct / PsiQDK Active-Volume QRE, Bartiq `QREF 0.11` symbolic sizing, simulator-only guard |
