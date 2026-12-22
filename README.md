@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/clinical-quantum-banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/clinical-quantum-banner-light.svg">
-    <img alt="Clinical Quantum® — Open-Source Middleware, Workbench & Class-41 Academy" src="docs/assets/clinical-quantum-banner-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/clinical-quantum-banner-dark.svg?v=2">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/clinical-quantum-banner-light.svg?v=2">
+    <img alt="Clinical Quantum® — Open-Source Middleware, Workbench & Class-41 Academy" src="docs/assets/clinical-quantum-banner-light.svg?v=2" width="100%">
   </picture>
 </p>
 
