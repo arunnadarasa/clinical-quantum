@@ -1,2 +1,3 @@
-"""Clinical Quantum public SDK version."""
-__version__ = "0.1.0"
+"""Package version for Clinical Quantum®."""
+
+__version__ = "0.2.0"

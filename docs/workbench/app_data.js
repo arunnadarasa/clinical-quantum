@@ -1,6 +1,6 @@
 /* Auto-generated deterministically from clinical_quantum SDK ($0.00, zero PHI) */
 window.CQ_DATA = {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "brand": "Clinical Quantum\u00ae",
   "trademark": "UK IPO UK00004139363 (Class 41 \u2014 Education & Academy)",
   "author": "Arun Nadarasa \u2014 Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust \u00b7 NHS Clinical Entrepreneur (Cohort 8) \u00b7 QuESP (Quantum Entrepreneurial Skills Programme) Cohort 1 \u00b7 International Social Prescribing Pharmacy Association (ISPPA), London, UK",
@@ -14,7 +14,7 @@ window.CQ_DATA = {
   "middleware_self_test": {
     "middleware": "OpenMedQ-MW",
     "package": "clinical-quantum",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "all_8_adversarial_cases_passed": true,
     "rust_kernel_modes": [
       "rust_verified_parity"
@@ -111,7 +111,7 @@ window.CQ_DATA = {
         "homogeneous_batch_count": 2
       }
     ],
-    "self_test_sha256": "49fdcc657928abe2d77c72bd7c3811c36fc8b5045c112bfc746ccd3e00558bda"
+    "self_test_sha256": "a5e0f75e1f25238bf9f7c4b6dfc7c6e295f530d363724669994d8f417f1277d9"
   },
   "lean4_theorems": [
     "OpenMedQMW.zero_phi_blocks_dispatch",
@@ -130,7 +130,7 @@ window.CQ_DATA = {
   ],
   "qcec_suite": {
     "schema_version": "clinical_quantum.qcec_and_sdk_hygiene.v1",
-    "clinical_quantum_version": "0.1.0",
+    "clinical_quantum_version": "0.2.0",
     "all_4_equivalence_checks_passed": true,
     "valid_optimizations_verified": 3,
     "adversarial_compiler_bug_caught": true,
@@ -225,11 +225,11 @@ window.CQ_DATA = {
         "t_count_delta": 0
       }
     ],
-    "qcec_suite_sha256": "494af6ddfc4945826bcba017ed8e75b481633d961cc52b5291e44b5146229a80"
+    "qcec_suite_sha256": "34961dc78cdb8e06c9cc0bf27844aa4db3d1b2a7fb8cc906c86115dc8af6b983"
   },
   "sdk_catalog": {
     "schema_version": "clinical_quantum.sdk_hygiene_catalog.v1",
-    "clinical_quantum_version": "0.1.0",
+    "clinical_quantum_version": "0.2.0",
     "source_reference": "Damir Cavar / IU QAILab 59-Page Quantum SDKs Overview (Dec 22, 2026)",
     "archived_sdk_count": 10,
     "renamed_package_count": 4,
@@ -433,7 +433,7 @@ window.CQ_DATA = {
     "self_test_quarantine_passed": true,
     "qcec_verification_suite": {
       "schema_version": "clinical_quantum.qcec_and_sdk_hygiene.v1",
-      "clinical_quantum_version": "0.1.0",
+      "clinical_quantum_version": "0.2.0",
       "all_4_equivalence_checks_passed": true,
       "valid_optimizations_verified": 3,
       "adversarial_compiler_bug_caught": true,
@@ -528,13 +528,13 @@ window.CQ_DATA = {
           "t_count_delta": 0
         }
       ],
-      "qcec_suite_sha256": "494af6ddfc4945826bcba017ed8e75b481633d961cc52b5291e44b5146229a80"
+      "qcec_suite_sha256": "34961dc78cdb8e06c9cc0bf27844aa4db3d1b2a7fb8cc906c86115dc8af6b983"
     },
-    "catalog_sha256": "506374bc47b98f691e0c94514136afbc2405744c976ee3f56a957087f1549f87"
+    "catalog_sha256": "47c3cd5adb6bb83d9da011516e4dd801d70d98e500cff306a498492aece9964f"
   },
   "biotech_radar": {
     "schema_version": "clinical_quantum.biotech_radar.v1",
-    "clinical_quantum_version": "0.1.0",
+    "clinical_quantum_version": "0.2.0",
     "primary_source": "arXiv:2612.07508v1 (Awad et al., Dec 4 2026) + Qubie Report Audit (Dec 22 2026)",
     "total_biotechnologies": 27,
     "total_open_problems": 32,
@@ -1034,7 +1034,7 @@ window.CQ_DATA = {
       "phi_present": false,
       "all_6_nhs_dcb0129_hazards_open": true
     },
-    "radar_sha256": "345e003cb9430f373844f6fb37e501f46bc0629cab0705cb9ad8193bff5951cd"
+    "radar_sha256": "8beec27e7d4ffbc1a40bb114566645caf5f0ea11c5c19caa4a62d6a72443c256"
   },
   "recipes": [
     {
@@ -1070,7 +1070,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "a71c3ba884dd420908a143c5d71229b708938ddb331d0120a619b6c6a657fff7",
+      "mw_receipt_sha256": "3854274ef7195e6428897abfa15a3f78e368d35c3095ba69b8979fc644939a94",
       "gate_g4_verdict": "GATE_G4_EARLY_FTQC_CO_DESIGN_CLASSICAL_DMRG_SPOILER_ACTIVE",
       "headline_result": "CYP450 Compound I Doublet (<S^2>=0.7501, N_e=5) \u00b7 0.00 HQC hosted emulator (ref billable 141.4 HQC / 1k shots); classical 58o DMRG remains active spoiler.",
       "qpu_qubits_used": 6,
@@ -1090,7 +1090,7 @@ window.CQ_DATA = {
         "title": "Cryo-Free Cardiac, Neuro & Cancer Quantum-Sensor Pipeline (0 QPU)",
         "horizon": "Day-1 to 2027 (0 QPU)",
         "nhs_domain": "Cardiology (OPM-MCG Ischemia), Neuro/Dementia (OPM-MEG) & Cancer VOC Breath Triage",
-        "delivery_tier": "Local NHS Foundation Trust / Community Diagnostic Centre (CDC)",
+        "delivery_tier": "GP Practices, PCNs, Community Pharmacies, CDCs & Acute Hospitals",
         "architecture_bom": [
           "OPM-MEG/MCG Physical Sensors",
           "Atomic VOC Breath & NV-Diamond Biosensors",
@@ -1098,11 +1098,11 @@ window.CQ_DATA = {
           "Adaptive EMC Cancellation",
           "Wire.PQC"
         ],
-        "blind_spots_neutralized": "Fault-tolerant QPUs offer zero 2026-2027 bedside ROI; physical sensor deployments often underestimate unshielded hospital EMC cliffs (+96.5 dB) and NHS DCB0129 safety cases.",
+        "blind_spots_neutralized": "Fault-tolerant QPUs offer zero 2026-2027 bedside or primary-care ROI; physical sensor deployments often underestimate unshielded clinic/hospital EMC cliffs (+96.5 dB) and NHS DCB0129 safety cases.",
         "pros": [
           "Immediate Day-1 physical quantum sensing value with zero fault-tolerant QPU dependency.",
-          "Adaptive hospital EMC cancellation recovers high cardiac SNR on classical Wire.C hardware.",
-          "Directly targets high-volume chest pain, memory clinic, and urgent cancer triage bottlenecks."
+          "Adaptive clinical EMC cancellation recovers high cardiac SNR on classical Wire.C hardware.",
+          "Directly targets high-volume GP/CDC chest pain, memory clinic, sepsis/AMR, and urgent cancer triage."
         ],
         "cons": [
           "Strong classical baselines (12-lead ECG + hs-Troponin, benchtop GC-MS, conventional IVDs).",
@@ -1116,7 +1116,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "62bba2ec948fcfeb73231ad00857750dce3e8fbf429e7313358c52997a58aca2",
+      "mw_receipt_sha256": "59321126f6d57f96525ee8e5fc37b8830672ff0c8432a7cb23774af6b6396330",
       "gate_g4_verdict": "PASS_DAY1_NO_QPU_CLINICAL_READY",
       "headline_result": "0 QPU \u00b7 Adaptive EMC cancellation recovered +95.9 dB (SNR -83.4 -> +12.5 dB); Wire.C VOC 5-fold AUC=0.877; SNOMED 3/3 valid.",
       "qpu_qubits_used": 0,
@@ -1136,7 +1136,7 @@ window.CQ_DATA = {
         "title": "Sovereign NHS 'Anti-Hype, FinOps & Post-Quantum Cyber' Control Plane (0 QPU)",
         "horizon": "Day-1 to 2027 (0 QPU)",
         "nhs_domain": "NHS Quantum Procurement Triage, Classical-Spoiler Auditing & Longitudinal EPR PQC Cyber",
-        "delivery_tier": "Every NHS Foundation Trust / ICB / Secure Data Environment (SDE)",
+        "delivery_tier": "Every GP Practice, PCN, Community Pharmacy, NHS Trust, ICB & SDE",
         "architecture_bom": [
           "Lean 4 Formal Safety Kernel",
           "Zero-Dep Rust QDMI Core",
@@ -1162,13 +1162,13 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "9662314e4badd6c0eb1c05987d1db4c983d438ce53723bad83c1565280acd02a",
+      "mw_receipt_sha256": "279b923c271551533c79b50aeadfffeba732581d34d6eb02d09e8af62a0d53fe",
       "gate_g4_verdict": "PASS_DAY1_SOVEREIGN_GOVERNANCE_READY",
       "headline_result": "0 QPU \u00b7 EHR QML quarantined to Wire.C; 64q IQP sampled classically (parity=+0.0360); QCEC 4/4 checks PASS (numpy_exact_unitary_fallback).",
       "qpu_qubits_used": 0,
       "metrics": {
         "ehr_qml_redirected_to_wire_c": true,
-        "iqp_64q_classical_ms": 0.44,
+        "iqp_64q_classical_ms": 0.86,
         "iqp_64q_parity_est": 0.036,
         "qcec_all_4_passed": true,
         "qcec_engine": "numpy_exact_unitary_fallback"
@@ -1208,7 +1208,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "9f97d9ee2223ceecfd35b47f451526d5b3bba4b7df39406e76d31e9922e4ed66",
+      "mw_receipt_sha256": "02b6e26bc2711be064e3697c0ff8e28a0c2d4188c0576d7e1efaa95bf8933c46",
       "gate_g4_verdict": "PASS_SAFETY_FOUNDRY_H_MEDQ_04_FLOOR_ENFORCED",
       "headline_result": "d=3 Clinical Abstention: raw LER 2.40% -> 1.10% (50% keep) -> 0.60% (25% H-MEDQ-04 floor); Reset-Free + freeze-lock verified.",
       "qpu_qubits_used": 17,
@@ -1253,7 +1253,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "332d9ba3fb5e97a3c815277f5a32b1e50bb27072119050b4a6a8eb1469b937ae",
+      "mw_receipt_sha256": "04c9837607c2941b6562cc41b6ac1cc4086301d96aa12bd873172799bc614307",
       "gate_g4_verdict": "GATE_G4_HYBRID_BENCHMARK_CLASSICAL_COMPETITIVE_AT_SMALL_N",
       "headline_result": "8q exact dipolar drug shift: 2D Grid=-0.1052 vs 3D Ion=-0.0017; bulk>boundary PASS (0.0213>0.0179); classical non-Markovian TWA=-0.0748.",
       "qpu_qubits_used": 8,
@@ -1301,7 +1301,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "b4102df7c71c78de57368aa856f9d3d06a4c30c6e97ac94721655b2e5fc9c494",
+      "mw_receipt_sha256": "ff87a50106e26c34b7c12ebce045bf1f9f2d0c207d2075e6583c2c91cf618665",
       "gate_g4_verdict": "GATE_G4_ZERO_CONFOUNDING_VERIFIED_CLASSICAL_SHCI_COMPETITIVE",
       "headline_result": "Zero-Confounding SKQD PASS: localized error 0.43784 vs Uniform 1.37526; delocalized control=NEGATIVE_CONTROL_SPARSITY_PRECONDITION_FAILED_NO_SKQD_ADVANTAGE.",
       "qpu_qubits_used": 10,
@@ -1346,7 +1346,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "0d8466706c79f343537cf1366990cb8c934b1b2ea7a2593f6e66ba6a394c04ac",
+      "mw_receipt_sha256": "54c2d996be614ad4f0f16ea62a5669cdc89bc15ee1c0e04e2c2fa40454f9b46f",
       "gate_g4_verdict": "GATE_G4_LONG_HORIZON_FTQC_QRE_SIMULATOR_ONLY",
       "headline_result": "88so FTQC QRE: naive d=11 fails (1000.0 logical errors/run) vs d=21 (0.01000); 0.82% cross-compiler spread; 100% simulator/QRE horizon (2030+).",
       "qpu_qubits_used": 88,
@@ -1392,7 +1392,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "985ff591c2f5687aea8d4c2b9959ab4d648a0c2476dbb86ca3c54cf84ee3b68d",
+      "mw_receipt_sha256": "78377e5ff5d339845df6b9a98d45fc093c50531e7acb087cfe5630ec513b0606",
       "gate_g4_verdict": "GATE_G4_BLUE_OCEAN_VIBRONIC_CLASSICAL_MCTDH_SPOILER_ACTIVE",
       "headline_result": "310 K PDT star-bath dipole spectrum: thermal-weighted NIR peak=763.8 nm (S1->T1 proxy=0.0068); classical MCTDH/TWA active spoiler.",
       "qpu_qubits_used": 5,
@@ -1418,7 +1418,7 @@ window.CQ_DATA = {
           "3D Co-Folding AI",
           "SciPy HiGHS MILP (Gate G4)"
         ],
-        "blind_spots_neutralized": "Analog Rydberg arrays lose Gate G4 on classical hospital scheduling (ms MILP) and lack digital chemistry precision; digital gate QPUs struggle to encode 3D steric graphs natively.",
+        "blind_spots_neutralized": "Analog Rydberg arrays lose Gate G4 on classical GP/hospital scheduling (ms MILP) and lack digital chemistry precision; digital gate QPUs struggle to encode 3D steric graphs natively.",
         "pros": [
           "Pairs native 3D spatial blockade physics with digital active-site electronic refinement.",
           "$0.00 emulation ladder de-risks paid hardware spend prior to experimental testing.",
@@ -1436,7 +1436,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "97076daacf00b84d11daa24e1d7b45dc95071d0c115d61fb868dca933e795dd8",
+      "mw_receipt_sha256": "7829446f8c998ce70b759e8dfad6c292331cbb72d8d5f90bb8b588b494f84151",
       "gate_g4_verdict": "GATE_G4_CLASSICAL_MILP_WINS_AT_N10_EXACT_MATCH",
       "headline_result": "10-node 3D NDM-1 pocket (8 steric edges): Rydberg MWIS=10.384 == SciPy HiGHS MILP=10.384 -> Honest Gate G4: classical MILP wins at N=10.",
       "qpu_qubits_used": 10,
@@ -1445,7 +1445,7 @@ window.CQ_DATA = {
         "n_steric_blockade_edges": 8,
         "rydberg_exact_mwis_obj": 10.3839,
         "classical_milp_mwis_obj": 10.3839,
-        "classical_milp_ms": 10.04,
+        "classical_milp_ms": 4.89,
         "exact_match_within_1e6": true
       },
       "canonical_ir": "Pulser"
@@ -1482,7 +1482,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "912c0de86d961708706fff259fc90ad9a72e15642a7811cf24abcd2cdaea670f",
+      "mw_receipt_sha256": "1a85bb53f23a509aae78d4d474f94a78b6a11e7db3ee333313b76a4d3e1e2899",
       "gate_g4_verdict": "GATE_G4_BLUE_OCEAN_WORLD_MODEL_CLASSICAL_MLIP_BASELINE",
       "headline_result": "Multifidelity World Model: querying top 20/200 states captured 34.0% of epistemic uncertainty (3.40x over uniform).",
       "qpu_qubits_used": 12,
@@ -1495,7 +1495,7 @@ window.CQ_DATA = {
       "canonical_ir": "QREF 0.11"
     }
   ],
-  "recipes_suite_sha256": "d6591bbe1b6c4ddf64d99d814b2e05e66a9306d1123606886cb2198be4210208",
+  "recipes_suite_sha256": "6c8d8b9f24dc5fa3f17b6350dbcdf81c689526abb4872221197caa8f5f8dc537",
   "skqd_summary": {
     "localized": {
       "regime_name": "Coherent_Interference_Sparse_64d",
@@ -1568,12 +1568,232 @@ window.CQ_DATA = {
     "suite_sha256": "7a6f0ff132b19097bc784d44ceca4012538f44b0139f3c7ce14ce949ba12073e"
   },
   "snomed_presets": {
+    "gp_smr_pgx": {
+      "spec": {
+        "valueset_id": "cq-nhs-gp-smr-pgx",
+        "title": "Primary Care GP & PCN Structured Medication Review: Clopidogrel (CYP2C19) & Statin (SLCO1B1) PGx",
+        "clinical_domain": "NHS General Practice, Primary Care Networks (PCNs) & Community Pharmacy Medication Reviews",
+        "host_trust": "NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy",
+        "ecl_expression": "<<182836005 OR <<386952008 OR <<387584000 OR <<373444002 OR <<266257000",
+        "dm_plus_d_notes": "Resolve UK dm+d VTM/VMP/AMP medicinal product codes for clopidogrel & statins via ontology.nhs.uk; NICE DG59 CYP2C19 guidance applies under GP/pharmacist authority.",
+        "concepts": [
+          {
+            "code": "182836005",
+            "display": "Review of medication",
+            "semantic_tag": "procedure",
+            "verified_source": "tx.fhir.org/r4 (SNOMED CT International Edition)"
+          },
+          {
+            "code": "386952008",
+            "display": "Clopidogrel",
+            "semantic_tag": "substance",
+            "verified_source": "tx.fhir.org/r4 (SNOMED CT International Edition)"
+          },
+          {
+            "code": "387584000",
+            "display": "Simvastatin",
+            "semantic_tag": "substance",
+            "verified_source": "tx.fhir.org/r4 (SNOMED CT International Edition)"
+          },
+          {
+            "code": "373444002",
+            "display": "Atorvastatin",
+            "semantic_tag": "substance",
+            "verified_source": "tx.fhir.org/r4 (SNOMED CT International Edition)"
+          },
+          {
+            "code": "266257000",
+            "display": "Transient cerebral ischemia",
+            "semantic_tag": "disorder",
+            "verified_source": "tx.fhir.org/r4 (SNOMED CT International Edition)"
+          }
+        ],
+        "trust_service_scope": {
+          "host_trust": "NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy",
+          "local_trust_service_active": true,
+          "excluded_procedures": [],
+          "verdict": "ACTIVE_LOCAL_NHS_TRUST_SERVICE",
+          "rationale": "All referenced SNOMED CT clinical concepts align with active local Trust / ICB pathways."
+        },
+        "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
+        "valueset_sha256": "1338f3615cd2a29e387c1253bbc2b26e7d93632d530e656bc6ba19e613f3456e"
+      },
+      "sql": "-- Clinical Quantum v0.2.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-smr-pgx)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<182836005 OR <<386952008 OR <<387584000 OR <<373444002 OR <<266257000\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('182836005', '386952008', '387584000', '373444002', '266257000')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "fhir": {
+        "resourceType": "ValueSet",
+        "id": "cq-nhs-gp-smr-pgx",
+        "meta": {
+          "profile": [
+            "https://fhir.hl7.org.uk/StructureDefinition/UKCore-ValueSet"
+          ]
+        },
+        "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-gp-smr-pgx",
+        "version": "0.2.0",
+        "name": "cq_nhs_gp_smr_pgx",
+        "title": "Primary Care GP & PCN Structured Medication Review: Clopidogrel (CYP2C19) & Statin (SLCO1B1) PGx",
+        "status": "draft",
+        "experimental": true,
+        "publisher": "Clinical Quantum Reference Blueprint (Apache-2.0)",
+        "description": "Zero-PHI UK Core SNOMED CT ValueSet for NHS General Practice, Primary Care Networks (PCNs) & Community Pharmacy Medication Reviews. Wire.C classical cohort feasibility only; ECL: <<182836005 OR <<386952008 OR <<387584000 OR <<373444002 OR <<266257000",
+        "copyright": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
+        "compose": {
+          "include": [
+            {
+              "system": "http://snomed.info/sct",
+              "concept": [
+                {
+                  "code": "182836005",
+                  "display": "Review of medication"
+                },
+                {
+                  "code": "386952008",
+                  "display": "Clopidogrel"
+                },
+                {
+                  "code": "387584000",
+                  "display": "Simvastatin"
+                },
+                {
+                  "code": "373444002",
+                  "display": "Atorvastatin"
+                },
+                {
+                  "code": "266257000",
+                  "display": "Transient cerebral ischemia"
+                }
+              ]
+            }
+          ]
+        },
+        "extension": [
+          {
+            "url": "https://clinical-quantum.example.org/StructureDefinition/snomed-ecl",
+            "valueString": "<<182836005 OR <<386952008 OR <<387584000 OR <<373444002 OR <<266257000"
+          },
+          {
+            "url": "https://clinical-quantum.example.org/StructureDefinition/local-trust-service-active",
+            "valueBoolean": true
+          }
+        ],
+        "id_sha256": "29b0c5bb62b157e4"
+      }
+    },
+    "gp_urgent_triage_amr_memory": {
+      "spec": {
+        "valueset_id": "cq-nhs-gp-urgent-triage",
+        "title": "Primary Care GP & Community Pharmacy Triage: Point-of-Care Sepsis/AMR & Memory Clinic Sensing",
+        "clinical_domain": "NHS General Practice, Community Pharmacies & Community Diagnostic Centres (CDCs)",
+        "host_trust": "NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy",
+        "ecl_expression": "<<91302008 OR <<409793007 OR <<52448006 OR <<38341003 OR <<44054006",
+        "dm_plus_d_notes": "Supports Wire.C primary care cohort sizing for Day-1 point-of-care FND rapid infection LFTs and OPM-MEG memory triage.",
+        "concepts": [
+          {
+            "code": "91302008",
+            "display": "Sepsis",
+            "semantic_tag": "disorder",
+            "verified_source": "tx.fhir.org/r4 (SNOMED CT International Edition)"
+          },
+          {
+            "code": "409793007",
+            "display": "Resistant bacteria",
+            "semantic_tag": "organism",
+            "verified_source": "tx.fhir.org/r4 (SNOMED CT International Edition)"
+          },
+          {
+            "code": "52448006",
+            "display": "Dementia",
+            "semantic_tag": "disorder",
+            "verified_source": "tx.fhir.org/r4 (SNOMED CT International Edition)"
+          },
+          {
+            "code": "38341003",
+            "display": "Hypertensive disorder",
+            "semantic_tag": "disorder",
+            "verified_source": "tx.fhir.org/r4 (SNOMED CT International Edition)"
+          },
+          {
+            "code": "44054006",
+            "display": "Type 2 diabetes mellitus",
+            "semantic_tag": "disorder",
+            "verified_source": "tx.fhir.org/r4 (SNOMED CT International Edition)"
+          }
+        ],
+        "trust_service_scope": {
+          "host_trust": "NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy",
+          "local_trust_service_active": true,
+          "excluded_procedures": [],
+          "verdict": "ACTIVE_LOCAL_NHS_TRUST_SERVICE",
+          "rationale": "All referenced SNOMED CT clinical concepts align with active local Trust / ICB pathways."
+        },
+        "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
+        "valueset_sha256": "2c1a9a0ce8ac9f71125655ff18ad5652d7e66aba1ebd155c936cdbc44a2491ae"
+      },
+      "sql": "-- Clinical Quantum v0.2.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-urgent-triage)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<91302008 OR <<409793007 OR <<52448006 OR <<38341003 OR <<44054006\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('91302008', '409793007', '52448006', '38341003', '44054006')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "fhir": {
+        "resourceType": "ValueSet",
+        "id": "cq-nhs-gp-urgent-triage",
+        "meta": {
+          "profile": [
+            "https://fhir.hl7.org.uk/StructureDefinition/UKCore-ValueSet"
+          ]
+        },
+        "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-gp-urgent-triage",
+        "version": "0.2.0",
+        "name": "cq_nhs_gp_urgent_triage",
+        "title": "Primary Care GP & Community Pharmacy Triage: Point-of-Care Sepsis/AMR & Memory Clinic Sensing",
+        "status": "draft",
+        "experimental": true,
+        "publisher": "Clinical Quantum Reference Blueprint (Apache-2.0)",
+        "description": "Zero-PHI UK Core SNOMED CT ValueSet for NHS General Practice, Community Pharmacies & Community Diagnostic Centres (CDCs). Wire.C classical cohort feasibility only; ECL: <<91302008 OR <<409793007 OR <<52448006 OR <<38341003 OR <<44054006",
+        "copyright": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
+        "compose": {
+          "include": [
+            {
+              "system": "http://snomed.info/sct",
+              "concept": [
+                {
+                  "code": "91302008",
+                  "display": "Sepsis"
+                },
+                {
+                  "code": "409793007",
+                  "display": "Resistant bacteria"
+                },
+                {
+                  "code": "52448006",
+                  "display": "Dementia"
+                },
+                {
+                  "code": "38341003",
+                  "display": "Hypertensive disorder"
+                },
+                {
+                  "code": "44054006",
+                  "display": "Type 2 diabetes mellitus"
+                }
+              ]
+            }
+          ]
+        },
+        "extension": [
+          {
+            "url": "https://clinical-quantum.example.org/StructureDefinition/snomed-ecl",
+            "valueString": "<<91302008 OR <<409793007 OR <<52448006 OR <<38341003 OR <<44054006"
+          },
+          {
+            "url": "https://clinical-quantum.example.org/StructureDefinition/local-trust-service-active",
+            "valueBoolean": true
+          }
+        ],
+        "id_sha256": "f73889a2167a6f52"
+      }
+    },
     "oncology_psychosis_pgx": {
       "spec": {
         "valueset_id": "cq-nhs-oncology-psychosis-pgx",
         "title": "NHS Oncology Chemotherapy (DPYD/5-FU) & Mental Health Pharmacogenomics",
         "clinical_domain": "NHS Solid-Tumour Oncology & Antipsychotic Pharmacogenomics",
-        "host_trust": "NHS Foundation Trust / Integrated Care Board (Template)",
+        "host_trust": "GP Practice / PCN / NHS Foundation Trust / ICB (Template)",
         "ecl_expression": "(<<363346000 OR <<58214004 OR <<69322001) AND (<<387172005 OR <<386906001 OR <<386840002)",
         "dm_plus_d_notes": "Resolve UK dm+d VTM/VMP/AMP children for fluorouracil, capecitabine & antipsychotics via ontology.nhs.uk.",
         "concepts": [
@@ -1615,16 +1835,16 @@ window.CQ_DATA = {
           }
         ],
         "trust_service_scope": {
-          "host_trust": "NHS Foundation Trust / Integrated Care Board (Template)",
+          "host_trust": "GP Practice / PCN / NHS Foundation Trust / ICB (Template)",
           "local_trust_service_active": true,
           "excluded_procedures": [],
           "verdict": "ACTIVE_LOCAL_NHS_TRUST_SERVICE",
           "rationale": "All referenced SNOMED CT clinical concepts align with active local Trust / ICB pathways."
         },
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
-        "valueset_sha256": "aa04d65386dcf37668c2df4d9bc71e006d9ceb39715d5d3d43955632c1495219"
+        "valueset_sha256": "6909f9edc86f1e791f6d4558bed854b076745bb542230f9afb8b25df2f47c35c"
       },
-      "sql": "-- Clinical Quantum v0.1.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-oncology-psychosis-pgx)\n-- Host Trust Service Scope: ACTIVE at NHS Foundation Trust / Integrated Care Board (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): (<<363346000 OR <<58214004 OR <<69322001) AND (<<387172005 OR <<386906001 OR <<386840002)\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('363346000', '387172005', '386906001', '58214004', '69322001', '386840002')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.2.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-oncology-psychosis-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): (<<363346000 OR <<58214004 OR <<69322001) AND (<<387172005 OR <<386906001 OR <<386840002)\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('363346000', '387172005', '386906001', '58214004', '69322001', '386840002')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-oncology-psychosis-pgx",
@@ -1634,7 +1854,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-oncology-psychosis-pgx",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "name": "cq_nhs_oncology_psychosis_pgx",
         "title": "NHS Oncology Chemotherapy (DPYD/5-FU) & Mental Health Pharmacogenomics",
         "status": "draft",
@@ -1685,7 +1905,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "ae048121b1206489"
+        "id_sha256": "600b7f24d3b0c5b9"
       }
     },
     "cardiac_neuro_opm": {
@@ -1693,7 +1913,7 @@ window.CQ_DATA = {
         "valueset_id": "cq-nhs-cardiac-neuro-opm",
         "title": "NHS Cryo-Free Cardiac OPM-MCG & Memory-Clinic OPM-MEG Quantum Sensing",
         "clinical_domain": "NHS Cardiology (Ischemia/Stent) & Early Dementia Quantum Magnetometry",
-        "host_trust": "NHS Foundation Trust / Integrated Care Board (Template)",
+        "host_trust": "GP Practice / PCN / NHS Foundation Trust / ICB (Template)",
         "ecl_expression": "<<414545008 OR <<705643001 OR <<26929004",
         "dm_plus_d_notes": "",
         "concepts": [
@@ -1717,16 +1937,16 @@ window.CQ_DATA = {
           }
         ],
         "trust_service_scope": {
-          "host_trust": "NHS Foundation Trust / Integrated Care Board (Template)",
+          "host_trust": "GP Practice / PCN / NHS Foundation Trust / ICB (Template)",
           "local_trust_service_active": true,
           "excluded_procedures": [],
           "verdict": "ACTIVE_LOCAL_NHS_TRUST_SERVICE",
           "rationale": "All referenced SNOMED CT clinical concepts align with active local Trust / ICB pathways."
         },
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
-        "valueset_sha256": "806fc8769ccff8d676cb9f0dfdbfd79aed36be5f69744c086fd50dadd5e8cdb0"
+        "valueset_sha256": "909b9c1059428753a4132a136db4e84625ccc0c7e2ba5a56843610f74d412ee5"
       },
-      "sql": "-- Clinical Quantum v0.1.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cardiac-neuro-opm)\n-- Host Trust Service Scope: ACTIVE at NHS Foundation Trust / Integrated Care Board (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<414545008 OR <<705643001 OR <<26929004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('414545008', '705643001', '26929004')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.2.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cardiac-neuro-opm)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<414545008 OR <<705643001 OR <<26929004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('414545008', '705643001', '26929004')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-cardiac-neuro-opm",
@@ -1736,7 +1956,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-cardiac-neuro-opm",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "name": "cq_nhs_cardiac_neuro_opm",
         "title": "NHS Cryo-Free Cardiac OPM-MCG & Memory-Clinic OPM-MEG Quantum Sensing",
         "status": "draft",
@@ -1775,7 +1995,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "936e55b28e0da35d"
+        "id_sha256": "ec189c347317e37e"
       }
     },
     "amr_metalloenzyme": {
@@ -1783,7 +2003,7 @@ window.CQ_DATA = {
         "valueset_id": "cq-nhs-amr-metalloenzyme",
         "title": "NHS Antimicrobial Resistance: Carbapenemase Metalloenzyme (NDM-1 / Sepsis)",
         "clinical_domain": "NHS Antimicrobial Stewardship & Carbapenem-Resistant Infections",
-        "host_trust": "NHS Foundation Trust / Integrated Care Board (Template)",
+        "host_trust": "GP Practice / PCN / NHS Foundation Trust / ICB (Template)",
         "ecl_expression": "<<707497007 OR <<712662001 OR <<91302008",
         "dm_plus_d_notes": "",
         "concepts": [
@@ -1807,16 +2027,16 @@ window.CQ_DATA = {
           }
         ],
         "trust_service_scope": {
-          "host_trust": "NHS Foundation Trust / Integrated Care Board (Template)",
+          "host_trust": "GP Practice / PCN / NHS Foundation Trust / ICB (Template)",
           "local_trust_service_active": true,
           "excluded_procedures": [],
           "verdict": "ACTIVE_LOCAL_NHS_TRUST_SERVICE",
           "rationale": "All referenced SNOMED CT clinical concepts align with active local Trust / ICB pathways."
         },
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
-        "valueset_sha256": "152e409724c38560d400269d2b56ecdbcc888fa461b9bb14ffcfb45a9c478b76"
+        "valueset_sha256": "3705c821f2214fbdc741fa0b55759ae4ec46f2fe8449c45ecc9401ac3c03292b"
       },
-      "sql": "-- Clinical Quantum v0.1.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-amr-metalloenzyme)\n-- Host Trust Service Scope: ACTIVE at NHS Foundation Trust / Integrated Care Board (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<707497007 OR <<712662001 OR <<91302008\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('707497007', '712662001', '91302008')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.2.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-amr-metalloenzyme)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<707497007 OR <<712662001 OR <<91302008\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('707497007', '712662001', '91302008')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-amr-metalloenzyme",
@@ -1826,7 +2046,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-amr-metalloenzyme",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "name": "cq_nhs_amr_metalloenzyme",
         "title": "NHS Antimicrobial Resistance: Carbapenemase Metalloenzyme (NDM-1 / Sepsis)",
         "status": "draft",
@@ -1865,7 +2085,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "d7d418a5e9deb23f"
+        "id_sha256": "f5511110d1b37538"
       }
     },
     "cyp2c9_warfarin_pgx": {
@@ -1873,7 +2093,7 @@ window.CQ_DATA = {
         "valueset_id": "cq-nhs-cyp2c9-warfarin-pgx",
         "title": "NHS Anticoagulation Pharmacogenomics: CYP2C9 Warfarin Metabolism & Bleeding Risk",
         "clinical_domain": "NHS Anticoagulation Clinics, Atrial Fibrillation & Clinical Pharmacy",
-        "host_trust": "NHS Foundation Trust / Integrated Care Board (Template)",
+        "host_trust": "GP Practice / PCN / NHS Foundation Trust / ICB (Template)",
         "ecl_expression": "<<372756006 OR <<47546008 OR <<182764009 OR <<49436004",
         "dm_plus_d_notes": "Resolve UK dm+d warfarin tablet strengths via ontology.nhs.uk; dosing strictly under clinician authority.",
         "concepts": [
@@ -1915,16 +2135,16 @@ window.CQ_DATA = {
           }
         ],
         "trust_service_scope": {
-          "host_trust": "NHS Foundation Trust / Integrated Care Board (Template)",
+          "host_trust": "GP Practice / PCN / NHS Foundation Trust / ICB (Template)",
           "local_trust_service_active": true,
           "excluded_procedures": [],
           "verdict": "ACTIVE_LOCAL_NHS_TRUST_SERVICE",
           "rationale": "All referenced SNOMED CT clinical concepts align with active local Trust / ICB pathways."
         },
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
-        "valueset_sha256": "5c41dab96264fc093090316e8b3736b64d10f3b4eefd493ea020b7d3f25f0846"
+        "valueset_sha256": "0759e8cc24e4d965969aa907855a2e06cc5dde1942a7dd68a043fa9630d225f9"
       },
-      "sql": "-- Clinical Quantum v0.1.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cyp2c9-warfarin-pgx)\n-- Host Trust Service Scope: ACTIVE at NHS Foundation Trust / Integrated Care Board (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<372756006 OR <<47546008 OR <<182764009 OR <<49436004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('372756006', '47546008', '182764009', '165581004', '49436004', '424446007')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.2.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cyp2c9-warfarin-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<372756006 OR <<47546008 OR <<182764009 OR <<49436004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('372756006', '47546008', '182764009', '165581004', '49436004', '424446007')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-cyp2c9-warfarin-pgx",
@@ -1934,7 +2154,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-cyp2c9-warfarin-pgx",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "name": "cq_nhs_cyp2c9_warfarin_pgx",
         "title": "NHS Anticoagulation Pharmacogenomics: CYP2C9 Warfarin Metabolism & Bleeding Risk",
         "status": "draft",
@@ -1985,7 +2205,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "f13ee14dd79c956a"
+        "id_sha256": "c5fc3d97cbbf08d3"
       }
     },
     "covalent_warhead_oncology": {
@@ -1993,7 +2213,7 @@ window.CQ_DATA = {
         "valueset_id": "cq-nhs-covalent-warhead-oncology",
         "title": "NHS Precision Oncology: Covalent Inhibitor Warhead Glutathione Reactivity",
         "clinical_domain": "NHS Precision Oncology (EGFR/KRAS/BTK Targeted Covalent Inhibitors)",
-        "host_trust": "NHS Foundation Trust / Integrated Care Board (Template)",
+        "host_trust": "GP Practice / PCN / NHS Foundation Trust / ICB (Template)",
         "ecl_expression": "<<55477000 OR <<254637007 OR <<426964009",
         "dm_plus_d_notes": "",
         "concepts": [
@@ -2017,16 +2237,16 @@ window.CQ_DATA = {
           }
         ],
         "trust_service_scope": {
-          "host_trust": "NHS Foundation Trust / Integrated Care Board (Template)",
+          "host_trust": "GP Practice / PCN / NHS Foundation Trust / ICB (Template)",
           "local_trust_service_active": true,
           "excluded_procedures": [],
           "verdict": "ACTIVE_LOCAL_NHS_TRUST_SERVICE",
           "rationale": "All referenced SNOMED CT clinical concepts align with active local Trust / ICB pathways."
         },
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
-        "valueset_sha256": "5500cdeab00549eeb0baf18f8f1b0663ee167bfea7916ac8f0b23f8610915fc4"
+        "valueset_sha256": "542cb9c719558f371ccb833c2cee025fff95a36f84efd1062ba80e5f9124a6e6"
       },
-      "sql": "-- Clinical Quantum v0.1.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-covalent-warhead-oncology)\n-- Host Trust Service Scope: ACTIVE at NHS Foundation Trust / Integrated Care Board (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<55477000 OR <<254637007 OR <<426964009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('55477000', '254637007', '426964009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.2.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-covalent-warhead-oncology)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<55477000 OR <<254637007 OR <<426964009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('55477000', '254637007', '426964009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-covalent-warhead-oncology",
@@ -2036,7 +2256,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-covalent-warhead-oncology",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "name": "cq_nhs_covalent_warhead_oncology",
         "title": "NHS Precision Oncology: Covalent Inhibitor Warhead Glutathione Reactivity",
         "status": "draft",
@@ -2075,7 +2295,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "1231adec11f8d92e"
+        "id_sha256": "fbc3a26018194512"
       }
     },
     "glioma_external_ref": {
@@ -2083,7 +2303,7 @@ window.CQ_DATA = {
         "valueset_id": "cq-ref-idh1-glioma-external",
         "title": "External Zero-PHI Reference: IDH-Mutant Glioma (Trust Service Scope Gate Example)",
         "clinical_domain": "External Tertiary Neuro-Oncology Reference (Non-Neurosurgical Host Trust Example)",
-        "host_trust": "NHS Foundation Trust / Integrated Care Board (Template)",
+        "host_trust": "GP Practice / PCN / NHS Foundation Trust / ICB (Template)",
         "ecl_expression": "<<115240006 OR <<25353009",
         "dm_plus_d_notes": "",
         "concepts": [
@@ -2101,7 +2321,7 @@ window.CQ_DATA = {
           }
         ],
         "trust_service_scope": {
-          "host_trust": "NHS Foundation Trust / Integrated Care Board (Template)",
+          "host_trust": "GP Practice / PCN / NHS Foundation Trust / ICB (Template)",
           "local_trust_service_active": false,
           "excluded_procedures": [
             "25353009 (Craniotomy)"
@@ -2110,9 +2330,9 @@ window.CQ_DATA = {
           "rationale": "Example Trust Service Scope Gate: craniotomy (SCTID 25353009) is not commissioned at a district general hospital without neurosurgery; retained strictly as an external zero-PHI RCSB PDB benchmark."
         },
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
-        "valueset_sha256": "f5fbd01ae714bc32aebf39f27e16bca1b0939a43a5c41c4e99b42fc9db4b73a3"
+        "valueset_sha256": "5e9e56c59a5a328f43474499d974b056c1b04bb183547679abaa69ccc3d87f73"
       },
-      "sql": "-- Clinical Quantum v0.1.0 Five-Safes Aggregate Cohort Feasibility Query (cq-ref-idh1-glioma-external)\n-- WARNING: EXCLUDED FROM LOCAL HOST TRUST (NHS Foundation Trust / Integrated Care Board (Template)): Example Trust Service Scope Gate: craniotomy (SCTID 25353009) is not commissioned at a district general hospital without neurosurgery; retained strictly as an external zero-PHI RCSB PDB benchmark.\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<115240006 OR <<25353009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('115240006', '25353009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.2.0 Five-Safes Aggregate Cohort Feasibility Query (cq-ref-idh1-glioma-external)\n-- WARNING: EXCLUDED FROM LOCAL HOST TRUST (GP Practice / PCN / NHS Foundation Trust / ICB (Template)): Example Trust Service Scope Gate: craniotomy (SCTID 25353009) is not commissioned at a district general hospital without neurosurgery; retained strictly as an external zero-PHI RCSB PDB benchmark.\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<115240006 OR <<25353009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('115240006', '25353009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-ref-idh1-glioma-external",
@@ -2122,7 +2342,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-ref-idh1-glioma-external",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "name": "cq_ref_idh1_glioma_external",
         "title": "External Zero-PHI Reference: IDH-Mutant Glioma (Trust Service Scope Gate Example)",
         "status": "draft",
@@ -2157,8 +2377,40 @@ window.CQ_DATA = {
             "valueBoolean": false
           }
         ],
-        "id_sha256": "f74d91ed9e5203fc"
+        "id_sha256": "21494818eb21d2a7"
       }
+    }
+  },
+  "care_setting_profiles": {
+    "gp_practice_pcn": {
+      "label": "GP Practice / Primary Care Network (PCN)",
+      "default_org": "Example NHS GP Practice / Primary Care Network (PCN)",
+      "cso_role": "ICB / PCN Clinical Safety Officer (DCB0129 / DCB0160) & Practice Caldicott Lead",
+      "clinical_lead_role": "GP Partner (GMC) / PCN Lead Clinical Pharmacist (GPhC)"
+    },
+    "community_pharmacy": {
+      "label": "Community Pharmacy / Clinical Pharmacy Service",
+      "default_org": "Example NHS Community Pharmacy / PCN Pharmacy Hub",
+      "cso_role": "Superintendent Pharmacist & ICB Clinical Safety Officer (DCB0129 / DCB0160)",
+      "clinical_lead_role": "GPhC Responsible Pharmacist / Independent Prescriber"
+    },
+    "cdc": {
+      "label": "Community Diagnostic Centre (CDC)",
+      "default_org": "Example NHS Community Diagnostic Centre (CDC)",
+      "cso_role": "Host Trust / ICB Clinical Safety Officer (DCB0129 / DCB0160)",
+      "clinical_lead_role": "GMC Clinical Diagnostic Lead / Senior Clinical Scientist"
+    },
+    "acute_hospital_trust": {
+      "label": "Acute NHS Foundation Trust / Hospital",
+      "default_org": "Example NHS Foundation Trust / Hospital",
+      "cso_role": "Trust Clinical Safety Officer (DCB0129 / DCB0160)",
+      "clinical_lead_role": "GMC / GPhC Registered Hospital Clinical Lead"
+    },
+    "icb_sde": {
+      "label": "Integrated Care Board (ICB) / NHS Secure Data Environment (SDE)",
+      "default_org": "Example NHS Integrated Care Board (ICB) / SDE",
+      "cso_role": "ICB Chief Clinical Information Officer (CCIO) & Clinical Safety Officer",
+      "clinical_lead_role": "ICB Caldicott Guardian & GMC/GPhC Digital Lead"
     }
   },
   "dcb0129_hazards": [
@@ -2195,8 +2447,8 @@ window.CQ_DATA = {
     {
       "hazard_id": "H-MEDQ-03",
       "hazard_title": "Classical-to-quantum routing error (P09 QRAM/EHR hype or Gate G4 bypass)",
-      "clinical_cause": "Tabular EHR, FHIR, CT/PET imaging, or hospital scheduling routed to noisy QML/QRAM instead of classical Wire.C infrastructure.",
-      "potential_harm": "Degraded predictive accuracy vs classical GPU/MILP baselines and wasted clinical engineering time.",
+      "clinical_cause": "Tabular GP (EMIS/SystmOne) or hospital EHR, FHIR, CT/PET imaging, or appointment/bed scheduling routed to noisy QML/QRAM instead of classical Wire.C infrastructure.",
+      "potential_harm": "Degraded predictive accuracy vs classical GPU/MILP baselines and wasted primary or secondary care digital engineering time.",
       "initial_likelihood": 4,
       "initial_severity": 3,
       "initial_risk_rating": 12,

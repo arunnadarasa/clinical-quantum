@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from clinical_quantum._version import __version__
 from clinical_quantum.biotech_radar import summarize_biotech_radar
-from clinical_quantum.dcb0129 import CANONICAL_AUTHOR_MD, build_dcb0129_safety_pack
+from clinical_quantum.dcb0129 import CANONICAL_AUTHOR_MD, CARE_SETTING_PROFILES, build_dcb0129_safety_pack
 from clinical_quantum.middleware import LEAN4_MIDDLEWARE_THEOREMS, run_middleware_adversarial_self_test
 from clinical_quantum.recipes import TOP_10_CLINICAL_QUANTUM_RECIPES, run_all_recipes_via_middleware
 from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
@@ -79,6 +79,7 @@ def main() -> int:
             "suite_sha256": skqd["suite_sha256"],
         },
         "snomed_presets": snomed_data,
+        "care_setting_profiles": CARE_SETTING_PROFILES,
         "dcb0129_hazards": dcb.to_dict()["hazards"],
     }
 

@@ -169,6 +169,7 @@ class WireRouter:
         "patient record", "readmission", "triage score", "biomarker qml",
         "omics qml", "ct scan", "pet scan", "pathology image", "offload",
         "qllm", "iqp kernel", "iqp quantum kernel",
+        "emis", "systmone", "gp appointment", "gp triage", "primary care ehr", "qof",
     )
     _OTOC_NMR_TERMS = ("otoc", "nmr", "noesy", "dipolar", "spin echo", "idh1", "vorasidenib", "2-hg", "rdc")
     _CHEM_METALLO_TERMS = (
@@ -209,8 +210,8 @@ class WireRouter:
                 p09_anti_qram_triggered=True,
                 gate_g4_classical_benchmark_required=True,
                 rationale=(
-                    "SafeCQ P09 Anti-QRAM firewall quarantines tabular EHR, FHIR, SDoH, scRNA-seq, "
-                    "and operational scheduling strictly to classical Wire.C infrastructure."
+                    "SafeCQ P09 Anti-QRAM firewall quarantines tabular GP/hospital EHR, EMIS/SystmOne, FHIR, "
+                    "SDoH, scRNA-seq, and clinic/bed scheduling strictly to classical Wire.C infrastructure."
                 ),
             )
 
@@ -222,7 +223,7 @@ class WireRouter:
                 repliqa_anchor="NONE (NHS cybersecurity & NCSC PQC migration)",
                 p09_anti_qram_triggered=False,
                 gate_g4_classical_benchmark_required=False,
-                rationale="Actionable NHS defensive posture: migrate long-lived clinical records to NIST/NCSC PQC.",
+                rationale="Actionable NHS primary & secondary care defensive posture: migrate long-lived GP and hospital records to NIST/NCSC PQC.",
             )
 
         if any(tok in low for tok in cls._OTOC_NMR_TERMS):
@@ -234,7 +235,7 @@ class WireRouter:
                 p09_anti_qram_triggered=False,
                 gate_g4_classical_benchmark_required=True,
                 rationale=(
-                    "Legitimate zero-QRAM 3D dipolar spin-dynamics target; mandatory Stage 2 classical "
+                    "Legitimate zero-QRAM 3D dipolar spin-dynamics target; mandatory Gate G4 classical "
                     "benchmarking against Heisenberg Pauli-DAOE, Real SO(16) 1D Pauli-MPDO, and Solomon."
                 ),
             )
@@ -249,7 +250,7 @@ class WireRouter:
                 gate_g4_classical_benchmark_required=True,
                 rationale=(
                     "Legitimate strongly-correlated active-space target (VeloxChem PE-QM/MM + PySCF FCIDUMP); "
-                    "mandatory Stage 2 benchmarking against DFT/MP2/CCSD(T)/DMRG before FTQC resource sizing."
+                    "mandatory Gate G4 benchmarking against DFT/MP2/CCSD(T)/DMRG before FTQC resource sizing."
                 ),
             )
 
@@ -262,8 +263,8 @@ class WireRouter:
                 p09_anti_qram_triggered=False,
                 gate_g4_classical_benchmark_required=True,
                 rationale=(
-                    "Legitimate physical quantum-sensor target; mandatory Stage 2 classical benchmark against "
-                    "continuous dual-tube GRAPE and thermal-polarization limits."
+                    "Legitimate physical quantum-sensor target; mandatory Gate G4 classical benchmark against "
+                    "continuous dual-tube GRAPE, 12-lead ECG/GC-MS, and thermal-polarization limits."
                 ),
             )
 
@@ -274,7 +275,7 @@ class WireRouter:
             repliqa_anchor="REPLIQA-04/06/07 Exploratory Watchlist (quarantined from near-term NHS ROI)",
             p09_anti_qram_triggered=False,
             gate_g4_classical_benchmark_required=True,
-            rationale="Quarantined to exploratory research watch pending Stage 1 computational hardness proof.",
+            rationale="Quarantined to exploratory research watch pending Stage 1 clinical scope & Gate G4 hardness audit.",
         )
 
 

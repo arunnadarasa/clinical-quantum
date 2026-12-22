@@ -36,12 +36,12 @@
       <a class="nav-link" href="#quickstart">60-Second CLI Quickstart</a>
       <div class="nav-group-label">Architecture</div>
       <a class="nav-link" href="#middleware">OpenMedQ-MW (4 Languages)</a>
-      <a class="nav-link" href="#lifecycle">5-Stage Clinical Lifecycle</a>
+      <a class="nav-link" href="#lifecycle">8-Stage Care Lifecycle</a>
       <a class="nav-link" href="#governance">SNOMED CT, SDE &amp; DCB0129</a>
       <a class="nav-link" href="#hygiene">QCEC, Dead-SDKs &amp; Radar</a>
       <a class="nav-link" href="#jev">Optional Veto-Only Jev</a>
       <div class="nav-group-label">Class-41 Academy</div>
-      <a class="nav-link" href="#katas">5 Learning Katas (K1–K5)</a>
+      <a class="nav-link" href="#katas">6 Learning Katas (K1–K6)</a>
       <a class="nav-link" href="#fork">Fork, Licence &amp; Trademark</a>
       <div class="nav-group-label">Interactive Tool</div>
       <a class="nav-link" href="./workbench/"><strong>Launch Live Workbench →</strong></a>
@@ -52,17 +52,18 @@
         <span class="hero-kicker">Apache-2.0 Open-Source · UK IPO UK00004139363 (Class 41)</span>
         <h1>Clinical Quantum®: Open Middleware, Governance Workbench &amp; Academy</h1>
         <p>
-          A vendor-neutral, air-gapped reference stack built for <strong>NHS clinicians, CCIOs, Clinical Safety Officers (CSOs),
-          and quantum scientists</strong>. Separate Day-1 quantum sensing and real multi-year chemistry from QML hype,
-          prove compiler equivalence formally, and seal every decision with NHS DCB0129 audit trails at <strong>$0.00</strong>.
+          A vendor-neutral, air-gapped reference stack built for <strong>GP practices, Primary Care Networks (PCNs),
+          community pharmacies, acute hospitals, NHS CCIOs, Clinical Safety Officers (CSOs), and quantum scientists</strong>.
+          Separate Day-1 quantum sensing and real multi-year chemistry from QML hype, prove compiler equivalence formally,
+          and seal every decision with NHS DCB0129 audit trails at <strong>$0.00</strong>.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="./workbench/">Launch Interactive Workbench →</a>
-          <a class="btn btn-teal" href="#katas">Explore 5 Class-41 Katas</a>
+          <a class="btn btn-teal" href="#katas">Explore 6 Class-41 Katas</a>
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
-          <span class="meta-pill">v0.1.0 Public Reference</span>
+          <span class="meta-pill">v0.2.0 Primary-to-Tertiary Care</span>
           <span class="meta-pill">Zero PHI (H-MEDQ-05)</span>
           <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
           <span class="meta-pill">13/13 Lean 4 Proofs (0 sorry)</span>
@@ -96,13 +97,13 @@
         <h2>Two Audiences, One Shared Safety Language</h2>
         <div class="grid-2">
           <div class="card accent-blue">
-            <span class="tag">Clinicians, CCIOs &amp; CSOs</span>
-            <h3>Zero-Hype Governance &amp; NHS Safety</h3>
+            <span class="tag">GPs, PCNs, Pharmacists, CCIOs &amp; CSOs</span>
+            <h3>Zero-Hype Governance Across Primary &amp; Secondary Care</h3>
             <ul>
-              <li><strong>Zero-PHI Firewall (<code>H-MEDQ-05</code>):</strong> Blocks NHS numbers (Mod-11), UK postcodes, and patient identifiers locally before any pipeline or API call.</li>
-              <li><strong>SafeCQ P09 Anti-QRAM Router:</strong> Automatically redirects tabular EHR QML, CT/PET QML, and hospital scheduling pitches to classical <code>Wire.C</code>.</li>
-              <li><strong>SNOMED CT Verhoeff + Five-Safes SDE SQL:</strong> Rejects hallucinated SCTIDs mathematically and emits aggregate-only SQL (<code>n &lt; 10 → NULL</code>, nearest-5 rounding).</li>
-              <li><strong>NHS DCB0129 Packs:</strong> Exports deterministic CSV/JSON/Markdown/LaTeX hazard logs with all 6 hazards strictly <strong>OPEN</strong> for local CSO sign-off.</li>
+              <li><strong>Zero-PHI Firewall (<code>H-MEDQ-05</code>):</strong> Blocks NHS numbers (Mod-11), UK postcodes, and patient identifiers locally before any GP, pharmacy, or hospital pipeline runs.</li>
+              <li><strong>SafeCQ P09 Anti-QRAM Router:</strong> Automatically redirects tabular GP (EMIS/SystmOne) or hospital EHR QML, CT/PET QML, and clinic/bed scheduling pitches to classical <code>Wire.C</code>.</li>
+              <li><strong>SNOMED CT Verhoeff + Five-Safes SDE SQL:</strong> 8 live-verified ValueSets (including GP <code>CYP2C19</code>/<code>SLCO1B1</code> Structured Medication Reviews) emitting aggregate-only SQL (<code>n &lt; 10 → NULL</code>, nearest-5 rounding).</li>
+              <li><strong>Care-Setting NHS DCB0129 Packs:</strong> Exports deterministic CSV/JSON/Markdown/LaTeX hazard logs tailored to GP Practices/PCNs, Community Pharmacies, CDCs, Hospitals, and ICBs with all 6 hazards strictly <strong>OPEN</strong>.</li>
             </ul>
           </div>
           <div class="card accent-teal">
@@ -154,8 +155,8 @@ clinical-quantum serve --port 18780</pre>
       <section id="middleware" class="doc-section">
         <h2>OpenMedQ-MW: Lean 4-Language Clinical Middleware</h2>
         <p>
-          Instead of locking hospitals into closed-source vendor clouds, <code>OpenMedQ-MW</code> intercepts every workload
-          through a deterministic 6-stage pipeline:
+          Instead of locking GP practices, primary care networks, community pharmacies, and acute hospitals into closed-source vendor clouds,
+          <code>OpenMedQ-MW</code> intercepts every workload through a deterministic 6-stage pipeline:
           <strong>Intercept → Screen/Budget → Pre-Compile/Topology/Split → Dispatch → Verify/Abstain → Seal SHA-256</strong>.
         </p>
         <div class="table-wrap">
@@ -194,41 +195,60 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="lifecycle" class="doc-section">
-        <h2>5-Stage NHS Clinical-to-Quantum Pilot Lifecycle</h2>
+        <h2>8-Stage Primary-to-Tertiary Care Translation Lifecycle</h2>
+        <p>
+          Designed end-to-end for real NHS pathways across <strong>GP Practices, Primary Care Networks (PCNs), Community Pharmacies,
+          Community Diagnostic Centres (CDCs), Acute Hospitals, and ICBs</strong> — pairing clinical governance with formal quantum verification:
+        </p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Stage</th>
-                <th>Objective</th>
-                <th>Clinical Quantum® Tooling &amp; Exit Gate</th>
+                <th>Clinical &amp; Scientific Gate</th>
+                <th>Clinical Quantum® Tooling &amp; Exit Criterion</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>1. Problem Identification</strong></td>
-                <td>Confirm unmet clinical need, local service scope, and Zero-PHI boundary.</td>
-                <td><code>WireRouter</code> + <code>SNOMEDValueSetSpec</code> (Verhoeff + Five-Safes SDE SQL) + Trust Service Scope Gate.</td>
+                <td><strong>1. Care-Setting Need &amp; Scope</strong></td>
+                <td>Confirm unmet patient need and whether the pathway is commissioned locally (GP/PCN, Pharmacy, CDC, or Hospital).</td>
+                <td><code>WireRouter</code> + <code>evaluate_trust_service_scope()</code> (excludes uncommissioned procedures cleanly).</td>
               </tr>
               <tr>
-                <td><strong>2. Classical Benchmarking</strong></td>
-                <td>Quantify the strongest classical baseline before spending a penny on QPUs.</td>
-                <td><strong>Gate G4</strong> spoilers: <code>SciPy HiGHS MILP</code>, <code>1D MPS/DMRG</code>, <code>SHCI</code>, non-Markovian <code>TWA</code>.</td>
+                <td><strong>2. Zero-PHI, SNOMED CT &amp; SDE Governance</strong></td>
+                <td>Lock patient-data boundaries, verify SNOMED CT/dm+d codes mathematically, and size cohorts safely inside an NHS SDE.</td>
+                <td><code>ClinicianFirewall</code> (H-MEDQ-05), Verhoeff <code>validate_sctid()</code>, Five-Safes SQL (<code>n &lt; 10 → NULL</code>, nearest-5 rounding).</td>
               </tr>
               <tr>
-                <td><strong>3. Quantum Method Development</strong></td>
-                <td>Compile verified circuits with zero silent bugs and zero recovery confounding.</td>
-                <td><code>OpenMedQ-MW</code> topology guard, <code>MQT QCEC</code>/exact unitary equivalence, Zero-Confounding <code>SKQD</code>.</td>
+                <td><strong>3. Classical-First Gate G4 Kill-Switch</strong></td>
+                <td>Prove whether classical GP risk scores, GPU models, MILP, or tensor networks already meet the clinical bar before touching QPU spend.</td>
+                <td><strong>Gate G4</strong> spoilers: <code>SciPy HiGHS MILP</code>, <code>1D MPS/DMRG</code>, <code>SHCI</code>, non-Markovian <code>TWA</code>, <code>SafeCQ P09</code>.</td>
               </tr>
               <tr>
-                <td><strong>4. Experimental Validation</strong></td>
-                <td>Benchmark on <code>$0.00</code> emulators and calibrated twins under freeze-locks.</td>
-                <td><code>AI4QuantumFreezeLock</code>, <code>HAZ-IQM-BATCH-001</code> batch split, <code>H-MEDQ-04 &ge; 25%</code> abstention.</td>
+                <td><strong>4. Modality &amp; Circuit Verification</strong></td>
+                <td>Eliminate abandoned SDK supply-chain risk, topology SWAP cliffs, silent compiler bugs, and recovery confounding.</td>
+                <td><code>OpenMedQ-MW</code> topology guard, Dec 2026 Dead-SDK Quarantine, <code>MQT QCEC</code> equivalence, Zero-Confounding <code>SKQD</code>.</td>
               </tr>
               <tr>
-                <td><strong>5. Resource Estimation</strong></td>
-                <td>Establish honest fault-tolerant logical qubit, distance, and cost envelopes.</td>
-                <td><code>HQCCostEstimator</code>, <code>TrustBudgetPolicy</code>, cross-architecture <code>QREF 0.11</code> / <code>qLDPC</code> sizing.</td>
+                <td><strong>5. Freeze-Locked <code>$0.00</code> Emulator Shadow Runs</strong></td>
+                <td>Validate physical noise envelopes and batch schemas on free local/cloud emulators with immutable SHA-256 locks.</td>
+                <td><code>AI4QuantumFreezeLock</code>, <code>HAZ-IQM-BATCH-001</code> homogeneous split, calibrated noise twins at <code>$0.00</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Multi-Vendor FinOps &amp; FTQC Sizing</strong></td>
+                <td>Quantify transparent pre-flight credit/runtime budgets and long-horizon logical-qubit envelopes across vendors.</td>
+                <td><code>MultiVendorFinOpsEstimator</code> (Quantinuum Nexus HQC, IQM <code>cr/s</code>, IBM <code>RUs</code>, IonQ per-shot) + <code>QREF 0.11</code> / <code>qLDPC</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>7. NHS DCB0129 / CSO &amp; HRA/IRAS Readiness</strong></td>
+                <td>Complete formal pre-pilot clinical risk assessment, Caldicott sign-off, and research ethics governance prior to patient exposure.</td>
+                <td><code>build_dcb0129_safety_pack(care_setting=...)</code> (CSV/JSON/MD/LaTeX, all <strong>6/6 hazards strictly OPEN</strong>).</td>
+              </tr>
+              <tr>
+                <td><strong>8. Human-Gated Shadow Audit &amp; Abstention</strong></td>
+                <td>Keep GMC/GPhC clinicians in final authority with hard uncertainty abstention floors and cryptographic audit receipts.</td>
+                <td><code>H-MEDQ-04 &ge; 25%</code> clinical retention floor, SHA-256 execution receipts &amp; optional veto-only <code>jev-1.16.0</code>.</td>
               </tr>
             </tbody>
           </table>
@@ -287,11 +307,11 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="katas" class="doc-section">
-        <h2>Class-41 Learning Academy: 5 Runnable Katas (<code>$0.00</code>)</h2>
-        <p>Every kata runs offline in seconds with zero cloud spend. Filter by role:</p>
+        <h2>Class-41 Learning Academy: 6 Runnable Katas (<code>$0.00</code>)</h2>
+        <p>Every kata runs offline in seconds with zero cloud spend across GP practices, community pharmacies, hospitals, and quantum labs. Filter by role:</p>
         <div class="chip-rail" role="tablist" aria-label="Filter learning katas by role" style="margin-bottom: 12px;">
-          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 5 Katas</button>
-          <button class="filter-chip kata-filter-chip" type="button" data-track="clinician">Clinician &amp; CCIO Track</button>
+          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 6 Katas</button>
+          <button class="filter-chip kata-filter-chip" type="button" data-track="clinician">GP, Pharmacy &amp; CCIO Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="quantum">Quantum Scientist Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="joint">Joint Interdisciplinary</button>
         </div>
@@ -327,15 +347,21 @@ clinical-quantum serve --port 18780</pre>
             <p>Explore all 27 technologies from <code>arXiv:2612.07508</code>, separate clinical OPM-MEG from speculative essays, and test the monotonic veto truth table offline.</p>
             <code>python katas/K5_biotech_radar_and_optional_jev.py</code>
           </div>
+          <div class="card accent-blue kata-card" data-track="clinician">
+            <span class="tag">K6 · GP Practice, PCN &amp; Pharmacy</span>
+            <h3>Primary Care EMIS/SystmOne QML, CYP2C19 SMR &amp; Multi-Vendor FinOps</h3>
+            <p>Block a GP EMIS/SystmOne QML pitch, approve GP/pharmacy NCSC PQC records migration, emit verified Clopidogrel/Statin SMR SQL, seal a GP DCB0129 pack, and verify public multi-vendor FinOps.</p>
+            <code>python katas/K6_gp_primary_care_and_pharmacy.py</code>
+          </div>
         </div>
       </section>
 
       <section id="fork" class="doc-section">
         <h2>Forking, Contributing &amp; Trademark Notice</h2>
         <p>
-          Clinicians, NHS digital teams, and quantum scientists are warmly encouraged to fork
+          GPs, PCN clinical pharmacists, NHS hospital teams, ICB digital leads, and quantum scientists are warmly encouraged to fork
           <a href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener"><code>arunnadarasa/clinical-quantum</code></a>
-          under the permissive <strong>Apache License 2.0</strong> to add regional clinical ValueSets, new hardware topology
+          under the permissive <strong>Apache License 2.0</strong> to add primary or secondary care clinical ValueSets, new hardware topology
           rules, classical Gate G4 spoilers, or educational katas.
         </p>
         <ul>

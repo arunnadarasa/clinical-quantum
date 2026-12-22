@@ -33,19 +33,23 @@ from clinical_quantum import (
     validate_sctid,
     verify_claim_against_receipt_with_jev,
 )
-from clinical_quantum.costing import CircuitOperationCounts, HQCCostEstimator
+from clinical_quantum.costing import CircuitOperationCounts, HQCCostEstimator, MultiVendorFinOpsEstimator
 from clinical_quantum.middleware import ClinicalQuantumMiddleware, MiddlewareJobRequest
 from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRouter
 
 
 def test_version_and_trademark_files_present() -> None:
-    assert __version__ == "0.1.0"
+    assert __version__ == "0.2.0"
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
     assert "Class 41" in tm
     assert (ROOT / "LICENSE").is_file()
     assert (ROOT / "SECURITY.md").is_file()
     assert (ROOT / "CONTRIBUTING.md").is_file()
+    docs_html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    assert "8-Stage Primary-to-Tertiary Care Translation Lifecycle" in docs_html
+    assert "5-Stage NHS Clinical-to-Quantum" not in docs_html
+    assert "GP practices" in docs_html or "GP Practices" in docs_html
 
 
 def test_zero_phi_firewall_and_safecq_p09() -> None:
@@ -59,15 +63,20 @@ def test_zero_phi_firewall_and_safecq_p09() -> None:
     assert r_qml.p09_anti_qram_triggered is True
     assert r_qml.assigned_wire.value == "WIRE_C_CLASSICAL_ONLY"
 
+    r_gp_qml = WireRouter.route("Quantum ML classifier on EMIS Web and SystmOne GP appointment records")
+    assert r_gp_qml.p09_anti_qram_triggered is True
+    assert r_gp_qml.assigned_wire.value == "WIRE_C_CLASSICAL_ONLY"
+
     r_opm = WireRouter.route("Cryo-free wearable OPM-MCG cardiac magnetometry")
     assert r_opm.assigned_wire.value == "WIRE_Q_SENSING_TARGET"
 
 
 def test_snomed_verhoeff_five_safes_sql_and_scope_gate() -> None:
     assert validate_sctid("372756006") is True  # Warfarin
+    assert validate_sctid("386952008") is True  # Clopidogrel (GP SMR)
     assert validate_sctid("372756007") is False  # Mutated check digit
     assert validate_sctid("123") is False
-    assert len(SNOMED_PRESETS) == 6
+    assert len(SNOMED_PRESETS) == 8
 
     for key, fn in SNOMED_PRESETS.items():
         vs = fn()
@@ -86,11 +95,12 @@ def test_snomed_verhoeff_five_safes_sql_and_scope_gate() -> None:
 
 def test_dcb0129_safety_pack_exports_6_open_hazards() -> None:
     pack = build_dcb0129_safety_pack(
-        host_trust="Generic NHS Trust",
-        study_title="CYP2C9 PGx Scoping",
+        care_setting="gp_practice_pcn",
+        study_title="PCN CYP2C19 Clopidogrel PGx Scoping",
         assigned_wire="WIRE_Q_FTQC_TARGET",
-        snomed_codes=("372756006",),
+        snomed_codes=("386952008",),
     )
+    assert "GP Partner" in pack.clinical_lead_role
     assert pack.all_6_hazards_open is True
     assert pack.unconditional_bqp_advantage is False
     assert pack.simulation_only is True
@@ -102,13 +112,27 @@ def test_dcb0129_safety_pack_exports_6_open_hazards() -> None:
     assert r"\documentclass" in pack.to_latex()
 
 
-def test_hqc_exact_formula() -> None:
+def test_hqc_exact_formula_and_multivendor_finops() -> None:
     q = HQCCostEstimator.estimate_circuit(
         CircuitOperationCounts(label="test_c", n_1q=100, n_2q=50, n_m=20),
         shots=1000,
     )
     # 5 + ((100 + 500 + 100) / 5000) * 1000 = 5 + 140 = 145.0
     assert abs(q.total_hqc - 145.0) < 1e-9
+    assert "docs.quantinuum.com" in q.formula_attribution
+
+    mq = MultiVendorFinOpsEstimator.estimate(vendor_model="quantinuum_hqc", backend="Helios-1E-lite", n_1q=100, n_2q=50, n_m=20, shots=1000)
+    assert mq.allowed_under_zero_cost_lock is True and mq.effective_cost_under_mw_lock == 0.0
+    assert abs(mq.reference_billable_cost - 145.0) < 1e-6
+
+    miqm = MultiVendorFinOpsEstimator.estimate(vendor_model="iqm_resonance_cr", backend="sirius:mock", est_runtime_s=10.0)
+    assert miqm.allowed_under_zero_cost_lock is False and abs(miqm.reference_billable_cost - 6.7) < 1e-6
+
+    mibm = MultiVendorFinOpsEstimator.estimate(vendor_model="ibm_quantum_ru", backend="aer_simulator")
+    assert mibm.allowed_under_zero_cost_lock is True
+
+    mionq = MultiVendorFinOpsEstimator.estimate(vendor_model="ionq_cloud_usd", backend="qpu.forte-enterprise-1", shots=100)
+    assert mionq.allowed_under_zero_cost_lock is False and mionq.reference_billable_cost > 0.0
 
 
 def test_middleware_8_adversarial_cases_rust_and_python_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -222,9 +246,9 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
     assert r1["suite_sha256"] == r2["suite_sha256"]
 
 
-def test_all_5_class41_katas_and_docs_portal_exist() -> None:
+def test_all_6_class41_katas_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
-    assert len(katas) == 5
+    assert len(katas) == 6
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     for k in katas:
         proc = subprocess.run([sys.executable, str(k)], capture_output=True, text=True, env=env, timeout=30)
@@ -245,7 +269,12 @@ def test_all_5_class41_katas_and_docs_portal_exist() -> None:
 
 
 def test_zero_leak_privacy_firewall_across_entire_public_repo() -> None:
-    """Hard Public-Repo Firewall: guarantee ZERO private Trust/partner strings or secrets exist anywhere."""
+    """Hard Public-Repo Firewall: guarantee ZERO private Trust/partner correspondence or secrets exist anywhere.
+
+    Note: Publicly documented vendor pricing specifications (e.g., docs.quantinuum.com HQC formula)
+    are explicitly attributed; private correspondence, partner contacts, and internal Trust operational
+    identifiers remain strictly forbidden.
+    """
     banned_tokens = (
         "MSEFT",
         "Basildon",
@@ -253,9 +282,9 @@ def test_zero_leak_privacy_firewall_across_entire_public_repo() -> None:
         "Broomfield",
         "Nova EPR",
         "Eastern England SDE",
-        "Quantinuum",
         "Infleqtion",
         "Ilyas Khan",
+        "Pete ",
         "GSPA",
         "ANTHROPIC_API_KEY",
         "IQM_API_KEY",

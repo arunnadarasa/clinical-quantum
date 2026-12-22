@@ -21,10 +21,13 @@ from clinical_quantum.costing import (
     CircuitOperationCounts,
     HQCCostEstimate,
     HQCCostEstimator,
+    MultiVendorFinOpsEstimator,
+    MultiVendorFinOpsQuote,
     TrustBudgetPolicy,
 )
 from clinical_quantum.dcb0129 import (
     CANONICAL_AUTHOR_MD,
+    CARE_SETTING_PROFILES,
     DCB0129HazardRecord,
     DCB0129SafetyPack,
     build_dcb0129_safety_pack,
@@ -80,6 +83,8 @@ from clinical_quantum.terminology import (
     FHIRTerminologyClient,
     SNOMEDConcept,
     SNOMEDValueSetSpec,
+    snomed_gp_smr_pgx,
+    snomed_gp_urgent_triage_amr_memory,
     validate_sctid,
 )
 from clinical_quantum.triage import evaluate_proposal_triage
@@ -90,6 +95,7 @@ __all__ = [
     "ARXIV_2612_07508_27_BIOTECHS",
     "ARXIV_2612_07508_OPEN_PROBLEM_DOMAINS",
     "CANONICAL_AUTHOR_MD",
+    "CARE_SETTING_PROFILES",
     "COMPENDIUM_24_SUMMARY",
     "LEAN4_MIDDLEWARE_THEOREMS",
     "NHS_DCB0129_HAZARDS",
@@ -112,6 +118,8 @@ __all__ = [
     "FHIRTerminologyClient",
     "HQCCostEstimate",
     "HQCCostEstimator",
+    "MultiVendorFinOpsEstimator",
+    "MultiVendorFinOpsQuote",
     "JevVetoDecision",
     "MiddlewareCircuitSpec",
     "MiddlewareJobRequest",
@@ -136,6 +144,8 @@ __all__ = [
     "run_recipe_via_middleware",
     "run_skqd_dual_regime_suite",
     "screen_biotech_dispatch_deterministic",
+    "snomed_gp_smr_pgx",
+    "snomed_gp_urgent_triage_amr_memory",
     "split_homogeneous_batches",
     "summarize_biotech_radar",
     "summarize_sdk_hygiene_catalog",

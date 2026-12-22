@@ -6,7 +6,7 @@
 [![FinOps Lock](https://img.shields.io/badge/Default_Spend-%240.00_Offline-334155.svg)](src/clinical_quantum/middleware.py)
 [![Live Docs & Workbench](https://img.shields.io/badge/Live_Portal-GitHub_Pages-005EB8.svg)](https://arunnadarasa.github.io/clinical-quantum/)
 
-**Clinical Quantum®** (`clinical-quantum`) is an open-source, vendor-neutral Python + Rust + Lean 4 middleware, clinical triage toolkit, and Class-41 educational academy built for **NHS clinicians, Chief Clinical Information Officers (CCIOs), Clinical Safety Officers (CSOs), and quantum scientists** to fork, inspect, and extend.
+**Clinical Quantum®** (`clinical-quantum`) is an open-source, vendor-neutral Python + Rust + Lean 4 middleware, clinical triage toolkit, and Class-41 educational academy built for **GP practices, Primary Care Networks (PCNs), community pharmacies, acute hospitals, NHS CCIOs, Clinical Safety Officers (CSOs), and quantum scientists** to fork, inspect, and extend.
 
 > **Live Documentation Portal & Zero-Install Interactive Browser Workbench:**
 > - **Docs & Class-41 Academy:** https://arunnadarasa.github.io/clinical-quantum/
@@ -22,8 +22,8 @@ Most quantum software stacks are locked to a single hardware vendor, ignore clas
 
 | Role | What You Get Out of the Box (`$0.00`, Air-Gapped Ready) | Start Here |
 | :--- | :--- | :--- |
-| **Clinicians, CCIOs & CSOs** | Zero-PHI Firewall (`H-MEDQ-05`), SafeCQ P09 Anti-QRAM pitch triage, SNOMED CT Verhoeff check-digit validator + Five-Safes NHS SDE SQL (`n < 10 -> NULL`, nearest-5 rounding), NHS DCB0129 CSV/JSON/LaTeX Safety Packs, and the `arXiv:2612.07508` 27-Biotech Readiness Radar. | [Kata K1](katas/K1_zero_phi_and_pitch_triage.py) · [Kata K2](katas/K2_snomed_verhoeff_and_sde_sql.py) · [Live Workbench](https://arunnadarasa.github.io/clinical-quantum/workbench/) |
-| **Quantum Scientists & Engineers** | 6-stage `OpenMedQ-MW` middleware (`Python` + zero-dependency `Rust QDMI` core + `13` machine-checked `Lean 4` theorems `0 sorry`), `MQT QCEC` / `PyZX` circuit equivalence + Dec 2026 Dead-SDK Quarantine, Zero-Confounding Identical-Recovery `SKQD`, `HAZ-IQM-BATCH-001` homogeneous batch splitting, HQC pre-flight costing, and 10 executable recipes (`R1`–`R10`). | [Kata K3](katas/K3_middleware_qcec_and_dead_sdk.py) · [Kata K4](katas/K4_zero_confounding_skqd_and_gate_g4.py) · [Kata K5](katas/K5_biotech_radar_and_optional_jev.py) |
+| **Clinicians, GPs, Pharmacists, CCIOs & CSOs** | Zero-PHI Firewall (`H-MEDQ-05`), SafeCQ P09 Anti-QRAM pitch triage (catching EMIS/SystmOne & hospital EHR QML), 8 live-verified SNOMED CT ValueSets + Five-Safes SDE SQL (`n < 10 -> NULL`, nearest-5 rounding), care-setting NHS DCB0129 CSV/JSON/LaTeX Safety Packs, and the `arXiv:2612.07508` 27-Biotech Readiness Radar. | [Kata K1](katas/K1_zero_phi_and_pitch_triage.py) · [Kata K2](katas/K2_snomed_verhoeff_and_sde_sql.py) · [Kata K6 (GP & Pharmacy)](katas/K6_gp_primary_care_and_pharmacy.py) · [Live Workbench](https://arunnadarasa.github.io/clinical-quantum/workbench/) |
+| **Quantum Scientists & Engineers** | 6-stage `OpenMedQ-MW` middleware (`Python` + zero-dependency `Rust QDMI` core + `13` machine-checked `Lean 4` theorems `0 sorry`), `MQT QCEC` / `PyZX` circuit equivalence + Dec 2026 Dead-SDK Quarantine, Zero-Confounding Identical-Recovery `SKQD`, `HAZ-IQM-BATCH-001` homogeneous batch splitting, Multi-Vendor Public FinOps costing (Quantinuum Nexus HQC, IQM Resonance `cr/s`, IBM Quantum `RUs`, IonQ per-shot), and 10 executable recipes (`R1`–`R10`). | [Kata K3](katas/K3_middleware_qcec_and_dead_sdk.py) · [Kata K4](katas/K4_zero_confounding_skqd_and_gate_g4.py) · [Kata K5](katas/K5_biotech_radar_and_optional_jev.py) |
 
 ---
 
@@ -75,7 +75,7 @@ clinical-quantum serve --port 18780
 
 ---
 
-## Five Runnable Class-41 Learning Katas (`katas/`)
+## Six Runnable Class-41 Learning Katas (`katas/`)
 
 | Kata | Audience | Focus | Run Command |
 | :--- | :--- | :--- | :--- |
@@ -84,6 +84,7 @@ clinical-quantum serve --port 18780
 | **K3** | Quantum Scientists | 6-stage `OpenMedQ-MW`, `HAZ-IQM-BATCH-001` split, Rust kernel parity & QCEC silent phase-bug catch | `python katas/K3_middleware_qcec_and_dead_sdk.py` |
 | **K4** | Quantum Scientists | Zero-Confounding Identical-Recovery `SKQD` (localized vs delocalized control) & Gate G4 MILP vs Rydberg | `python katas/K4_zero_confounding_skqd_and_gate_g4.py` |
 | **K5** | Joint Clinical + Quantum | `arXiv:2612.07508` 27-Biotech `Q0/Q1/Q2` taxonomy, anti-hype filtering & monotonic veto-only Jev guardrails | `python katas/K5_biotech_radar_and_optional_jev.py` |
+| **K6** | GP Practices, PCNs & Pharmacies | EMIS/SystmOne QML block, Primary Care NCSC PQC pass, live-verified `CYP2C19`/`SLCO1B1` GP SMR SNOMED SQL, GP DCB0129 Pack & Multi-Vendor Public FinOps | `python katas/K6_gp_primary_care_and_pharmacy.py` |
 
 ---
 

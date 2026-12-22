@@ -92,13 +92,13 @@ TOP_10_CLINICAL_QUANTUM_RECIPES: tuple[ClinicalQuantumRecipe, ...] = (
         title="Cryo-Free Cardiac, Neuro & Cancer Quantum-Sensor Pipeline (0 QPU)",
         horizon="Day-1 to 2027 (0 QPU)",
         nhs_domain="Cardiology (OPM-MCG Ischemia), Neuro/Dementia (OPM-MEG) & Cancer VOC Breath Triage",
-        delivery_tier="Local NHS Foundation Trust / Community Diagnostic Centre (CDC)",
+        delivery_tier="GP Practices, PCNs, Community Pharmacies, CDCs & Acute Hospitals",
         architecture_bom=("OPM-MEG/MCG Physical Sensors", "Atomic VOC Breath & NV-Diamond Biosensors", "Wire.C Classical AI", "Adaptive EMC Cancellation", "Wire.PQC"),
-        blind_spots_neutralized="Fault-tolerant QPUs offer zero 2026-2027 bedside ROI; physical sensor deployments often underestimate unshielded hospital EMC cliffs (+96.5 dB) and NHS DCB0129 safety cases.",
+        blind_spots_neutralized="Fault-tolerant QPUs offer zero 2026-2027 bedside or primary-care ROI; physical sensor deployments often underestimate unshielded clinic/hospital EMC cliffs (+96.5 dB) and NHS DCB0129 safety cases.",
         pros=(
             "Immediate Day-1 physical quantum sensing value with zero fault-tolerant QPU dependency.",
-            "Adaptive hospital EMC cancellation recovers high cardiac SNR on classical Wire.C hardware.",
-            "Directly targets high-volume chest pain, memory clinic, and urgent cancer triage bottlenecks.",
+            "Adaptive clinical EMC cancellation recovers high cardiac SNR on classical Wire.C hardware.",
+            "Directly targets high-volume GP/CDC chest pain, memory clinic, sepsis/AMR, and urgent cancer triage.",
         ),
         cons=(
             "Strong classical baselines (12-lead ECG + hs-Troponin, benchtop GC-MS, conventional IVDs).",
@@ -114,7 +114,7 @@ TOP_10_CLINICAL_QUANTUM_RECIPES: tuple[ClinicalQuantumRecipe, ...] = (
         title="Sovereign NHS 'Anti-Hype, FinOps & Post-Quantum Cyber' Control Plane (0 QPU)",
         horizon="Day-1 to 2027 (0 QPU)",
         nhs_domain="NHS Quantum Procurement Triage, Classical-Spoiler Auditing & Longitudinal EPR PQC Cyber",
-        delivery_tier="Every NHS Foundation Trust / ICB / Secure Data Environment (SDE)",
+        delivery_tier="Every GP Practice, PCN, Community Pharmacy, NHS Trust, ICB & SDE",
         architecture_bom=("Lean 4 Formal Safety Kernel", "Zero-Dep Rust QDMI Core", "MQT QCEC / PyZX Equivalence", "Dead-SDK Quarantine", "NIST FIPS 203/204 (Wire.PQC)"),
         blind_spots_neutralized="Hardware vendors rarely enforce classical kill-switches or expose cloud billing traps; combining Lean 4 proofs + SafeCQ P09 + QCEC + NCSC PQC creates a vendor-neutral clinical control plane.",
         pros=(
@@ -248,7 +248,7 @@ TOP_10_CLINICAL_QUANTUM_RECIPES: tuple[ClinicalQuantumRecipe, ...] = (
         nhs_domain="Antimicrobial Resistance (NDM-1 Zn2+ Metallo-Beta-Lactamases) & Macrocyclic Pockets",
         delivery_tier="National AMR Translational Research Centres & Academic Drug Discovery",
         architecture_bom=("Analog 3D Neutral-Atom Rydberg Array", "All-to-All Digital Active-Site Refinement", "3D Co-Folding AI", "SciPy HiGHS MILP (Gate G4)"),
-        blind_spots_neutralized="Analog Rydberg arrays lose Gate G4 on classical hospital scheduling (ms MILP) and lack digital chemistry precision; digital gate QPUs struggle to encode 3D steric graphs natively.",
+        blind_spots_neutralized="Analog Rydberg arrays lose Gate G4 on classical GP/hospital scheduling (ms MILP) and lack digital chemistry precision; digital gate QPUs struggle to encode 3D steric graphs natively.",
         pros=(
             "Pairs native 3D spatial blockade physics with digital active-site electronic refinement.",
             "$0.00 emulation ladder de-risks paid hardware spend prior to experimental testing.",

@@ -1,9 +1,9 @@
 r"""NHS DCB0129 / DCB0160 Clinical Safety Case & Hazard Log Exporter.
 
 Generates deterministic, zero-PHI, SHA-256 sealed NHS DCB0129 Hazard Logs (CSV, JSON, Markdown,
-and 1-page sans-serif LaTeX Clinical Safety Case Summaries) ready for NHS Trust Clinical Safety
-Officer (CSO), Caldicott Guardian, and CCIO review prior to any shadow-mode quantum sensing or
-simulation study.
+and 1-page sans-serif LaTeX Clinical Safety Case Summaries) ready for GP Practices, Primary Care
+Networks (PCNs), Community Pharmacies, Community Diagnostic Centres (CDCs), Acute Hospitals /
+NHS Foundation Trusts, and Integrated Care Boards (ICBs).
 
 Hard Safety Invariants:
   - ``unconditional_bqp_advantage = False``
@@ -54,6 +54,40 @@ def tex_escape(s: str) -> str:
     )
 
 
+CARE_SETTING_PROFILES: dict[str, dict[str, str]] = {
+    "gp_practice_pcn": {
+        "label": "GP Practice / Primary Care Network (PCN)",
+        "default_org": "Example NHS GP Practice / Primary Care Network (PCN)",
+        "cso_role": "ICB / PCN Clinical Safety Officer (DCB0129 / DCB0160) & Practice Caldicott Lead",
+        "clinical_lead_role": "GP Partner (GMC) / PCN Lead Clinical Pharmacist (GPhC)",
+    },
+    "community_pharmacy": {
+        "label": "Community Pharmacy / Clinical Pharmacy Service",
+        "default_org": "Example NHS Community Pharmacy / PCN Pharmacy Hub",
+        "cso_role": "Superintendent Pharmacist & ICB Clinical Safety Officer (DCB0129 / DCB0160)",
+        "clinical_lead_role": "GPhC Responsible Pharmacist / Independent Prescriber",
+    },
+    "cdc": {
+        "label": "Community Diagnostic Centre (CDC)",
+        "default_org": "Example NHS Community Diagnostic Centre (CDC)",
+        "cso_role": "Host Trust / ICB Clinical Safety Officer (DCB0129 / DCB0160)",
+        "clinical_lead_role": "GMC Clinical Diagnostic Lead / Senior Clinical Scientist",
+    },
+    "acute_hospital_trust": {
+        "label": "Acute NHS Foundation Trust / Hospital",
+        "default_org": "Example NHS Foundation Trust / Hospital",
+        "cso_role": "Trust Clinical Safety Officer (DCB0129 / DCB0160)",
+        "clinical_lead_role": "GMC / GPhC Registered Hospital Clinical Lead",
+    },
+    "icb_sde": {
+        "label": "Integrated Care Board (ICB) / NHS Secure Data Environment (SDE)",
+        "default_org": "Example NHS Integrated Care Board (ICB) / SDE",
+        "cso_role": "ICB Chief Clinical Information Officer (CCIO) & Clinical Safety Officer",
+        "clinical_lead_role": "ICB Caldicott Guardian & GMC/GPhC Digital Lead",
+    },
+}
+
+
 _HAZARD_ENRICHMENT: dict[str, dict[str, Any]] = {
     "H-MEDQ-01": {
         "clinical_cause": "Vendor or algorithm claims unconditional quantum speedup without benchmarking strong classical baselines (Gate G4).",
@@ -74,8 +108,8 @@ _HAZARD_ENRICHMENT: dict[str, dict[str, Any]] = {
         "residual_severity": 4,
     },
     "H-MEDQ-03": {
-        "clinical_cause": "Tabular EHR, FHIR, CT/PET imaging, or hospital scheduling routed to noisy QML/QRAM instead of classical Wire.C infrastructure.",
-        "potential_harm": "Degraded predictive accuracy vs classical GPU/MILP baselines and wasted clinical engineering time.",
+        "clinical_cause": "Tabular GP (EMIS/SystmOne) or hospital EHR, FHIR, CT/PET imaging, or appointment/bed scheduling routed to noisy QML/QRAM instead of classical Wire.C infrastructure.",
+        "potential_harm": "Degraded predictive accuracy vs classical GPU/MILP baselines and wasted primary or secondary care digital engineering time.",
         "initial_likelihood": 4,
         "initial_severity": 3,
         "implemented_controls": "Deterministic SafeCQ P09 Anti-QRAM WireRouter + Compendium-24 (0/24 tabular EHR QML) auto-redirection to Wire.C.",
@@ -335,24 +369,29 @@ This pre-pilot hazard log is generated automatically for governance scoping unde
 
 def build_dcb0129_safety_pack(
     *,
-    host_trust: str = "NHS Foundation Trust / Integrated Care Board (Template)",
+    host_trust: str | None = None,
+    care_setting: str = "acute_hospital_trust",
     study_title: str = "Clinical Quantum Feasibility Scoping Study",
     assigned_wire: str = "WIRE_C_CLASSICAL_ONLY",
-    clinical_safety_officer_role: str = "Trust Clinical Safety Officer (DCB0129 / DCB0160)",
-    clinical_lead_role: str = "GMC / GPhC Registered Clinical Lead",
+    clinical_safety_officer_role: str | None = None,
+    clinical_lead_role: str | None = None,
     snomed_codes: tuple[str, ...] | list[str] = (),
     document_id: str = "CQ-DCB0129-HL-V1",
 ) -> DCB0129SafetyPack:
-    """Build a deterministic, zero-PHI, SHA-256 sealed NHS DCB0129 Clinical Safety Pack."""
+    """Build a deterministic, zero-PHI, SHA-256 sealed NHS DCB0129 Clinical Safety Pack across GP, Pharmacy & Hospital settings."""
+    profile = CARE_SETTING_PROFILES.get(care_setting, CARE_SETTING_PROFILES["acute_hospital_trust"])
+    org_name = host_trust if host_trust is not None else profile["default_org"]
+    cso_role = clinical_safety_officer_role if clinical_safety_officer_role is not None else profile["cso_role"]
+    lead_role = clinical_lead_role if clinical_lead_role is not None else profile["clinical_lead_role"]
     clean_codes = tuple(str(c).strip() for c in snomed_codes if str(c).strip())
     ClinicianFirewall.assert_zero_pii(
         {
             "document_id": document_id,
-            "host_trust": host_trust,
+            "host_trust": org_name,
             "study_title": study_title,
             "assigned_wire": assigned_wire,
-            "cso": clinical_safety_officer_role,
-            "lead": clinical_lead_role,
+            "cso": cso_role,
+            "lead": lead_role,
             "snomed_codes": clean_codes,
         }
     )
@@ -385,21 +424,21 @@ def build_dcb0129_safety_pack(
 
     payload_for_hash = {
         "document_id": document_id,
-        "host_trust": host_trust,
+        "host_trust": org_name,
         "study_title": study_title,
         "assigned_wire": assigned_wire,
-        "clinical_safety_officer_role": clinical_safety_officer_role,
-        "clinical_lead_role": clinical_lead_role,
+        "clinical_safety_officer_role": cso_role,
+        "clinical_lead_role": lead_role,
         "snomed_codes": list(clean_codes),
         "hazards": [r.to_dict() for r in records],
     }
     return DCB0129SafetyPack(
         document_id=document_id,
-        host_trust=host_trust,
+        host_trust=org_name,
         study_title=study_title,
         assigned_wire=assigned_wire,
-        clinical_safety_officer_role=clinical_safety_officer_role,
-        clinical_lead_role=clinical_lead_role,
+        clinical_safety_officer_role=cso_role,
+        clinical_lead_role=lead_role,
         snomed_codes=clean_codes,
         hazards=tuple(records),
         all_6_hazards_open=True,

@@ -304,7 +304,7 @@ def _run_rust_preflight_parity(
 class ClinicalQuantumMiddleware:
     """OpenMedQ-MW: Unified 6-stage vendor-neutral NHS clinical quantum middleware."""
 
-    def __init__(self, *, organization: str = "NHS Foundation Trust / ICB (Template)") -> None:
+    def __init__(self, *, organization: str = "GP Practice / PCN / NHS Foundation Trust / ICB (Template)") -> None:
         self.organization = organization
 
     def preflight(self, req: MiddlewareJobRequest) -> dict[str, Any]:

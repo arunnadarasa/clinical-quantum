@@ -76,7 +76,7 @@ def _load_typesafe_client(*, base_url: str | None = None) -> Any:
 PITCH_LANE_OPTIONS: dict[str, str] = {
     "classical_tabular_qml_or_scheduling": (
         "Proposes quantum machine learning, Hilbert-space classification, kernel methods, or QAOA "
-        "on clinical EHR tables, patient stratification, imaging, or hospital scheduling"
+        "on GP (EMIS/SystmOne) or hospital EHR tables, patient stratification, imaging, or appointment/bed scheduling"
     ),
     "day1_quantum_sensing_physical_hardware": (
         "Proposes physical quantum sensing hardware (OPM-MEG, OPM-MCG, NV diamond, hyperpolarized MRI/NMR, "
@@ -87,7 +87,7 @@ PITCH_LANE_OPTIONS: dict[str, str] = {
         "or correlated open-quantum spin dynamics benchmarked against classical DFT/DMRG/MPS baselines"
     ),
     "defensive_pqc_cybersecurity": (
-        "Proposes classical post-quantum cryptography migration (ML-KEM, ML-DSA, NCSC PQC) for hospital networks"
+        "Proposes classical post-quantum cryptography migration (ML-KEM, ML-DSA, NCSC PQC) for GP, pharmacy, and hospital clinical networks"
     ),
 }
 

@@ -24,7 +24,8 @@ def evaluate_proposal_triage(
     *,
     proposal_title: str,
     pitch_text: str,
-    host_trust: str = "NHS Foundation Trust / Integrated Care Board (Template)",
+    host_trust: str = "GP Practice / PCN / NHS Foundation Trust / ICB (Template)",
+    care_setting: str = "acute_hospital_trust",
     declared_sdks: tuple[str, ...] | list[str] = (),
     snomed_codes: tuple[str, ...] | list[str] = (),
     enable_jev: bool = False,
@@ -111,6 +112,7 @@ def evaluate_proposal_triage(
     # 6. Always generate NHS DCB0129 Pre-Pilot Safety Pack (all 6/6 hazards strictly OPEN)
     safety_pack = build_dcb0129_safety_pack(
         host_trust=host_trust,
+        care_setting=care_setting,
         study_title=proposal_title or "Clinical Quantum Scoping Proposal",
         assigned_wire=wire_str,
         snomed_codes=valid_sctids,

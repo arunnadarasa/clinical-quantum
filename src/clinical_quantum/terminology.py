@@ -1,7 +1,8 @@
 """SNOMED CT (UK Core HL7 FHIR R4) Clinical Terminology & Five-Safes SDE Bridge.
 
-Operates strictly on classical ``Wire.C`` (Stage 1 Problem Identification & NHS SDE cohort
-feasibility — zero QPU / zero 'Quantum SNOMED' hype).
+Operates strictly on classical ``Wire.C`` across Primary Care (GP Practices, Primary Care
+Networks [PCNs], Community Pharmacies) and Secondary/Tertiary Care (CDCs, Acute Hospitals,
+NHS Trusts & ICBs) — zero QPU / zero 'Quantum SNOMED' hype.
 
 Key Safeguards & Standards Alignment:
   1. **Zero Hallucinated Codes:** Every reference SCTID in this module was live-verified against
@@ -123,7 +124,7 @@ class SNOMEDValueSetSpec:
     clinical_domain: str
     concepts: tuple[SNOMEDConcept, ...]
     ecl_expression: str
-    host_trust: str = "NHS Foundation Trust / Integrated Care Board (Template)"
+    host_trust: str = "GP Practice / PCN / NHS Foundation Trust / ICB (Template)"
     excluded_from_local_trust_service: bool = False
     exclusion_reason: str = ""
     dm_plus_d_notes: str = ""
@@ -403,7 +404,47 @@ def snomed_glioma_external_ref() -> SNOMEDValueSetSpec:
     )
 
 
+def snomed_gp_smr_pgx() -> SNOMEDValueSetSpec:
+    """Live-verified (tx.fhir.org/r4) Primary Care GP & PCN Structured Medication Review PGx ValueSet."""
+    return SNOMEDValueSetSpec(
+        valueset_id="cq-nhs-gp-smr-pgx",
+        title="Primary Care GP & PCN Structured Medication Review: Clopidogrel (CYP2C19) & Statin (SLCO1B1) PGx",
+        clinical_domain="NHS General Practice, Primary Care Networks (PCNs) & Community Pharmacy Medication Reviews",
+        concepts=(
+            SNOMEDConcept("182836005", "Review of medication", "procedure"),
+            SNOMEDConcept("386952008", "Clopidogrel", "substance"),
+            SNOMEDConcept("387584000", "Simvastatin", "substance"),
+            SNOMEDConcept("373444002", "Atorvastatin", "substance"),
+            SNOMEDConcept("266257000", "Transient cerebral ischemia", "disorder"),
+        ),
+        ecl_expression="<<182836005 OR <<386952008 OR <<387584000 OR <<373444002 OR <<266257000",
+        host_trust="NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy",
+        dm_plus_d_notes="Resolve UK dm+d VTM/VMP/AMP medicinal product codes for clopidogrel & statins via ontology.nhs.uk; NICE DG59 CYP2C19 guidance applies under GP/pharmacist authority.",
+    )
+
+
+def snomed_gp_urgent_triage_amr_memory() -> SNOMEDValueSetSpec:
+    """Live-verified (tx.fhir.org/r4) Primary Care GP Point-of-Care Sepsis/AMR, Chronic Disease & Memory Triage."""
+    return SNOMEDValueSetSpec(
+        valueset_id="cq-nhs-gp-urgent-triage",
+        title="Primary Care GP & Community Pharmacy Triage: Point-of-Care Sepsis/AMR & Memory Clinic Sensing",
+        clinical_domain="NHS General Practice, Community Pharmacies & Community Diagnostic Centres (CDCs)",
+        concepts=(
+            SNOMEDConcept("91302008", "Sepsis", "disorder"),
+            SNOMEDConcept("409793007", "Resistant bacteria", "organism"),
+            SNOMEDConcept("52448006", "Dementia", "disorder"),
+            SNOMEDConcept("38341003", "Hypertensive disorder", "disorder"),
+            SNOMEDConcept("44054006", "Type 2 diabetes mellitus", "disorder"),
+        ),
+        ecl_expression="<<91302008 OR <<409793007 OR <<52448006 OR <<38341003 OR <<44054006",
+        host_trust="NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy",
+        dm_plus_d_notes="Supports Wire.C primary care cohort sizing for Day-1 point-of-care FND rapid infection LFTs and OPM-MEG memory triage.",
+    )
+
+
 SNOMED_PRESETS: dict[str, Any] = {
+    "gp_smr_pgx": snomed_gp_smr_pgx,
+    "gp_urgent_triage_amr_memory": snomed_gp_urgent_triage_amr_memory,
     "oncology_psychosis_pgx": snomed_oncology_psychosis_pgx,
     "cardiac_neuro_opm": snomed_cardiac_neuro_opm,
     "amr_metalloenzyme": snomed_amr_metalloenzyme,

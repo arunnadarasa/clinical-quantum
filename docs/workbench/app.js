@@ -78,6 +78,11 @@
       sctids: "363346000",
       pitch: "Run quantum classifier for patient NHS number 943 476 5919 with breast cancer."
     },
+    gp_qml: {
+      title: "GP Practice EMIS Quantum Triage Assistant",
+      sctids: "182836005, 386952008",
+      pitch: "Deploy variational quantum machine learning on EMIS Web and SystmOne GP appointment records and QOF lists."
+    },
     qml: {
       title: "Hospital Readmission Quantum AI",
       sctids: "363346000",
@@ -87,6 +92,11 @@
       title: "PDT Excited-State Vibronic Simulation",
       sctids: "",
       pitch: "Simulate 310 K near-IR photosensitizer vibronic bath using Strawberry Fields photonic library."
+    },
+    gp_pqc: {
+      title: "GP Practice & Community Pharmacy NCSC PQC Migration",
+      sctids: "182836005",
+      pitch: "Migrate GP clinical record TLS gateways and electronic prescription encryption to NIST/NCSC post-quantum cryptography (ML-KEM/ML-DSA)."
     },
     opm: {
       title: "Cryo-Free OPM-MCG Cardiac Ischemia Shadow Study",
@@ -131,7 +141,7 @@
 
     var reasons = [];
     var wire = "WIRE_C_CLASSICAL_ONLY";
-    var isQML = /(qml|qram|tabular|ehr|readmission|bed scheduling|variational quantum machine learning)/i.test(lower);
+    var isQML = /(qml|qram|tabular|ehr|readmission|bed scheduling|variational quantum machine learning|emis|systmone|gp appointment|gp triage|qof)/i.test(lower);
     var isSensor = /(opm-mcg|opm-meg|magnetometer|nv diamond|breath|voc sensor|hyperpolarized)/i.test(lower);
     var isFTQC = /(cyp450|metalloenzyme|ab initio|dmrg|active-space|compound i|spin echo|dipolar|vibronic)/i.test(lower);
     var isPQC = /(ml-kem|ml-dsa|post-quantum|pqc|fips 203)/i.test(lower);
@@ -252,8 +262,37 @@
   snSel.addEventListener("change", renderSnomedPreset);
   renderSnomedPreset();
 
-  // ---- TAB 3: DCB0129 SAFETY PACK ----
+  // ---- TAB 3: DCB0129 SAFETY PACK (PRIMARY & SECONDARY CARE) ----
   var hazards = DATA.dcb0129_hazards || [];
+  var careProfiles = DATA.care_setting_profiles || {};
+  var dcbSettingSel = document.getElementById("dcb-setting");
+  var dcbTrustInp = document.getElementById("dcb-trust");
+  var dcbRolesBox = document.getElementById("dcb-roles-box");
+
+  function syncCareSetting(updateOrg) {
+    var key = dcbSettingSel ? dcbSettingSel.value : "gp_practice_pcn";
+    var prof = careProfiles[key] || {
+      label: "GP Practice / Primary Care Network (PCN)",
+      default_org: "Example NHS GP Practice / Primary Care Network (PCN)",
+      cso_role: "ICB / PCN Clinical Safety Officer (DCB0129 / DCB0160) & Practice Caldicott Lead",
+      clinical_lead_role: "GP Partner (GMC) / PCN Lead Clinical Pharmacist (GPhC)"
+    };
+    if (updateOrg && dcbTrustInp) dcbTrustInp.value = prof.default_org;
+    if (dcbRolesBox) {
+      dcbRolesBox.innerHTML =
+        '<div class="verdict-box pass" style="margin-top:0;">' +
+        '<span class="badge blue">' + esc(prof.label) + '</span>' +
+        '<span class="badge block">6/6 HAZARDS OPEN</span>' +
+        '<p style="margin:6px 0 0;font-size:13px;"><strong>Safety Officer:</strong> ' + esc(prof.cso_role) +
+        ' · <strong>Clinical Authority:</strong> ' + esc(prof.clinical_lead_role) + '</p></div>';
+    }
+    return prof;
+  }
+  if (dcbSettingSel) {
+    dcbSettingSel.addEventListener("change", function () { syncCareSetting(true); });
+    syncCareSetting(false);
+  }
+
   function renderDCBTable() {
     var rows = hazards.map(function (h) {
       return '<tr><td><code>' + esc(h.hazard_id) + '</code></td>' +
@@ -280,23 +319,28 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
   document.getElementById("btn-dl-csv").addEventListener("click", function () {
-    var trust = document.getElementById("dcb-trust").value || "NHS Trust";
+    var prof = syncCareSetting(false);
+    var trust = dcbTrustInp.value || prof.default_org;
     var study = document.getElementById("dcb-study").value || "Clinical Study";
     var wire = document.getElementById("dcb-wire").value;
-    var header = "host_trust,study_title,assigned_wire,hazard_id,hazard_title,initial_risk,residual_risk,status,signoff_authority\n";
+    var header = "care_setting,host_organisation,cso_role,clinical_lead_role,study_title,assigned_wire,hazard_id,hazard_title,initial_risk,residual_risk,status,signoff_authority\n";
     var body = hazards.map(function (h) {
-      return [trust, study, wire, h.hazard_id, h.hazard_title, h.initial_risk_rating, h.residual_risk_rating, h.status, h.signoff_authority]
+      return [prof.label, trust, prof.cso_role, prof.clinical_lead_role, study, wire, h.hazard_id, h.hazard_title, h.initial_risk_rating, h.residual_risk_rating, h.status, h.signoff_authority]
         .map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(",");
     }).join("\n") + "\n";
     triggerDownload("nhs_dcb0129_hazard_log.csv", "text/csv;charset=utf-8", header + body);
   });
   document.getElementById("btn-dl-md").addEventListener("click", function () {
-    var trust = document.getElementById("dcb-trust").value || "NHS Trust";
+    var prof = syncCareSetting(false);
+    var trust = dcbTrustInp.value || prof.default_org;
     var study = document.getElementById("dcb-study").value || "Clinical Study";
     var wire = document.getElementById("dcb-wire").value;
     var lines = [
       "# NHS DCB0129 / DCB0160 Clinical Safety Case & Hazard Log",
-      "- **Host Trust:** " + trust,
+      "- **Care Setting:** " + prof.label,
+      "- **Host Organisation:** " + trust,
+      "- **Clinical Safety Officer:** " + prof.cso_role,
+      "- **Clinical Lead Authority:** " + prof.clinical_lead_role,
       "- **Study:** " + study,
       "- **Lane:** `" + wire + "`",
       "- **Locks:** `unconditional_bqp_advantage=False` · `simulation_only=True` · `phi_present=False` · **All 6/6 OPEN**",
@@ -310,32 +354,113 @@
     triggerDownload("nhs_dcb0129_safety_case.md", "text/markdown;charset=utf-8", lines.join("\n") + "\n");
   });
 
-  // ---- TAB 4: FINOPS & HQC ----
-  function calcHQC() {
+  // ---- TAB 4: MULTI-VENDOR PUBLIC FINOPS & QUANTINUUM HQC ----
+  var VENDOR_FINOPS_MODELS = {
+    quantinuum_hqc: {
+      name: "Quantinuum Nexus HQC",
+      docs: "Quantinuum Nexus / System Model H-Series public HQC formula (docs.quantinuum.com)",
+      formula: "HQC = 5 + ((N_1q + 10·N_2q + 5·N_m) / 5000) · C",
+      unit: "HQC",
+      backends: [
+        { id: "Helios-1E-lite", label: "Helios-1E-lite / Local Selene Emulator (0.00 HQC Free)", free: true },
+        { id: "H2-1E", label: "H2-1E Hosted Emulator (0.00 HQC Free)", free: true },
+        { id: "H2-1", label: "Billable Quantinuum QPU (Requires Paid HQC Budget)", free: false }
+      ]
+    },
+    iqm_resonance_cr: {
+      name: "IQM Resonance PAYG Credits/s",
+      docs: "IQM Resonance Server API public billing docs (docs.iqm.tech)",
+      formula: "Credits = payg_rate_cr_per_s · runtime_s (using Est. Runtime = 12s ref)",
+      unit: "IQM credits",
+      backends: [
+        { id: "emerald:mock", label: "emerald:mock / garnet:mock (0.00 cr/s Free)", free: true, rate: 0.0 },
+        { id: "sirius:mock", label: "sirius:mock (0.67 cr/s NON-ZERO TRAP!)", free: false, rate: 0.67 },
+        { id: "emerald", label: "Paid IQM Emerald QPU (~1.50 cr/s PAYG ref)", free: false, rate: 1.50 }
+      ]
+    },
+    ibm_quantum_ru: {
+      name: "IBM Quantum Runtime Units (RU)",
+      docs: "IBM Quantum Platform public pricing docs (quantum.cloud.ibm.com)",
+      formula: "RU = QPU_execution_seconds (Open Plan 600s / 10 min cycle cap)",
+      unit: "RU (s)",
+      backends: [
+        { id: "aer_simulator", label: "Local Qiskit Aer / FakeBackend (0.00 RU Free)", free: true },
+        { id: "ibm_heron_qpu", label: "Billable / Open-Plan IBM Heron QPU (Consumes RU)", free: false }
+      ]
+    },
+    ionq_cloud_usd: {
+      name: "IonQ Cloud / Braket Per-Shot",
+      docs: "IonQ Cloud & AWS Braket public pricing docs (docs.ionq.com)",
+      formula: "USD = $0.30 task_fee + $0.08/shot (Forte QPU ref) · C",
+      unit: "USD",
+      backends: [
+        { id: "forte-enterprise-1:sim", label: "IonQ Calibrated Noise Simulator ($0.00 Free)", free: true },
+        { id: "qpu.forte-enterprise-1", label: "Billable IonQ Forte QPU (Requires Paid Auth)", free: false }
+      ]
+    }
+  };
+
+  var vendorSel = document.getElementById("finops-vendor");
+  var backendSel = document.getElementById("hqc-backend");
+
+  function populateBackends() {
+    var model = VENDOR_FINOPS_MODELS[vendorSel.value] || VENDOR_FINOPS_MODELS.quantinuum_hqc;
+    backendSel.innerHTML = "";
+    model.backends.forEach(function (b) {
+      var opt = document.createElement("option");
+      opt.value = b.id;
+      opt.textContent = b.label;
+      backendSel.appendChild(opt);
+    });
+  }
+
+  function calcFinOps() {
+    var vKey = vendorSel.value;
+    var model = VENDOR_FINOPS_MODELS[vKey] || VENDOR_FINOPS_MODELS.quantinuum_hqc;
+    var bkId = backendSel.value;
+    var bkObj = model.backends.filter(function (b) { return b.id === bkId; })[0] || model.backends[0];
+
     var n1 = Math.max(0, parseInt(document.getElementById("hqc-n1q").value, 10) || 0);
     var n2 = Math.max(0, parseInt(document.getElementById("hqc-n2q").value, 10) || 0);
     var nm = Math.max(0, parseInt(document.getElementById("hqc-nm").value, 10) || 0);
     var shots = Math.max(1, parseInt(document.getElementById("hqc-shots").value, 10) || 1);
-    var backend = document.getElementById("hqc-backend").value;
-    var refHqc = 5.0 + ((n1 + 10 * n2 + 5 * nm) / 5000.0) * shots;
 
-    var blocked = backend === "sirius:mock" || backend === "paid_qpu";
-    var eff = blocked ? refHqc : 0.0;
-    var msg = backend === "sirius:mock"
-      ? "FINOPS-BLOCK: sirius:mock incurs non-zero 0.67 cr/s billing! Blocked by OpenMedQ-MW $0.00 default lock."
-      : (backend === "paid_qpu"
-        ? "FINOPS-BLOCK: Billable QPU blocked while allow_paid_qpu=False. Requires explicit Trust budget authorization."
-        : "FINOPS-PASS: $0.00 / 0.00 HQC / 0.00 cr free local or hosted emulator permitted.");
+    var refCost = 0.0;
+    if (vKey === "quantinuum_hqc") {
+      refCost = 5.0 + ((n1 + 10 * n2 + 5 * nm) / 5000.0) * shots;
+    } else if (vKey === "iqm_resonance_cr") {
+      var rate = bkObj.rate || 0.0;
+      refCost = rate * 12.0; // 12s indicative circuit batch runtime
+    } else if (vKey === "ibm_quantum_ru") {
+      refCost = Math.max(1.0, Math.round((shots / 100.0) * 10) / 10.0);
+    } else if (vKey === "ionq_cloud_usd") {
+      refCost = 0.30 + 0.08 * shots;
+    }
+
+    var blocked = !bkObj.free;
+    var eff = blocked ? refCost : 0.0;
+    var msg = bkId === "sirius:mock"
+      ? "FINOPS-BLOCK: IQM sirius:mock bills 0.67 cr/s (non-zero cloud simulator trap)! Blocked by OpenMedQ-MW $0.00 default lock."
+      : (blocked
+        ? "FINOPS-BLOCK: Billable QPU '" + bkId + "' blocked while allow_paid_qpu=False. Requires explicit GP/Trust/ICB budget authorization."
+        : "FINOPS-PASS: $0.00 / 0.00 free local or hosted emulator permitted under OpenMedQ-MW default lock.");
 
     document.getElementById("hqc-output").innerHTML =
       '<div class="verdict-box ' + (blocked ? "block" : "pass") + '">' +
       '<span class="badge ' + (blocked ? "block" : "pass") + '">' + (blocked ? "BLOCKED BY FINOPS GATE" : "ALLOWED ($0.00)") + '</span>' +
-      '<h3>Effective Spend: ' + eff.toFixed(2) + ' HQC · Reference Billable QPU Quote: ' + refHqc.toFixed(2) + ' HQC</h3>' +
-      '<p>' + esc(msg) + '</p>' +
+      '<span class="badge blue">' + esc(model.name) + '</span>' +
+      '<h3>Effective Spend: ' + eff.toFixed(2) + ' ' + esc(model.unit) + ' · Reference Billable Quote: ' + refCost.toFixed(2) + ' ' + esc(model.unit) + '</h3>' +
+      '<p style="margin:4px 0;"><strong>Formula:</strong> <code>' + esc(model.formula) + '</code></p>' +
+      '<p style="margin:4px 0;"><strong>Public Source Attribution:</strong> ' + esc(model.docs) + '</p>' +
+      '<p style="margin:4px 0 0;">' + esc(msg) + '</p>' +
       '</div>';
   }
-  document.getElementById("btn-calc-hqc").addEventListener("click", calcHQC);
-  calcHQC();
+
+  vendorSel.addEventListener("change", function () { populateBackends(); calcFinOps(); });
+  backendSel.addEventListener("change", calcFinOps);
+  document.getElementById("btn-calc-hqc").addEventListener("click", calcFinOps);
+  populateBackends();
+  calcFinOps();
 
   // ---- TAB 5: MW, QCEC & DEAD SDKS ----
   var mw = DATA.middleware_self_test || {};

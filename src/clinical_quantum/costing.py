@@ -1,23 +1,26 @@
-"""Upfront Costing via Hardware Quantum Credits (HQC), Live Circuit Extraction & Organizational Budget Governance.
+"""Upfront Multi-Vendor Public FinOps Costing, Quantinuum HQC Attribution & Budget Governance.
 
-Implements the exact Trapped-Ion QCCD Hardware Quantum Credit formula prior to any emulator
-or QPU job submission:
+Implements transparent pre-flight cost estimation across four publicly documented cloud quantum
+pricing models prior to any emulator or QPU submission:
 
-    HQC = 5 + ((N_1q + 10 * N_2q + 5 * N_m) / 5000) * C
+  1. **Quantinuum Nexus / System Model H-Series HQC Formula** (publicly documented at
+     ``https://docs.quantinuum.com/``):
 
-where:
-  - N_1q : number of physical 1-qubit gates (including conditional blocks)
-  - N_2q : number of physical 2-qubit gates (including conditional blocks)
-  - N_m  : number of measurement operations, initializations, and resets (including conditional blocks)
-  - C    : number of shots
+         HQC = 5 + ((N_1q + 10 * N_2q + 5 * N_m) / 5000) * C
 
-v0.3.0 adds native live circuit-count introspection directly from:
-  - ``pytket.Circuit`` (including ``OpType.Conditional`` operations)
-  - ``qiskit.QuantumCircuit`` (including ``IfElseOp`` / ``SwitchCaseOp`` / control-flow blocks)
-  - Compiled ``guppylang`` 1.3 ``HUGR`` packages / ``@guppy`` entrypoints (including ``CFG`` / ``Conditional`` branches)
+     where ``N_1q`` = physical 1-qubit gates, ``N_2q`` = physical 2-qubit gates, ``N_m`` =
+     measurement/init/reset operations (all including conditional blocks), and ``C`` = shots.
+  2. **IQM Resonance Pay-As-You-Go Credits/s** (publicly documented at ``https://docs.iqm.tech/``):
+     ``Credits = payg_rate_cr_per_s * runtime_s`` (free ``emerald:mock`` / ``garnet:mock`` = 0.00 cr/s;
+     ``sirius:mock`` = 0.67 cr/s non-zero simulator billing trap blocked by OpenMedQ-MW).
+  3. **IBM Quantum Runtime Units (RUs)** (publicly documented at ``https://quantum.cloud.ibm.com/``):
+     ``RU = qpu_execution_seconds`` (Open Plan 600 s / 10 min cycle cap; local Aer = 0.00 RU).
+  4. **IonQ Cloud / Per-Shot Reference** (publicly documented at ``https://docs.ionq.com/``):
+     ``USD = task_fee + per_shot_usd * shots`` (calibrated cloud simulator twins = $0.00).
 
-Also provides an optional vendor-neutral neutral-atom FTQC summary (Neutral-Atom SSM / qLDPC
-HGPCode & BBCode scaling) without fabricating artificial cross-vendor HQC conversions.
+Also supports native live circuit-count introspection from ``pytket.Circuit``,
+``qiskit.QuantumCircuit``, and compiled ``guppylang`` 1.3 ``HUGR`` packages, plus optional
+neutral-atom SSM / qLDPC architectural sizing without fabricating cross-vendor currency conversions.
 """
 from __future__ import annotations
 
@@ -111,6 +114,7 @@ class HQCCostEstimate:
     marginal_hqc_per_1000_shots: float
     source_sdk: str = "manual"
     formula: str = "HQC = 5 + ((N_1q + 10*N_2q + 5*N_m) / 5000) * C"
+    formula_attribution: str = "Quantinuum Nexus / System Model H-Series public HQC specification (https://docs.quantinuum.com/)"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -670,4 +674,154 @@ class HQCCostEstimator:
             effective_hqc_for_backend=0.0 if is_free else total_qpu_hqc,
             backend_name=backend_name,
             is_zero_hqc_hosted_or_local=is_free,
+        )
+
+
+@dataclass(frozen=True)
+class MultiVendorFinOpsQuote:
+    """Transparent public-documentation FinOps quote across major quantum cloud pricing models."""
+
+    vendor_model: str
+    backend: str
+    formula_display: str
+    public_docs_source: str
+    unit: str
+    reference_billable_cost: float
+    effective_cost_under_mw_lock: float
+    allowed_under_zero_cost_lock: bool
+    finops_verdict: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+class MultiVendorFinOpsEstimator:
+    """Multi-vendor public pre-flight cost calculator honoring OpenMedQ-MW $0.00 default locks."""
+
+    @classmethod
+    def estimate(
+        cls,
+        *,
+        vendor_model: str,
+        backend: str,
+        n_1q: int = 112,
+        n_2q: int = 48,
+        n_m: int = 18,
+        shots: int = 1000,
+        est_runtime_s: float = 12.0,
+        allow_paid_qpu: bool = False,
+    ) -> MultiVendorFinOpsQuote:
+        vm = vendor_model.strip().lower()
+        bk = backend.strip()
+        bk_low = bk.lower()
+
+        if vm == "quantinuum_hqc":
+            q = HQCCostEstimator.estimate_circuit(
+                CircuitOperationCounts(label="preflight", n_1q=n_1q, n_2q=n_2q, n_m=n_m),
+                shots=shots,
+            )
+            is_free = bk in HOSTED_ZERO_HQC_BACKENDS or bk_low in ("local_selene_sim", "helios-1e-lite", "h2-1e")
+            allowed = is_free or allow_paid_qpu
+            return MultiVendorFinOpsQuote(
+                vendor_model="quantinuum_hqc",
+                backend=bk,
+                formula_display="HQC = 5 + ((N_1q + 10*N_2q + 5*N_m) / 5000) * C",
+                public_docs_source="Quantinuum Nexus public HQC docs (https://docs.quantinuum.com/)",
+                unit="HQC",
+                reference_billable_cost=round(q.total_hqc, 2),
+                effective_cost_under_mw_lock=0.0 if is_free else round(q.total_hqc, 2),
+                allowed_under_zero_cost_lock=allowed,
+                finops_verdict=(
+                    "FINOPS-PASS: 0.00 HQC hosted/local Quantinuum emulator permitted."
+                    if is_free
+                    else (
+                        "FINOPS-AUTHORIZED: Billable Quantinuum QPU explicitly authorized."
+                        if allow_paid_qpu
+                        else f"FINOPS-BLOCK: Billable Quantinuum QPU '{bk}' ({q.total_hqc:.2f} HQC) blocked under 0.00 HQC lock."
+                    )
+                ),
+            )
+
+        if vm == "iqm_resonance_cr":
+            if bk_low in ("emerald:mock", "garnet:mock", "local_sim"):
+                rate = 0.0
+            elif bk_low == "sirius:mock":
+                rate = 0.67
+            else:
+                rate = 1.50  # Indicative paid QPU PAYG rate
+            ref_cr = round(rate * max(0.0, float(est_runtime_s)), 2)
+            is_free = rate == 0.0
+            allowed = is_free or allow_paid_qpu
+            return MultiVendorFinOpsQuote(
+                vendor_model="iqm_resonance_cr",
+                backend=bk,
+                formula_display="Credits = payg_rate_cr_per_s * runtime_s",
+                public_docs_source="IQM Resonance public Server API & billing docs (https://docs.iqm.tech/)",
+                unit="IQM credits",
+                reference_billable_cost=ref_cr,
+                effective_cost_under_mw_lock=0.0 if is_free else ref_cr,
+                allowed_under_zero_cost_lock=allowed,
+                finops_verdict=(
+                    f"FINOPS-PASS: 0.00 cr free IQM mock '{bk}' permitted."
+                    if is_free
+                    else (
+                        f"FINOPS-BLOCK: '{bk}' bills {rate:.2f} cr/s ({ref_cr:.2f} cr trap) — blocked under 0.00 cr default lock."
+                        if not allow_paid_qpu
+                        else f"FINOPS-AUTHORIZED: IQM '{bk}' ({ref_cr:.2f} cr) explicitly authorized."
+                    )
+                ),
+            )
+
+        if vm == "ibm_quantum_ru":
+            is_free = bk_low in ("aer_simulator", "fake_heron_local", "local_sim")
+            ref_ru = round(max(0.0, float(est_runtime_s)), 2)
+            allowed = is_free or allow_paid_qpu
+            return MultiVendorFinOpsQuote(
+                vendor_model="ibm_quantum_ru",
+                backend=bk,
+                formula_display="Runtime Units (RU) = QPU_execution_seconds (Open Plan 600s/cycle)",
+                public_docs_source="IBM Quantum Platform public pricing docs (https://quantum.cloud.ibm.com/)",
+                unit="RU (s)",
+                reference_billable_cost=ref_ru,
+                effective_cost_under_mw_lock=0.0 if is_free else ref_ru,
+                allowed_under_zero_cost_lock=allowed,
+                finops_verdict=(
+                    "FINOPS-PASS: 0.00 RU local Aer / FakeBackend permitted."
+                    if is_free
+                    else (
+                        f"FINOPS-BLOCK: IBM QPU '{bk}' consumes ~{ref_ru:.1f} s RU; blocked under 0.00 RU default lock."
+                        if not allow_paid_qpu
+                        else f"FINOPS-AUTHORIZED: IBM QPU '{bk}' ({ref_ru:.1f} s RU) explicitly authorized."
+                    )
+                ),
+            )
+
+        if vm == "ionq_cloud_usd":
+            is_free = bk_low in ("simulator", "forte-enterprise-1:sim", "aria-1:sim", "local_sim")
+            # Public AWS Braket / IonQ indicative per-shot structure ($0.30 task + $0.08/shot Forte ref)
+            ref_usd = round(0.30 + 0.08 * int(shots), 2)
+            allowed = is_free or allow_paid_qpu
+            return MultiVendorFinOpsQuote(
+                vendor_model="ionq_cloud_usd",
+                backend=bk,
+                formula_display="USD = task_fee ($0.30) + per_shot_usd ($0.08 ref) * shots",
+                public_docs_source="IonQ Cloud & AWS Braket public pricing docs (https://docs.ionq.com/)",
+                unit="USD",
+                reference_billable_cost=ref_usd,
+                effective_cost_under_mw_lock=0.0 if is_free else ref_usd,
+                allowed_under_zero_cost_lock=allowed,
+                finops_verdict=(
+                    f"FINOPS-PASS: $0.00 IonQ calibrated noise simulator '{bk}' permitted."
+                    if is_free
+                    else (
+                        f"FINOPS-BLOCK: Billable IonQ QPU '{bk}' (~${ref_usd:.2f} USD) blocked under $0.00 default lock."
+                        if not allow_paid_qpu
+                        else f"FINOPS-AUTHORIZED: IonQ QPU '{bk}' (~${ref_usd:.2f} USD) explicitly authorized."
+                    )
+                ),
+            )
+
+        raise ValueError(
+            f"Unsupported vendor_model {vendor_model!r}. Choose from: "
+            "quantinuum_hqc, iqm_resonance_cr, ibm_quantum_ru, ionq_cloud_usd."
         )

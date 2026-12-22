@@ -11,8 +11,8 @@ from typing import Any
 
 from clinical_quantum._version import __version__
 from clinical_quantum.biotech_radar import summarize_biotech_radar
-from clinical_quantum.costing import CircuitOperationCounts, HQCCostEstimator
-from clinical_quantum.dcb0129 import build_dcb0129_safety_pack
+from clinical_quantum.costing import CircuitOperationCounts, HQCCostEstimator, MultiVendorFinOpsEstimator
+from clinical_quantum.dcb0129 import CARE_SETTING_PROFILES, build_dcb0129_safety_pack
 from clinical_quantum.middleware import run_middleware_adversarial_self_test
 from clinical_quantum.recipes import VALID_RECIPE_IDS, run_all_recipes_via_middleware, run_recipe_via_middleware
 from clinical_quantum.safety import WireRouter
@@ -51,15 +51,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_snomed.add_argument("--sql", action="store_true", help="Print Five-Safes NHS SDE SQL query")
     p_snomed.add_argument("--fhir", action="store_true", help="Print UK Core HL7 FHIR R4 ValueSet JSON")
 
-    p_hqc = sub.add_parser("hqc", help="Estimate pre-flight Hardware Quantum Credits (HQC)")
-    p_hqc.add_argument("--n1q", type=int, required=True)
-    p_hqc.add_argument("--n2q", type=int, required=True)
-    p_hqc.add_argument("--nm", type=int, required=True)
+    p_hqc = sub.add_parser("hqc", help="Estimate pre-flight Quantinuum HQC or multi-vendor public FinOps quote")
+    p_hqc.add_argument("--vendor-model", choices=("quantinuum_hqc", "iqm_resonance_cr", "ibm_quantum_ru", "ionq_cloud_usd"), default="quantinuum_hqc")
+    p_hqc.add_argument("--backend", default="local_selene_sim")
+    p_hqc.add_argument("--n1q", type=int, default=112)
+    p_hqc.add_argument("--n2q", type=int, default=48)
+    p_hqc.add_argument("--nm", type=int, default=18)
     p_hqc.add_argument("--shots", type=int, default=1000)
+    p_hqc.add_argument("--runtime-s", type=float, default=12.0)
     p_hqc.add_argument("--label", default="clinical_circuit")
 
-    p_dcb = sub.add_parser("dcb0129", help="Generate NHS DCB0129 Clinical Safety Pack (all 6/6 hazards OPEN)")
-    p_dcb.add_argument("--trust", default="NHS Foundation Trust / ICB (Template)")
+    p_dcb = sub.add_parser("dcb0129", help="Generate NHS DCB0129 Clinical Safety Pack across GP, Pharmacy & Hospital settings")
+    p_dcb.add_argument("--setting", choices=sorted(CARE_SETTING_PROFILES.keys()), default="gp_practice_pcn")
+    p_dcb.add_argument("--trust", default=None)
     p_dcb.add_argument("--study", default="Clinical Quantum Feasibility Study")
     p_dcb.add_argument("--wire", default="WIRE_C_CLASSICAL_ONLY")
     p_dcb.add_argument("--format", choices=("json", "csv", "markdown", "latex"), default="markdown")
@@ -138,9 +142,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "hqc":
-        q = HQCCostEstimator.estimate_circuit(
-            CircuitOperationCounts(label=args.label, n_1q=args.n1q, n_2q=args.n2q, n_m=args.nm),
+        q = MultiVendorFinOpsEstimator.estimate(
+            vendor_model=args.vendor_model,
+            backend=args.backend,
+            n_1q=args.n1q,
+            n_2q=args.n2q,
+            n_m=args.nm,
             shots=args.shots,
+            est_runtime_s=args.runtime_s,
         )
         _print_json(q.to_dict())
         return 0
@@ -148,6 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "dcb0129":
         pack = build_dcb0129_safety_pack(
             host_trust=args.trust,
+            care_setting=args.setting,
             study_title=args.study,
             assigned_wire=args.wire,
         )
