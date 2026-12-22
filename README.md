@@ -1,0 +1,104 @@
+# Clinical Quantum® — Open-Source Clinical Quantum Middleware, Workbench & Academy
+
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-005EB8.svg)](LICENSE)
+[![UK IPO Trademark](https://img.shields.io/badge/Trademark-UK00004139363_Class_41-0F766E.svg)](TRADEMARK.md)
+[![Safety: NHS DCB0129](https://img.shields.io/badge/NHS_DCB0129-All_6_Hazards_OPEN-9F1239.svg)](src/clinical_quantum/dcb0129.py)
+[![FinOps Lock](https://img.shields.io/badge/Default_Spend-%240.00_Offline-334155.svg)](src/clinical_quantum/middleware.py)
+[![Live Docs & Workbench](https://img.shields.io/badge/Live_Portal-GitHub_Pages-005EB8.svg)](https://arunnadarasa.github.io/clinical-quantum/)
+
+**Clinical Quantum®** (`clinical-quantum`) is an open-source, vendor-neutral Python + Rust + Lean 4 middleware, clinical triage toolkit, and Class-41 educational academy built for **NHS clinicians, Chief Clinical Information Officers (CCIOs), Clinical Safety Officers (CSOs), and quantum scientists** to fork, inspect, and extend.
+
+> **Live Documentation Portal & Zero-Install Interactive Browser Workbench:**
+> - **Docs & Class-41 Academy:** https://arunnadarasa.github.io/clinical-quantum/
+> - **Live Interactive Workbench (100% client-side, zero PHI):** https://arunnadarasa.github.io/clinical-quantum/workbench/
+
+---
+
+## Why Fork This Repository?
+
+Most quantum software stacks are locked to a single hardware vendor, ignore classical baselines (**Gate G4**), omit healthcare data governance (**Zero-PHI / SNOMED CT / NHS DCB0129**), and quietly expose Trusts to hype or cloud billing traps.
+
+**Clinical Quantum®** gives both clinicians and quantum scientists one shared, auditable reference architecture:
+
+| Role | What You Get Out of the Box (`$0.00`, Air-Gapped Ready) | Start Here |
+| :--- | :--- | :--- |
+| **Clinicians, CCIOs & CSOs** | Zero-PHI Firewall (`H-MEDQ-05`), SafeCQ P09 Anti-QRAM pitch triage, SNOMED CT Verhoeff check-digit validator + Five-Safes NHS SDE SQL (`n < 10 -> NULL`, nearest-5 rounding), NHS DCB0129 CSV/JSON/LaTeX Safety Packs, and the `arXiv:2612.07508` 27-Biotech Readiness Radar. | [Kata K1](katas/K1_zero_phi_and_pitch_triage.py) · [Kata K2](katas/K2_snomed_verhoeff_and_sde_sql.py) · [Live Workbench](https://arunnadarasa.github.io/clinical-quantum/workbench/) |
+| **Quantum Scientists & Engineers** | 6-stage `OpenMedQ-MW` middleware (`Python` + zero-dependency `Rust QDMI` core + `13` machine-checked `Lean 4` theorems `0 sorry`), `MQT QCEC` / `PyZX` circuit equivalence + Dec 2026 Dead-SDK Quarantine, Zero-Confounding Identical-Recovery `SKQD`, `HAZ-IQM-BATCH-001` homogeneous batch splitting, HQC pre-flight costing, and 10 executable recipes (`R1`–`R10`). | [Kata K3](katas/K3_middleware_qcec_and_dead_sdk.py) · [Kata K4](katas/K4_zero_confounding_skqd_and_gate_g4.py) · [Kata K5](katas/K5_biotech_radar_and_optional_jev.py) |
+
+---
+
+## 4-Language Architecture (`OpenMedQ-MW`)
+
+```
+Zero-PHI Clinical Proposal / Circuit IR
+  │
+  ├─► 1. Python SDK (`src/clinical_quantum/`)   — Public API, CLI, 10 Recipes, SNOMED, DCB0129, QCEC, Opt-in Jev
+  ├─► 2. Rust Core (`rust/clinical-quantum-core/`) — Zero-dep std-only Zero-PHI, FinOps, Topology, Batch Splitter + QDMI C-ABI
+  ├─► 3. Q-Rattle Contracts (`QRattleClinicalContract`) — Compile-time #[zero_phi], #[dcb0129_open], retention >= 25%
+  └─► 4. Lean 4 Proofs (`formal/ClinicalQuantumMiddleware.lean`) — 13 machine-checked safety theorems (0 sorry)
+```
+
+---
+
+## Quick Start (`$0.00`, Python 3.11+)
+
+```bash
+git clone https://github.com/arunnadarasa/clinical-quantum.git
+cd clinical-quantum
+pip install -e ".[dev]"
+
+# 1. Run the 8-case OpenMedQ-MW adversarial safety self-test (Python + Rust + Lean 4)
+clinical-quantum middleware
+
+# 2. Triage a zero-PHI clinical quantum vendor pitch
+clinical-quantum triage \
+  --title "Hospital Readmission Quantum AI" \
+  --pitch "Variational QML on tabular EHR records using Strawberry Fields" \
+  --sctid 363346000
+
+# 3. Validate SNOMED CT codes & emit Five-Safes NHS SDE SQL
+clinical-quantum snomed --preset cyp2c9_warfarin_pgx --sql
+
+# 4. Run live formal circuit equivalence (MQT QCEC / exact unitary) & Dead-SDK audit
+clinical-quantum sdk-hygiene
+
+# 5. Execute all 10 vendor-neutral Clinical Quantum Recipes through OpenMedQ-MW ($0.00)
+clinical-quantum run-recipe ALL
+
+# 6. Launch the offline Docs Portal & Interactive Browser Workbench locally
+clinical-quantum serve --port 18780
+```
+
+### Optional Extras
+- **Formal Circuit Verification:** `pip install -e ".[verify]"` (`mqt.qcec`, `pyzx`, `qiskit`)
+- **Opt-In Semantic Veto Advisor (`jev-1.16.0 LTSafe`):** `pip install -e ".[jev]"` (`typesafe_sdk>=0.7.6` — disabled by default; strictly monotonic veto-only behind the local Zero-PHI firewall)
+
+---
+
+## Five Runnable Class-41 Learning Katas (`katas/`)
+
+| Kata | Audience | Focus | Run Command |
+| :--- | :--- | :--- | :--- |
+| **K1** | Clinicians & CCIOs | Zero-PHI firewall, SafeCQ P09 tabular QML rejection, Dead-SDK quarantine & Day-1 OPM-MCG pass | `python katas/K1_zero_phi_and_pitch_triage.py` |
+| **K2** | Clinicians & Data Engineers | SNOMED CT Verhoeff check-digit corruption rejection, Five-Safes SDE SQL & NHS DCB0129 Safety Pack | `python katas/K2_snomed_verhoeff_and_sde_sql.py` |
+| **K3** | Quantum Scientists | 6-stage `OpenMedQ-MW`, `HAZ-IQM-BATCH-001` split, Rust kernel parity & QCEC silent phase-bug catch | `python katas/K3_middleware_qcec_and_dead_sdk.py` |
+| **K4** | Quantum Scientists | Zero-Confounding Identical-Recovery `SKQD` (localized vs delocalized control) & Gate G4 MILP vs Rydberg | `python katas/K4_zero_confounding_skqd_and_gate_g4.py` |
+| **K5** | Joint Clinical + Quantum | `arXiv:2612.07508` 27-Biotech `Q0/Q1/Q2` taxonomy, anti-hype filtering & monotonic veto-only Jev guardrails | `python katas/K5_biotech_radar_and_optional_jev.py` |
+
+---
+
+## Hard Clinical Safety & Epistemic Invariants
+
+1. **`unconditional_bqp_advantage = False`** — Every algorithm is benchmarked against strong classical baselines (**Gate G4**: `SciPy HiGHS MILP`, `1D MPS/DMRG`, `SHCI`, `non-Markovian TWA`, exact `ED`).
+2. **`simulation_only = True`** — Not a certified UKCA/CE/FDA medical device or SaMD; research, governance scoping, and Class-41 education only.
+3. **`phi_present = False`** — Zero patient-identifiable data permitted anywhere in code, tests, CLI, or web workbench.
+4. **All `6/6` NHS DCB0129 Hazards (`H-MEDQ-01`..`H-MEDQ-06`) Remain Strictly `OPEN`** under local GMC/GPhC clinician and NHS Trust Clinical Safety Officer (CSO) sign-off authority.
+5. **Default `$0.00` FinOps Lock** — Runs 100% locally offline at `$0.00`; blocks billable QPUs and non-zero cloud simulators (`sirius:mock` 0.67 cr/s) unless explicitly overridden.
+
+---
+
+## Author, Licence & Trademark
+
+- **Author:** **Arun Nadarasa** — Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust · NHS Clinical Entrepreneur (Cohort 8) · QuESP (Quantum Entrepreneurial Skills Programme) Cohort 1 · International Social Prescribing Pharmacy Association (ISPPA), London, UK.
+- **Code Licence:** [Apache License 2.0](LICENSE) — freely fork, modify, and redistribute the code.
+- **Trademark:** **Clinical Quantum®** is a registered UK trademark (**UK IPO `UK00004139363`**, Class 41 — Education, Health & Medical Training, Academy; registered 21 Mar 2025 – 19 Dec 2034, owner: Arunpirasath Nadarasa). See [TRADEMARK.md](TRADEMARK.md) for clean fork naming guidelines.

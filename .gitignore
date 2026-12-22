@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.DS_Store
+*.log
+.env
+*.job_cache.json
+outputs/
+rust/clinical-quantum-core/target/

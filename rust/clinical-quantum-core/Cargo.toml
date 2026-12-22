@@ -1,0 +1,14 @@
+[package]
+name = "clinical-quantum-core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Zero-dependency Rust safety, Zero-PHI, FinOps, topology-guard, and HAZ-IQM-BATCH-001 kernel for OpenMedQ-MW (PyO3/WASM-ready)"
+
+[lib]
+name = "clinical_quantum_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "clinical-quantum-core-cli"
+path = "src/main.rs"

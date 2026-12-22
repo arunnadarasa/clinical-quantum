@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Clinical Quantum® — Open-Source Middleware, Workbench &amp; Class-41 Academy</title>
+  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + Rust + Lean 4), Zero-PHI NHS DCB0129 Governance, Class-41 Katas, and Zero-Install Interactive Workbench." />
+  <link rel="stylesheet" href="./docs.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-btn" class="menu-btn" type="button" aria-label="Open documentation menu" aria-expanded="false">☰</button>
+      <a class="brand-link" href="#overview">
+        <span class="brand-badge">CQ</span>
+        <span>Clinical Quantum®</span>
+      </a>
+    </div>
+    <div class="topbar-actions">
+      <a class="pill-cta ghost" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork Repo</a>
+      <a class="pill-cta primary" href="./workbench/">Workbench →</a>
+    </div>
+  </header>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Documentation Navigation">
+      <div class="sidebar-mobile-head">
+        <strong>Clinical Quantum® Docs</strong>
+        <button id="drawer-close" class="drawer-close" type="button" aria-label="Close navigation menu">✕</button>
+      </div>
+      <div class="nav-group-label">Getting Started</div>
+      <a class="nav-link active" href="#overview">Overview &amp; Mission</a>
+      <a class="nav-link" href="#tracks">Clinician vs Quantum Tracks</a>
+      <a class="nav-link" href="#quickstart">60-Second CLI Quickstart</a>
+      <div class="nav-group-label">Architecture</div>
+      <a class="nav-link" href="#middleware">OpenMedQ-MW (4 Languages)</a>
+      <a class="nav-link" href="#lifecycle">5-Stage Clinical Lifecycle</a>
+      <a class="nav-link" href="#governance">SNOMED CT, SDE &amp; DCB0129</a>
+      <a class="nav-link" href="#hygiene">QCEC, Dead-SDKs &amp; Radar</a>
+      <a class="nav-link" href="#jev">Optional Veto-Only Jev</a>
+      <div class="nav-group-label">Class-41 Academy</div>
+      <a class="nav-link" href="#katas">5 Learning Katas (K1–K5)</a>
+      <a class="nav-link" href="#fork">Fork, Licence &amp; Trademark</a>
+      <div class="nav-group-label">Interactive Tool</div>
+      <a class="nav-link" href="./workbench/"><strong>Launch Live Workbench →</strong></a>
+    </aside>
+
+    <main class="content">
+      <div id="overview" class="hero">
+        <span class="hero-kicker">Apache-2.0 Open-Source · UK IPO UK00004139363 (Class 41)</span>
+        <h1>Clinical Quantum®: Open Middleware, Governance Workbench &amp; Academy</h1>
+        <p>
+          A vendor-neutral, air-gapped reference stack built for <strong>NHS clinicians, CCIOs, Clinical Safety Officers (CSOs),
+          and quantum scientists</strong>. Separate Day-1 quantum sensing and real multi-year chemistry from QML hype,
+          prove compiler equivalence formally, and seal every decision with NHS DCB0129 audit trails at <strong>$0.00</strong>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./workbench/">Launch Interactive Workbench →</a>
+          <a class="btn btn-teal" href="#katas">Explore 5 Class-41 Katas</a>
+          <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
+        </div>
+        <div class="chip-rail" aria-label="Core governance invariants">
+          <span class="meta-pill">v0.1.0 Public Reference</span>
+          <span class="meta-pill">Zero PHI (H-MEDQ-05)</span>
+          <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
+          <span class="meta-pill">13/13 Lean 4 Proofs (0 sorry)</span>
+          <span class="meta-pill">Rust QDMI Core + Fallback</span>
+          <span class="meta-pill">Zero Node / Air-Gapped</span>
+        </div>
+      </div>
+
+      <section class="doc-section" aria-label="Key Architecture Metrics">
+        <div class="grid-4">
+          <div class="card accent-blue">
+            <div class="kpi-num">6 Stages</div>
+            <div class="kpi-lbl">OpenMedQ-MW pre-flight, compile, verify &amp; SHA-256 seal</div>
+          </div>
+          <div class="card accent-teal">
+            <div class="kpi-num">13 / 13</div>
+            <div class="kpi-lbl">Machine-checked Lean 4 safety theorems (zero <code>sorry</code>)</div>
+          </div>
+          <div class="card accent-blue">
+            <div class="kpi-num">27 + 10</div>
+            <div class="kpi-lbl">arXiv:2612.07508 quantum biotechs + executable recipes</div>
+          </div>
+          <div class="card accent-crimson">
+            <div class="kpi-num">$0.00</div>
+            <div class="kpi-lbl">Default offline FinOps lock; blocks paid QPU &amp; mock traps</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tracks" class="doc-section">
+        <h2>Two Audiences, One Shared Safety Language</h2>
+        <div class="grid-2">
+          <div class="card accent-blue">
+            <span class="tag">Clinicians, CCIOs &amp; CSOs</span>
+            <h3>Zero-Hype Governance &amp; NHS Safety</h3>
+            <ul>
+              <li><strong>Zero-PHI Firewall (<code>H-MEDQ-05</code>):</strong> Blocks NHS numbers (Mod-11), UK postcodes, and patient identifiers locally before any pipeline or API call.</li>
+              <li><strong>SafeCQ P09 Anti-QRAM Router:</strong> Automatically redirects tabular EHR QML, CT/PET QML, and hospital scheduling pitches to classical <code>Wire.C</code>.</li>
+              <li><strong>SNOMED CT Verhoeff + Five-Safes SDE SQL:</strong> Rejects hallucinated SCTIDs mathematically and emits aggregate-only SQL (<code>n &lt; 10 → NULL</code>, nearest-5 rounding).</li>
+              <li><strong>NHS DCB0129 Packs:</strong> Exports deterministic CSV/JSON/Markdown/LaTeX hazard logs with all 6 hazards strictly <strong>OPEN</strong> for local CSO sign-off.</li>
+            </ul>
+          </div>
+          <div class="card accent-teal">
+            <span class="tag teal">Quantum Scientists &amp; Engineers</span>
+            <h3>Formal Verification &amp; Gate G4 Rigour</h3>
+            <ul>
+              <li><strong>OpenMedQ-MW:</strong> 4-language middleware (<code>Python</code> + zero-dep <code>Rust QDMI</code> + <code>Q-Rattle</code> + <code>Lean 4</code>) wrapping superconducting, trapped-ion, neutral-atom, and photonic stacks.</li>
+              <li><strong>MQT QCEC &amp; Dead-SDK Quarantine:</strong> Catches silent compiler phase bugs (<code>F = 0.9759</code>) and blocks 10 archived/abandoned SDKs pre-flight.</li>
+              <li><strong>Zero-Confounding Identical Recovery:</strong> Passes quantum and classical control bitstrings through the exact same recovery routine in <code>SKQD</code>.</li>
+              <li><strong>Honest Gate G4 Baselines:</strong> Every recipe compares directly against classical spoilers (<code>SciPy HiGHS MILP</code>, <code>DMRG/MPS</code>, non-Markovian <code>TWA</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="quickstart" class="doc-section">
+        <h2>60-Second Quickstart (Air-Gapped Python 3.11+)</h2>
+        <p>Clone or fork the repository and run the entire verification suite offline at <strong>$0.00</strong> with zero cloud API keys:</p>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>bash · Install &amp; Run Core Verification</span>
+            <button class="copy-btn" type="button" data-copy-target="code-qs">Copy</button>
+          </div>
+          <pre id="code-qs">git clone https://github.com/arunnadarasa/clinical-quantum.git
+cd clinical-quantum
+pip install -e ".[dev]"
+
+# 1. Run 8-case OpenMedQ-MW adversarial safety self-test (Python + Rust + Lean 4)
+clinical-quantum middleware
+
+# 2. Triage a vendor proposal (Zero-PHI + SafeCQ P09 + Dead-SDK + SNOMED + DCB0129)
+clinical-quantum triage \
+  --title "Hospital Readmission Quantum AI" \
+  --pitch "Variational QML on tabular EHR records using Strawberry Fields" \
+  --sctid 363346000
+
+# 3. Emit Five-Safes NHS SDE SQL for verified CYP2C9 Warfarin SNOMED ValueSet
+clinical-quantum snomed --preset cyp2c9_warfarin_pgx --sql
+
+# 4. Run formal circuit equivalence (QCEC) &amp; execute all 10 recipes at $0.00
+clinical-quantum sdk-hygiene
+clinical-quantum run-recipe ALL
+
+# 5. Serve this Docs Portal &amp; Live Workbench locally behind an NHS firewall
+clinical-quantum serve --port 18780</pre>
+        </div>
+      </section>
+
+      <section id="middleware" class="doc-section">
+        <h2>OpenMedQ-MW: Lean 4-Language Clinical Middleware</h2>
+        <p>
+          Instead of locking hospitals into closed-source vendor clouds, <code>OpenMedQ-MW</code> intercepts every workload
+          through a deterministic 6-stage pipeline:
+          <strong>Intercept → Screen/Budget → Pre-Compile/Topology/Split → Dispatch → Verify/Abstain → Seal SHA-256</strong>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Location</th>
+                <th>Clinical &amp; Technical Responsibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Python SDK</strong></td>
+                <td><code>src/clinical_quantum/</code></td>
+                <td>Public API, CLI, 10 executable recipes, SNOMED Verhoeff, DCB0129 packs, HQC costing, QCEC, SKQD, and strictly opt-in Jev veto advisor.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Rust Kernel (<code>std</code>-only)</strong></td>
+                <td><code>rust/clinical-quantum-core/</code></td>
+                <td>Zero-dependency compiled Zero-PHI Mod-11 scanner, FinOps lock, topology guard, <code>HAZ-IQM-BATCH-001</code> splitter, and <code>extern "C"</code> QDMI pre-flight gate (with 100% pure-Python fallback).</td>
+              </tr>
+              <tr>
+                <td><strong>3. Q-Rattle Contracts</strong></td>
+                <td><code>QRattleClinicalContract</code></td>
+                <td>Compile-time <code>#[zero_phi]</code>, <code>#[dcb0129_open]</code>, non-tabular QPU lock, immutable SHA-256 QEC freeze-lock, and <code>H-MEDQ-04 &ge; 25%</code> retention floor.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Lean 4 Formal Proofs</strong></td>
+                <td><code>formal/ClinicalQuantumMiddleware.lean</code></td>
+                <td><strong>13/13 machine-checked theorems (0 <code>sorry</code>)</strong> proving Zero-PHI blocks, P09 QML blocks, FinOps locks, Dead-SDK/QCEC blocks, and monotonic veto-only Jev authority.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="lifecycle" class="doc-section">
+        <h2>5-Stage NHS Clinical-to-Quantum Pilot Lifecycle</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Objective</th>
+                <th>Clinical Quantum® Tooling &amp; Exit Gate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Problem Identification</strong></td>
+                <td>Confirm unmet clinical need, local service scope, and Zero-PHI boundary.</td>
+                <td><code>WireRouter</code> + <code>SNOMEDValueSetSpec</code> (Verhoeff + Five-Safes SDE SQL) + Trust Service Scope Gate.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Classical Benchmarking</strong></td>
+                <td>Quantify the strongest classical baseline before spending a penny on QPUs.</td>
+                <td><strong>Gate G4</strong> spoilers: <code>SciPy HiGHS MILP</code>, <code>1D MPS/DMRG</code>, <code>SHCI</code>, non-Markovian <code>TWA</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Quantum Method Development</strong></td>
+                <td>Compile verified circuits with zero silent bugs and zero recovery confounding.</td>
+                <td><code>OpenMedQ-MW</code> topology guard, <code>MQT QCEC</code>/exact unitary equivalence, Zero-Confounding <code>SKQD</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Experimental Validation</strong></td>
+                <td>Benchmark on <code>$0.00</code> emulators and calibrated twins under freeze-locks.</td>
+                <td><code>AI4QuantumFreezeLock</code>, <code>HAZ-IQM-BATCH-001</code> batch split, <code>H-MEDQ-04 &ge; 25%</code> abstention.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Resource Estimation</strong></td>
+                <td>Establish honest fault-tolerant logical qubit, distance, and cost envelopes.</td>
+                <td><code>HQCCostEstimator</code>, <code>TrustBudgetPolicy</code>, cross-architecture <code>QREF 0.11</code> / <code>qLDPC</code> sizing.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="governance" class="doc-section">
+        <h2>SNOMED CT, Five-Safes SDE SQL &amp; NHS DCB0129</h2>
+        <div class="callout">
+          <strong>Hard Clinical Safety Lock:</strong> <code>unconditional_bqp_advantage = False</code> ·
+          <code>simulation_only = True</code> · <code>phi_present = False</code> · All <strong>6/6 NHS DCB0129 hazards
+          (<code>H-MEDQ-01</code>..<code>H-MEDQ-06</code>)</strong> remain strictly <strong>OPEN</strong> under human
+          GMC/GPhC clinician and NHS Trust Clinical Safety Officer (CSO) authority. Not a certified medical device / SaMD.
+        </div>
+        <p>
+          Clinical Quantum® never redistributes proprietary SNOMED CT RF2 tables. Reference Concept IDs are validated via
+          SNOMED International's dihedral D5 <strong>Verhoeff check-digit algorithm</strong> (blocking single-digit LLM
+          hallucinations like <code>372756007</code> vs real Warfarin <code>372756006</code>), and full UK Edition / dm+d
+          expansions resolve at runtime via the NHS England Terminology Server (<code>ontology.nhs.uk</code>).
+        </p>
+      </section>
+
+      <section id="hygiene" class="doc-section">
+        <h2>QCEC Verification, Dead-SDK Quarantine &amp; 27-Biotech Radar</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Dec 2026 Dead-SDK Quarantine &amp; QCEC</h3>
+            <p>
+              Pre-flight blocks <strong>10 archived/abandoned quantum SDKs</strong> (including <code>Strawberry Fields</code>,
+              <code>ProjectQ</code>, <code>pyQuil/Forest</code>, <code>Qiskit Metal</code>, <code>Tequila</code>, and <code>Qulacs</code>)
+              and flags 4 renamed packages, while formal unitary verification (<code>MQT QCEC</code> / exact fallback) catches
+              silent compilation sign/phase bugs before execution.
+            </p>
+          </div>
+          <div class="card">
+            <h3>arXiv:2612.07508 Quantum-Bio Radar</h3>
+            <p>
+              Catalogues all <strong>27 quantum biotechnologies</strong> across <code>Q0</code> (4 classical-limit),
+              <code>Q1</code> (11 semiclassical clinical/preclinical sensors like OPM-MEG/MCG &amp; hyperpolarized MRI),
+              and <code>Q2</code> (12 genuine entanglement lab methods) plus <strong>32 open problems</strong>, with
+              deterministic anti-hype filtering against speculative essays.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="jev" class="doc-section">
+        <h2>Strictly Opt-In Veto-Only Semantic Advisor (<code>jev-1.16.0 LTSafe</code>)</h2>
+        <div class="callout info">
+          <strong>Default Mode: Air-Gapped Deterministic (<code>enable_jev = False</code>).</strong>
+          The core <code>clinical-quantum</code> package requires zero external AI APIs. When an institution explicitly opts in
+          via <code>pip install "clinical-quantum[jev]"</code>, Lean 4 Theorem 13 (<code>jev_cannot_relax_deterministic_block</code>)
+          guarantees monotonic veto-only authority: Jev runs strictly <em>after</em> the local Zero-PHI firewall, checks
+          forward/reversed option-order invariance, and can only escalate disguised hype or emit <code>ABSTAIN_HUMAN_REVIEW</code>.
+        </div>
+      </section>
+
+      <section id="katas" class="doc-section">
+        <h2>Class-41 Learning Academy: 5 Runnable Katas (<code>$0.00</code>)</h2>
+        <p>Every kata runs offline in seconds with zero cloud spend. Filter by role:</p>
+        <div class="chip-rail" role="tablist" aria-label="Filter learning katas by role" style="margin-bottom: 12px;">
+          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 5 Katas</button>
+          <button class="filter-chip kata-filter-chip" type="button" data-track="clinician">Clinician &amp; CCIO Track</button>
+          <button class="filter-chip kata-filter-chip" type="button" data-track="quantum">Quantum Scientist Track</button>
+          <button class="filter-chip kata-filter-chip" type="button" data-track="joint">Joint Interdisciplinary</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card accent-blue kata-card" data-track="clinician">
+            <span class="tag">K1 · Clinician &amp; CCIO</span>
+            <h3>Zero-PHI Firewall, SafeCQ P09 &amp; Dead-SDK Triage</h3>
+            <p>Trigger an NHS number PHI block, quarantine a tabular EHR QML pitch, reject archived <code>Strawberry Fields</code>, and approve a clean Day-1 OPM-MCG sensor study.</p>
+            <code>python katas/K1_zero_phi_and_pitch_triage.py</code>
+          </div>
+          <div class="card accent-blue kata-card" data-track="clinician">
+            <span class="tag">K2 · Clinician &amp; Data Engineer</span>
+            <h3>SNOMED Verhoeff, Five-Safes SDE SQL &amp; DCB0129</h3>
+            <p>Catch a corrupted Warfarin SCTID (<code>372756007</code>), emit Five-Safes SQL (<code>n &lt; 10 → NULL</code>), test the Trust Service Scope Gate, and export a 6-hazard CSV pack.</p>
+            <code>python katas/K2_snomed_verhoeff_and_sde_sql.py</code>
+          </div>
+          <div class="card accent-teal kata-card" data-track="quantum">
+            <span class="tag teal">K3 · Quantum Scientist</span>
+            <h3>OpenMedQ-MW, Rust Parity, Batch Split &amp; QCEC</h3>
+            <p>Execute all 8 adversarial middleware safety checks with Rust parity, verify <code>HAZ-IQM-BATCH-001</code> splitting, and catch a silent <code>-0.22</code> phase-flip bug via QCEC.</p>
+            <code>python katas/K3_middleware_qcec_and_dead_sdk.py</code>
+          </div>
+          <div class="card accent-teal kata-card" data-track="quantum">
+            <span class="tag teal">K4 · Quantum Scientist</span>
+            <h3>Zero-Confounding SKQD &amp; Gate G4 MILP Spoiler</h3>
+            <p>Audit localized vs delocalized SKQD under identical recovery, then run Recipe R7 showing exact <code>SciPy HiGHS MILP</code> solving 10-node 3D NDM-1 in milliseconds.</p>
+            <code>python katas/K4_zero_confounding_skqd_and_gate_g4.py</code>
+          </div>
+          <div class="card accent-crimson kata-card" data-track="joint">
+            <span class="tag crimson">K5 · Joint Clinical + Quantum</span>
+            <h3>27-Biotech Radar &amp; Monotonic Veto-Only Jev</h3>
+            <p>Explore all 27 technologies from <code>arXiv:2612.07508</code>, separate clinical OPM-MEG from speculative essays, and test the monotonic veto truth table offline.</p>
+            <code>python katas/K5_biotech_radar_and_optional_jev.py</code>
+          </div>
+        </div>
+      </section>
+
+      <section id="fork" class="doc-section">
+        <h2>Forking, Contributing &amp; Trademark Notice</h2>
+        <p>
+          Clinicians, NHS digital teams, and quantum scientists are warmly encouraged to fork
+          <a href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener"><code>arunnadarasa/clinical-quantum</code></a>
+          under the permissive <strong>Apache License 2.0</strong> to add regional clinical ValueSets, new hardware topology
+          rules, classical Gate G4 spoilers, or educational katas.
+        </p>
+        <ul>
+          <li><strong>Code Rights (Apache-2.0):</strong> Free to fork, adapt, and deploy behind NHS Trust firewalls with attribution.</li>
+          <li><strong>Trademark Boundary (<code>TRADEMARK.md</code>):</strong> <strong>Clinical Quantum®</strong> is a registered UK trademark (<strong>UK IPO <code>UK00004139363</code></strong>, Class 41 — Education &amp; Academy). Forks may state <em>"Based on Clinical Quantum®"</em> truthfully, while using their own distinct name/branding for modified training courses or services.</li>
+          <li><strong>Zero-PHI Pull Request Rule:</strong> Never submit patient data, Trust operational secrets, or API keys in PRs or issues.</li>
+        </ul>
+      </section>
+
+      <footer class="site-footer">
+        <p>
+          <strong>Author:</strong> Arun Nadarasa — Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust ·
+          NHS Clinical Entrepreneur (Cohort 8) · QuESP (Quantum Entrepreneurial Skills Programme) Cohort 1 ·
+          International Social Prescribing Pharmacy Association (ISPPA), London, UK.
+        </p>
+        <p>
+          <strong>Trademark &amp; Licence:</strong> Clinical Quantum® (UK IPO <code>UK00004139363</code>, Class 41 — Registered 21 Mar 2025 – 19 Dec 2034, Owner: Arunpirasath Nadarasa). Code licensed under Apache-2.0. Simulation &amp; educational reference only (<code>simulation_only = True</code>, <code>unconditional_bqp_advantage = False</code>, <code>phi_present = False</code>, all 6/6 NHS DCB0129 hazards OPEN).
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+"""Clinical Quantum CLI (`clinical-quantum`) — Vendor-Neutral NHS Clinical Quantum Workbench."""
+from __future__ import annotations
+
+import argparse
+import functools
+import json
+import sys
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+from clinical_quantum._version import __version__
+from clinical_quantum.biotech_radar import summarize_biotech_radar
+from clinical_quantum.costing import CircuitOperationCounts, HQCCostEstimator
+from clinical_quantum.dcb0129 import build_dcb0129_safety_pack
+from clinical_quantum.middleware import run_middleware_adversarial_self_test
+from clinical_quantum.recipes import VALID_RECIPE_IDS, run_all_recipes_via_middleware, run_recipe_via_middleware
+from clinical_quantum.safety import WireRouter
+from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
+from clinical_quantum.skqd import run_skqd_dual_regime_suite
+from clinical_quantum.terminology import SNOMED_PRESETS, render_snomed_summary_markdown, validate_sctid
+from clinical_quantum.triage import evaluate_proposal_triage
+
+
+def _print_json(data: Any) -> None:
+    print(json.dumps(data, indent=2, sort_keys=False))
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="clinical-quantum",
+        description="Clinical Quantum® — Open-Source Clinical Quantum Middleware, Workbench & Academy (Apache-2.0)",
+    )
+    sub = p.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("info", help="Print package version, trademark notice, and safety invariants")
+
+    p_route = sub.add_parser("route", help="Route a zero-PHI clinical problem via SafeCQ P09 WireRouter")
+    p_route.add_argument("text", help="Zero-PHI clinical problem description")
+
+    p_triage = sub.add_parser("triage", help="Run full CCIO proposal triage (Zero-PHI, P09, Dead-SDK, SNOMED, DCB0129)")
+    p_triage.add_argument("--title", required=True, help="Zero-PHI proposal title")
+    p_triage.add_argument("--pitch", required=True, help="Zero-PHI proposal abstract/pitch text")
+    p_triage.add_argument("--sdk", action="append", default=[], help="Declared quantum SDK name (repeatable)")
+    p_triage.add_argument("--sctid", action="append", default=[], help="SNOMED CT Concept ID to Verhoeff-validate")
+    p_triage.add_argument("--enable-jev", action="store_true", help="Opt-in fail-closed jev-1.16.0 LTSafe veto advisor")
+
+    p_snomed = sub.add_parser("snomed", help="Inspect SNOMED CT reference ValueSets, verify SCTIDs, or emit Five-Safes SDE SQL")
+    p_snomed.add_argument("--preset", choices=sorted(SNOMED_PRESETS.keys()), default="cyp2c9_warfarin_pgx")
+    p_snomed.add_argument("--validate", help="Validate a single SNOMED CT SCTID via Verhoeff check digit")
+    p_snomed.add_argument("--sql", action="store_true", help="Print Five-Safes NHS SDE SQL query")
+    p_snomed.add_argument("--fhir", action="store_true", help="Print UK Core HL7 FHIR R4 ValueSet JSON")
+
+    p_hqc = sub.add_parser("hqc", help="Estimate pre-flight Hardware Quantum Credits (HQC)")
+    p_hqc.add_argument("--n1q", type=int, required=True)
+    p_hqc.add_argument("--n2q", type=int, required=True)
+    p_hqc.add_argument("--nm", type=int, required=True)
+    p_hqc.add_argument("--shots", type=int, default=1000)
+    p_hqc.add_argument("--label", default="clinical_circuit")
+
+    p_dcb = sub.add_parser("dcb0129", help="Generate NHS DCB0129 Clinical Safety Pack (all 6/6 hazards OPEN)")
+    p_dcb.add_argument("--trust", default="NHS Foundation Trust / ICB (Template)")
+    p_dcb.add_argument("--study", default="Clinical Quantum Feasibility Study")
+    p_dcb.add_argument("--wire", default="WIRE_C_CLASSICAL_ONLY")
+    p_dcb.add_argument("--format", choices=("json", "csv", "markdown", "latex"), default="markdown")
+
+    sub.add_parser("middleware", help="Run 8-case OpenMedQ-MW adversarial safety self-test (Python + Rust + Lean 4)")
+
+    p_sdk = sub.add_parser("sdk-hygiene", help="Run live MQT QCEC/exact unitary verification & Dec 2026 Dead-SDK catalog")
+    p_sdk.add_argument("--catalog", action="store_true", help="Output full archived/renamed/active SDK catalog")
+
+    sub.add_parser("biotech-radar", help="Show arXiv:2612.07508 27 Quantum Biotechnologies & Qubie anti-hype radar")
+
+    p_skqd = sub.add_parser("skqd", help="Run Zero-Confounding Identical-Recovery SKQD dual-regime benchmark")
+    p_skqd.add_argument("--no-pyscf", action="store_true", help="Skip optional PySCF H4 ab initio check")
+
+    p_rec = sub.add_parser("run-recipe", help="Execute 1 or all 10 Clinical Quantum Recipes through OpenMedQ-MW ($0.00)")
+    p_rec.add_argument("recipe_id", choices=("ALL",) + VALID_RECIPE_IDS, default="ALL", nargs="?")
+    p_rec.add_argument("--seed", type=int, default=42)
+
+    p_srv = sub.add_parser("serve", help="Serve the offline zero-dependency Docs Portal & Interactive Workbench")
+    p_srv.add_argument("--host", default="127.0.0.1")
+    p_srv.add_argument("--port", type=int, default=18780)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    if args.command == "info":
+        _print_json(
+            {
+                "package": "clinical-quantum",
+                "brand": "Clinical Quantum® (UK IPO UK00004139363, Class 41)",
+                "middleware": "OpenMedQ-MW",
+                "version": __version__,
+                "license": "Apache-2.0 (see TRADEMARK.md for trademark usage rules)",
+                "safety_invariants": {
+                    "unconditional_bqp_advantage": False,
+                    "simulation_only": True,
+                    "phi_present": False,
+                    "all_6_nhs_dcb0129_hazards_open": True,
+                    "default_cost_lock_usd": 0.0,
+                },
+            }
+        )
+        return 0
+
+    if args.command == "route":
+        _print_json(WireRouter.route(args.text).to_dict())
+        return 0
+
+    if args.command == "triage":
+        _print_json(
+            evaluate_proposal_triage(
+                proposal_title=args.title,
+                pitch_text=args.pitch,
+                declared_sdks=args.sdk,
+                snomed_codes=args.sctid,
+                enable_jev=bool(args.enable_jev),
+            )
+        )
+        return 0
+
+    if args.command == "snomed":
+        if args.validate:
+            ok = validate_sctid(args.validate)
+            _print_json({"sctid": args.validate, "verhoeff_valid": ok})
+            return 0 if ok else 1
+        vs = SNOMED_PRESETS[args.preset]()
+        if args.sql:
+            print(vs.to_five_safes_sde_sql())
+        elif args.fhir:
+            _print_json(vs.to_uk_core_fhir_valueset())
+        else:
+            print(render_snomed_summary_markdown(vs))
+        return 0
+
+    if args.command == "hqc":
+        q = HQCCostEstimator.estimate_circuit(
+            CircuitOperationCounts(label=args.label, n_1q=args.n1q, n_2q=args.n2q, n_m=args.nm),
+            shots=args.shots,
+        )
+        _print_json(q.to_dict())
+        return 0
+
+    if args.command == "dcb0129":
+        pack = build_dcb0129_safety_pack(
+            host_trust=args.trust,
+            study_title=args.study,
+            assigned_wire=args.wire,
+        )
+        if args.format == "json":
+            _print_json(pack.to_dict())
+        elif args.format == "csv":
+            print(pack.to_csv(), end="")
+        elif args.format == "latex":
+            print(pack.to_latex())
+        else:
+            print(pack.to_markdown())
+        return 0
+
+    if args.command == "middleware":
+        res = run_middleware_adversarial_self_test()
+        _print_json(res)
+        return 0 if res["all_8_adversarial_cases_passed"] else 1
+
+    if args.command == "sdk-hygiene":
+        if args.catalog:
+            _print_json(summarize_sdk_hygiene_catalog())
+        else:
+            _print_json(run_local_qcec_verification_suite())
+        return 0
+
+    if args.command == "biotech-radar":
+        _print_json(summarize_biotech_radar())
+        return 0
+
+    if args.command == "skqd":
+        _print_json(run_skqd_dual_regime_suite(include_pyscf=not args.no_pyscf))
+        return 0
+
+    if args.command == "run-recipe":
+        if args.recipe_id == "ALL":
+            _print_json(run_all_recipes_via_middleware(seed=args.seed))
+        else:
+            _print_json(run_recipe_via_middleware(args.recipe_id, seed=args.seed))
+        return 0
+
+    if args.command == "serve":
+        docs_dir = Path(__file__).resolve().parents[2] / "docs"
+        if not docs_dir.is_dir():
+            print(f"Error: docs directory not found at {docs_dir}", file=sys.stderr)
+            return 2
+        handler = functools.partial(SimpleHTTPRequestHandler, directory=str(docs_dir))
+        srv = ThreadingHTTPServer((args.host, args.port), handler)
+        print(f"Clinical Quantum® Portal & Workbench serving at http://{args.host}:{args.port}/")
+        print(f"Interactive Workbench: http://{args.host}:{args.port}/workbench/")
+        try:
+            srv.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            srv.server_close()
+        return 0
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

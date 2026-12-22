@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Generate deterministic docs/workbench/app_data.js straight from the clinical_quantum SDK ($0.00)."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from clinical_quantum._version import __version__
+from clinical_quantum.biotech_radar import summarize_biotech_radar
+from clinical_quantum.dcb0129 import CANONICAL_AUTHOR_MD, build_dcb0129_safety_pack
+from clinical_quantum.middleware import LEAN4_MIDDLEWARE_THEOREMS, run_middleware_adversarial_self_test
+from clinical_quantum.recipes import TOP_10_CLINICAL_QUANTUM_RECIPES, run_all_recipes_via_middleware
+from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
+from clinical_quantum.skqd import run_skqd_dual_regime_suite
+from clinical_quantum.terminology import SNOMED_PRESETS
+
+
+def main() -> int:
+    mw_test = run_middleware_adversarial_self_test()
+    qcec = run_local_qcec_verification_suite()
+    sdk_cat = summarize_sdk_hygiene_catalog()
+    radar = summarize_biotech_radar()
+    recipes_run = run_all_recipes_via_middleware(seed=42)
+    skqd = run_skqd_dual_regime_suite(include_pyscf=False)
+    dcb = build_dcb0129_safety_pack()
+
+    snomed_data = {}
+    for key, fn in SNOMED_PRESETS.items():
+        vs = fn()
+        snomed_data[key] = {
+            "spec": vs.to_dict(),
+            "sql": vs.to_five_safes_sde_sql(),
+            "fhir": vs.to_uk_core_fhir_valueset(),
+        }
+
+    recipe_map = {r["recipe_id"]: r for r in recipes_run["recipes"]}
+    recipes_combined = []
+    for meta in TOP_10_CLINICAL_QUANTUM_RECIPES:
+        run_r = recipe_map[meta.recipe_id]
+        recipes_combined.append(
+            {
+                "meta": meta.to_dict(),
+                "status": run_r["status"],
+                "mw_receipt_sha256": run_r["mw_receipt_sha256"],
+                "gate_g4_verdict": run_r["payload"]["gate_g4_verdict"],
+                "headline_result": run_r["payload"]["headline_result"],
+                "qpu_qubits_used": run_r["payload"]["qpu_qubits_used"],
+                "metrics": run_r["payload"]["metrics"],
+                "canonical_ir": run_r["preflight"]["stage3_precompile"]["canonical_ir"],
+            }
+        )
+
+    payload = {
+        "version": __version__,
+        "brand": "Clinical Quantum®",
+        "trademark": "UK IPO UK00004139363 (Class 41 — Education & Academy)",
+        "author": CANONICAL_AUTHOR_MD.replace("**", ""),
+        "epistemic_locks": {
+            "unconditional_bqp_advantage": False,
+            "simulation_only": True,
+            "phi_present": False,
+            "all_6_nhs_dcb0129_hazards_open": True,
+            "default_cost_usd": 0.0,
+        },
+        "middleware_self_test": mw_test,
+        "lean4_theorems": list(LEAN4_MIDDLEWARE_THEOREMS),
+        "qcec_suite": qcec,
+        "sdk_catalog": sdk_cat,
+        "biotech_radar": radar,
+        "recipes": recipes_combined,
+        "recipes_suite_sha256": recipes_run["suite_sha256"],
+        "skqd_summary": {
+            "localized": skqd["localized_sparse_regime"],
+            "delocalized": skqd["delocalized_negative_control"],
+            "suite_sha256": skqd["suite_sha256"],
+        },
+        "snomed_presets": snomed_data,
+        "dcb0129_hazards": dcb.to_dict()["hazards"],
+    }
+
+    out_path = ROOT / "docs" / "workbench" / "app_data.js"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(
+        "/* Auto-generated deterministically from clinical_quantum SDK ($0.00, zero PHI) */\n"
+        "window.CQ_DATA = "
+        + json.dumps(payload, indent=2, sort_keys=False)
+        + ";\n",
+        encoding="utf-8",
+    )
+    print(f"Wrote {out_path} ({out_path.stat().st_size:,} bytes)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

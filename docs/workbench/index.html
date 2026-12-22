@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Clinical Quantum® Interactive Workbench (Zero-PHI, Offline-Ready)</title>
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <header class="wb-header">
+    <div class="wb-header-left">
+      <a class="back-btn" href="../" aria-label="Back to Clinical Quantum Docs">← Docs</a>
+      <span class="wb-title">Clinical Quantum® Workbench</span>
+    </div>
+    <span class="wb-lock-pill">Zero-PHI · 6/6 OPEN</span>
+  </header>
+
+  <nav class="tab-rail-wrap" aria-label="Workbench Modules">
+    <div class="tab-rail" role="tablist">
+      <button class="tab-btn active" type="button" role="tab" data-tab="triage">1. Pitch Triage</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="snomed">2. SNOMED &amp; SDE SQL</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="dcb0129">3. DCB0129 Safety</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="finops">4. FinOps &amp; HQC</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="mw">5. MW, QCEC &amp; SDKs</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="radar">6. 27 Biotechs &amp; R1–R10</button>
+    </div>
+  </nav>
+
+  <main class="wb-main">
+    <!-- TAB 1: PITCH TRIAGE -->
+    <section id="tab-triage" class="panel active">
+      <div class="card">
+        <h2>CCIO &amp; Clinician Quantum Pitch Triage (100% Client-Side, Zero PHI)</h2>
+        <p class="sub">Test any zero-PHI proposal against the Zero-PHI Firewall (H-MEDQ-05), SafeCQ P09 Anti-QRAM Router, Dec 2026 Dead-SDK Quarantine, and SNOMED CT Verhoeff check-digit validator.</p>
+        <div class="chip-rail" aria-label="One-click test presets">
+          <button class="chip danger" type="button" data-preset="phi">PHI Leak: NHS Number</button>
+          <button class="chip danger" type="button" data-preset="qml">SafeCQ P09: Tabular EHR QML</button>
+          <button class="chip danger" type="button" data-preset="deadsdk">Dead SDK: Strawberry Fields</button>
+          <button class="chip" type="button" data-preset="opm">Clean: Day-1 OPM-MCG Sensor</button>
+          <button class="chip" type="button" data-preset="cyp450">Clean: Multi-Year CYP450 FTQC</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="tr-title">Proposal Title (Zero-PHI)</label>
+            <input id="tr-title" type="text" value="Cryo-Free OPM-MCG Cardiac Ischemia Shadow Study" />
+          </div>
+          <div>
+            <label class="field-label" for="tr-sctids">SNOMED CT SCTIDs (comma-separated, Verhoeff verified)</label>
+            <input id="tr-sctids" type="text" value="414545008, 705643001" />
+          </div>
+        </div>
+        <label class="field-label" for="tr-pitch">Proposal Abstract / Technical Claims (Zero-PHI)</label>
+        <textarea id="tr-pitch">Evaluate wearable cryo-free optically pumped magnetometer (OPM-MCG) cardiac sensing benchmarked against 12-lead ECG and high-sensitivity troponin under zero-PHI governance.</textarea>
+        <div class="btn-row">
+          <button id="btn-run-triage" class="btn btn-primary" type="button">Run Governance Triage</button>
+          <button id="btn-copy-triage" class="btn btn-secondary" type="button">Copy Triage JSON</button>
+        </div>
+        <div id="triage-output"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SNOMED & SDE SQL -->
+    <section id="tab-snomed" class="panel">
+      <div class="card">
+        <h2>SNOMED CT Verhoeff Check-Digit Validator &amp; Five-Safes NHS SDE SQL</h2>
+        <p class="sub">Reject hallucinated SCTIDs mathematically (dihedral D5 Verhoeff checksum) and emit strictly aggregate Five-Safes SDE queries (<code>n &lt; 10 → NULL</code>, nearest-5 rounding).</p>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="sn-code">Test Any SNOMED CT Concept ID</label>
+            <input id="sn-code" type="text" value="372756006" placeholder="e.g. 372756006 (Warfarin) vs 372756007" />
+            <div class="btn-row">
+              <button id="btn-check-sctid" class="btn btn-primary" type="button">Validate Verhoeff Checksum</button>
+              <button id="btn-corrupt-sctid" class="btn btn-secondary" type="button">Test Corrupted 372756007</button>
+            </div>
+            <div id="sctid-result"></div>
+          </div>
+          <div>
+            <label class="field-label" for="sn-preset">Verified Reference Clinical ValueSet</label>
+            <select id="sn-preset"></select>
+            <div id="sn-scope-box" style="margin-top: 10px;"></div>
+          </div>
+        </div>
+        <h3>Five-Safes NHS SDE Aggregate SQL</h3>
+        <pre id="sn-sql" class="code-out"></pre>
+        <h3>UK Core HL7 FHIR R4 ValueSet (Zero RF2 Distribution)</h3>
+        <pre id="sn-fhir" class="code-out"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 3: NHS DCB0129 SAFETY PACK -->
+    <section id="tab-dcb0129" class="panel">
+      <div class="card">
+        <h2>NHS DCB0129 / DCB0160 Clinical Safety Pack Builder (All 6/6 OPEN)</h2>
+        <p class="sub">Export deterministic, zero-PHI pre-pilot hazard logs for Trust Clinical Safety Officer (CSO) and Caldicott Guardian review.</p>
+        <div class="grid-3">
+          <div>
+            <label class="field-label" for="dcb-trust">Host NHS Trust / ICB</label>
+            <input id="dcb-trust" type="text" value="Example NHS Foundation Trust" />
+          </div>
+          <div>
+            <label class="field-label" for="dcb-study">Candidate Study Title</label>
+            <input id="dcb-study" type="text" value="CYP2C9 Warfarin PGx Scoping Study" />
+          </div>
+          <div>
+            <label class="field-label" for="dcb-wire">Assigned Architectural Lane</label>
+            <select id="dcb-wire">
+              <option value="WIRE_C_CLASSICAL_ONLY">WIRE_C_CLASSICAL_ONLY</option>
+              <option value="WIRE_Q_SENSING_TARGET">WIRE_Q_SENSING_TARGET</option>
+              <option value="WIRE_Q_FTQC_TARGET" selected>WIRE_Q_FTQC_TARGET</option>
+              <option value="WIRE_PQC_CYBER_MIGRATION">WIRE_PQC_CYBER_MIGRATION</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-dl-csv" class="btn btn-primary" type="button">Download Hazard Log CSV</button>
+          <button id="btn-dl-md" class="btn btn-teal" type="button">Download Safety Case Markdown</button>
+        </div>
+        <div id="dcb-table-container" class="table-wrap" style="margin-top: 12px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FINOPS & HQC -->
+    <section id="tab-finops" class="panel">
+      <div class="card">
+        <h2>Pre-Flight FinOps Lock &amp; Hardware Quantum Credit (HQC) Estimator</h2>
+        <p class="sub">Computes exact <code>HQC = 5 + ((N_1q + 10·N_2q + 5·N_m) / 5000) · C</code> and verifies OpenMedQ-MW $0.00 default locks before any cloud submission.</p>
+        <div class="grid-4">
+          <div>
+            <label class="field-label" for="hqc-n1q">1-Qubit Gates (N_1q)</label>
+            <input id="hqc-n1q" type="number" min="0" value="112" />
+          </div>
+          <div>
+            <label class="field-label" for="hqc-n2q">2-Qubit Gates (N_2q)</label>
+            <input id="hqc-n2q" type="number" min="0" value="48" />
+          </div>
+          <div>
+            <label class="field-label" for="hqc-nm">Measurements/Resets (N_m)</label>
+            <input id="hqc-nm" type="number" min="0" value="18" />
+          </div>
+          <div>
+            <label class="field-label" for="hqc-shots">Shots (C)</label>
+            <input id="hqc-shots" type="number" min="1" value="1000" />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top: 8px;">
+          <div>
+            <label class="field-label" for="hqc-backend">Target Execution Backend</label>
+            <select id="hqc-backend">
+              <option value="local_selene_sim">Local Simulator / Emulation ($0.00 / 0.00 HQC)</option>
+              <option value="emerald:mock">Superconducting Grid Mock (0.00 cr Free)</option>
+              <option value="sirius:mock">Star-Resonator sirius:mock (0.67 cr/s TRAP!)</option>
+              <option value="paid_qpu">Billable Cloud QPU (Requires Paid Authorization)</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button id="btn-calc-hqc" class="btn btn-primary" type="button" style="width:100%;">Calculate HQC &amp; FinOps Gate</button>
+          </div>
+        </div>
+        <div id="hqc-output"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: OPENMEDQ-MW, QCEC & DEAD SDKS -->
+    <section id="tab-mw" class="panel">
+      <div class="card">
+        <h2>OpenMedQ-MW Adversarial Audit (8/8), 13 Lean 4 Proofs &amp; Formal QCEC (4/4)</h2>
+        <p class="sub">Deterministic snapshot generated directly from the live <code>clinical_quantum</code> Python + Rust + Lean 4 toolchain.</p>
+        <div id="mw-kpis" class="grid-4"></div>
+        <h3>8/8 Adversarial Middleware Safety Checks</h3>
+        <div id="mw-cases-wrap" class="table-wrap"></div>
+        <h3>4/4 Formal Circuit Equivalence Verification (Silent Compiler Bug Catch)</h3>
+        <div id="qcec-wrap" class="table-wrap"></div>
+        <h3>Dec 2026 Dead / Archived Quantum SDK Quarantine Registry</h3>
+        <label class="field-label" for="sdk-search">Filter Quarantined SDKs</label>
+        <input id="sdk-search" type="text" placeholder="Search SDK name (e.g. strawberry, projectq, pyquil)..." />
+        <div id="sdk-wrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: 27 BIOTECHS & TOP 10 RECIPES -->
+    <section id="tab-radar" class="panel">
+      <div class="card">
+        <h2>arXiv:2612.07508 — 27 Quantum Biotechnologies &amp; 32 Open Problems</h2>
+        <p class="sub">Filter all 27 catalogued quantum biotechnologies by physical resource level (<code>Q0</code> classical-limit, <code>Q1</code> semiclassical clinical/preclinical, <code>Q2</code> genuine entanglement).</p>
+        <div class="chip-rail" id="bio-filters">
+          <button class="chip active" type="button" data-q="ALL">All 27 Biotechs</button>
+          <button class="chip" type="button" data-q="Q0">Q0 (4)</button>
+          <button class="chip" type="button" data-q="Q1">Q1 Semiclassical (11)</button>
+          <button class="chip" type="button" data-q="Q2">Q2 Entangled (12)</button>
+        </div>
+        <div id="bio-wrap" class="table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <h2>Top 10 Vendor-Neutral Clinical Quantum Recipes (R1–R10, Live $0.00 Run)</h2>
+        <p class="sub">Every recipe below was executed through all 6 stages of <code>OpenMedQ-MW</code> with honest Gate G4 classical spoiler disclosures.</p>
+        <div id="recipes-wrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <footer class="wb-footer">
+      <strong>Clinical Quantum®</strong> (UK IPO <code>UK00004139363</code>, Class 41) · Apache-2.0 Open-Source Reference ·
+      <span id="wb-author"></span> ·
+      <code>unconditional_bqp_advantage=False</code> · <code>simulation_only=True</code> · <code>phi_present=False</code> · All 6/6 NHS DCB0129 hazards OPEN.
+    </footer>
+  </main>
+
+  <script src="./app_data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

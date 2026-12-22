@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-quantum"
+version = "0.1.0"
+description = "Clinical Quantum® — Open-Source Clinical Quantum Middleware (OpenMedQ-MW), Zero-PHI Governance, Formal Verification & Educational Workbench"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Arun Nadarasa"}
+]
+keywords = [
+    "quantum-computing",
+    "clinical-quantum",
+    "healthcare-safety",
+    "nhs-dcb0129",
+    "quantum-middleware",
+    "snomed-ct",
+    "quantum-sensing",
+    "formal-verification",
+    "lean4",
+    "rust",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Healthcare Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+verify = [
+    "mqt.qcec>=3.12.0",
+    "pyzx>=0.10.9",
+]
+jev = [
+    "typesafe-sdk>=0.7.6",
+]
+
+[project.scripts]
+clinical-quantum = "clinical_quantum.cli:main"
+
+[project.urls]
+Homepage = "https://arunnadarasa.github.io/clinical-quantum/"
+Documentation = "https://arunnadarasa.github.io/clinical-quantum/"
+Repository = "https://github.com/arunnadarasa/clinical-quantum"
+Issues = "https://github.com/arunnadarasa/clinical-quantum/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
