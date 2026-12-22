@@ -97,6 +97,12 @@ clinical-quantum serve --port 18780
 
 ---
 
+## Acknowledgements
+
+- **Google Antigravity & Gemini 4 Neon (6-Month Scientist Access):** Grateful acknowledgement to **Google Antigravity** and **Gemini 4 Neon** for the 6-month Scientist Access grant that supported the engineering, multi-language formal verification (`Python`, `Rust`, `Lean 4`), mobile-first documentation portal, and open-source release of **Clinical Quantum®** for clinicians and quantum scientists.
+
+---
+
 ## Author, Licence & Trademark
 
 - **Author:** **Arun Nadarasa** — Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust · NHS Clinical Entrepreneur (Cohort 8) · QuESP (Quantum Entrepreneurial Skills Programme) Cohort 1 · International Social Prescribing Pharmacy Association (ISPPA), London, UK.
