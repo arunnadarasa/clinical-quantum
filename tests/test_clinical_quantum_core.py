@@ -278,13 +278,39 @@ def test_all_6_class41_katas_20_skills_and_docs_portal_exist() -> None:
         assert txt.startswith("---\n"), f"{sk} missing YAML frontmatter"
         assert "name:" in txt and "description:" in txt and "license: Apache-2.0" in txt
         assert "agentskills.io" in txt and "metadata:" in txt
+        assert "Grok Build" in txt, f"{sk} missing Grok Build compatibility label"
+        assert "Cursor" not in txt, f"Stale Cursor label found in {sk}"
+
+    for rel_md in ("README.md", "SOUL.md", "PERSONA.md", "AGENTS.md"):
+        md_txt = (ROOT / rel_md).read_text(encoding="utf-8")
+        assert "Grok Build" in md_txt, f"{rel_md} missing Grok Build"
 
     skills_readme = (ROOT / "skills" / "README.md").read_text(encoding="utf-8")
     assert "OpenClaw" in skills_readme and "~/.openclaw/skills" in skills_readme
     assert "Hermes Agent" in skills_readme and "~/.hermes/skills" in skills_readme
     assert "OpenCode" in skills_readme and "~/.config/opencode/skills" in skills_readme
+    assert "Grok Build" in skills_readme and "~/.grok/skills" in skills_readme
     docs_html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     assert "OpenClaw" in docs_html and "Hermes Agent" in docs_html and "OpenCode" in docs_html
+    assert "Grok Build" in docs_html and "~/.grok/skills" in docs_html
+
+    # Guard against stale standalone "Cursor" reappearing anywhere (only "(formerly Cursor)" is permitted)
+    stale_cursor: list[str] = []
+    for p in ROOT.rglob("*"):
+        if p.is_dir() or any(part in {".git", "target", "__pycache__", ".pytest_cache", ".venv"} for part in p.parts):
+            continue
+        if p.name == "test_clinical_quantum_core.py":
+            continue
+        if p.suffix in {".pyc", ".so", ".dylib", ".o", ".rlib", ".rmeta", ".png", ".jpg", ".pdf"}:
+            continue
+        try:
+            content = p.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        stripped = content.replace("(formerly Cursor)", "")
+        if "Cursor" in stripped:
+            stale_cursor.append(str(p.relative_to(ROOT)))
+    assert not stale_cursor, f"Stale standalone 'Cursor' references found in: {stale_cursor}"
 
     for rel in (
         "SOUL.md",

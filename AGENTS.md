@@ -1,6 +1,6 @@
 # AGENTS.md — Clinical Quantum® Repository Operating Rules
 
-*Auto-loaded workspace instructions for coding agents (**Google Antigravity**, **OpenClaw**, **Hermes Agent**, **OpenCode**, **Claude Code**, **OpenAI Codex**, and **Cursor**). Read alongside [`SOUL.md`](SOUL.md) and [`PERSONA.md`](PERSONA.md).*
+*Auto-loaded workspace instructions for coding agents (**Google Antigravity**, **OpenClaw**, **Hermes Agent**, **OpenCode**, **Claude Code**, **OpenAI Codex**, and **Grok Build**). Read alongside [`SOUL.md`](SOUL.md) and [`PERSONA.md`](PERSONA.md).*
 
 ---
 

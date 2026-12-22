@@ -6,7 +6,7 @@ description: >-
   and H2-1E, and pre-flight HQC quoting from public docs.quantinuum.com) wrapped inside OpenMedQ-MW.
 license: Apache-2.0
 version: "0.3.0"
-compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, OpenCode, Claude Code, Codex, Cursor)"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, OpenCode, Claude Code, Codex, Grok Build)"
 metadata:
   category: "qpu-adapter"
   hermes:

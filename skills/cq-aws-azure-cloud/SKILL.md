@@ -6,7 +6,7 @@ description: >-
   enforcing OpenMedQ-MW $0.00 default locks, Zero-PHI firewalls, and NHS DCB0129 compliance.
 license: Apache-2.0
 version: "0.3.0"
-compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, OpenCode, Claude Code, Codex, Cursor)"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, OpenCode, Claude Code, Codex, Grok Build)"
 metadata:
   category: "qpu-adapter"
   hermes:

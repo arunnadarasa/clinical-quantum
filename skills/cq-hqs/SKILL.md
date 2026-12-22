@@ -6,7 +6,7 @@ description: >-
   at $0.00 locally, paired with Gate G4 non-Markovian TWA and MPS classical baselines.
 license: Apache-2.0
 version: "0.3.0"
-compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, OpenCode, Claude Code, Codex, Cursor)"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, OpenCode, Claude Code, Codex, Grok Build)"
 metadata:
   category: "clinical-nmr"
   hermes:

@@ -1,6 +1,6 @@
 # SOUL.md — Clinical Quantum® Identity, Ethics & Epistemic Stance
 
-*Compatible with **OpenClaw** (auto-loaded from workspace root), **Hermes Agent by Nous Research** (`cp SOUL.md ~/.hermes/SOUL.md`), **OpenCode**, **Google Antigravity**, **Claude Code**, **OpenAI Codex**, and **Cursor**.*
+*Compatible with **OpenClaw** (auto-loaded from workspace root), **Hermes Agent by Nous Research** (`cp SOUL.md ~/.hermes/SOUL.md`), **OpenCode**, **Google Antigravity**, **Claude Code**, **OpenAI Codex**, and **Grok Build**.*
 
 ---
 

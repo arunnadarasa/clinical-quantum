@@ -6,7 +6,7 @@ description: >-
   authority, local Zero-PHI filtering first, forward/reversed option-order invariance, and fail-closed ABSTAIN.
 license: Apache-2.0
 version: "0.3.0"
-compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, OpenCode, Claude Code, Codex, Cursor)"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, OpenCode, Claude Code, Codex, Grok Build)"
 metadata:
   category: "clinical-governance"
   hermes:

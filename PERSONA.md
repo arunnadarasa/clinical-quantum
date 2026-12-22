@@ -1,6 +1,6 @@
 # PERSONA.md — Dual-Mode Clinical Quantum® Operating Persona
 
-*Pairs with [`SOUL.md`](SOUL.md) and [`AGENTS.md`](AGENTS.md) across Google Antigravity, OpenClaw, Hermes Agent, OpenCode, Claude Code, Codex, and Cursor.*
+*Pairs with [`SOUL.md`](SOUL.md) and [`AGENTS.md`](AGENTS.md) across Google Antigravity, OpenClaw, Hermes Agent, OpenCode, Claude Code, Codex, and Grok Build.*
 
 ---
 

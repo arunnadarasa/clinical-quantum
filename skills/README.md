@@ -1,6 +1,6 @@
 # Clinical Quantum® Open Agent Skills Pack (`skills/`)
 
-This directory provides **20 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) following the open [`agentskills.io`](https://agentskills.io/specification) specification — compatible with **Google Antigravity**, **OpenClaw** (`https://docs.openclaw.ai/`), **Hermes Agent by Nous Research** (`https://hermes-agent.nousresearch.com/`), **OpenCode** (`https://opencode.ai/docs/skills/`), **Claude Code**, **OpenAI Codex**, and **Cursor**. Every skill enforces:
+This directory provides **20 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) following the open [`agentskills.io`](https://agentskills.io/specification) specification — compatible with **Google Antigravity**, **OpenClaw** (`https://docs.openclaw.ai/`), **Hermes Agent by Nous Research** (`https://hermes-agent.nousresearch.com/`), **OpenCode** (`https://opencode.ai/docs/skills/`), **Claude Code**, **OpenAI Codex**, and **Grok Build** *(formerly Cursor)*. Every skill enforces:
 
 1. **Zero-PHI Firewall (`H-MEDQ-05`):** Never pass patient-identifiable data into external quantum APIs or agent prompts.
 2. **Default `$0.00` Simulator-First FinOps Lock:** Block paid QPUs and non-zero cloud simulators (`sirius:mock` 0.67 cr/s) unless explicitly authorized.
@@ -25,7 +25,8 @@ mkdir -p ~/.hermes/skills && cp SOUL.md ~/.hermes/SOUL.md && cp -R skills/* ~/.h
 # OpenCode (also reads AGENTS.md at repo root & ~/.agents/skills/ or .opencode/skills/)
 mkdir -p ~/.config/opencode/skills && cp -R skills/* ~/.config/opencode/skills/
 
-# Universal ~/.agents/skills/ (Claude Code / OpenAI Codex / Cursor / OpenCode / OpenClaw shared)
+# Universal ~/.agents/skills/ (Claude Code / OpenAI Codex / Grok Build (formerly Cursor) / OpenCode / OpenClaw shared)
+# Grok Build also scans ~/.grok/skills/ (and project .agents/skills/ or .grok/skills/) plus root AGENTS.md
 mkdir -p ~/.agents/skills && cp -R skills/* ~/.agents/skills/
 ```
 
