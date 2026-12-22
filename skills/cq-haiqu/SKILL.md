@@ -5,6 +5,14 @@ description: >-
   Backpropagation (OBP) passes strictly gated BEHIND OpenMedQ-MW's local Zero-PHI firewall,
   MQT QCEC unitary equivalence check, and $0.00 FinOps lock.
 license: Apache-2.0
+version: "0.3.0"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+metadata:
+  category: "middleware-plugin"
+  hermes:
+    tags: [quantum, haiqu, qcec, openmedq-mw, clinical-quantum]
+  openclaw:
+    category: "middleware-plugin"
 ---
 
 # Clinical Quantum Adapter: Optional Haiqu Pass Behind OpenMedQ-MW (`cq-haiqu`)

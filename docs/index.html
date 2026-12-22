@@ -374,19 +374,28 @@ clinical-quantum serve --port 18780</pre>
       <section id="skills" class="doc-section">
         <h2>Open Agent Skills Pack: 13 Zero-PII <code>SKILL.md</code> Skills</h2>
         <p>
-          Fork-ready agent skills compatible with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>,
-          <strong>OpenAI Codex</strong>, and <strong>Cursor</strong> — freshly authored with zero personal paths,
+          Fork-ready <a href="https://agentskills.io/specification" target="_blank" rel="noopener"><code>agentskills.io</code></a>
+          skills compatible with <strong>Google Antigravity</strong>,
+          <strong><a href="https://docs.openclaw.ai/" target="_blank" rel="noopener">OpenClaw</a></strong>,
+          <strong><a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener">Hermes Agent (Nous Research)</a></strong>,
+          <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, and <strong>Cursor</strong> — freshly authored with zero personal paths,
           <code>$0.00</code> simulator-first FinOps locks, Gate G4 classical spoilers, and NHS DCB0129 guardrails.
         </p>
         <div class="code-wrap">
           <div class="code-head">
-            <span>bash · Install All 13 Skills into Google Antigravity or Universal ~/.agents/skills/</span>
+            <span>bash · Install All 13 Skills (Antigravity · OpenClaw · Hermes Agent · Claude Code · Codex · Cursor)</span>
             <button class="copy-btn" type="button" data-copy-target="code-skills">Copy</button>
           </div>
           <pre id="code-skills"># Google Antigravity
-cp -R skills/* ~/.gemini/config/skills/
+mkdir -p ~/.gemini/config/skills &amp;&amp; cp -R skills/* ~/.gemini/config/skills/
 
-# Universal (Claude Code / OpenAI Codex / Cursor)
+# OpenClaw (also auto-discovered from &lt;workspace&gt;/skills/ when cloned)
+mkdir -p ~/.openclaw/skills &amp;&amp; cp -R skills/* ~/.openclaw/skills/
+
+# Hermes Agent by Nous Research (auto-registers /clinical-quantum &amp; /cq-* slash commands)
+mkdir -p ~/.hermes/skills &amp;&amp; cp -R skills/* ~/.hermes/skills/
+
+# Universal ~/.agents/skills/ (Claude Code / OpenAI Codex / Cursor / OpenClaw shared)
 mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
         </div>
 

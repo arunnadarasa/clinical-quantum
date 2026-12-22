@@ -5,6 +5,14 @@ description: >-
   (Guppy/HUGR, pytket, Selene local simulation, hosted 0.00 HQC emulators such as Helios-1E-lite
   and H2-1E, and pre-flight HQC quoting from public docs.quantinuum.com) wrapped inside OpenMedQ-MW.
 license: Apache-2.0
+version: "0.3.0"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+metadata:
+  category: "qpu-adapter"
+  hermes:
+    tags: [quantum, quantinuum, guppy, hugr, hqc, clinical-quantum]
+  openclaw:
+    category: "qpu-adapter"
 ---
 
 # Clinical Quantum Adapter: Quantinuum Trapped-Ion QCCD (`cq-quantinuum`)

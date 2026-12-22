@@ -5,6 +5,14 @@ description: >-
   TrotterCDF / SelectTHC FTQC resource estimation, and QMProt datasets) at $0.00 locally while
   enforcing SafeCQ P09 QML quarantines and blocking archived Strawberry Fields.
 license: Apache-2.0
+version: "0.3.0"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+metadata:
+  category: "chemistry-compiler"
+  hermes:
+    tags: [quantum, pennylane, xanadu, catalyst, clinical-quantum]
+  openclaw:
+    category: "chemistry-compiler"
 ---
 
 # Clinical Quantum Adapter: Xanadu PennyLane (`cq-xanadu-pennylane`)

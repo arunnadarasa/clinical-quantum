@@ -5,6 +5,14 @@ description: >-
   and star-resonator (Sirius) workflows enforcing 0.00 cr default locks (free emerald:mock / garnet:mock;
   hard block on billable 0.67 cr/s sirius:mock), HAZ-IQM-BATCH-001 homogeneous splitting, and non-physical :mock guards.
 license: Apache-2.0
+version: "0.3.0"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+metadata:
+  category: "qpu-adapter"
+  hermes:
+    tags: [quantum, iqm, emerald, finops, clinical-quantum]
+  openclaw:
+    category: "qpu-adapter"
 ---
 
 # Clinical Quantum Adapter: IQM Resonance (`cq-iqm`)

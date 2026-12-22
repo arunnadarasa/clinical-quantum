@@ -5,6 +5,14 @@ description: >-
   strictly paired with SafeCQ P09 scheduling quarantines and mandatory SciPy HiGHS MILP Gate G4
   classical-spoiler kill-switches at $0.00 locally.
 license: Apache-2.0
+version: "0.3.0"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+metadata:
+  category: "qubo-optimization"
+  hermes:
+    tags: [quantum, jij, openjij, milp, gate-g4, clinical-quantum]
+  openclaw:
+    category: "qubo-optimization"
 ---
 
 # Clinical Quantum Adapter: Jij Modeling & OpenJij (`cq-jij`)

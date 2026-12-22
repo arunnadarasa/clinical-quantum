@@ -5,6 +5,14 @@ description: >-
   OpenQASM / pytket compilers while enforcing OpenMedQ-MW's Dec 2026 Dead-SDK Quarantine against
   archived legacy pyQuil / Forest SDK dependencies.
 license: Apache-2.0
+version: "0.3.0"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+metadata:
+  category: "qpu-adapter"
+  hermes:
+    tags: [quantum, rigetti, qcs, pytket, dead-sdk-quarantine, clinical-quantum]
+  openclaw:
+    category: "qpu-adapter"
 ---
 
 # Clinical Quantum Adapter: Rigetti QCS (`cq-rigetti-qcs`)

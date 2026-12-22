@@ -7,6 +7,14 @@ description: >-
   OpenMedQ-MW (Python + Rust + Lean 4), MQT QCEC / Dead-SDK quarantine, Multi-Vendor Public FinOps, and
   NHS DCB0129/DCB0160 Safety Packs aligned with Curistica CSC-QT (csc-qt.curistica.com).
 license: Apache-2.0
+version: "0.3.0"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+metadata:
+  category: "clinical-governance"
+  hermes:
+    tags: [clinical-quantum, nhs, dcb0129, gp, snomed-ct, openmedq-mw]
+  openclaw:
+    category: "clinical-governance"
 ---
 
 # Clinical Quantum® — Umbrella Clinical & Scientific Agent Skill

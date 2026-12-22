@@ -5,6 +5,14 @@ description: >-
   calibrated noise-model simulators (aria-1, forte-enterprise-1), native GPI/GPI2/ZZ compilation,
   and OpenQASM 3 no-dynamic-branching checks behind OpenMedQ-MW.
 license: Apache-2.0
+version: "0.3.0"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+metadata:
+  category: "qpu-adapter"
+  hermes:
+    tags: [quantum, ionq, trapped-ion, openqasm3, clinical-quantum]
+  openclaw:
+    category: "qpu-adapter"
 ---
 
 # Clinical Quantum Adapter: IonQ Cloud (`cq-ionq`)

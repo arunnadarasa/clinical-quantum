@@ -5,6 +5,14 @@ description: >-
   qoqo, and HQS Spectrum Tools) for benchtop low-field and high-field clinical NMR spin dynamics
   at $0.00 locally, paired with Gate G4 non-Markovian TWA and MPS classical baselines.
 license: Apache-2.0
+version: "0.3.0"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+metadata:
+  category: "clinical-nmr"
+  hermes:
+    tags: [quantum, hqs, nmr, struqture, qoqo, clinical-quantum]
+  openclaw:
+    category: "clinical-nmr"
 ---
 
 # Clinical Quantum Adapter: HQS Quantum Simulations (`cq-hqs`)

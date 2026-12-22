@@ -1,6 +1,6 @@
 # Clinical Quantum® Open Agent Skills Pack (`skills/`)
 
-This directory provides **13 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) designed for **Google Antigravity**, **Claude Code**, **OpenAI Codex**, and **Cursor**. Every skill enforces:
+This directory provides **13 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) following the open [`agentskills.io`](https://agentskills.io/specification) specification — compatible with **Google Antigravity**, **OpenClaw** (`https://docs.openclaw.ai/`), **Hermes Agent by Nous Research** (`https://hermes-agent.nousresearch.com/`), **Claude Code**, **OpenAI Codex**, and **Cursor**. Every skill enforces:
 
 1. **Zero-PHI Firewall (`H-MEDQ-05`):** Never pass patient-identifiable data into external quantum APIs or agent prompts.
 2. **Default `$0.00` Simulator-First FinOps Lock:** Block paid QPUs and non-zero cloud simulators (`sirius:mock` 0.67 cr/s) unless explicitly authorized.
@@ -10,10 +10,19 @@ This directory provides **13 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) de
 ## Install Into Your Coding Agent
 
 ```bash
-# Google Antigravity (copy any or all skills into ~/.gemini/config/skills/)
-cp -R skills/* ~/.gemini/config/skills/
+# Google Antigravity
+mkdir -p ~/.gemini/config/skills && cp -R skills/* ~/.gemini/config/skills/
 
-# Universal ~/.agents/skills/ (Claude Code / Codex / Cursor)
+# OpenClaw (also auto-discovered directly from <workspace>/skills/ when cloned)
+mkdir -p ~/.openclaw/skills && cp -R skills/* ~/.openclaw/skills/
+
+# Hermes Agent by Nous Research (auto-registers /clinical-quantum & /cq-* slash commands!)
+mkdir -p ~/.hermes/skills && cp -R skills/* ~/.hermes/skills/
+# Then invoke directly in Hermes CLI or messaging platforms:
+#   /clinical-quantum triage a GP EMIS QML pitch
+#   /cq-quantinuum quote pre-flight HQC at 0.00 HQC
+
+# Universal ~/.agents/skills/ (Claude Code / OpenAI Codex / Cursor / OpenClaw shared)
 mkdir -p ~/.agents/skills && cp -R skills/* ~/.agents/skills/
 ```
 

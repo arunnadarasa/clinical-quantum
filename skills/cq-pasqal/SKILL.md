@@ -5,6 +5,14 @@ description: >-
   emu-sv/emu-mps and free cloud EMU_FREE at $0.00) with mandatory SciPy HiGHS MILP Gate G4
   classical-spoiler benchmarking and NHS DCB0129 safety locks.
 license: Apache-2.0
+version: "0.3.0"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+metadata:
+  category: "qpu-adapter"
+  hermes:
+    tags: [quantum, pasqal, pulser, rydberg, milp, clinical-quantum]
+  openclaw:
+    category: "qpu-adapter"
 ---
 
 # Clinical Quantum Adapter: Pasqal Neutral-Atom Rydberg (`cq-pasqal`)

@@ -5,6 +5,14 @@ description: >-
   (SamplerV2/EstimatorV2, local Aer/FakeBackend 0.00 RU simulation, Zero-Confounding Identical-Recovery
   SKQD, and OpenMedQ-MW heavy-hex DFS-3 topology protection).
 license: Apache-2.0
+version: "0.3.0"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+metadata:
+  category: "qpu-adapter"
+  hermes:
+    tags: [quantum, ibm, qiskit, skqd, clinical-quantum]
+  openclaw:
+    category: "qpu-adapter"
 ---
 
 # Clinical Quantum Adapter: IBM Quantum & Qiskit 2.x (`cq-ibm-qiskit`)

@@ -5,6 +5,14 @@ description: >-
   Machine, qsimcirq, Stim + PyMatching surface-code thresholds, Qualtran FTQC sizing, and Lean 4
   formal verification) at $0.00 locally with SafeCQ P09 TFQ guardrails.
 license: Apache-2.0
+version: "0.3.0"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+metadata:
+  category: "qpu-adapter"
+  hermes:
+    tags: [quantum, cirq, stim, qualtran, lean4, clinical-quantum]
+  openclaw:
+    category: "qpu-adapter"
 ---
 
 # Clinical Quantum Adapter: Google Quantum AI Open Stack (`cq-google-quantum`)

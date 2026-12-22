@@ -5,6 +5,14 @@ description: >-
   Computing (FBQC) Active-Volume resource estimation and Bartiq QREF 0.11 symbolic compilation at
   $0.00 locally with strict simulator-only and NHS DCB0129 guardrails.
 license: Apache-2.0
+version: "0.3.0"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+metadata:
+  category: "ftqc-qre"
+  hermes:
+    tags: [quantum, psiquantum, fbqc, qref, bartiq, clinical-quantum]
+  openclaw:
+    category: "ftqc-qre"
 ---
 
 # Clinical Quantum Adapter: PsiQuantum Construct & QREF (`cq-psiquantum`)

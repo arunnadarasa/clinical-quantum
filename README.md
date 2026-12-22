@@ -98,7 +98,7 @@ clinical-quantum serve --port 18780
 
 ## Open Agent Skills Pack (`skills/` — 13 Zero-PII `SKILL.md` Skills)
 
-Compatible with **Google Antigravity**, **Claude Code**, **OpenAI Codex**, and **Cursor** — includes the flagship `clinical-quantum` umbrella skill plus **12 clean, `$0.00` simulator-first vendor adapters** (`Quantinuum`, `IBM Qiskit`, `IQM`, `IonQ`, `Pasqal`, `Google Quantum`, `Xanadu PennyLane`, `PsiQuantum`, `HQS`, `Haiqu`, `Jij`, and modern `Rigetti QCS` with legacy `pyQuil` quarantine). See [skills/README.md](skills/README.md) for install instructions.
+Built on the open [`agentskills.io`](https://agentskills.io/specification) specification and compatible with **Google Antigravity**, **OpenClaw** ([docs](https://docs.openclaw.ai/)), **Hermes Agent by Nous Research** ([docs](https://hermes-agent.nousresearch.com/)), **Claude Code**, **OpenAI Codex**, and **Cursor** — includes the flagship `clinical-quantum` umbrella skill plus **12 clean, `$0.00` simulator-first vendor adapters** (`Quantinuum`, `IBM Qiskit`, `IQM`, `IonQ`, `Pasqal`, `Google Quantum`, `Xanadu PennyLane`, `PsiQuantum`, `HQS`, `Haiqu`, `Jij`, and modern `Rigetti QCS` with legacy `pyQuil` quarantine). See [skills/README.md](skills/README.md) for install instructions (`~/.gemini/config/skills/`, `~/.openclaw/skills/`, `~/.hermes/skills/` with automatic `/clinical-quantum` slash commands, and `~/.agents/skills/`).
 
 ---
 
