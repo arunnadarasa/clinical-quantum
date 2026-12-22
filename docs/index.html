@@ -372,28 +372,46 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="skills" class="doc-section">
-        <h2>Open Agent Skills Pack: 13 Zero-PII <code>SKILL.md</code> Skills</h2>
+        <h2>Open Agent Skills Pack, <code>SOUL.md</code> &amp; <code>PERSONA.md</code></h2>
         <p>
           Fork-ready <a href="https://agentskills.io/specification" target="_blank" rel="noopener"><code>agentskills.io</code></a>
-          skills compatible with <strong>Google Antigravity</strong>,
+          skills plus root agent identity files (<code>SOUL.md</code>, dual-mode <code>PERSONA.md</code>, and <code>AGENTS.md</code>)
+          compatible with <strong>Google Antigravity</strong>,
           <strong><a href="https://docs.openclaw.ai/" target="_blank" rel="noopener">OpenClaw</a></strong>,
           <strong><a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener">Hermes Agent (Nous Research)</a></strong>,
           <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, and <strong>Cursor</strong> — freshly authored with zero personal paths,
           <code>$0.00</code> simulator-first FinOps locks, Gate G4 classical spoilers, and NHS DCB0129 guardrails.
         </p>
+        <div class="grid-3" style="margin-bottom: 12px;">
+          <div class="card accent-blue">
+            <span class="tag">SOUL.md</span>
+            <h3>Clinician-Scientist Ethos</h3>
+            <p>Calm, anti-hype identity anchoring Zero-PHI reverence, Gate G4 honesty, and Primary-to-Tertiary NHS realism. Auto-loaded by OpenClaw &amp; installable to <code>~/.hermes/SOUL.md</code>.</p>
+          </div>
+          <div class="card accent-teal">
+            <span class="tag teal">PERSONA.md</span>
+            <h3>Dual-Mode Persona</h3>
+            <p>Switches cleanly between <strong>GP/Pharmacy/CCIO Clinical Safety Partner</strong> (plain clinical English) and <strong>Quantum Systems Architect</strong> (QCEC, Lean 4 &amp; Gate G4 spoilers).</p>
+          </div>
+          <div class="card accent-crimson">
+            <span class="tag crimson">AGENTS.md</span>
+            <h3>Workspace Safety Rules</h3>
+            <p>Mandatory dual-seed CI, Rust/Lean 4 verification, zero-leak privacy firewall, Verhoeff SNOMED checks, and zero-Node mobile-first web rules.</p>
+          </div>
+        </div>
         <div class="code-wrap">
           <div class="code-head">
-            <span>bash · Install All 13 Skills (Antigravity · OpenClaw · Hermes Agent · Claude Code · Codex · Cursor)</span>
+            <span>bash · Install SOUL.md &amp; All 13 Skills (Antigravity · OpenClaw · Hermes Agent · Claude Code · Codex · Cursor)</span>
             <button class="copy-btn" type="button" data-copy-target="code-skills">Copy</button>
           </div>
           <pre id="code-skills"># Google Antigravity
 mkdir -p ~/.gemini/config/skills &amp;&amp; cp -R skills/* ~/.gemini/config/skills/
 
-# OpenClaw (also auto-discovered from &lt;workspace&gt;/skills/ when cloned)
+# OpenClaw (SOUL.md, AGENTS.md &amp; &lt;workspace&gt;/skills/ also auto-load from repo root)
 mkdir -p ~/.openclaw/skills &amp;&amp; cp -R skills/* ~/.openclaw/skills/
 
-# Hermes Agent by Nous Research (auto-registers /clinical-quantum &amp; /cq-* slash commands)
-mkdir -p ~/.hermes/skills &amp;&amp; cp -R skills/* ~/.hermes/skills/
+# Hermes Agent by Nous Research (SOUL.md identity + /clinical-quantum &amp; /cq-* slash commands)
+mkdir -p ~/.hermes/skills &amp;&amp; cp SOUL.md ~/.hermes/SOUL.md &amp;&amp; cp -R skills/* ~/.hermes/skills/
 
 # Universal ~/.agents/skills/ (Claude Code / OpenAI Codex / Cursor / OpenClaw shared)
 mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>

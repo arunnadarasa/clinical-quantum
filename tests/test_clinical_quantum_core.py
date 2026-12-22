@@ -286,6 +286,9 @@ def test_all_6_class41_katas_13_skills_and_docs_portal_exist() -> None:
     assert "OpenClaw" in docs_html and "Hermes Agent" in docs_html
 
     for rel in (
+        "SOUL.md",
+        "PERSONA.md",
+        "AGENTS.md",
         "skills/README.md",
         "docs/.nojekyll",
         "docs/index.html",

@@ -13,11 +13,11 @@ This directory provides **13 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) fo
 # Google Antigravity
 mkdir -p ~/.gemini/config/skills && cp -R skills/* ~/.gemini/config/skills/
 
-# OpenClaw (also auto-discovered directly from <workspace>/skills/ when cloned)
+# OpenClaw (SOUL.md, AGENTS.md & <workspace>/skills/ also auto-load directly from repo root!)
 mkdir -p ~/.openclaw/skills && cp -R skills/* ~/.openclaw/skills/
 
-# Hermes Agent by Nous Research (auto-registers /clinical-quantum & /cq-* slash commands!)
-mkdir -p ~/.hermes/skills && cp -R skills/* ~/.hermes/skills/
+# Hermes Agent by Nous Research (install SOUL.md identity + skills with /clinical-quantum slash commands!)
+mkdir -p ~/.hermes/skills && cp SOUL.md ~/.hermes/SOUL.md && cp -R skills/* ~/.hermes/skills/
 # Then invoke directly in Hermes CLI or messaging platforms:
 #   /clinical-quantum triage a GP EMIS QML pitch
 #   /cq-quantinuum quote pre-flight HQC at 0.00 HQC
@@ -25,6 +25,12 @@ mkdir -p ~/.hermes/skills && cp -R skills/* ~/.hermes/skills/
 # Universal ~/.agents/skills/ (Claude Code / OpenAI Codex / Cursor / OpenClaw shared)
 mkdir -p ~/.agents/skills && cp -R skills/* ~/.agents/skills/
 ```
+
+## Root Agent Identity Files
+
+- **[`../SOUL.md`](../SOUL.md):** Calm, referee-calibrated clinician-scientist ethos, Zero-PHI reverence, Gate G4 honesty, and Primary-to-Tertiary NHS realism (auto-loaded by OpenClaw; copy to `~/.hermes/SOUL.md` for Hermes Agent).
+- **[`../PERSONA.md`](../PERSONA.md):** Dual-mode operating persona switching cleanly between Primary/Secondary Care Clinical Safety Partner and Quantum Systems Architect.
+- **[`../AGENTS.md`](../AGENTS.md):** Deterministic repo verification, Privacy Firewall, and zero-dependency mobile-first engineering rules.
 
 ## Included Skills (13)
 
