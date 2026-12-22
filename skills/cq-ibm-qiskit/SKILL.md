@@ -6,7 +6,7 @@ description: >-
   SKQD, and OpenMedQ-MW heavy-hex DFS-3 topology protection).
 license: Apache-2.0
 version: "0.3.0"
-compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, OpenCode, Claude Code, Codex, Cursor)"
 metadata:
   category: "qpu-adapter"
   hermes:

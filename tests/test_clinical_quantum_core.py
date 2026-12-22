@@ -282,8 +282,9 @@ def test_all_6_class41_katas_13_skills_and_docs_portal_exist() -> None:
     skills_readme = (ROOT / "skills" / "README.md").read_text(encoding="utf-8")
     assert "OpenClaw" in skills_readme and "~/.openclaw/skills" in skills_readme
     assert "Hermes Agent" in skills_readme and "~/.hermes/skills" in skills_readme
+    assert "OpenCode" in skills_readme and "~/.config/opencode/skills" in skills_readme
     docs_html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-    assert "OpenClaw" in docs_html and "Hermes Agent" in docs_html
+    assert "OpenClaw" in docs_html and "Hermes Agent" in docs_html and "OpenCode" in docs_html
 
     for rel in (
         "SOUL.md",

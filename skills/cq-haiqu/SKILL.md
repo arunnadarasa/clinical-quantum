@@ -6,7 +6,7 @@ description: >-
   MQT QCEC unitary equivalence check, and $0.00 FinOps lock.
 license: Apache-2.0
 version: "0.3.0"
-compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, OpenCode, Claude Code, Codex, Cursor)"
 metadata:
   category: "middleware-plugin"
   hermes:

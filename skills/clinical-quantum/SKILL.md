@@ -8,7 +8,7 @@ description: >-
   NHS DCB0129/DCB0160 Safety Packs aligned with Curistica CSC-QT (csc-qt.curistica.com).
 license: Apache-2.0
 version: "0.3.0"
-compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, Claude Code, Codex, Cursor)"
+compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, OpenCode, Claude Code, Codex, Cursor)"
 metadata:
   category: "clinical-governance"
   hermes:
