@@ -263,7 +263,7 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
     assert r1["suite_sha256"] == r2["suite_sha256"]
 
 
-def test_all_6_class41_katas_14_skills_and_docs_portal_exist() -> None:
+def test_all_6_class41_katas_20_skills_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
     assert len(katas) == 6
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
@@ -272,7 +272,7 @@ def test_all_6_class41_katas_14_skills_and_docs_portal_exist() -> None:
         assert proc.returncode == 0, proc.stderr
 
     skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-    assert len(skills) == 14, f"Expected 14 SKILL.md files, found {len(skills)}"
+    assert len(skills) == 20, f"Expected 20 SKILL.md files, found {len(skills)}"
     for sk in skills:
         txt = sk.read_text(encoding="utf-8")
         assert txt.startswith("---\n"), f"{sk} missing YAML frontmatter"

@@ -1,6 +1,6 @@
 # Clinical Quantum® Open Agent Skills Pack (`skills/`)
 
-This directory provides **14 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) following the open [`agentskills.io`](https://agentskills.io/specification) specification — compatible with **Google Antigravity**, **OpenClaw** (`https://docs.openclaw.ai/`), **Hermes Agent by Nous Research** (`https://hermes-agent.nousresearch.com/`), **OpenCode** (`https://opencode.ai/docs/skills/`), **Claude Code**, **OpenAI Codex**, and **Cursor**. Every skill enforces:
+This directory provides **20 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) following the open [`agentskills.io`](https://agentskills.io/specification) specification — compatible with **Google Antigravity**, **OpenClaw** (`https://docs.openclaw.ai/`), **Hermes Agent by Nous Research** (`https://hermes-agent.nousresearch.com/`), **OpenCode** (`https://opencode.ai/docs/skills/`), **Claude Code**, **OpenAI Codex**, and **Cursor**. Every skill enforces:
 
 1. **Zero-PHI Firewall (`H-MEDQ-05`):** Never pass patient-identifiable data into external quantum APIs or agent prompts.
 2. **Default `$0.00` Simulator-First FinOps Lock:** Block paid QPUs and non-zero cloud simulators (`sirius:mock` 0.67 cr/s) unless explicitly authorized.
@@ -35,21 +35,27 @@ mkdir -p ~/.agents/skills && cp -R skills/* ~/.agents/skills/
 - **[`../PERSONA.md`](../PERSONA.md):** Dual-mode operating persona switching cleanly between Primary/Secondary Care Clinical Safety Partner and Quantum Systems Architect.
 - **[`../AGENTS.md`](../AGENTS.md):** Deterministic repo verification, Privacy Firewall, and zero-dependency mobile-first engineering rules.
 
-## Included Skills (14)
+## Included Skills (20)
 
 | Skill | Category | Primary Stack & Clinical Safety Focus |
 | :--- | :--- | :--- |
 | [`clinical-quantum`](clinical-quantum/SKILL.md) | **Umbrella** | 8-Stage Primary-to-Tertiary Lifecycle (GP/PCN/Pharmacy/Hospital), `OpenMedQ-MW`, SNOMED Verhoeff, DCB0129 + Curistica CSC-QT |
+| [`cq-mqt-qcec-pyzx`](cq-mqt-qcec-pyzx/SKILL.md) | **Formal Verification** | `MQT QCEC` equivalence checking, `PyZX` `T`-count reduction & Rust `QDMI` C-ABI safety parity |
+| [`cq-haiqu`](cq-haiqu/SKILL.md) | **Optional Compression Pass** | Pluggable 2D state compression & OBP strictly behind `OpenMedQ-MW` NHS Zero-PHI & QCEC gates |
+| [`cq-jev-veto-advisor`](cq-jev-veto-advisor/SKILL.md) | **Opt-In Semantic Veto** | Strictly opt-in `jev-1.16.0 LTSafe` monotonic veto-only triage & citation audits (Lean 4 Thm 13) |
 | [`cq-quantinuum`](cq-quantinuum/SKILL.md) | **Trapped-Ion QCCD** | Guppy/HUGR, Selene, `0.00 HQC` emulators (`Helios-1E-lite`/`H2-1E`), explicit `docs.quantinuum.com` HQC formula |
 | [`cq-ibm-qiskit`](cq-ibm-qiskit/SKILL.md) | **Superconducting Heavy-Hex** | Qiskit 2.x, SamplerV2/EstimatorV2, Aer/FakeBackend `0.00 RU`, zero-confounding identical-recovery SKQD |
 | [`cq-iqm`](cq-iqm/SKILL.md) | **Superconducting Grid/Star** | `emerald:mock`/`garnet:mock` (`0.00 cr`), hard block on `sirius:mock` (`0.67 cr/s`), `HAZ-IQM-BATCH-001` split |
 | [`cq-ionq`](cq-ionq/SKILL.md) | **Trapped-Ion All-to-All** | Calibrated noise twins (`$0.00`), GPI/GPI2/ZZ compilation, OpenQASM 3 no-dynamic-branching guard |
 | [`cq-pasqal`](cq-pasqal/SKILL.md) | **Analog Neutral Atom** | Pulser, local `emu-sv`/`emu-mps` + `EMU_FREE` (`$0.00`), mandatory `SciPy HiGHS MILP` Gate G4 check |
 | [`cq-infleqtion`](cq-infleqtion/SKILL.md) | **Digital Neutral Atom** | Superstaq (`method="dry-run"` `$0.00` lock), `cq_sqale_simulator`, `qLDPC` (`BBCode`/`HGPCode`), `Supermarq` & atomic sensing split |
+| [`cq-quera-bloqade`](cq-quera-bloqade/SKILL.md) | **Neutral-Atom Shuttling** | QuEra Bloqade local `$0.00` analog/digital emulation, transversal QEC & Gate G4 MILP spoiler |
 | [`cq-google-quantum`](cq-google-quantum/SKILL.md) | **Planar SC + Formal FTQC** | Cirq QVM, `qsimcirq`, Stim + PyMatching, Qualtran, Lean 4 formal safety proofs, SafeCQ P09 TFQ guard |
+| [`cq-rigetti-qcs`](cq-rigetti-qcs/SKILL.md) | **Superconducting QCS** | Modern Ankaa QCS via `pytket`/OpenQASM + explicit Dec 2026 Dead-SDK quarantine of legacy `pyQuil`/`Forest` |
+| [`cq-nvidia-cudaq`](cq-nvidia-cudaq/SKILL.md) | **GPU-QPU HPC Hybrid** | NVIDIA CUDA-Q (`cuStateVec`/`cuTensorNet` classical spoilers & freeze-locked neural QEC decoding) |
+| [`cq-aws-azure-cloud`](cq-aws-azure-cloud/SKILL.md) | **Multi-Cloud Brokers** | Amazon Braket & Microsoft Azure Quantum (`$0.00` Q# FTQC Resource Estimator + FinOps locks) |
 | [`cq-xanadu-pennylane`](cq-xanadu-pennylane/SKILL.md) | **Universal MLIR / Chemistry** | PennyLane 2 / Lightning / Catalyst MLIR / QMProt / TrotterCDF / SafeCQ P09 QML firewall |
 | [`cq-psiquantum`](cq-psiquantum/SKILL.md) | **Photonic FBQC QRE** | Construct / PsiQDK Active-Volume QRE, Bartiq `QREF 0.11` symbolic sizing, simulator-only guard |
 | [`cq-hqs`](cq-hqs/SKILL.md) | **Spin Dynamics & NMR** | HQStage, `struqture-py`, `qoqo`, benchtop & high-field clinical NMR spectroscopy |
-| [`cq-haiqu`](cq-haiqu/SKILL.md) | **Optional Compression Pass** | Pluggable 2D state compression & OBP strictly behind `OpenMedQ-MW` NHS Zero-PHI & QCEC gates |
+| [`cq-qutip-open-systems`](cq-qutip-open-systems/SKILL.md) | **Open Systems & Sensing** | `QuTiP` + `Dynamiqs` Lindblad `T1`/`T2` dynamics for OPM-MEG/MCG, NV-diamond, hyperpolarized NMR & PDT |
 | [`cq-jij`](cq-jij/SKILL.md) | **Ising / QUBO Optimization** | JijModeling / OpenJij formulation with mandatory `SciPy HiGHS MILP` Gate G4 classical spoiler check |
-| [`cq-rigetti-qcs`](cq-rigetti-qcs/SKILL.md) | **Superconducting QCS** | Modern Ankaa QCS via `pytket`/OpenQASM + explicit Dec 2026 Dead-SDK quarantine of legacy `pyQuil`/`Forest` |

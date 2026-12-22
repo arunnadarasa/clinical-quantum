@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Clinical Quantum® — Open-Source Middleware, Workbench &amp; Class-41 Academy</title>
-  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + Rust + Lean 4), Zero-PHI NHS DCB0129 Governance, Class-41 Katas, 14 Agent Skills, and Zero-Install Interactive Workbench." />
+  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + Rust + Lean 4), Zero-PHI NHS DCB0129 Governance, Class-41 Katas, 20 Agent Skills, and Zero-Install Interactive Workbench." />
   <link rel="icon" type="image/svg+xml" href="./assets/clinical-quantum-mark.svg" />
   <link rel="stylesheet" href="./docs.css" />
 </head>
@@ -43,7 +43,7 @@
       <a class="nav-link" href="#jev">Optional Veto-Only Jev</a>
       <div class="nav-group-label">Class-41 Academy</div>
       <a class="nav-link" href="#katas">6 Learning Katas (K1–K6)</a>
-      <a class="nav-link" href="#skills">14 Agent Skills (SKILL.md)</a>
+      <a class="nav-link" href="#skills">20 Agent Skills (SKILL.md)</a>
       <a class="nav-link" href="#fork">Fork, Credits &amp; Trademark</a>
       <div class="nav-group-label">Interactive Tool</div>
       <a class="nav-link" href="./workbench/"><strong>Launch Live Workbench →</strong></a>
@@ -65,7 +65,7 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="./workbench/">Launch Interactive Workbench →</a>
           <a class="btn btn-teal" href="#katas">Explore 6 Class-41 Katas</a>
-          <a class="btn btn-outline-light" href="#skills">14 Agent Skills</a>
+          <a class="btn btn-outline-light" href="#skills">20 Agent Skills</a>
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
@@ -402,7 +402,7 @@ clinical-quantum serve --port 18780</pre>
         </div>
         <div class="code-wrap">
           <div class="code-head">
-            <span>bash · Install SOUL.md &amp; All 14 Skills (Antigravity · OpenClaw · Hermes · OpenCode · Claude Code · Codex · Cursor)</span>
+            <span>bash · Install SOUL.md &amp; All 20 Skills (Antigravity · OpenClaw · Hermes · OpenCode · Claude Code · Codex · Cursor)</span>
             <button class="copy-btn" type="button" data-copy-target="code-skills">Copy</button>
           </div>
           <pre id="code-skills"># Google Antigravity
@@ -422,10 +422,10 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
         </div>
 
         <div class="chip-rail" role="tablist" aria-label="Filter agent skills by category" style="margin: 12px 0;">
-          <button class="filter-chip skill-filter-chip active" type="button" data-cat="all">All 14 Skills</button>
-          <button class="filter-chip skill-filter-chip" type="button" data-cat="umbrella">Umbrella &amp; Middleware (2)</button>
-          <button class="filter-chip skill-filter-chip" type="button" data-cat="qpu">QPU Hardware Adapters (8)</button>
-          <button class="filter-chip skill-filter-chip" type="button" data-cat="domain">Chemistry, NMR &amp; QUBO (4)</button>
+          <button class="filter-chip skill-filter-chip active" type="button" data-cat="all">All 20 Skills</button>
+          <button class="filter-chip skill-filter-chip" type="button" data-cat="umbrella">Governance &amp; Verification (4)</button>
+          <button class="filter-chip skill-filter-chip" type="button" data-cat="qpu">QPU, HPC &amp; Cloud Adapters (11)</button>
+          <button class="filter-chip skill-filter-chip" type="button" data-cat="domain">Chemistry, Sensing &amp; QUBO (5)</button>
         </div>
 
         <div class="grid-3">
@@ -435,9 +435,19 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
             <p>8-Stage Primary-to-Tertiary Lifecycle (GP/PCN/Pharmacy/Hospital), OpenMedQ-MW, SNOMED Verhoeff &amp; DCB0129/CSC-QT.</p>
           </div>
           <div class="card accent-blue skill-card" data-cat="umbrella">
+            <span class="tag">Formal Verification</span>
+            <h3><code>cq-mqt-qcec-pyzx</code></h3>
+            <p><code>MQT QCEC</code> equivalence checking, <code>PyZX</code> <code>T</code>-count reduction &amp; Rust <code>QDMI</code> C-ABI compiler safety parity.</p>
+          </div>
+          <div class="card accent-blue skill-card" data-cat="umbrella">
             <span class="tag">Optional Pass</span>
             <h3><code>cq-haiqu</code></h3>
             <p>Opt-in 2D circuit compression &amp; OBP strictly behind OpenMedQ-MW Zero-PHI and MQT QCEC gates.</p>
+          </div>
+          <div class="card accent-blue skill-card" data-cat="umbrella">
+            <span class="tag">Opt-In Semantic Veto</span>
+            <h3><code>cq-jev-veto-advisor</code></h3>
+            <p>Strictly opt-in <code>jev-1.16.0 LTSafe</code> monotonic veto-only triage &amp; receipt citation audits (Lean 4 Thm 13).</p>
           </div>
           <div class="card accent-teal skill-card" data-cat="qpu">
             <span class="tag teal">Trapped-Ion QCCD</span>
@@ -470,6 +480,11 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
             <p>Superstaq <code>method="dry-run"</code> ($0.00), <code>cq_sqale_simulator</code>, <code>qLDPC</code> (<code>BBCode</code>/<code>HGPCode</code>) &amp; atomic sensing split.</p>
           </div>
           <div class="card accent-teal skill-card" data-cat="qpu">
+            <span class="tag teal">Neutral-Atom Shuttling</span>
+            <h3><code>cq-quera-bloqade</code></h3>
+            <p>QuEra Bloqade local $0.00 analog/digital emulation, transversal QEC &amp; mandatory Gate G4 MILP spoiler.</p>
+          </div>
+          <div class="card accent-teal skill-card" data-cat="qpu">
             <span class="tag teal">Planar SC + Proofs</span>
             <h3><code>cq-google-quantum</code></h3>
             <p>Cirq QVM, <code>qsimcirq</code>, Stim+PyMatching, Qualtran, Lean 4 safety proofs &amp; SafeCQ P09 TFQ guard.</p>
@@ -478,6 +493,16 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
             <span class="tag teal">Modern QCS</span>
             <h3><code>cq-rigetti-qcs</code></h3>
             <p>Modern Rigetti Ankaa via OpenQASM/<code>pytket</code> + explicit Dec 2026 Dead-SDK quarantine of legacy <code>pyQuil</code>.</p>
+          </div>
+          <div class="card accent-teal skill-card" data-cat="qpu">
+            <span class="tag teal">GPU-QPU HPC Hybrid</span>
+            <h3><code>cq-nvidia-cudaq</code></h3>
+            <p>NVIDIA CUDA-Q (<code>cuStateVec</code>/<code>cuTensorNet</code> Gate G4 spoilers &amp; freeze-locked neural QEC decoding).</p>
+          </div>
+          <div class="card accent-teal skill-card" data-cat="qpu">
+            <span class="tag teal">Multi-Cloud Brokers</span>
+            <h3><code>cq-aws-azure-cloud</code></h3>
+            <p>Amazon Braket &amp; Microsoft Azure Quantum ($0.00 local <code>Q#</code> FTQC Resource Estimator + FinOps locks).</p>
           </div>
           <div class="card accent-crimson skill-card" data-cat="domain">
             <span class="tag crimson">Universal MLIR</span>
@@ -493,6 +518,11 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
             <span class="tag crimson">Clinical NMR</span>
             <h3><code>cq-hqs</code></h3>
             <p>HQStage, <code>struqture-py</code> &amp; <code>qoqo</code> spin dynamics benchmarked against non-Markovian TWA &amp; MPS.</p>
+          </div>
+          <div class="card accent-crimson skill-card" data-cat="domain">
+            <span class="tag crimson">Open Systems &amp; Sensing</span>
+            <h3><code>cq-qutip-open-systems</code></h3>
+            <p><code>QuTiP</code> + <code>Dynamiqs</code> Lindblad <code>T1</code>/<code>T2</code> dynamics for OPM-MEG/MCG, NV-diamond, hyperpolarized NMR &amp; PDT.</p>
           </div>
           <div class="card accent-crimson skill-card" data-cat="domain">
             <span class="tag crimson">Ising / QUBO</span>
