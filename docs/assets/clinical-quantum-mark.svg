@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Clinical Quantum® Emblem">
+  <defs>
+    <linearGradient id="cq-shield-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#005EB8" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="cq-orbit-grad" x1="12" y1="16" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93C5FD" />
+      <stop offset="100%" stop-color="#5EEAD4" />
+    </linearGradient>
+  </defs>
+  <!-- Clinical Safety Shield -->
+  <path d="M32 4 L54 12 V31 C54 45.2 44.6 55.4 32 60 C19.4 55.4 10 45.2 10 31 V12 Z"
+        fill="#0F172A" stroke="url(#cq-shield-grad)" stroke-width="3" stroke-linejoin="round" />
+  <!-- Dual Bloch-Sphere Quantum Orbitals -->
+  <ellipse cx="32" cy="31" rx="17" ry="7.2" transform="rotate(-35 32 31)"
+           fill="none" stroke="url(#cq-orbit-grad)" stroke-width="2.1" opacity="0.92" />
+  <ellipse cx="32" cy="31" rx="17" ry="7.2" transform="rotate(35 32 31)"
+           fill="none" stroke="url(#cq-orbit-grad)" stroke-width="2.1" opacity="0.92" />
+  <!-- Equatorial Phase Ring -->
+  <circle cx="32" cy="31" r="11.5" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="2.5 2.5" opacity="0.55" />
+  <!-- Crisp Clinical Cross Core -->
+  <rect x="29.1" y="21.5" width="5.8" height="19" rx="2.2" fill="#FFFFFF" />
+  <rect x="22.5" y="28.1" width="19" height="5.8" rx="2.2" fill="#FFFFFF" />
+  <!-- Central Qubit Coherence Node -->
+  <circle cx="32" cy="31" r="2.2" fill="#005EB8" />
+  <!-- Orbital Qubit State Nodes -->
+  <circle cx="45.8" cy="21.4" r="2.6" fill="#2DD4BF" />
+  <circle cx="18.2" cy="40.6" r="2.6" fill="#60A5FA" />
+</svg>

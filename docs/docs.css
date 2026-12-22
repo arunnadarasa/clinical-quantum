@@ -86,17 +86,21 @@ a:hover { text-decoration: underline; }
 }
 .brand-link:hover { text-decoration: none; opacity: 0.92; }
 
-.brand-badge {
-  display: inline-flex;
+.brand-logo {
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.hero-brand-row {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  background: var(--nhs-blue);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 800;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.hero-emblem {
+  width: 54px;
+  height: 54px;
   flex-shrink: 0;
 }
 

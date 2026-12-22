@@ -294,6 +294,19 @@
   }
 
   function renderDCBTable() {
+    var csc = DATA.csc_qt || {};
+    var cscBox = document.getElementById("dcb-cscqt-box");
+    if (cscBox && csc.five_domains) {
+      var domList = csc.five_domains.map(function (d) {
+        return '<li><strong>' + esc(d.domain_id + '. ' + d.domain) + ':</strong> ' + esc(d.clinical_quantum_mapping) + '</li>';
+      }).join("");
+      cscBox.innerHTML =
+        '<div class="verdict-box pass" style="margin-top:0;">' +
+        '<span class="badge blue">Curistica CSC-QT 5-Domain Quality Bridge</span>' +
+        '<p style="margin:6px 0 6px;font-size:13px;">' + esc(csc.credit_notice || "") + '</p>' +
+        '<ul style="margin:0;padding-left:18px;font-size:12.5px;">' + domList + '</ul>' +
+        '</div>';
+    }
     var rows = hazards.map(function (h) {
       return '<tr><td><code>' + esc(h.hazard_id) + '</code></td>' +
         '<td><strong>' + esc(h.hazard_title) + '</strong></td>' +
@@ -351,6 +364,8 @@
     hazards.forEach(function (h) {
       lines.push("| `" + h.hazard_id + "` | " + h.hazard_title + " | " + h.initial_risk_rating + " | " + h.residual_risk_rating + " | **OPEN** | " + h.signoff_authority + " |");
     });
+    lines.push("");
+    lines.push("> **Clinical Safety Quality Credit:** Evaluate your full DCB0129/DCB0160 safety case with Curistica's free, peer-reviewed Clinical Safety Case Quality Tool (CSC-QT): https://csc-qt.curistica.com/ (independent project; not affiliated with or endorsed by Curistica).");
     triggerDownload("nhs_dcb0129_safety_case.md", "text/markdown;charset=utf-8", lines.join("\n") + "\n");
   });
 

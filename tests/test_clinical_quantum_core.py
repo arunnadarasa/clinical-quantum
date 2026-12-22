@@ -39,16 +39,31 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 
 
 def test_version_and_trademark_files_present() -> None:
-    assert __version__ == "0.2.0"
+    import xml.etree.ElementTree as ET
+
+    assert __version__ == "0.3.0"
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
     assert "Class 41" in tm
     assert (ROOT / "LICENSE").is_file()
     assert (ROOT / "SECURITY.md").is_file()
     assert (ROOT / "CONTRIBUTING.md").is_file()
+
+    # Validate all 3 bespoke SVG brand assets parse cleanly as well-formed XML
+    for svg_rel in (
+        "docs/assets/clinical-quantum-mark.svg",
+        "docs/assets/clinical-quantum-banner-light.svg",
+        "docs/assets/clinical-quantum-banner-dark.svg",
+    ):
+        svg_path = ROOT / svg_rel
+        assert svg_path.is_file(), f"Missing SVG asset {svg_rel}"
+        root_el = ET.fromstring(svg_path.read_text(encoding="utf-8"))
+        assert root_el.tag.endswith("svg")
+
     docs_html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     assert "8-Stage Primary-to-Tertiary Care Translation Lifecycle" in docs_html
     assert "5-Stage NHS Clinical-to-Quantum" not in docs_html
+    assert "csc-qt.curistica.com" in docs_html
     assert "GP practices" in docs_html or "GP Practices" in docs_html
 
 
@@ -109,6 +124,8 @@ def test_dcb0129_safety_pack_exports_6_open_hazards() -> None:
     assert all(h.status == "OPEN" for h in pack.hazards)
     assert len(pack.to_csv().splitlines()) == 7
     assert "H-MEDQ-01" in pack.to_markdown()
+    assert "csc-qt.curistica.com" in pack.to_markdown()
+    assert len(pack.to_dict()["csc_qt_quality_bridge"]["five_domains"]) == 5
     assert r"\documentclass" in pack.to_latex()
 
 
@@ -246,7 +263,7 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
     assert r1["suite_sha256"] == r2["suite_sha256"]
 
 
-def test_all_6_class41_katas_and_docs_portal_exist() -> None:
+def test_all_6_class41_katas_13_skills_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
     assert len(katas) == 6
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
@@ -254,11 +271,22 @@ def test_all_6_class41_katas_and_docs_portal_exist() -> None:
         proc = subprocess.run([sys.executable, str(k)], capture_output=True, text=True, env=env, timeout=30)
         assert proc.returncode == 0, proc.stderr
 
+    skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
+    assert len(skills) == 13, f"Expected 13 SKILL.md files, found {len(skills)}"
+    for sk in skills:
+        txt = sk.read_text(encoding="utf-8")
+        assert txt.startswith("---\n"), f"{sk} missing YAML frontmatter"
+        assert "name:" in txt and "description:" in txt and "license: Apache-2.0" in txt
+
     for rel in (
+        "skills/README.md",
         "docs/.nojekyll",
         "docs/index.html",
         "docs/docs.css",
         "docs/docs.js",
+        "docs/assets/clinical-quantum-mark.svg",
+        "docs/assets/clinical-quantum-banner-light.svg",
+        "docs/assets/clinical-quantum-banner-dark.svg",
         "docs/workbench/index.html",
         "docs/workbench/app.css",
         "docs/workbench/app.js",
@@ -286,6 +314,10 @@ def test_zero_leak_privacy_firewall_across_entire_public_repo() -> None:
         "Ilyas Khan",
         "Pete ",
         "GSPA",
+        "/Users/openclaw",
+        "28.50/30.00",
+        "3247750",
+        "arun-nrasa",
         "ANTHROPIC_API_KEY",
         "IQM_API_KEY",
         "IONQ_API_KEY",

@@ -54,6 +54,43 @@ def tex_escape(s: str) -> str:
     )
 
 
+CSC_QT_URL = "https://csc-qt.curistica.com/"
+CSC_QT_CREDIT_NOTICE = (
+    "Clinical Safety Case quality alignment inspired by Curistica's free, peer-reviewed "
+    "Clinical Safety Case Quality Tool (CSC-QT: https://csc-qt.curistica.com/, 36 indicators "
+    "across 5 DCB0129/DCB0160 domains). Clinical Quantum® is an independent open-source project "
+    "and is not affiliated with or endorsed by Curistica."
+)
+
+CSC_QT_FIVE_DOMAINS: tuple[dict[str, str], ...] = (
+    {
+        "domain_id": "D1",
+        "domain": "Scope & Context",
+        "clinical_quantum_mapping": "Care-setting profile (GP Practice/PCN, Pharmacy, CDC, Hospital, ICB), WireRouter lane, SNOMED CT ValueSet & Trust Service Scope Gate.",
+    },
+    {
+        "domain_id": "D2",
+        "domain": "Hazard Identification & Structure",
+        "clinical_quantum_mapping": "6 core structured hazards (H-MEDQ-01..06) covering epistemic hype, simulation misuse, P09 QML routing, noise/abstention, PHI leaks & unsupervised clinical action.",
+    },
+    {
+        "domain_id": "D3",
+        "domain": "Risk Assessment",
+        "clinical_quantum_mapping": "Explicit initial & residual Likelihood x Severity matrices (all 6/6 strictly OPEN pending local CSO risk scoring).",
+    },
+    {
+        "domain_id": "D4",
+        "domain": "Controls & Evidence",
+        "clinical_quantum_mapping": "Executable Python + Rust + 13 Lean 4 theorems, Gate G4 classical spoilers, MQT QCEC circuit equivalence, Dead-SDK quarantine & SHA-256 receipts.",
+    },
+    {
+        "domain_id": "D5",
+        "domain": "Safety Argument",
+        "clinical_quantum_mapping": "Hard locks (unconditional_bqp_advantage=False, simulation_only=True, phi_present=False, H-MEDQ-04 >= 25% retention) under mandatory GMC/GPhC/CSO sign-off.",
+    },
+)
+
+
 CARE_SETTING_PROFILES: dict[str, dict[str, str]] = {
     "gp_practice_pcn": {
         "label": "GP Practice / Primary Care Network (PCN)",
@@ -204,6 +241,11 @@ class DCB0129SafetyPack:
                 "phi_present": self.phi_present,
             },
             "hazards": [h.to_dict() for h in self.hazards],
+            "csc_qt_quality_bridge": {
+                "tool_url": CSC_QT_URL,
+                "credit_notice": CSC_QT_CREDIT_NOTICE,
+                "five_domains": list(CSC_QT_FIVE_DOMAINS),
+            },
             "safety_pack_sha256": self.safety_pack_sha256,
         }
 
@@ -266,6 +308,19 @@ class DCB0129SafetyPack:
         lines.extend(
             [
                 "",
+                "## Curistica CSC-QT 5-Domain Quality Self-Assessment Bridge",
+                f"Before submitting a full DCB0129 / DCB0160 Clinical Safety Case Report, evaluate documentation quality using Curistica's free peer-reviewed **Clinical Safety Case Quality Tool (CSC-QT)**: {CSC_QT_URL}",
+                "",
+                "| CSC-QT Domain | Clinical Quantum® Artifact Mapping |",
+                "| :--- | :--- |",
+            ]
+        )
+        for dom in CSC_QT_FIVE_DOMAINS:
+            lines.append(f"| **{dom['domain_id']}. {dom['domain']}** | {dom['clinical_quantum_mapping']} |")
+        lines.extend(
+            [
+                "",
+                f"> **Clinical Safety Quality Credit:** {CSC_QT_CREDIT_NOTICE}",
                 "> **Mandatory NHS DCB0129 Notice:** This automated export supports pre-pilot safety scoping only. "
                 "All 6 hazards remain strictly **OPEN** until reviewed, locally risk-scored, and formally signed off by the "
                 "host NHS organisation's appointed Clinical Safety Officer (CSO) and Caldicott Guardian.",

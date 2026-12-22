@@ -4,12 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Clinical Quantum® Interactive Workbench (Zero-PHI, Offline-Ready)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/clinical-quantum-mark.svg" />
   <link rel="stylesheet" href="./app.css" />
 </head>
 <body>
   <header class="wb-header">
     <div class="wb-header-left">
       <a class="back-btn" href="../" aria-label="Back to Clinical Quantum Docs">← Docs</a>
+      <img src="../assets/clinical-quantum-mark.svg" alt="" width="28" height="28" style="display:block;flex-shrink:0;" />
       <span class="wb-title">Clinical Quantum® Workbench</span>
     </div>
     <span class="wb-lock-pill">Zero-PHI · 6/6 OPEN</span>
@@ -129,7 +131,9 @@
         <div class="btn-row">
           <button id="btn-dl-csv" class="btn btn-primary" type="button">Download Hazard Log CSV</button>
           <button id="btn-dl-md" class="btn btn-teal" type="button">Download Safety Case Markdown</button>
+          <a class="btn btn-secondary" href="https://csc-qt.curistica.com/" target="_blank" rel="noopener" style="text-decoration:none;">Audit with Curistica CSC-QT →</a>
         </div>
+        <div id="dcb-cscqt-box" style="margin-top: 12px;"></div>
         <div id="dcb-table-container" class="table-wrap" style="margin-top: 12px;"></div>
       </div>
     </section>
@@ -227,6 +231,7 @@
       <strong>Clinical Quantum®</strong> (UK IPO <code>UK00004139363</code>, Class 41) · Apache-2.0 Open-Source Reference ·
       <span id="wb-author"></span> ·
       Acknowledgements: Built with support from <strong>Google Antigravity</strong> &amp; <strong>Gemini 4 Neon</strong> (6-Month Scientist Access) ·
+      Clinical Safety Quality Credit: <a href="https://csc-qt.curistica.com/" target="_blank" rel="noopener">Curistica CSC-QT</a> (independent peer-reviewed tool) ·
       <code>unconditional_bqp_advantage=False</code> · <code>simulation_only=True</code> · <code>phi_present=False</code> · All 6/6 NHS DCB0129 hazards OPEN.
     </footer>
   </main>

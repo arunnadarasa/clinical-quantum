@@ -1,0 +1,36 @@
+# Clinical Quantum® Open Agent Skills Pack (`skills/`)
+
+This directory provides **13 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) designed for **Google Antigravity**, **Claude Code**, **OpenAI Codex**, and **Cursor**. Every skill enforces:
+
+1. **Zero-PHI Firewall (`H-MEDQ-05`):** Never pass patient-identifiable data into external quantum APIs or agent prompts.
+2. **Default `$0.00` Simulator-First FinOps Lock:** Block paid QPUs and non-zero cloud simulators (`sirius:mock` 0.67 cr/s) unless explicitly authorized.
+3. **Gate G4 Classical-First Rigour:** Benchmark classical baselines (`SciPy HiGHS MILP`, `1D MPS/DMRG`, `SHCI`, non-Markovian `TWA`) before claiming quantum utility.
+4. **NHS DCB0129 / DCB0160 Safety & Curistica CSC-QT Alignment:** All `6/6` clinical hazards remain strictly **OPEN** under human clinician/CSO authority (`unconditional_bqp_advantage = False`, `simulation_only = True`).
+
+## Install Into Your Coding Agent
+
+```bash
+# Google Antigravity (copy any or all skills into ~/.gemini/config/skills/)
+cp -R skills/* ~/.gemini/config/skills/
+
+# Universal ~/.agents/skills/ (Claude Code / Codex / Cursor)
+mkdir -p ~/.agents/skills && cp -R skills/* ~/.agents/skills/
+```
+
+## Included Skills (13)
+
+| Skill | Category | Primary Stack & Clinical Safety Focus |
+| :--- | :--- | :--- |
+| [`clinical-quantum`](clinical-quantum/SKILL.md) | **Umbrella** | 8-Stage Primary-to-Tertiary Lifecycle (GP/PCN/Pharmacy/Hospital), `OpenMedQ-MW`, SNOMED Verhoeff, DCB0129 + Curistica CSC-QT |
+| [`cq-quantinuum`](cq-quantinuum/SKILL.md) | **Trapped-Ion QCCD** | Guppy/HUGR, Selene, `0.00 HQC` emulators (`Helios-1E-lite`/`H2-1E`), explicit `docs.quantinuum.com` HQC formula |
+| [`cq-ibm-qiskit`](cq-ibm-qiskit/SKILL.md) | **Superconducting Heavy-Hex** | Qiskit 2.x, SamplerV2/EstimatorV2, Aer/FakeBackend `0.00 RU`, zero-confounding identical-recovery SKQD |
+| [`cq-iqm`](cq-iqm/SKILL.md) | **Superconducting Grid/Star** | `emerald:mock`/`garnet:mock` (`0.00 cr`), hard block on `sirius:mock` (`0.67 cr/s`), `HAZ-IQM-BATCH-001` split |
+| [`cq-ionq`](cq-ionq/SKILL.md) | **Trapped-Ion All-to-All** | Calibrated noise twins (`$0.00`), GPI/GPI2/ZZ compilation, OpenQASM 3 no-dynamic-branching guard |
+| [`cq-pasqal`](cq-pasqal/SKILL.md) | **Analog Neutral Atom** | Pulser, local `emu-sv`/`emu-mps` + `EMU_FREE` (`$0.00`), mandatory `SciPy HiGHS MILP` Gate G4 check |
+| [`cq-google-quantum`](cq-google-quantum/SKILL.md) | **Planar SC + Formal FTQC** | Cirq QVM, `qsimcirq`, Stim + PyMatching, Qualtran, Lean 4 formal safety proofs, SafeCQ P09 TFQ guard |
+| [`cq-xanadu-pennylane`](cq-xanadu-pennylane/SKILL.md) | **Universal MLIR / Chemistry** | PennyLane 2 / Lightning / Catalyst MLIR / QMProt / TrotterCDF / SafeCQ P09 QML firewall |
+| [`cq-psiquantum`](cq-psiquantum/SKILL.md) | **Photonic FBQC QRE** | Construct / PsiQDK Active-Volume QRE, Bartiq `QREF 0.11` symbolic sizing, simulator-only guard |
+| [`cq-hqs`](cq-hqs/SKILL.md) | **Spin Dynamics & NMR** | HQStage, `struqture-py`, `qoqo`, benchtop & high-field clinical NMR spectroscopy |
+| [`cq-haiqu`](cq-haiqu/SKILL.md) | **Optional Compression Pass** | Pluggable 2D state compression & OBP strictly behind `OpenMedQ-MW` NHS Zero-PHI & QCEC gates |
+| [`cq-jij`](cq-jij/SKILL.md) | **Ising / QUBO Optimization** | JijModeling / OpenJij formulation with mandatory `SciPy HiGHS MILP` Gate G4 classical spoiler check |
+| [`cq-rigetti-qcs`](cq-rigetti-qcs/SKILL.md) | **Superconducting QCS** | Modern Ankaa QCS via `pytket`/OpenQASM + explicit Dec 2026 Dead-SDK quarantine of legacy `pyQuil`/`Forest` |

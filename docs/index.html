@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Clinical Quantum® — Open-Source Middleware, Workbench &amp; Class-41 Academy</title>
-  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + Rust + Lean 4), Zero-PHI NHS DCB0129 Governance, Class-41 Katas, and Zero-Install Interactive Workbench." />
+  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + Rust + Lean 4), Zero-PHI NHS DCB0129 Governance, Class-41 Katas, 13 Agent Skills, and Zero-Install Interactive Workbench." />
+  <link rel="icon" type="image/svg+xml" href="./assets/clinical-quantum-mark.svg" />
   <link rel="stylesheet" href="./docs.css" />
 </head>
 <body>
@@ -12,7 +13,7 @@
     <div class="topbar-left">
       <button id="menu-btn" class="menu-btn" type="button" aria-label="Open documentation menu" aria-expanded="false">☰</button>
       <a class="brand-link" href="#overview">
-        <span class="brand-badge">CQ</span>
+        <img class="brand-logo" src="./assets/clinical-quantum-mark.svg" alt="" width="32" height="32" />
         <span>Clinical Quantum®</span>
       </a>
     </div>
@@ -42,7 +43,8 @@
       <a class="nav-link" href="#jev">Optional Veto-Only Jev</a>
       <div class="nav-group-label">Class-41 Academy</div>
       <a class="nav-link" href="#katas">6 Learning Katas (K1–K6)</a>
-      <a class="nav-link" href="#fork">Fork, Licence &amp; Trademark</a>
+      <a class="nav-link" href="#skills">13 Agent Skills (SKILL.md)</a>
+      <a class="nav-link" href="#fork">Fork, Credits &amp; Trademark</a>
       <div class="nav-group-label">Interactive Tool</div>
       <a class="nav-link" href="./workbench/"><strong>Launch Live Workbench →</strong></a>
     </aside>
@@ -50,7 +52,10 @@
     <main class="content">
       <div id="overview" class="hero">
         <span class="hero-kicker">Apache-2.0 Open-Source · UK IPO UK00004139363 (Class 41)</span>
-        <h1>Clinical Quantum®: Open Middleware, Governance Workbench &amp; Academy</h1>
+        <div class="hero-brand-row">
+          <img class="hero-emblem" src="./assets/clinical-quantum-mark.svg" alt="Clinical Quantum® Emblem" width="54" height="54" />
+          <h1 style="margin:0;">Clinical Quantum®: Open Middleware, Governance Workbench &amp; Academy</h1>
+        </div>
         <p>
           A vendor-neutral, air-gapped reference stack built for <strong>GP practices, Primary Care Networks (PCNs),
           community pharmacies, acute hospitals, NHS CCIOs, Clinical Safety Officers (CSOs), and quantum scientists</strong>.
@@ -60,10 +65,11 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="./workbench/">Launch Interactive Workbench →</a>
           <a class="btn btn-teal" href="#katas">Explore 6 Class-41 Katas</a>
+          <a class="btn btn-outline-light" href="#skills">13 Agent Skills</a>
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
-          <span class="meta-pill">v0.2.0 Primary-to-Tertiary Care</span>
+          <span class="meta-pill">v0.3.0 Primary-to-Tertiary Care</span>
           <span class="meta-pill">Zero PHI (H-MEDQ-05)</span>
           <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
           <span class="meta-pill">13/13 Lean 4 Proofs (0 sorry)</span>
@@ -269,6 +275,15 @@ clinical-quantum serve --port 18780</pre>
           hallucinations like <code>372756007</code> vs real Warfarin <code>372756006</code>), and full UK Edition / dm+d
           expansions resolve at runtime via the NHS England Terminology Server (<code>ontology.nhs.uk</code>).
         </p>
+        <div class="callout info">
+          <strong>Clinical Safety Quality Credit — Curistica CSC-QT (<a href="https://csc-qt.curistica.com/" target="_blank" rel="noopener">csc-qt.curistica.com</a>):</strong>
+          Our NHS DCB0129 / DCB0160 Safety Pack structure is aligned with <strong>Curistica's</strong> free, peer-reviewed
+          <strong>Clinical Safety Case Quality Tool (CSC-QT)</strong> across its 5 core domains (<em>Scope &amp; Context</em>,
+          <em>Hazard Identification &amp; Structure</em>, <em>Risk Assessment</em>, <em>Controls &amp; Evidence</em>, and
+          <em>Safety Argument</em>; 36 indicators). CSOs and GP Partners can audit their completed Safety Case directly at
+          <a href="https://csc-qt.curistica.com/" target="_blank" rel="noopener">https://csc-qt.curistica.com/</a>.
+          <em>(Independent open-source project; not affiliated with or endorsed by Curistica.)</em>
+        </div>
       </section>
 
       <section id="hygiene" class="doc-section">
@@ -356,6 +371,101 @@ clinical-quantum serve --port 18780</pre>
         </div>
       </section>
 
+      <section id="skills" class="doc-section">
+        <h2>Open Agent Skills Pack: 13 Zero-PII <code>SKILL.md</code> Skills</h2>
+        <p>
+          Fork-ready agent skills compatible with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>,
+          <strong>OpenAI Codex</strong>, and <strong>Cursor</strong> — freshly authored with zero personal paths,
+          <code>$0.00</code> simulator-first FinOps locks, Gate G4 classical spoilers, and NHS DCB0129 guardrails.
+        </p>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>bash · Install All 13 Skills into Google Antigravity or Universal ~/.agents/skills/</span>
+            <button class="copy-btn" type="button" data-copy-target="code-skills">Copy</button>
+          </div>
+          <pre id="code-skills"># Google Antigravity
+cp -R skills/* ~/.gemini/config/skills/
+
+# Universal (Claude Code / OpenAI Codex / Cursor)
+mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
+        </div>
+
+        <div class="chip-rail" role="tablist" aria-label="Filter agent skills by category" style="margin: 12px 0;">
+          <button class="filter-chip skill-filter-chip active" type="button" data-cat="all">All 13 Skills</button>
+          <button class="filter-chip skill-filter-chip" type="button" data-cat="umbrella">Umbrella &amp; Middleware (2)</button>
+          <button class="filter-chip skill-filter-chip" type="button" data-cat="qpu">QPU Hardware Adapters (7)</button>
+          <button class="filter-chip skill-filter-chip" type="button" data-cat="domain">Chemistry, NMR &amp; QUBO (4)</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="card accent-blue skill-card" data-cat="umbrella">
+            <span class="tag">Umbrella</span>
+            <h3><code>clinical-quantum</code></h3>
+            <p>8-Stage Primary-to-Tertiary Lifecycle (GP/PCN/Pharmacy/Hospital), OpenMedQ-MW, SNOMED Verhoeff &amp; DCB0129/CSC-QT.</p>
+          </div>
+          <div class="card accent-blue skill-card" data-cat="umbrella">
+            <span class="tag">Optional Pass</span>
+            <h3><code>cq-haiqu</code></h3>
+            <p>Opt-in 2D circuit compression &amp; OBP strictly behind OpenMedQ-MW Zero-PHI and MQT QCEC gates.</p>
+          </div>
+          <div class="card accent-teal skill-card" data-cat="qpu">
+            <span class="tag teal">Trapped-Ion QCCD</span>
+            <h3><code>cq-quantinuum</code></h3>
+            <p>Guppy/HUGR, Selene, 0.00 HQC hosted emulators &amp; explicit public <code>docs.quantinuum.com</code> HQC formula.</p>
+          </div>
+          <div class="card accent-teal skill-card" data-cat="qpu">
+            <span class="tag teal">Heavy-Hex SC</span>
+            <h3><code>cq-ibm-qiskit</code></h3>
+            <p>Qiskit 2.x SamplerV2/EstimatorV2, 0.00 RU Aer/FakeBackend &amp; zero-confounding SKQD recovery.</p>
+          </div>
+          <div class="card accent-teal skill-card" data-cat="qpu">
+            <span class="tag teal">Grid &amp; Star SC</span>
+            <h3><code>cq-iqm</code></h3>
+            <p>Free <code>emerald:mock</code>/<code>garnet:mock</code>, hard block on 0.67 cr/s <code>sirius:mock</code> &amp; <code>HAZ-IQM-BATCH-001</code>.</p>
+          </div>
+          <div class="card accent-teal skill-card" data-cat="qpu">
+            <span class="tag teal">All-to-All Ion</span>
+            <h3><code>cq-ionq</code></h3>
+            <p>$0.00 calibrated noise twins (<code>forte-enterprise-1</code>), GPI/GPI2/ZZ &amp; OpenQASM 3 no-branching guard.</p>
+          </div>
+          <div class="card accent-teal skill-card" data-cat="qpu">
+            <span class="tag teal">Analog Rydberg</span>
+            <h3><code>cq-pasqal</code></h3>
+            <p>Pulser <code>emu-sv</code>/<code>emu-mps</code> &amp; <code>EMU_FREE</code> ($0.00) with mandatory SciPy HiGHS MILP Gate G4 check.</p>
+          </div>
+          <div class="card accent-teal skill-card" data-cat="qpu">
+            <span class="tag teal">Planar SC + Proofs</span>
+            <h3><code>cq-google-quantum</code></h3>
+            <p>Cirq QVM, <code>qsimcirq</code>, Stim+PyMatching, Qualtran, Lean 4 safety proofs &amp; SafeCQ P09 TFQ guard.</p>
+          </div>
+          <div class="card accent-teal skill-card" data-cat="qpu">
+            <span class="tag teal">Modern QCS</span>
+            <h3><code>cq-rigetti-qcs</code></h3>
+            <p>Modern Rigetti Ankaa via OpenQASM/<code>pytket</code> + explicit Dec 2026 Dead-SDK quarantine of legacy <code>pyQuil</code>.</p>
+          </div>
+          <div class="card accent-crimson skill-card" data-cat="domain">
+            <span class="tag crimson">Universal MLIR</span>
+            <h3><code>cq-xanadu-pennylane</code></h3>
+            <p>PennyLane Lightning, Catalyst MLIR, SelectTHC, QMProt &amp; quarantine of archived <code>Strawberry Fields</code>.</p>
+          </div>
+          <div class="card accent-crimson skill-card" data-cat="domain">
+            <span class="tag crimson">Photonic FBQC QRE</span>
+            <h3><code>cq-psiquantum</code></h3>
+            <p>Construct Active-Volume QRE, Bartiq <code>QREF 0.11</code> symbolic sizing &amp; 2030+ simulator-only disclosure.</p>
+          </div>
+          <div class="card accent-crimson skill-card" data-cat="domain">
+            <span class="tag crimson">Clinical NMR</span>
+            <h3><code>cq-hqs</code></h3>
+            <p>HQStage, <code>struqture-py</code> &amp; <code>qoqo</code> spin dynamics benchmarked against non-Markovian TWA &amp; MPS.</p>
+          </div>
+          <div class="card accent-crimson skill-card" data-cat="domain">
+            <span class="tag crimson">Ising / QUBO</span>
+            <h3><code>cq-jij</code></h3>
+            <p>JijModeling / OpenJij paired with SafeCQ P09 scheduling quarantines &amp; SciPy HiGHS MILP baselines.</p>
+          </div>
+        </div>
+      </section>
+
       <section id="fork" class="doc-section">
         <h2>Forking, Contributing &amp; Trademark Notice</h2>
         <p>
@@ -385,6 +495,8 @@ clinical-quantum serve --port 18780</pre>
         </p>
         <p>
           <strong>Acknowledgements:</strong> Built with support from <strong>Google Antigravity</strong> and <strong>Gemini 4 Neon</strong> (6-Month Scientist Access).
+          Clinical safety case quality structure credits <strong>Curistica's</strong> free, peer-reviewed
+          <a href="https://csc-qt.curistica.com/" target="_blank" rel="noopener">Clinical Safety Case Quality Tool (CSC-QT)</a> (independent project; no affiliation or endorsement implied).
         </p>
         <p>
           <strong>Trademark &amp; Licence:</strong> Clinical Quantum® (UK IPO <code>UK00004139363</code>, Class 41 — Registered 21 Mar 2025 – 19 Dec 2034, Owner: Arunpirasath Nadarasa). Code licensed under Apache-2.0. Simulation &amp; educational reference only (<code>simulation_only = True</code>, <code>unconditional_bqp_advantage = False</code>, <code>phi_present = False</code>, all 6/6 NHS DCB0129 hazards OPEN).

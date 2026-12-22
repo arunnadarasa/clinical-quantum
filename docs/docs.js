@@ -56,4 +56,19 @@
       });
     });
   });
+
+  // 13 Agent Skills category filtering
+  var skillChips = document.querySelectorAll(".skill-filter-chip");
+  var skillCards = document.querySelectorAll(".skill-card");
+  skillChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var cat = chip.getAttribute("data-cat") || "all";
+      skillChips.forEach(function (c) { c.classList.toggle("active", c === chip); });
+      skillCards.forEach(function (card) {
+        var cardCat = card.getAttribute("data-cat") || "";
+        var show = cat === "all" || cardCat === cat;
+        card.style.display = show ? "" : "none";
+      });
+    });
+  });
 })();

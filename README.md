@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/clinical-quantum-banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/clinical-quantum-banner-light.svg">
+    <img alt="Clinical Quantum® — Open-Source Middleware, Workbench & Class-41 Academy" src="docs/assets/clinical-quantum-banner-light.svg" width="100%">
+  </picture>
+</p>
+
 # Clinical Quantum® — Open-Source Clinical Quantum Middleware, Workbench & Academy
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-005EB8.svg)](LICENSE)
@@ -88,6 +96,12 @@ clinical-quantum serve --port 18780
 
 ---
 
+## Open Agent Skills Pack (`skills/` — 13 Zero-PII `SKILL.md` Skills)
+
+Compatible with **Google Antigravity**, **Claude Code**, **OpenAI Codex**, and **Cursor** — includes the flagship `clinical-quantum` umbrella skill plus **12 clean, `$0.00` simulator-first vendor adapters** (`Quantinuum`, `IBM Qiskit`, `IQM`, `IonQ`, `Pasqal`, `Google Quantum`, `Xanadu PennyLane`, `PsiQuantum`, `HQS`, `Haiqu`, `Jij`, and modern `Rigetti QCS` with legacy `pyQuil` quarantine). See [skills/README.md](skills/README.md) for install instructions.
+
+---
+
 ## Hard Clinical Safety & Epistemic Invariants
 
 1. **`unconditional_bqp_advantage = False`** — Every algorithm is benchmarked against strong classical baselines (**Gate G4**: `SciPy HiGHS MILP`, `1D MPS/DMRG`, `SHCI`, `non-Markovian TWA`, exact `ED`).
@@ -101,6 +115,7 @@ clinical-quantum serve --port 18780
 ## Acknowledgements
 
 - **Google Antigravity & Gemini 4 Neon (6-Month Scientist Access):** Grateful acknowledgement to **Google Antigravity** and **Gemini 4 Neon** for the 6-month Scientist Access grant that supported the engineering, multi-language formal verification (`Python`, `Rust`, `Lean 4`), mobile-first documentation portal, and open-source release of **Clinical Quantum®** for clinicians and quantum scientists.
+- **Curistica — Clinical Safety Case Quality Tool (CSC-QT):** Grateful acknowledgement to **Curistica** for the free, peer-reviewed **Clinical Safety Case Quality Tool ([CSC-QT](https://csc-qt.curistica.com/))**, whose 5-domain / 36-indicator NHS DCB0129 & DCB0160 evaluation framework inspired our clinical safety case structure and self-assessment bridge. *(Clinical Quantum® is an independent open-source project and is not affiliated with or endorsed by Curistica.)*
 
 ---
 
