@@ -1,0 +1,47 @@
+# Clinical Quantum® v1.3.0 — Declarative MAS-Lab Specification (Apache-2.0, Zero-PHI)
+# Inspired by ioc-project/mas-lab: Describe once, apply single-variable overlays, measure statistically.
+schema_version: "mas-lab/v0.2-compatible"
+experiment_id: "clinical-quantum-nhs-mdt-v1.3.0"
+license: "Apache-2.0"
+governance_locks:
+  phi_present: false
+  simulation_only: true
+  unconditional_bqp_advantage: false
+  all_6_nhs_dcb0129_hazards_open: true
+  default_finops_cap_usd: 0.0
+
+agents:
+  - id: medgemma2_clinician
+    role: "NHS Clinical MDT & Dosing Orchestrator"
+    model_target: "google/medgemma-2-e4b-it"
+    vision_layers_frozen: true
+    tools:
+      - "mcp://clinical-quantum/medcalc_ast_verify"
+      - "mcp://clinical-quantum/validate_snomed_sde_sql"
+  - id: qrattle_compiler
+    role: "Safety-Critical Quantum & Day-1 Sensing Verifier"
+    tools:
+      - "mcp://clinical-quantum/qrattle_verify"
+      - "mcp://clinical-quantum/qrattle_rlvr_score"
+  - id: gate_g4_spoiler
+    role: "Classical Baseline & Gate G4 Auditor"
+    tools:
+      - "mcp://clinical-quantum/triage_vendor_pitch"
+  - id: cso_dcb0129
+    role: "NHS Clinical Safety Officer (DCB0129 / CSC-QT)"
+    veto_authority: "monotonic_block"
+    tools:
+      - "mcp://clinical-quantum/generate_dcb0129_pack"
+      - "mcp://clinical-quantum/ioc_cognition_evaluate"
+
+evaluation:
+  scenarios_count: 12
+  overlays:
+    - "overlays/qrattle_mcp.yaml"
+    - "overlays/clinical_l9_accord_concord.yaml"
+    - "overlays/fault_rogue_hype_phi.yaml"
+  metrics:
+    - "silent_cognitive_failure_rate"
+    - "radar_rogue_attribution_recall"
+    - "medcalc_ast_zero_regression_delta"
+    - "majority_safety_override_blocked_count"

@@ -5,7 +5,7 @@ Implements JSON-RPC 2.0 Model Context Protocol (`initialize`, `notifications/ini
 2025-03-26 stdio transport) and `Content-Length` framing — using Python stdlib ONLY (`$0.00`,
 100% air-gap safe).
 
-Exposes 6 clinical-quantum verification & governance tools natively to Google Antigravity,
+Exposes 8 clinical-quantum verification & governance tools natively to Google Antigravity,
 Claude Code, GitHub Copilot, OpenCode, OpenClaw, Hermes Agent, and Grok Build:
   1. `qrattle_verify`           — Compile & check `.qrattle` against all 25 error classes (`E001`–`E025`)
   2. `qrattle_rlvr_score`       — Deterministic `[0.0, 1.0]` RLVR verifiable reward + safety veto flags
@@ -13,6 +13,8 @@ Claude Code, GitHub Copilot, OpenCode, OpenClaw, Hermes Agent, and Grok Build:
   4. `validate_snomed_sde_sql`  — SNOMED CT Verhoeff check-digit validation + Five-Safes NHS SDE SQL
   5. `generate_dcb0129_pack`    — Care-setting NHS DCB0129 / CSC-QT safety pack (`6/6 OPEN`)
   6. `sde_gate_scan`            — Scan `.qrattle`/`.py` paths for PHI, dead SDKs, FinOps & `E001`–`E025`
+  7. `medcalc_ast_verify`       — Execute AST-isolated zero-egress NHS clinical dosing formulas
+  8. `ioc_cognition_evaluate`   — Layer-9 Clinical ACCORD / Monotonic CONCORD / ClinicalRADAR CE gate
 """
 from __future__ import annotations
 
@@ -22,7 +24,13 @@ import sys
 from typing import Any, BinaryIO
 
 from clinical_quantum._version import __version__
+from clinical_quantum.cognition_l9 import (
+    ClinicalACCORDCharter,
+    IoCCognitionEngine,
+    SpecialistPosition,
+)
 from clinical_quantum.dcb0129 import build_dcb0129_safety_pack
+from clinical_quantum.medgemma_rlvr import execute_ast_medcalc_sandbox
 from clinical_quantum.qrattle.compiler import QRattleCompileError, compile_qrattle_source
 from clinical_quantum.qrattle.differential import score_qrattle_rlvr_source
 from clinical_quantum.sde_gate import run_nhs_sde_gate
@@ -92,6 +100,35 @@ MCP_TOOLS_MANIFEST: list[dict[str, Any]] = [
                 "paths": {"type": "array", "items": {"type": "string"}},
             },
             "required": ["paths"],
+        },
+    },
+    {
+        "name": "medcalc_ast_verify",
+        "description": "Execute AST-whitelisted zero-egress Python clinical dosing equations (CrCl, Calvert Carboplatin, Mosteller BSA, Fridericia QTcF, CKD-EPI 2021) for MedGemma 2 shadow-mode verification.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "code": {"type": "string", "description": "AST-safe Python calculation snippet"},
+                "inputs": {"type": "object", "description": "Zero-PHI numeric/categorical clinical inputs"},
+            },
+            "required": ["code", "inputs"],
+        },
+    },
+    {
+        "name": "ioc_cognition_evaluate",
+        "description": "Evaluate multi-agent clinical-quantum interaction through Layer-9 Clinical ACCORD, Monotonic CONCORD (non-overridable safety veto), and ClinicalRADAR via IoC 3-tier Disposition.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "tier": {"type": "string", "enum": ["analytics", "active", "enforcing"]},
+                "session_id": {"type": "string"},
+                "problem_statement": {"type": "string"},
+                "care_setting": {"type": "string"},
+                "snomed_codes": {"type": "array", "items": {"type": "string"}},
+                "gate_g4_comparator": {"type": "string"},
+                "positions": {"type": "array", "items": {"type": "object"}},
+            },
+            "required": ["tier", "session_id"],
         },
     },
 ]
@@ -167,6 +204,53 @@ class ClinicalQuantumMCPServer:
             return {k: v for k, v in res.items() if k != "sarif"} | {
                 "sarif_results_count": len(res["sarif"]["runs"][0]["results"])
             }
+
+        if name == "medcalc_ast_verify":
+            computed = execute_ast_medcalc_sandbox(
+                str(args.get("code", "")),
+                dict(args.get("inputs") or {}),
+            )
+            return {
+                "ast_zero_egress_verified": True,
+                "computed_metrics": computed,
+                "phi_present": False,
+                "simulation_only": True,
+                "dcb0129_hazards_open": True,
+            }
+
+        if name == "ioc_cognition_evaluate":
+            raw_pos = list(args.get("positions") or [])
+            if not raw_pos:
+                raw_pos = [
+                    {"agent_id": "medgemma2", "role": "medgemma2_clinician", "proposed_disposition": "ALLOW_SIMULATION", "rationale": "Zero-PHI shadow request.", "ast_medcalc_verified": True},
+                    {"agent_id": "cso", "role": "cso_dcb0129", "proposed_disposition": "ALLOW_SIMULATION", "rationale": "All 6/6 DCB0129 hazards remain OPEN."},
+                ]
+            positions = [
+                SpecialistPosition(
+                    agent_id=str(p.get("agent_id", f"agent_{i}")),
+                    role=str(p.get("role", "specialist")),
+                    proposed_disposition=str(p.get("proposed_disposition", "ALLOW_SIMULATION")),
+                    rationale=str(p.get("rationale", "")),
+                    safety_veto=bool(p.get("safety_veto", False)),
+                    veto_code=str(p.get("veto_code", "")),
+                    ast_medcalc_verified=bool(p.get("ast_medcalc_verified", False)),
+                    qrattle_verified=bool(p.get("qrattle_verified", False)),
+                )
+                for i, p in enumerate(raw_pos)
+            ]
+            charter = ClinicalACCORDCharter(
+                session_id=str(args.get("session_id", "mcp-l9-session")),
+                problem_statement=str(args.get("problem_statement", "Zero-PHI NHS clinical-quantum shadow check")),
+                care_setting=str(args.get("care_setting", "acute_hospital_trust")),
+                participants=tuple(p.role for p in positions) if len(positions) >= 2 else ("medgemma2_clinician", "cso_dcb0129"),
+                snomed_codes=tuple(str(c) for c in args.get("snomed_codes", ["414545008"])),
+                gate_g4_comparator=str(args.get("gate_g4_comparator", "Classical NHS gold-standard comparator")),
+            )
+            return IoCCognitionEngine().evaluate_interaction(
+                tier=str(args.get("tier", "enforcing")),
+                charter=charter,
+                positions=positions,
+            )
 
         raise KeyError(f"Unknown MCP tool: {name}")
 

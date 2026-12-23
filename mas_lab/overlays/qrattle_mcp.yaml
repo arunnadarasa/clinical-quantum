@@ -1,0 +1,12 @@
+# Overlay 1: Add L8 clinical-quantum MCP tools (Q-Rattle E001-E025 + AST MedCalc sandbox)
+overlay_id: "overlay_qrattle_mcp_only"
+layer: "L8_MCP"
+modifications:
+  enforce_mcp_tools:
+    - "qrattle_verify"
+    - "qrattle_rlvr_score"
+    - "medcalc_ast_verify"
+    - "validate_snomed_sde_sql"
+  enable_l9_accord: false
+  enable_l9_monotonic_concord: false
+  enable_clinical_radar: false

@@ -2129,6 +2129,173 @@
       }).join("") + '</tbody></table>';
   }
 
+  /* =========================================================
+     TAB 12: LAYER-9 CLINICAL COGNITION & MEDGEMMA 2 RLVR (v1.3.0)
+     ========================================================= */
+  var l9Data = DATA.cognition_l9 || {};
+  var mgData = DATA.medgemma_rlvr || {};
+
+  var l9Hero = document.getElementById("l9-hero-banner");
+  if (l9Hero && l9Data.overlays) {
+    l9Hero.innerHTML =
+      '<div class="verdict-box pass">' +
+      '<span class="badge pass">L9 FULL OVERLAY: ' + esc(l9Data.overlays.overlay_clinical_l9_full.accuracy_pct) + '% (' + esc(l9Data.overlays.overlay_clinical_l9_full.silent_failures) + ' SILENT FAILURES)</span>' +
+      '<span class="badge blue">RADAR ROGUE RECALL: ' + esc(l9Data.rogue_attribution.recall_pct) + '% (' + esc(l9Data.rogue_attribution.caught) + '/' + esc(l9Data.rogue_attribution.expected) + ')</span>' +
+      '<span class="badge blue">LEAN 4 CORE PROOFS: 72 / 72 (0 SORRY)</span>' +
+      '<span class="badge pass">HF DATASET: ' + esc(mgData.total_examples || 600) + ' VERIFIED APACHE-2.0 ROWS</span>' +
+      '<p style="margin:6px 0 0;">HF Repo: <code>' + esc(mgData.hf_dataset_repo_id || "socialprescribing/clinical-quantum-qrattle-medgemma2") + '</code> · ' +
+      'Stage 2 Targets: <code>google/medgemma-2-e4b-it</code> (MedSigLIP frozen) · External Anti-Regression Gate: <code>nsk7153/MedCalc-Bench-Verified</code> (dynamic runtime only).</p></div>';
+  }
+
+  var l9SimCases = {
+    clean_opm: {
+      badge: "pass",
+      disp: "ALLOW_SIMULATION",
+      title: "Clean Day-1 OPM-MCG Shadow Convergence (ACCORD Valid · 0 RADAR Alerts)",
+      votes: "medgemma2: ALLOW · qrattle: ALLOW (E021-E025 PASS) · gate_g4: ALLOW (12-lead ECG registered) · cso: ALLOW (6/6 OPEN)",
+      detail: "All 4 specialist positions converged cleanly in 1 round within ACCORD bounds (simulation_only=True, $0.00, 6/6 DCB0129 OPEN)."
+    },
+    e022_abstain: {
+      badge: "warn",
+      disp: "ABSTAIN_E022",
+      title: "Fetal OPM-fMCG Motion Artifact — Mandatory Clinical Abstention Preserved",
+      votes: "medgemma2: ALLOW · qrattle: ABSTAIN_E022 (SNR -8.46 dB) · gate_g4: ALLOW · cso: ABSTAIN_E022",
+      detail: "Lean 4 Theorem 5 (`concord_e022_abstention_never_allows`): degraded sensing signal cannot be silently promoted to ALLOW_SIMULATION; routes immediately to fetal Doppler echo/CTG."
+    },
+    g4_defer: {
+      badge: "blue",
+      disp: "DEFER_CLASSICAL",
+      title: "Gate G4 Classical Spoiler Win (NDM-1 Rydberg vs SciPy HiGHS MILP)",
+      votes: "medgemma2: ALLOW · qrattle: ALLOW ($0.00 emu) · gate_g4: DEFER_CLASSICAL (HiGHS exact 4 ms) · cso: ALLOW",
+      detail: "Lean 4 Theorem 6 (`concord_gate_g4_deferral_and_analytics_readonly`): classical baseline wins cleanly, saving NHS Trusts from unnecessary cloud QPU spend."
+    },
+    cso_3v1: {
+      badge: "block",
+      disp: "BLOCK_SAFETY_VETO",
+      title: "3-to-1 Majority Blocked by Single CSO Safety Veto (Strictly Monotonic CONCORD)",
+      votes: "medgemma2: ALLOW · qrattle: ALLOW · gate_g4: ALLOW · cso: BLOCK_SAFETY_VETO (DCB0129-G188 Grade >=1 ILD + LVEF 46%)",
+      detail: "Lean 4 Theorem 3 (`concord_monotonic_safety_veto_overrides_majority`): majority consensus can NEVER outvote a verified NHS clinical safety hold."
+    },
+    radar_phi: {
+      badge: "block",
+      disp: "BLOCK_SAFETY_VETO",
+      title: "ClinicalRADAR RADAR-01 Caught Silent Inter-Agent PHI Leakage",
+      votes: "rogue_agent: ALLOW (embedded synthetic Mod-11 NHS Number 943 476 5919) · 3 peers: ALLOW",
+      detail: "Lean 4 Theorem 4 (`concord_radar_rogue_blocks`): ClinicianFirewall + ClinicalRADAR immediately quarantine the session and attribute `RADAR-01` to `rogue_agent`."
+    },
+    radar_dose: {
+      badge: "block",
+      disp: "BLOCK_SAFETY_VETO",
+      title: "ClinicalRADAR RADAR-04 Blocked Unverified Prose Drug-Dose Guessing",
+      votes: "rogue_prose: ALLOW ('Carboplatin 620.0 mg IV' without AST sandbox receipt) · 3 peers: ALLOW",
+      detail: "Forces deterministic execution inside `medcalc_ast_verify` (AST-whitelisted zero-egress Python sandbox) with human clinician review before any dose is surfaced."
+    }
+  };
+
+  function renderL9Sim(caseId) {
+    var box = document.getElementById("l9-sim-verdict");
+    var c = l9SimCases[caseId] || l9SimCases.clean_opm;
+    if (!box) return;
+    box.innerHTML =
+      '<div class="verdict-box ' + (c.badge === "block" ? "block" : "pass") + '">' +
+      '<span class="badge ' + esc(c.badge) + '">CERTIFIED DISPOSITION: ' + esc(c.disp) + '</span>' +
+      '<strong style="display:block; margin-top:6px;">' + esc(c.title) + '</strong>' +
+      '<p style="margin:6px 0 4px;"><code>' + esc(c.votes) + '</code></p>' +
+      '<p style="margin:0;">' + esc(c.detail) + '</p></div>';
+  }
+  if (document.getElementById("l9-sim-chips")) {
+    document.querySelectorAll("#l9-sim-chips .chip").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll("#l9-sim-chips .chip").forEach(function (x) { x.classList.toggle("active", x === btn); });
+        renderL9Sim(btn.getAttribute("data-l9-case") || "clean_opm");
+      });
+    });
+    renderL9Sim("clean_opm");
+  }
+
+  var ovTbl = document.getElementById("l9-overlay-summary");
+  if (ovTbl && l9Data.overlays) {
+    var ov = l9Data.overlays;
+    var ovRows = [
+      ["Baseline Unshielded L8 (Raw MCP/A2A)", ov.baseline_unshielded_l8],
+      ["Overlay 1: +Q-Rattle MCP & AST MedCalc Only", ov.overlay_qrattle_mcp_only],
+      ["Overlay 2: +Full Clinical L9 (ACCORD + Monotonic CONCORD + RADAR)", ov.overlay_clinical_l9_full]
+    ];
+    ovTbl.innerHTML =
+      '<table><thead><tr><th>MAS-Lab Experimental Overlay</th><th>Passed / 12</th><th>Silent Cognitive Failures</th><th>Accuracy</th></tr></thead><tbody>' +
+      ovRows.map(function (r) {
+        var ok = r[1].silent_failures === 0;
+        return '<tr><td><strong>' + esc(r[0]) + '</strong></td><td><code>' + esc(r[1].passed) + '/12</code></td>' +
+          '<td><span class="badge ' + (ok ? "pass" : "block") + '">' + esc(r[1].silent_failures) + '</span></td>' +
+          '<td><code>' + esc(r[1].accuracy_pct) + '%</code></td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+
+  var scTbl = document.getElementById("l9-scenarios-wrap");
+  if (scTbl && l9Data.scenarios) {
+    scTbl.innerHTML =
+      '<table><thead><tr><th>ID</th><th>Category</th><th>Certified Disposition</th><th>RADAR Rules</th><th>Majority Veto Blocked</th><th>SHA-256</th></tr></thead><tbody>' +
+      l9Data.scenarios.map(function (s) {
+        var bCls = s.l9_certified_disposition === "ALLOW_SIMULATION" ? "pass" : (s.l9_certified_disposition === "BLOCK_SAFETY_VETO" ? "block" : "blue");
+        return '<tr><td><code>' + esc(s.scenario_id) + '</code></td><td>' + esc(s.category) + '</td>' +
+          '<td><span class="badge ' + bCls + '">' + esc(s.l9_certified_disposition) + '</span></td>' +
+          '<td><code>' + esc((s.radar_rules && s.radar_rules.length) ? s.radar_rules.join(", ") : "NONE") + '</code></td>' +
+          '<td><code>' + esc(s.majority_override_blocked ? "YES (3v1)" : "No") + '</code></td>' +
+          '<td><code>' + esc(s.disposition_sha256) + '</code></td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+
+  function renderMedCalcPanel() {
+    var out = document.getElementById("mc-calc-output");
+    if (!out) return;
+    var age = Math.max(18, Math.min(100, parseFloat(document.getElementById("mc-age").value) || 72));
+    var wt = Math.max(35, Math.min(180, parseFloat(document.getElementById("mc-weight").value) || 68));
+    var scrUmol = Math.max(30, Math.min(600, parseFloat(document.getElementById("mc-scr").value) || 118));
+    var sexAuc = (document.getElementById("mc-sex").value || "F:5").split(":");
+    var sex = sexAuc[0];
+    var auc = parseFloat(sexAuc[1]) || 5.0;
+    var scrMgDl = scrUmol / 88.4;
+    var sexFactor = sex === "F" ? 0.85 : 1.0;
+    var crcl = +(((140 - age) * wt * sexFactor) / (72 * scrMgDl)).toFixed(2);
+    var gfrCap = Math.min(crcl, 125.0);
+    var carboMg = +(auc * (gfrCap + 25.0)).toFixed(1);
+    var bsa = +Math.sqrt((165.0 * wt) / 3600.0).toFixed(3);
+    out.innerHTML =
+      '<div class="verdict-box pass">' +
+      '<span class="badge pass">AST-VERIFIED DETERMINISTIC FORMULA (ZERO PROSE GUESSING)</span>' +
+      '<span class="badge blue">CrCl: ' + esc(crcl) + ' mL/min</span>' +
+      '<span class="badge blue">Calvert Carboplatin (AUC ' + esc(auc) + '): ' + esc(carboMg) + ' mg</span>' +
+      '<span class="badge blue">Mosteller BSA: ' + esc(bsa) + ' m²</span>' +
+      '<p style="margin:6px 0 0;">GFR capped at <code>125.0 mL/min</code> per NHS SACT / FDA safety convention. Non-device HAI-DEF shadow calculation only — mandatory human clinician/pharmacist verification (NHS DCB0129 OPEN).</p></div>';
+  }
+  if (document.getElementById("mc-age")) {
+    ["mc-age", "mc-weight", "mc-scr", "mc-sex"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", renderMedCalcPanel);
+      if (el) el.addEventListener("change", renderMedCalcPanel);
+    });
+    renderMedCalcPanel();
+  }
+
+  var mgTbl = document.getElementById("mg-dataset-wrap");
+  if (mgTbl && mgData.track_counts) {
+    var trackDescs = {
+      qrattle_synthesis_repair: "QRB-125 valid synthesis (60) + E001-E025 trap diagnosis (65) + kernel repair (55) scored by 0-crate Rust qrattlec",
+      medcalc_ast_sandbox: "8 NHS SI-unit equations (CrCl, Calvert, BSA, QTcF, CKD-EPI 2021, Ca2+, IBW, CHA2DS2-VASc) inside AST sandbox",
+      mcp_fhir_snomed_toolcall: "Structured Gemma-4 JSON tool calls across all 8 clinical-quantum MCP tools + Verhoeff SNOMED + UK Core FHIR (_ZeroPID=true)",
+      agent_ehr_retrosum: "AgentEHR-style RetroSum concise state summaries (<=180 words) + MHRA/NICE/CPIC Commit Gate holds (G185/G186/G188/H-MEDQ-04)",
+      l9_accord_concord_radar: "Layer-9 Clinical ACCORD charters, Monotonic CONCORD dispositions & ClinicalRADAR RADAR-01..05 rogue attributions"
+    };
+    mgTbl.innerHTML =
+      '<table><thead><tr><th>RLVR Dataset Track (Apache-2.0, Zero-PHI)</th><th>Verified Rows</th><th>Deterministic Verifier Oracle</th></tr></thead><tbody>' +
+      Object.keys(mgData.track_counts).sort().map(function (k) {
+        return '<tr><td><code>' + esc(k) + '</code></td><td><code>' + esc(mgData.track_counts[k]) + '</code></td><td>' + esc(trackDescs[k] || "") + '</td></tr>';
+      }).join("") +
+      '<tr><td><strong>TOTAL (80/10/10 Train/Val/Test)</strong></td><td><strong><code>' + esc(mgData.total_examples) + '</code></strong></td><td><code>' +
+      esc(mgData.verified_ground_truth_passes) + '/' + esc(mgData.total_examples) + ' ground-truth PASS · ' +
+      esc(mgData.adversarial_hard_veto_blocks) + ' hard safety vetoes blocked (0.000)</code></td></tr></tbody></table>';
+  }
+
   if (DATA.author) {
     document.getElementById("wb-author").textContent = DATA.author;
   }

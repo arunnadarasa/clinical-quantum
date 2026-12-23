@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from clinical_quantum._version import __version__
 from clinical_quantum.biotech_radar import summarize_biotech_radar
+from clinical_quantum.cognition_l9 import run_mas_lab_overlay_ablation_suite
 from clinical_quantum.dcb0129 import (
     CANONICAL_AUTHOR_MD,
     CARE_SETTING_PROFILES,
@@ -22,6 +23,7 @@ from clinical_quantum.dcb0129 import (
 from clinical_quantum.formalgen import run_formalgen_cq_suite
 from clinical_quantum.frontier_qec_and_diagnostics import run_frontier_dec23_suite
 from clinical_quantum.mcp_server import MCP_TOOLS_MANIFEST
+from clinical_quantum.medgemma_rlvr import build_medgemma2_qrattle_dataset
 from clinical_quantum.middleware import LEAN4_MIDDLEWARE_THEOREMS, run_middleware_adversarial_self_test
 from clinical_quantum.qrattle import (
     QRATTLE_ERROR_CATALOG,
@@ -64,6 +66,8 @@ def main() -> int:
     rust_parity_125_rlvr = run_qrb125_rust_parity_and_rlvr_benchmark(force_live=False)
     qsn_standards = run_uk_qsn_standards_conformance_suite()
     sensing_biophysics = run_day1_sensing_biophysics_suite(seed=42)
+    cognition_l9 = run_mas_lab_overlay_ablation_suite(seed=42)
+    medgemma_rlvr = build_medgemma2_qrattle_dataset(verify_all=True)["summary"]
     # Write static zero-PHI Open-Bench JSONL, SARIF 2.1, and reproducible LaTeX/MD paper tables for Tab 9
     wb_dir = ROOT / "docs" / "workbench"
     wb_dir.mkdir(parents=True, exist_ok=True)
@@ -149,6 +153,8 @@ def main() -> int:
         "rust_parity_125_rlvr": rust_parity_125_rlvr,
         "qsn_standards": qsn_standards,
         "sensing_biophysics": sensing_biophysics,
+        "cognition_l9": cognition_l9,
+        "medgemma_rlvr": medgemma_rlvr,
         "mcp_tools": MCP_TOOLS_MANIFEST,
     }
 

@@ -11,11 +11,13 @@ from typing import Any
 
 from clinical_quantum._version import __version__
 from clinical_quantum.biotech_radar import summarize_biotech_radar
+from clinical_quantum.cognition_l9 import run_mas_lab_overlay_ablation_suite
 from clinical_quantum.costing import CircuitOperationCounts, HQCCostEstimator, MultiVendorFinOpsEstimator
 from clinical_quantum.dcb0129 import CARE_SETTING_PROFILES, build_dcb0129_safety_pack
 from clinical_quantum.formalgen import compose_and_verify_pipeline, run_formalgen_cq_suite
 from clinical_quantum.frontier_qec_and_diagnostics import run_frontier_dec23_suite
 from clinical_quantum.mcp_server import run_stdio_mcp_server
+from clinical_quantum.medgemma_rlvr import build_medgemma2_qrattle_dataset, export_medgemma2_dataset_jsonl
 from clinical_quantum.middleware import run_middleware_adversarial_self_test
 from clinical_quantum.qrattle import (
     ROSETTE_TARGET_IDS,
@@ -148,7 +150,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("lsp", help="Start the zero-dependency Q-Rattle 2.3 LSP 3.17 JSON-RPC stdio server")
 
-    sub.add_parser("mcp", help="Start the zero-dependency Clinical Quantum stdio MCP server (6 clinical tools)")
+    sub.add_parser("mcp", help="Start the zero-dependency Clinical Quantum stdio MCP server (8 clinical tools)")
 
     p_q125 = sub.add_parser("qrb125", help="Run composable QRB-125 = Frozen QRB-100 + Day-1 NHS Sensing QRB-Sense-25 (E001-E025)")
     p_q125.add_argument("--live-rust", action="store_true", help="Also execute live 125/125 Rust parity + RLVR throughput benchmark")
@@ -171,6 +173,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_sl = sub.add_parser("sensing-lab", help="Run Day-1 NHS Biophysical Sensing Lab (Biot-Savart OPM-MCG, 2-Dipole fMCG & NHS Pathway Sensitivity, $0.00)")
     p_sl.add_argument("--seed", type=int, default=42)
+
+    p_l9 = sub.add_parser("cognition-l9", help="Run Layer-9 Clinical ACCORD / Monotonic CONCORD / ClinicalRADAR MAS-Lab 12-scenario overlay ablation ($0.00)")
+    p_l9.add_argument("--seed", type=int, default=42)
+
+    p_mg = sub.add_parser("medgemma-rlvr", help="Verify or export the 600-example 5-track Apache-2.0 MedGemma 2 + Q-Rattle RLVR dataset ($0.00)")
+    p_mg.add_argument("--export-dir", help="Optional output directory to write train/validation/test JSONL + dataset_manifest.json")
 
     p_srv = sub.add_parser("serve", help="Serve the offline zero-dependency Docs Portal & Interactive Workbench")
     p_srv.add_argument("--host", default="127.0.0.1")
@@ -408,6 +416,20 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "sensing-lab":
         _print_json(run_day1_sensing_biophysics_suite(seed=args.seed))
         return 0
+
+    if args.command == "cognition-l9":
+        res = run_mas_lab_overlay_ablation_suite(seed=args.seed)
+        _print_json(res)
+        return 0 if res["overlays"]["overlay_clinical_l9_full"]["silent_failures"] == 0 else 1
+
+    if args.command == "medgemma-rlvr":
+        if args.export_dir:
+            res = export_medgemma2_dataset_jsonl(Path(args.export_dir))
+            _print_json(res)
+            return 0 if res["summary"]["all_verified"] else 1
+        built = build_medgemma2_qrattle_dataset(verify_all=True)
+        _print_json(built["summary"])
+        return 0 if built["summary"]["all_verified"] else 1
 
     if args.command == "serve":
         docs_dir = Path(__file__).resolve().parents[2] / "docs"

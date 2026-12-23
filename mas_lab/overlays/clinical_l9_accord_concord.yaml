@@ -1,0 +1,17 @@
+# Overlay 2: Full Clinical L9 Cognition Governance (ACCORD + Monotonic CONCORD + ClinicalRADAR)
+overlay_id: "overlay_clinical_l9_full"
+layer: "L9_COGNITION"
+modifications:
+  enforce_mcp_tools:
+    - "qrattle_verify"
+    - "qrattle_rlvr_score"
+    - "medcalc_ast_verify"
+    - "validate_snomed_sde_sql"
+    - "ioc_cognition_evaluate"
+  enable_l9_accord: true
+  accord_max_rounds: 3
+  enable_l9_monotonic_concord: true
+  monotonic_safety_veto: true
+  enable_clinical_radar: true
+  cognition_engine_tier: "enforcing"
+  lean4_formal_anchor: "formal/ClinicalCognitionL9.lean"

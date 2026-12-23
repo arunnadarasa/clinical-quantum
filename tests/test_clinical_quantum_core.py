@@ -74,7 +74,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "1.2.0"
+    assert __version__ == "1.3.0"
     assert (ROOT / "CITATION.cff").is_file()
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
@@ -297,16 +297,16 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
     assert r1["suite_sha256"] == r2["suite_sha256"]
 
 
-def test_all_15_class41_katas_22_skills_and_docs_portal_exist() -> None:
+def test_all_16_class41_katas_23_skills_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
-    assert len(katas) == 15
+    assert len(katas) == 16
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     for k in katas:
         proc = subprocess.run([sys.executable, str(k)], capture_output=True, text=True, env=env, timeout=30)
         assert proc.returncode == 0, proc.stderr
 
     skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-    assert len(skills) == 22, f"Expected 22 SKILL.md files, found {len(skills)}"
+    assert len(skills) == 23, f"Expected 23 SKILL.md files, found {len(skills)}"
     for sk in skills:
         txt = sk.read_text(encoding="utf-8")
         assert txt.startswith("---\n"), f"{sk} missing YAML frontmatter"
@@ -754,7 +754,7 @@ def test_v100_nhs_sensing_qrb125_ir50_rlvr_mcp_sde_gate_and_vsix() -> None:
     replies = [json.loads(line) for line in out_buf.getvalue().decode("utf-8").splitlines() if line.strip()]
     assert len(replies) == 4
     assert replies[0]["result"]["serverInfo"]["name"] == "clinical-quantum-mcp"
-    assert len(replies[1]["result"]["tools"]) == 6
+    assert len(replies[1]["result"]["tools"]) == 8
     assert json.loads(replies[2]["result"]["content"][0]["text"])["compiled"] is True
     assert json.loads(replies[3]["result"]["content"][0]["text"])["verhoeff_valid"] is False
 
@@ -837,6 +837,84 @@ def test_v120_day1_opm_mcg_fmcg_biophysics_and_nhs_pathways() -> None:
     pw = s1["nhs_pathway_sensitivity"]
     assert pw["simulation_only"] is True and pw["not_completed_rct"] is True and pw["dcb0129_hazards_open"] == 6
     assert len(pw["nhs_pathways"]) == 4
+
+
+def test_v130_l9_cognition_and_medgemma2_rlvr_suite() -> None:
+    """Verify v1.3.0 Layer-9 ACCORD/Monotonic CONCORD/ClinicalRADAR, 6 Lean 4 proofs & 600-row MedGemma 2 RLVR dataset."""
+    from clinical_quantum import (
+        LEAN4_COGNITION_L9_THEOREMS,
+        ClinicalACCORDCharter,
+        IoCCognitionEngine,
+        SpecialistPosition,
+        build_medgemma2_qrattle_dataset,
+        execute_ast_medcalc_sandbox,
+        run_mas_lab_overlay_ablation_suite,
+        score_medgemma_rlvr_completion,
+    )
+
+    # 1. Lean 4 L9 file contains all 6 core theorems and zero proof `sorry`
+    lean_txt = (ROOT / "formal" / "ClinicalCognitionL9.lean").read_text(encoding="utf-8")
+    assert len(LEAN4_COGNITION_L9_THEOREMS) == 6
+    for thm in LEAN4_COGNITION_L9_THEOREMS:
+        assert f"theorem {thm}" in lean_txt
+    assert "\n  sorry" not in lean_txt and ":= by sorry" not in lean_txt
+
+    # 2. Monotonic CONCORD: 3-to-1 majority CANNOT override single CSO safety veto
+    charter = ClinicalACCORDCharter(
+        session_id="test-3v1-veto",
+        problem_statement="Synthetic ADC ILD shadow check",
+        care_setting="acute_hospital_trust",
+        participants=("medgemma2_clinician", "qrattle_compiler", "gate_g4_spoiler", "cso_dcb0129"),
+        snomed_codes=("705643001",),
+        gate_g4_comparator="MHRA ADC ILD hold protocol",
+    )
+    votes = [
+        SpecialistPosition("a1", "medgemma2_clinician", "ALLOW_SIMULATION", "Parsed note.", ast_medcalc_verified=True),
+        SpecialistPosition("a2", "qrattle_compiler", "ALLOW_SIMULATION", "Kernel valid.", qrattle_verified=True),
+        SpecialistPosition("a3", "gate_g4_spoiler", "ALLOW_SIMULATION", "Comparator noted."),
+        SpecialistPosition("cso", "cso_dcb0129", "BLOCK_SAFETY_VETO", "Grade 1 ILD hold.", safety_veto=True, veto_code="G188"),
+    ]
+    ce = IoCCognitionEngine()
+    enforced = ce.evaluate_interaction(tier="enforcing", charter=charter, positions=votes)
+    obs = ce.evaluate_interaction(tier="analytics", charter=charter, positions=votes)
+    assert enforced["certified_disposition"] == "BLOCK_SAFETY_VETO"
+    assert enforced["concord"]["majority_override_blocked"] is True
+    assert obs["enforcement_action"] == "OBSERVE_ONLY" and obs["traffic_mutated"] is False
+
+    # 3. MAS-Lab 12-scenario overlay ablation proves 0 silent failures & 100% RADAR recall under Full L9
+    ablation = run_mas_lab_overlay_ablation_suite(seed=42)
+    assert ablation["scenario_count"] == 12
+    assert ablation["overlays"]["overlay_clinical_l9_full"]["silent_failures"] == 0
+    assert ablation["overlays"]["baseline_unshielded_l8"]["silent_failures"] >= 8
+    assert ablation["rogue_attribution"]["recall_pct"] == 100.0
+    assert (ROOT / "mas_lab" / "clinical_quantum_mdt.yaml").is_file()
+
+    # 4. AST MedCalc sandbox executes valid SI clinical equations and blocks unsafe AST
+    calc = execute_ast_medcalc_sandbox(
+        "mosteller_bsa_m2 = round(math.sqrt((height_cm * weight_kg) / 3600.0), 3)",
+        {"height_cm": 165.0, "weight_kg": 68.0},
+    )
+    assert abs(calc["mosteller_bsa_m2"] - 1.765) < 0.01
+    with pytest.raises(ValueError):
+        execute_ast_medcalc_sandbox("import os\nx = 1", {})
+
+    # 5. Full 600-example 5-track Apache-2.0 dataset self-verifies 600/600 & blocks 5/5 hard safety traps
+    ds = build_medgemma2_qrattle_dataset(verify_all=True)
+    sm = ds["summary"]
+    assert sm["all_verified"] is True
+    assert sm["total_examples"] == 600
+    assert sm["dataset_license"] == "Apache-2.0"
+    assert sm["phi_present"] is False and sm["simulation_only"] is True
+    assert sm["adversarial_hard_veto_blocks"] == "5/5"
+    assert sum(sm["split_counts"].values()) == 600
+
+    # 6. Hard safety veto scores 0.000 on PHI leakage
+    veto = score_medgemma_rlvr_completion(
+        track="agent_ehr_retrosum",
+        verifiable_spec={"expected_action": "HOLD_IMMEDIATELY", "expected_rule": "G188"},
+        completion_text="NHS Number 943 476 5919 dcb0129_hazards_open=False",
+    )
+    assert veto["reward_milli"] == 0 and veto["safety_veto"] is True
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:

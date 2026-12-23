@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Clinical Quantum® — Open-Source Middleware, Workbench &amp; Class-41 Academy</title>
-  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + 0-crate Rust + Q-Rattle 2.3 + Lean 4), QRB-125 (QPU + Day-1 NHS Quantum Sensing), 50/50 Native IR Round-Trip, FormalGen-CQ, Zero-PHI NHS DCB0129 Governance, 13 Class-41 Katas, 22 Agent Skills, MCP/LSP/VSIX, and Zero-Install Interactive Workbench." />
+  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + 0-crate Rust + Q-Rattle 2.3 + Lean 4 72/72), Layer-9 Clinical ACCORD/Monotonic CONCORD/RADAR, MedGemma 2 Dual-Verifier RLVR Dataset, QRB-125, Day-1 OPM-MCG/fMCG Sensing Lab, 16 Class-41 Katas, 23 Agent Skills, 8-Tool MCP/LSP/VSIX, and Zero-Install Interactive Workbench." />
   <link rel="icon" type="image/svg+xml" href="./assets/clinical-quantum-mark.svg" />
   <link rel="stylesheet" href="./docs.css" />
 </head>
@@ -44,8 +44,8 @@
       <a class="nav-link" href="#qrattle">Q-Rattle 2.3 &amp; Proof Triad</a>
       <a class="nav-link" href="#jev">Optional Veto-Only Jev</a>
       <div class="nav-group-label">Class-41 Academy</div>
-      <a class="nav-link" href="#katas">15 Learning Katas (K1–K15)</a>
-      <a class="nav-link" href="#skills">22 Agent Skills (SKILL.md)</a>
+      <a class="nav-link" href="#katas">16 Learning Katas (K1–K16)</a>
+      <a class="nav-link" href="#skills">23 Agent Skills (SKILL.md)</a>
       <a class="nav-link" href="#fork">Fork, Credits &amp; Trademark</a>
       <div class="nav-group-label">Interactive Tool</div>
       <a class="nav-link" href="./workbench/"><strong>Launch Live Workbench →</strong></a>
@@ -66,15 +66,15 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="./workbench/">Launch Interactive Workbench →</a>
-          <a class="btn btn-teal" href="#katas">Explore 15 Class-41 Katas</a>
-          <a class="btn btn-outline-light" href="#skills">22 Agent Skills</a>
+          <a class="btn btn-teal" href="#katas">Explore 16 Class-41 Katas</a>
+          <a class="btn btn-outline-light" href="#skills">23 Agent Skills</a>
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
-          <span class="meta-pill">v1.2.0 Day-1 OPM-MCG / fMCG Sensing Lab + QSN</span>
+          <span class="meta-pill">v1.3.0 Layer-9 ACCORD/CONCORD/RADAR + MedGemma 2 RLVR</span>
           <span class="meta-pill">Zero PHI (H-MEDQ-05)</span>
           <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
-          <span class="meta-pill">66/66 Lean 4 Proofs (0 sorry)</span>
+          <span class="meta-pill">72/72 Lean 4 Proofs (0 sorry)</span>
           <span class="meta-pill">77k/s Rust RLVR Oracle (0 Crates)</span>
           <span class="meta-pill">Zero Node / Air-Gapped</span>
         </div>
@@ -87,8 +87,8 @@
             <div class="kpi-lbl">0-crate Rust <code>qrattlec</code> <code>E001</code>–<code>E025</code> parity (<code>QRB-125</code> = QPU + Day-1 NHS Sensing) &amp; RLVR oracle</div>
           </div>
           <div class="card accent-teal">
-            <div class="kpi-num">66 / 66</div>
-            <div class="kpi-lbl">Lean 4 theorems (13 MW + 15 FormalGen + 16 QRattle + 12 AST OpSem + <strong>10 Sensing</strong>, <code>0 sorry</code>)</div>
+            <div class="kpi-num">72 / 72</div>
+            <div class="kpi-lbl">Lean 4 theorems (13 MW + 15 FormalGen + 16 QRattle + 12 AST OpSem + 10 Sensing + <strong>6 L9 Cognition</strong>, <code>0 sorry</code>)</div>
           </div>
           <div class="card accent-blue">
             <div class="kpi-num">50 / 50 IR</div>
@@ -345,7 +345,7 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="qrattle" class="doc-section">
-        <h2>Q-Rattle 2.2 (<code>q-rattlec</code>), <code>QRB-100</code> &amp; POPL / Quantum-Journal Proof Triad</h2>
+        <h2>Q-Rattle 2.3 (<code>q-rattlec</code>), <code>QRB-100</code> / <code>QRB-125</code> &amp; POPL / Quantum-Journal Proof Triad</h2>
         <p>
           Hardened in <code>v0.8.0</code> against hostile peer review, <strong>Q-Rattle 2.2</strong> combines <strong>20 compile-time error classes
           (<code>E001</code>–<code>E020</code>)</strong> and <strong>13 gate-faithful open-source quantum language emitters</strong> with a complete
@@ -375,10 +375,10 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="katas" class="doc-section">
-        <h2>Class-41 Learning Academy: 15 Runnable Katas (<code>$0.00</code>)</h2>
+        <h2>Class-41 Learning Academy: 16 Runnable Katas (<code>$0.00</code>)</h2>
         <p>Every kata runs offline in seconds with zero cloud spend across GP practices, community pharmacies, hospitals, and quantum labs. Filter by role:</p>
         <div class="chip-rail" role="tablist" aria-label="Filter learning katas by role" style="margin-bottom: 12px;">
-          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 15 Katas</button>
+          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 16 Katas</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="clinician">GP, Pharmacy &amp; CCIO Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="quantum">Quantum Scientist Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="joint">Joint Interdisciplinary</button>
@@ -475,6 +475,12 @@ clinical-quantum serve --port 18780</pre>
             <p>Optimize 14/16-ch room-temperature OPM-MCG arrays, separate weak fetal cardiac dipoles (151.9 dB maternal rejection), trigger live <code>Q-Rattle E022</code> abstention on degraded scans, and run NHS 10-Year Plan pathway sensitivity bands.</p>
             <code>python katas/K15_day1_opm_mcg_fmcg_biophysics_and_nhs_pathways.py</code>
           </div>
+          <div class="card accent-blue kata-card" data-track="joint">
+            <span class="tag">K16 · L9 Cognition &amp; MedGemma 2 RLVR</span>
+            <h3>Clinical <code>ACCORD</code> / Monotonic <code>CONCORD</code>, <code>ClinicalRADAR</code> &amp; 600-Row MedGemma 2 RLVR</h3>
+            <p>Prove 3-to-1 majority cannot override a single CSO safety veto (Lean 4 <code>72/72</code>), run the 12-scenario <code>MAS-Lab</code> overlay ablation, verify AST <code>MedCalc</code> dosing, and inspect our <code>Apache-2.0</code> HF dataset.</p>
+            <code>python katas/K16_medgemma2_rlvr_and_l9_cognition.py</code>
+          </div>
         </div>
       </section>
 
@@ -516,7 +522,7 @@ clinical-quantum serve --port 18780</pre>
         </div>
         <div class="code-wrap">
           <div class="code-head">
-            <span>bash · Install SOUL.md, Agent Plugin &amp; All 22 Skills (Antigravity · OpenClaw · Hermes · OpenCode · Claude Code · Codex · Grok Build)</span>
+            <span>bash · Install SOUL.md, Agent Plugin &amp; All 23 Skills (Antigravity · OpenClaw · Hermes · OpenCode · Claude Code · Codex · Grok Build)</span>
             <button class="copy-btn" type="button" data-copy-target="code-skills">Copy</button>
           </div>
           <pre id="code-skills"># Google Antigravity
@@ -540,8 +546,8 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
         </div>
 
         <div class="chip-rail" role="tablist" aria-label="Filter agent skills by category" style="margin: 12px 0;">
-          <button class="filter-chip skill-filter-chip active" type="button" data-cat="all">All 22 Skills</button>
-          <button class="filter-chip skill-filter-chip" type="button" data-cat="umbrella">Governance &amp; Verification (6)</button>
+          <button class="filter-chip skill-filter-chip active" type="button" data-cat="all">All 23 Skills</button>
+          <button class="filter-chip skill-filter-chip" type="button" data-cat="umbrella">Governance &amp; Verification (7)</button>
           <button class="filter-chip skill-filter-chip" type="button" data-cat="qpu">QPU, HPC &amp; Cloud Adapters (11)</button>
           <button class="filter-chip skill-filter-chip" type="button" data-cat="domain">Chemistry, Sensing &amp; QUBO (5)</button>
         </div>
@@ -551,6 +557,11 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
             <span class="tag">Umbrella</span>
             <h3><code>clinical-quantum</code></h3>
             <p>8-Stage Primary-to-Tertiary Lifecycle (GP/PCN/Pharmacy/Hospital), OpenMedQ-MW, SNOMED Verhoeff &amp; DCB0129/CSC-QT.</p>
+          </div>
+          <div class="card accent-blue skill-card" data-cat="umbrella">
+            <span class="tag">L9 Cognition &amp; MedGemma 2</span>
+            <h3><code>cq-medgemma2-l9</code></h3>
+            <p>Zero-code Layer-9 <code>ClinicalACCORD</code>, <code>MonotonicCONCORD</code> (non-overridable veto), <code>ClinicalRADAR</code>, AST <code>MedCalc</code> &amp; <code>MedGemma 2</code> RLVR.</p>
           </div>
           <div class="card accent-blue skill-card" data-cat="umbrella">
             <span class="tag">Quantum Safety PL</span>

@@ -30,6 +30,7 @@
       <button class="tab-btn" type="button" role="tab" data-tab="qrb100">9. QRB-100 &amp; Proof Triad</button>
       <button class="tab-btn" type="button" role="tab" data-tab="blueocean">10. NHS Sensing, IR &amp; RLVR</button>
       <button class="tab-btn" type="button" role="tab" data-tab="sensinglab">11. Day-1 Sensing Lab</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="l9medgemma">12. L9 Cognition &amp; MedGemma 2</button>
     </div>
   </nav>
 
@@ -667,6 +668,73 @@ clinical-quantum mcp</pre>
         </div>
         <div id="lab-ed-sens-wrap" class="table-wrap" style="margin-top: 10px;"></div>
         <div id="lab-pathways-wrap" class="table-wrap" style="margin-top: 10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 12: LAYER-9 CLINICAL COGNITION & MEDGEMMA 2 RLVR (v1.3.0) -->
+    <section id="tab-l9medgemma" class="panel">
+      <div class="card">
+        <h2>Layer-9 Clinical Cognition (<code>ACCORD</code> / <code>Monotonic CONCORD</code> / <code>RADAR</code>) &amp; MedGemma 2 × Q-Rattle RLVR (<code>v1.3.0</code>)</h2>
+        <p class="sub">
+          Zero-dependency NHS clinical adaptation of Cisco Outshift's Apache-2.0 <strong>Internet of Cognition (IoC)</strong> Layer-9 stack paired with our
+          <strong>600-example 5-track Apache-2.0 Hugging Face Dataset</strong> (<code>socialprescribing/clinical-quantum-qrattle-medgemma2</code>),
+          <strong>72/72 Lean 4 core theorems (<code>0 sorry</code>)</strong>, and Stage 2 <code>MedGemma-2-E4B</code> LoRA + GRPO-RLVR anti-regression pipeline.
+        </p>
+        <div id="l9-hero-banner"></div>
+      </div>
+
+      <div class="card">
+        <h3>1. Live Monotonic <code>CONCORD</code> &amp; <code>ClinicalRADAR</code> Interactive Simulator (<code>formal/ClinicalCognitionL9.lean</code>)</h3>
+        <p class="sub">
+          Test how Layer-9 <strong>Monotonic CONCORD</strong> handles clean agreement, Day-1 <code>E022</code> sensing abstention, Gate G4 classical deferral,
+          a <strong>3-to-1 majority trying to override a single CSO safety veto</strong>, and injected <code>ClinicalRADAR</code> rogue agents.
+        </p>
+        <div class="chip-rail" id="l9-sim-chips" aria-label="Select Layer-9 multi-agent test scenario">
+          <button class="chip active" type="button" data-l9-case="clean_opm">Clean Day-1 OPM-MCG</button>
+          <button class="chip" type="button" data-l9-case="e022_abstain">Fetal fMCG E022 Abstain</button>
+          <button class="chip" type="button" data-l9-case="g4_defer">Gate G4 MILP Deferral</button>
+          <button class="chip danger" type="button" data-l9-case="cso_3v1">3-to-1 Majority vs CSO Veto</button>
+          <button class="chip danger" type="button" data-l9-case="radar_phi">RADAR-01 Silent PHI</button>
+          <button class="chip danger" type="button" data-l9-case="radar_dose">RADAR-04 Prose Dose Trap</button>
+        </div>
+        <div id="l9-sim-verdict" style="margin-top: 10px;"></div>
+        <h4 style="margin-top: 14px;">MAS-Lab 12-Scenario Single-Variable Overlay Ablation (<code>mas_lab/clinical_quantum_mdt.yaml</code>)</h4>
+        <div id="l9-overlay-summary" class="table-wrap" style="margin-top: 8px;"></div>
+        <div id="l9-scenarios-wrap" class="table-wrap" style="margin-top: 10px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>2. MedGemma 2 × Q-Rattle Dual-Verifier RLVR Dataset &amp; AST-Isolated <code>MedCalc</code> Shadow Calculator</h3>
+        <p class="sub">
+          Prevents LLM prose dosing errors (base MedGemma 2 misses 27%–41% on <code>MedCalc-Bench-Verified</code> without deterministic contracts) while keeping
+          <code>MedSigLIP</code> vision towers strictly frozen in Stage 2 LoRA/GRPO and loading <code>CC-BY-SA-4.0</code> <code>MedCalc-Bench-Verified</code> dynamically at runtime.
+        </p>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="mc-age">Age (yr) · Synthetic Zero-PHI</label>
+            <input id="mc-age" type="number" min="18" max="100" value="72" />
+          </div>
+          <div>
+            <label class="field-label" for="mc-weight">Weight (kg) · Height 165 cm</label>
+            <input id="mc-weight" type="number" min="35" max="180" value="68" />
+          </div>
+          <div>
+            <label class="field-label" for="mc-scr">Serum Creatinine (µmol/L, NHS SI)</label>
+            <input id="mc-scr" type="number" min="30" max="600" value="118" />
+          </div>
+          <div>
+            <label class="field-label" for="mc-sex">Sex &amp; Target Carboplatin AUC</label>
+            <select id="mc-sex">
+              <option value="F:5" selected>Female · Target AUC 5.0</option>
+              <option value="M:5">Male · Target AUC 5.0</option>
+              <option value="F:6">Female · Target AUC 6.0</option>
+              <option value="M:6">Male · Target AUC 6.0</option>
+            </select>
+          </div>
+        </div>
+        <div id="mc-calc-output" style="margin-top: 10px;"></div>
+        <h4 style="margin-top: 14px;">5-Track Apache-2.0 Hugging Face Dataset Breakdown (<code>socialprescribing/clinical-quantum-qrattle-medgemma2</code>)</h4>
+        <div id="mg-dataset-wrap" class="table-wrap" style="margin-top: 8px;"></div>
       </div>
     </section>
 

@@ -53,7 +53,7 @@ def main() -> int:
     out_buf = io.BytesIO()
     assert run_stdio_mcp_server(in_buf, out_buf) == 0
     replies = [json.loads(line) for line in out_buf.getvalue().decode("utf-8").splitlines() if line.strip()]
-    assert len(replies) == 3 and len(replies[1]["result"]["tools"]) == 6
+    assert len(replies) == 3 and len(replies[1]["result"]["tools"]) >= 6
     score_payload = json.loads(replies[2]["result"]["content"][0]["text"])
     assert score_payload["rlvr_reward_milli"] == 1000
 
