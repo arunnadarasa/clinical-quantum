@@ -44,7 +44,7 @@
       <a class="nav-link" href="#qrattle">Q-Rattle 2.2 &amp; Proof Triad</a>
       <a class="nav-link" href="#jev">Optional Veto-Only Jev</a>
       <div class="nav-group-label">Class-41 Academy</div>
-      <a class="nav-link" href="#katas">11 Learning Katas (K1–K11)</a>
+      <a class="nav-link" href="#katas">12 Learning Katas (K1–K12)</a>
       <a class="nav-link" href="#skills">22 Agent Skills (SKILL.md)</a>
       <a class="nav-link" href="#fork">Fork, Credits &amp; Trademark</a>
       <div class="nav-group-label">Interactive Tool</div>
@@ -66,16 +66,16 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="./workbench/">Launch Interactive Workbench →</a>
-          <a class="btn btn-teal" href="#katas">Explore 11 Class-41 Katas</a>
+          <a class="btn btn-teal" href="#katas">Explore 12 Class-41 Katas</a>
           <a class="btn btn-outline-light" href="#skills">22 Agent Skills</a>
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
-          <span class="meta-pill">v0.8.0 POPL + Quantum-Journal Proof Triad</span>
+          <span class="meta-pill">v0.9.0 Rust qrattlec 100/100 Parity + LSP</span>
           <span class="meta-pill">Zero PHI (H-MEDQ-05)</span>
           <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
           <span class="meta-pill">56/56 Lean 4 Proofs (0 sorry)</span>
-          <span class="meta-pill">80 Live Empirical Compiler Runs</span>
+          <span class="meta-pill">10–19 µs Native Rust Compiler (0 Crates)</span>
           <span class="meta-pill">Zero Node / Air-Gapped</span>
         </div>
       </div>
@@ -83,16 +83,16 @@
       <section class="doc-section" aria-label="Key Architecture Metrics">
         <div class="grid-4">
           <div class="card accent-blue">
-            <div class="kpi-num">80 Live Runs</div>
-            <div class="kpi-lbl">Empirical <code>E001</code>–<code>E020</code> audit: <strong>Q-Rattle 20/20</strong> vs Guppy 5/20, Qiskit 2/20, PyTKET 2/20</div>
+            <div class="kpi-num">10–19 µs · 100/100</div>
+            <div class="kpi-lbl">0-crate Rust <code>qrattlec</code> dual-implementation parity vs Python (<code>10.8×–23.3×</code> faster) + <code>qrattle-lsp</code></div>
           </div>
           <div class="card accent-teal">
             <div class="kpi-num">56 / 56</div>
             <div class="kpi-lbl">Lean 4 theorems (13 MW + 15 FormalGen + 16 QRattle + <strong>12 AST OpSem</strong>, <code>0 sorry</code>)</div>
           </div>
           <div class="card accent-blue">
-            <div class="kpi-num">1.00 vs 0.50</div>
-            <div class="kpi-lbl">Per-kernel CPTP <code>MBUndo</code> purity vs naive drop + live <code>Selene</code> SoftRZ &amp; noise sweep</div>
+            <div class="kpi-num">80 Live Runs</div>
+            <div class="kpi-lbl">Empirical <code>E001</code>–<code>E020</code> audit (Q-Rattle 20/20 vs Guppy 5/20, Qiskit 2/20) + CPTP <code>MBUndo</code> 1.0 vs 0.5</div>
           </div>
           <div class="card accent-crimson">
             <div class="kpi-num">$0.00</div>
@@ -375,10 +375,10 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="katas" class="doc-section">
-        <h2>Class-41 Learning Academy: 11 Runnable Katas (<code>$0.00</code>)</h2>
+        <h2>Class-41 Learning Academy: 12 Runnable Katas (<code>$0.00</code>)</h2>
         <p>Every kata runs offline in seconds with zero cloud spend across GP practices, community pharmacies, hospitals, and quantum labs. Filter by role:</p>
         <div class="chip-rail" role="tablist" aria-label="Filter learning katas by role" style="margin-bottom: 12px;">
-          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 11 Katas</button>
+          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 12 Katas</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="clinician">GP, Pharmacy &amp; CCIO Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="quantum">Quantum Scientist Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="joint">Joint Interdisciplinary</button>
@@ -450,6 +450,12 @@ clinical-quantum serve --port 18780</pre>
             <h3>CPTP <code>MBUndo</code> Purity, 80-Run Empirical Audit &amp; Lean 4 Trace Noninterference</h3>
             <p>Verify exact density-matrix <code>MBUndo</code> purity (<code>1.00</code> vs <code>0.50</code>), inspect all 80 live empirical SDK runs, run the <code>Selene</code> noise crossover, check <code>56/56</code> Lean 4 proofs &amp; emit LaTeX paper tables.</p>
             <code>python katas/K11_proof_triad_cptp_lean4_and_live_sdk_audit.py</code>
+          </div>
+          <div class="card accent-teal kata-card" data-track="quantum">
+            <span class="tag teal">K12 · Native Rust qrattlec &amp; IDE LSP</span>
+            <h3>100/100 Dual-Implementation Rust Parity, 19 µs Compiler, LSP 3.17 &amp; SARIF</h3>
+            <p>Verify 100/100 Python↔Rust <code>qrattlec</code> parity across <code>QRB-100</code> (0 crates, 10.8× faster), test JSON-RPC 2.0 <code>qrattle-lsp</code> quick-fixes, run canonical <code>fmt</code>, and export SARIF 2.1 lint reports.</p>
+            <code>python katas/K12_rust_qrattlec_parity_lsp_and_sarif.py</code>
           </div>
         </div>
       </section>

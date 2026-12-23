@@ -31,6 +31,7 @@ from clinical_quantum.qrattle import (
     generate_reproducible_paper_tables,
     run_proof_triad_suite,
     run_qrb100_benchmark,
+    run_rust_python_differential_parity,
 )
 from clinical_quantum.recipes import TOP_10_CLINICAL_QUANTUM_RECIPES, run_all_recipes_via_middleware
 from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
@@ -51,6 +52,7 @@ def main() -> int:
     qrattle_corpus = compile_qrattle_corpus()
     qrb100 = run_qrb100_benchmark(live_sdk=False)
     proof_triad = run_proof_triad_suite(live_sdk=False)
+    rust_parity = run_rust_python_differential_parity(force_live=False)
     # Write static zero-PHI Open-Bench JSONL, SARIF 2.1, and reproducible LaTeX/MD paper tables for Tab 9
     wb_dir = ROOT / "docs" / "workbench"
     wb_dir.mkdir(parents=True, exist_ok=True)
@@ -130,6 +132,7 @@ def main() -> int:
         ],
         "qrb100": qrb100,
         "proof_triad": proof_triad,
+        "rust_parity": rust_parity,
     }
 
     out_path = ROOT / "docs" / "workbench" / "app_data.js"

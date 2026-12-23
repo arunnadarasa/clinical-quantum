@@ -5,6 +5,8 @@
 
 use std::collections::BTreeMap;
 
+pub mod qrattle;
+
 /// Verifies an NHS 10-digit number using the official Modulus-11 check digit.
 pub fn is_valid_nhs_number_mod11(digits: &str) -> bool {
     if digits.len() != 10 || !digits.bytes().all(|b| b.is_ascii_digit()) {

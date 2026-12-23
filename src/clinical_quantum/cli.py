@@ -23,11 +23,15 @@ from clinical_quantum.qrattle import (
     compile_qrattle_file,
     export_qrb100_jsonl,
     export_qrb100_sarif,
+    format_qrattle_source,
     generate_reproducible_paper_tables,
+    lint_qrattle_paths,
     migrate_legacy_guppy_v0_to_qrattle,
     migrate_qiskit_to_qrattle,
     run_proof_triad_suite,
     run_qrb100_benchmark,
+    run_rust_python_differential_parity,
+    run_stdio_lsp_server,
 )
 from clinical_quantum.recipes import VALID_RECIPE_IDS, run_all_recipes_via_middleware, run_recipe_via_middleware
 from clinical_quantum.safety import WireRouter
@@ -121,6 +125,20 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_paper = sub.add_parser("paper-tables", help="Emit reproducible Markdown or LaTeX paper tables straight from sealed SHA-256 receipts ($0.00)")
     p_paper.add_argument("--format", choices=("markdown", "latex"), default="markdown")
+
+    p_rp = sub.add_parser("rust-parity", help="Run 100-task Python vs Native Rust qrattlec differential parity & microsecond benchmark ($0.00)")
+    p_rp.add_argument("--live", action="store_true", help="Compile & invoke release-mode Rust qrattlec directly")
+    p_rp.add_argument("--save-snapshot", action="store_true", help="Seal v090_rust_parity_receipt.json")
+
+    p_fmt = sub.add_parser("fmt", help="Format a .qrattle kernel into canonical idempotent Clinical Quantum® style")
+    p_fmt.add_argument("file", help="Path to .qrattle file")
+    p_fmt.add_argument("--write", action="store_true", help="Overwrite the file in place")
+
+    p_lint = sub.add_parser("lint", help="Lint .qrattle files/directories against E001-E020 (JSON or SARIF 2.1)")
+    p_lint.add_argument("paths", nargs="+", help="One or more .qrattle files or directories")
+    p_lint.add_argument("--sarif", action="store_true", help="Emit GitHub Code Scanning SARIF 2.1.0 JSON")
+
+    sub.add_parser("lsp", help="Start the zero-dependency Q-Rattle 2.2 LSP 3.17 JSON-RPC stdio server")
 
     p_srv = sub.add_parser("serve", help="Serve the offline zero-dependency Docs Portal & Interactive Workbench")
     p_srv.add_argument("--host", default="127.0.0.1")
@@ -294,6 +312,28 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "paper-tables":
         print(generate_reproducible_paper_tables(fmt=args.format), end="")
         return 0
+
+    if args.command == "rust-parity":
+        res = run_rust_python_differential_parity(force_live=bool(args.live), save_snapshot=bool(args.save_snapshot))
+        _print_json(res)
+        return 0 if res.get("all_100_parity_passed", False) else 1
+
+    if args.command == "fmt":
+        fp = Path(args.file)
+        formatted = format_qrattle_source(fp.read_text(encoding="utf-8"))
+        if args.write:
+            fp.write_text(formatted, encoding="utf-8")
+        else:
+            print(formatted, end="")
+        return 0
+
+    if args.command == "lint":
+        res = lint_qrattle_paths([Path(x) for x in args.paths])
+        _print_json(res["sarif"] if args.sarif else res)
+        return 0 if res["failed"] == 0 else 1
+
+    if args.command == "lsp":
+        return run_stdio_lsp_server()
 
     if args.command == "serve":
         docs_dir = Path(__file__).resolve().parents[2] / "docs"

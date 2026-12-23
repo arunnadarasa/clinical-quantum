@@ -25,7 +25,9 @@ from clinical_quantum.qrattle.compiler import (
     compile_qrattle_source,
     emit_lean4_vc_module,
 )
+from clinical_quantum.qrattle.differential import run_rust_python_differential_parity
 from clinical_quantum.qrattle.empirical_audit import LEAN4_OPSEM_THEOREMS, run_proof_triad_suite
+from clinical_quantum.qrattle.lsp import QRattleLanguageServer, run_stdio_lsp_server
 from clinical_quantum.qrattle.migrator import migrate_legacy_guppy_v0_to_qrattle, migrate_qiskit_to_qrattle
 from clinical_quantum.qrattle.paper_tables import generate_reproducible_paper_tables
 from clinical_quantum.qrattle.parser import ContractClause, QRattleKernelAST, Stmt, parse_qrattle_source
@@ -40,6 +42,7 @@ from clinical_quantum.qrattle.semantics import (
     analytical_u1_depolarizing_crossover_curve,
     verify_kernel_cptp_semantics,
 )
+from clinical_quantum.qrattle.tooling import format_qrattle_source, lint_qrattle_paths
 from clinical_quantum.qrattle.typecheck import (
     QRATTLE_ERROR_CATALOG,
     QRattleCheckedKernel,
@@ -57,6 +60,7 @@ __all__ = [
     "QRattleCompileError",
     "QRattleCompileResult",
     "QRattleKernelAST",
+    "QRattleLanguageServer",
     "QRattleTypeError",
     "Stmt",
     "analytical_u1_depolarizing_crossover_curve",
@@ -71,13 +75,17 @@ __all__ = [
     "emit_lean4_vc_module",
     "export_qrb100_jsonl",
     "export_qrb100_sarif",
+    "format_qrattle_source",
     "generate_reproducible_paper_tables",
+    "lint_qrattle_paths",
     "migrate_legacy_guppy_v0_to_qrattle",
     "migrate_qiskit_to_qrattle",
     "parse_qrattle_source",
     "run_live_sdk_execution_benchmarks",
     "run_proof_triad_suite",
     "run_qrb100_benchmark",
+    "run_rust_python_differential_parity",
+    "run_stdio_lsp_server",
     "typecheck_qrattle_kernel",
     "verify_kernel_cptp_semantics",
 ]

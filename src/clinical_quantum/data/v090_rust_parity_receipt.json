@@ -1,0 +1,23 @@
+{
+  "suite": "Clinical Quantum v0.9.0 Python vs Native Rust qrattlec 100-Task Differential Parity",
+  "task_count": 100,
+  "verdict_matches": 100,
+  "exact_trap_code_matches": 50,
+  "mismatch_count": 0,
+  "all_100_parity_passed": true,
+  "rust_live_executed": true,
+  "rust_compiler": "qrattlec-rust-std",
+  "rust_crate_version": "0.2.0",
+  "rust_external_crates": 0,
+  "rust_batch_us": 1894.63,
+  "rust_mean_us_per_kernel": 18.95,
+  "python_batch_us": 20524.4,
+  "python_mean_us_per_kernel": 205.24,
+  "rust_speedup_vs_python_x": 10.83,
+  "mismatches": [],
+  "parity_sha256": "a6e670c631cbb15043a41e886680c28657489cdc6f203737c379d106eac071e1",
+  "unconditional_bqp_advantage": false,
+  "simulation_only": true,
+  "phi_present": false,
+  "effective_cost_usd": 0.0
+}

@@ -18,6 +18,7 @@ from clinical_quantum import (
     LEAN4_OPSEM_THEOREMS,
     PINNED_JEV_MODEL,
     QRATTLE_ERROR_CATALOG,
+    QRattleLanguageServer,
     ROSETTE_TARGET_IDS,
     SNOMED_PRESETS,
     TOP_10_CLINICAL_QUANTUM_RECIPES,
@@ -34,7 +35,9 @@ from clinical_quantum import (
     evaluate_proposal_triage,
     export_qrb100_jsonl,
     export_qrb100_sarif,
+    format_qrattle_source,
     generate_reproducible_paper_tables,
+    lint_qrattle_paths,
     migrate_legacy_guppy_v0_to_qrattle,
     migrate_qiskit_to_qrattle,
     run_all_recipes_via_middleware,
@@ -47,6 +50,7 @@ from clinical_quantum import (
     run_naive_kg_vs_typed_benchmark,
     run_proof_triad_suite,
     run_qrb100_benchmark,
+    run_rust_python_differential_parity,
     run_skqd_dual_regime_suite,
     simulate_virtual_error_cancellation,
     summarize_biotech_radar,
@@ -62,7 +66,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "0.8.0"
+    assert __version__ == "0.9.0"
     assert (ROOT / "CITATION.cff").is_file()
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
@@ -285,9 +289,9 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
     assert r1["suite_sha256"] == r2["suite_sha256"]
 
 
-def test_all_11_class41_katas_22_skills_and_docs_portal_exist() -> None:
+def test_all_12_class41_katas_22_skills_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
-    assert len(katas) == 11
+    assert len(katas) == 12
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     for k in katas:
         proc = subprocess.run([sys.executable, str(k)], capture_output=True, text=True, env=env, timeout=30)
@@ -623,6 +627,63 @@ def test_v080_popl_quantum_journal_proof_triad_and_paper_tables() -> None:
     tex = generate_reproducible_paper_tables(fmt="latex")
     assert "Table 1" in md and "Table 4" in md and "56" in md
     assert "\\begin{table}" in tex and "QRattleOperationalSemantics.lean" in tex
+
+
+def test_v090_rust_qrattlec_100_parity_lsp_fmt_and_lint() -> None:
+    """Verify v0.9.0 IEC-62304 Python-vs-Rust 100/100 parity, LSP 3.17 JSON-RPC, canonical fmt & SARIF lint."""
+    import io
+    from clinical_quantum.qrattle.lsp import _read_lsp_frame, _write_lsp_frame, run_stdio_lsp_server
+
+    parity = run_rust_python_differential_parity(force_live=False)
+    assert parity["all_100_parity_passed"] is True
+    assert parity["verdict_matches"] == 100
+    assert parity["exact_trap_code_matches"] == 50
+    assert parity["mismatch_count"] == 0
+    assert parity["rust_external_crates"] == 0
+    assert parity["rust_mean_us_per_kernel"] < parity["python_mean_us_per_kernel"]
+
+    # Idempotent formatter across all 6 flagship valid kernels
+    for p in sorted((ROOT / "qrattle_kernels" / "valid").glob("*.qrattle")):
+        src = p.read_text(encoding="utf-8")
+        f1 = format_qrattle_source(src)
+        f2 = format_qrattle_source(f1)
+        assert f1 == f2, f"Formatter not idempotent on {p.name}"
+        assert compile_qrattle_source(f1, run_qcec=False).effective_cost_usd == 0.0
+
+    # SARIF 2.1 linter across qrattle_kernels/
+    lint = lint_qrattle_paths([ROOT / "qrattle_kernels"])
+    assert lint["files_checked"] == 16 and lint["passed"] == 6 and lint["failed"] == 10
+    assert lint["sarif"]["version"] == "2.1.0"
+    assert len(lint["sarif"]["runs"][0]["results"]) >= 10
+
+    # End-to-end LSP 3.17 stdio JSON-RPC framing test (initialize -> didOpen trap -> hover -> codeAction -> shutdown -> exit)
+    trap_txt = (ROOT / "qrattle_kernels" / "illegal_compile_fail" / "fail_08_sirius_mock_budget_exceeded.qrattle").read_text(encoding="utf-8")
+    in_buf = io.BytesIO()
+    out_buf = io.BytesIO()
+    uri = "file:///test_sirius.qrattle"
+    for msg in (
+        {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+        {"jsonrpc": "2.0", "method": "textDocument/didOpen", "params": {"textDocument": {"uri": uri, "text": trap_txt}}},
+        {"jsonrpc": "2.0", "id": 2, "method": "textDocument/hover", "params": {"textDocument": {"uri": uri}, "position": {"line": 1, "character": 4}}},
+        {"jsonrpc": "2.0", "id": 3, "method": "textDocument/codeAction", "params": {"textDocument": {"uri": uri}}},
+        {"jsonrpc": "2.0", "id": 4, "method": "shutdown", "params": None},
+        {"jsonrpc": "2.0", "method": "exit", "params": None},
+    ):
+        _write_lsp_frame(in_buf, msg)
+    in_buf.seek(0)
+    rc = run_stdio_lsp_server(in_buf, out_buf)
+    assert rc == 0
+    out_buf.seek(0)
+    frames = []
+    while True:
+        fr = _read_lsp_frame(out_buf)
+        if fr is None:
+            break
+        frames.append(fr)
+    assert len(frames) == 5
+    assert frames[0]["result"]["serverInfo"]["name"] == "qrattle-lsp"
+    assert any(d["code"] == "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED" for d in frames[1]["params"]["diagnostics"])
+    assert any("emerald:mock" in a["title"] for a in frames[3]["result"])
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:

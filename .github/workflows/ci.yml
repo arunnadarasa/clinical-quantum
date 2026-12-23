@@ -29,7 +29,7 @@ jobs:
         env:
           PYTHONHASHSEED: "42"
         run: pytest -q
-      - name: "Execute all 5 Class-41 learning katas ($0.00)"
+      - name: "Execute all Class-41 learning katas ($0.00)"
         run: |
           for k in katas/K*.py; do
             echo "Running $k"
@@ -37,10 +37,12 @@ jobs:
           done
 
   rust-core-kernel:
-    name: "Rust clinical-quantum-core QDMI C-ABI Tests"
+    name: "Rust clinical-quantum-core QDMI + qrattlec 100/100 Parity"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: "Run cargo test (zero external crates)"
+      - name: "Run cargo test & build release qrattlec (zero external crates)"
         working-directory: rust/clinical-quantum-core
-        run: cargo test --verbose
+        run: cargo test --verbose && cargo build --release --bin qrattlec
+      - name: "Verify 100/100 Python vs Native Rust qrattlec differential parity"
+        run: PYTHONPATH=src python3 -m clinical_quantum.cli rust-parity --live
