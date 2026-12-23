@@ -22,6 +22,7 @@ from typing import Any
 
 from clinical_quantum.qrattle.parser import parse_qrattle_source
 from clinical_quantum.qrattle.rosette import compute_cq_radar_10d, emit_all_rosette_targets
+from clinical_quantum.qrattle.semantics import verify_kernel_cptp_semantics
 from clinical_quantum.qrattle.typecheck import QRattleCheckedKernel, QRattleTypeError, typecheck_qrattle_kernel
 from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite
 
@@ -66,6 +67,7 @@ class QRattleCompileResult:
     lean4_vc_snippet: str
     rosette_targets: dict[str, str]
     cq_radar_10d: dict[str, float]
+    cptp_semantics: dict[str, Any]
     contract_env: dict[str, Any]
     unconditional_bqp_advantage: bool = False
     simulation_only: bool = True
@@ -311,10 +313,11 @@ def compile_qrattle_source(source: str, *, run_qcec: bool = True) -> QRattleComp
     ).encode("utf-8")
     qmir_sha = hashlib.sha256(qmir_canon).hexdigest()
 
-    qcec_ok = True
+    cptp = verify_kernel_cptp_semantics(checked, simplified_ops)
+    qcec_ok = bool(cptp["per_kernel_cptp_verified"])
     if run_qcec:
         qcec_suite = run_local_qcec_verification_suite()
-        qcec_ok = bool(qcec_suite["all_4_equivalence_checks_passed"])
+        qcec_ok = qcec_ok and bool(qcec_suite["all_4_equivalence_checks_passed"])
 
     openqasm3_src = _lower_qmir_to_openqasm3(checked, simplified_ops, elim_resets)
     rosette_targets = emit_all_rosette_targets(checked, simplified_ops, openqasm3_src)
@@ -349,6 +352,7 @@ def compile_qrattle_source(source: str, *, run_qcec: bool = True) -> QRattleComp
         lean4_vc_snippet=_lower_qmir_to_lean4_vc(checked, qmir_sha, elim_resets),
         rosette_targets=rosette_targets,
         cq_radar_10d=cq_radar,
+        cptp_semantics=cptp,
         contract_env=checked.contract_env,
     )
 

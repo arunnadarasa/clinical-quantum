@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "clinical-quantum",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "displayName": "Clinical Quantum®",
   "description": "Open-source NHS Clinical Quantum Middleware (OpenMedQ-MW), Q-Rattle 2.0 verified clinical quantum language (q-rattlec), FormalGen-CQ categorical Lean 4 proofs, Zero-PHI firewall, SNOMED CT Verhoeff validator, DCB0129/CSC-QT safety packs, $0.00 FinOps locks, and 22 simulator-first quantum agent skills across primary and secondary care.",
   "author": {

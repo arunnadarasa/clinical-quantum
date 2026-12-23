@@ -31,7 +31,7 @@ Most quantum software stacks are locked to a single hardware vendor, ignore clas
 | Role | What You Get Out of the Box (`$0.00`, Air-Gapped Ready) | Start Here |
 | :--- | :--- | :--- |
 | **Clinicians, GPs, Pharmacists, CCIOs & CSOs** | Zero-PHI Firewall (`H-MEDQ-05`), SafeCQ P09 Anti-QRAM pitch triage (catching EMIS/SystmOne & hospital EHR QML), 8 live-verified SNOMED CT ValueSets + Five-Safes SDE SQL (`n < 10 -> NULL`, nearest-5 rounding), care-setting NHS DCB0129 CSV/JSON/LaTeX Safety Packs, and the `arXiv:2612.07508` 27-Biotech Readiness Radar. | [Kata K1](katas/K1_zero_phi_and_pitch_triage.py) · [Kata K2](katas/K2_snomed_verhoeff_and_sde_sql.py) · [Kata K6 (GP & Pharmacy)](katas/K6_gp_primary_care_and_pharmacy.py) · [Live Workbench](https://arunnadarasa.github.io/clinical-quantum/workbench/) |
-| **Quantum Scientists & Engineers** | 6-stage `OpenMedQ-MW` middleware (`Python` + zero-dependency `Rust QDMI` core aligned with MQSC `ibm-qdmi-device` + **Q-Rattle 2.1 `q-rattlec` & `Q-RattleBench-100` (`QRB-100`)** 20-class safety compiler + **13-language open-source rosette** with live **`Guppy 1.3 / HUGR 0.18 / Selene 0.3.8 SoftRZ / Guppy FT 0.7.2 / Qiskit 2.6 / PyTKET 2.18`** execution + **`44` machine-checked `Lean 4` theorems `0 sorry`** across `OpenMedQ-MW`, **`FormalGen-CQ`**, & **`QRattleV2`**), IBM Virtual Error Cancellation (`VEC` `2610.12400v2`, `1/F`), Preskill UQ Single-Shot (`2612.37575`) & Zero-Aux BB Dissection (`2612.37397`) FTQC sizer, Fast `S_2` Entanglement Spectroscopy (`2612.36851`), `MQT QCEC` / `PyZX` + Dec 2026 Dead-SDK Quarantine, Zero-Confounding `SKQD`, Multi-Vendor Public FinOps costing, and 10 executable recipes (`R1`–`R10`). | [Kata K3](katas/K3_middleware_qcec_and_dead_sdk.py) · [Kata K4](katas/K4_zero_confounding_skqd_and_gate_g4.py) · [Kata K5](katas/K5_biotech_radar_and_optional_jev.py) · [Kata K7 (FormalGen-CQ)](katas/K7_formalgen_compositional_design.py) · [Kata K8 (VEC/qLDPC/QDMI)](katas/K8_vec_single_shot_qldpc_and_qdmi.py) · [Kata K9 (Q-Rattle 2.0)](katas/K9_qrattle_v2_verified_compiler.py) · [Kata K10 (QRB-100 & Guppy 1.3)](katas/K10_qrb100_guppy13_rosette_benchmark.py) |
+| **Quantum Scientists & Engineers** | 6-stage `OpenMedQ-MW` middleware (`Python` + zero-dependency `Rust QDMI` core aligned with MQSC `ibm-qdmi-device` + **Q-Rattle 2.2 `q-rattlec`, `Q-RattleBench-100` (`QRB-100`) & POPL / Quantum-Journal Proof Triad**: 20-class safety compiler, 13 gate-faithful open-source language emitters, **80 live empirical compiler runs** [`q-rattlec` 20/20 vs `Guppy 1.3` 5/20, `Qiskit 2.6` 2/20, `PyTKET 2.18` 2/20], exact CPTP `MBUndo` purity [`1.00` vs `0.50`], live `Selene 0.3.8` `SoftRZ` + `DepolarizingErrorModel` sweeps, **`56` machine-checked `Lean 4` theorems `0 sorry`** including 12 AST-level operational semantics & trace `SecretPHI` noninterference proofs, `CITATION.cff` & reproducible LaTeX paper tables), IBM Virtual Error Cancellation (`VEC` `2610.12400v2`, `1/F`), Preskill UQ Single-Shot (`2612.37575`) & Zero-Aux BB Dissection (`2612.37397`) FTQC sizer, Fast `S_2` Entanglement Spectroscopy (`2612.36851`), `MQT QCEC` / `PyZX` + Dec 2026 Dead-SDK Quarantine, Zero-Confounding `SKQD`, Multi-Vendor Public FinOps costing, and 10 executable recipes (`R1`–`R10`). | [Kata K3](katas/K3_middleware_qcec_and_dead_sdk.py) · [Kata K4](katas/K4_zero_confounding_skqd_and_gate_g4.py) · [Kata K5](katas/K5_biotech_radar_and_optional_jev.py) · [Kata K7 (FormalGen-CQ)](katas/K7_formalgen_compositional_design.py) · [Kata K8 (VEC/qLDPC/QDMI)](katas/K8_vec_single_shot_qldpc_and_qdmi.py) · [Kata K9 (Q-Rattle 2.0)](katas/K9_qrattle_v2_verified_compiler.py) · [Kata K10 (QRB-100 & Guppy 1.3)](katas/K10_qrb100_guppy13_rosette_benchmark.py) · [Kata K11 (Proof Triad)](katas/K11_proof_triad_cptp_lean4_and_live_sdk_audit.py) |
 
 ---
 
@@ -42,8 +42,8 @@ Zero-PHI Clinical Proposal / Circuit IR
   │
   ├─► 1. Python SDK (`src/clinical_quantum/`)   — Public API, CLI, FormalGen-CQ, Frontier VEC/QRE/S_2, 10 Recipes, SNOMED, DCB0129, QCEC, Opt-in Jev
   ├─► 2. Rust Core (`rust/clinical-quantum-core/`) — Zero-dep std-only Zero-PHI, FinOps, Topology, Batch Splitter + QDMI C-ABI (MQSC ibm-qdmi-device aligned)
-  ├─► 3. Q-Rattle 2.1 & QRB-100 (`src/clinical_quantum/qrattle/` + `qrattle_kernels/`) — 20-class (`E001`-`E020`) compiler (`q-rattlec`) + 13-language open-source rosette (live Guppy 1.3/HUGR/Selene, OpenQASM 3.1, Qiskit 2.6, PyTKET 2.18, Qrisp, Q#/QIR, Silq, Catalyst, Qualtran, CUDA-Q, Pulser/Bloqade, QREF) + 100-task QRB-100 JSONL/SARIF benchmark
-  └─► 4. Lean 4 Proofs (`formal/ClinicalQuantumMiddleware.lean` + `formal/FormalGenCQ.lean` + `formal/QRattleV2.lean`) — 44 machine-checked core safety, compiler, SoftRZ, licence & categorical proof-reuse theorems (0 sorry)
+  ├─► 3. Q-Rattle 2.2 & QRB-100 (`src/clinical_quantum/qrattle/` + `qrattle_kernels/`) — 20-class (`E001`-`E020`) compiler (`q-rattlec`), 13 gate-faithful open-source language emitters, exact CPTP `MBUndo` verifier (`semantics.py`), 80-run live SDK audit (`empirical_audit.py`), `QRB-100` `JSONL`/`SARIF 2.1` & LaTeX paper tables
+  └─► 4. Lean 4 Proofs (`formal/ClinicalQuantumMiddleware.lean` + `FormalGenCQ.lean` + `QRattleV2.lean` + `QRattleOperationalSemantics.lean`) — 56 machine-checked core theorems incl. AST-level operational semantics & trace `SecretPHI` noninterference (0 sorry)
 ```
 
 ---
@@ -70,12 +70,14 @@ clinical-quantum snomed --preset cyp2c9_warfarin_pgx --sql
 # 4. Run live formal circuit equivalence (MQT QCEC / exact unitary) & Dead-SDK audit
 clinical-quantum sdk-hygiene
 
-# 5. Execute all 10 Clinical Quantum Recipes, FormalGen-CQ, Frontier VEC/qLDPC, Q-Rattle 2.1 & QRB-100 ($0.00)
+# 5. Execute all 10 Recipes, FormalGen-CQ, Frontier VEC/qLDPC, Q-Rattle 2.2, QRB-100, Proof Triad & LaTeX Paper Tables ($0.00)
 clinical-quantum run-recipe ALL
 clinical-quantum formalgen
 clinical-quantum frontier
 clinical-quantum compile --check-all
 clinical-quantum bench --format jsonl > qrb100.jsonl
+clinical-quantum proof-triad
+clinical-quantum paper-tables --format latex > tables.tex
 
 # 6. Launch the offline Docs Portal & Interactive Browser Workbench locally
 clinical-quantum serve --port 18780
@@ -87,7 +89,7 @@ clinical-quantum serve --port 18780
 
 ---
 
-## Ten Runnable Class-41 Learning Katas (`katas/`)
+## Eleven Runnable Class-41 Learning Katas (`katas/`)
 
 | Kata | Audience | Focus | Run Command |
 | :--- | :--- | :--- | :--- |
@@ -101,6 +103,7 @@ clinical-quantum serve --port 18780
 | **K8** | Frontier QEC, Diagnostics & QDMI | **IBM VEC** (`2610.12400v2`, `1/F`, `0` extra qubits), **Preskill UQ Single-Shot** (`2612.37575`) & **Zero-Aux BB Dissection** (`2612.37397`), **Fast `S_2` Entanglement Spectroscopy** (`2612.36851`), **MQSC `ibm-qdmi-device`**, **Google Raw NMR `Wire.C`** (`2612.28288`), **NIST/NCSC PQC hygiene** & **Apache-2.0 ↔ AGPL-3.0 FDP interop** | `python katas/K8_vec_single_shot_qldpc_and_qdmi.py` |
 | **K9** | Safety-Critical Quantum PL | **Q-Rattle 2.0 (`q-rattlec`)**: compile 6 flagship `.qrattle` kernels to OpenQASM 3, Guppy & Lean 4, catch all 10 compile-fail traps (`SecretPHI` taint `2611.14147`, `MBUndo` `2611.02345`, planar `DFS-3`, `sirius:mock`, Verhoeff SNOMED, mixed batch keys), fold resets (`2605.28439`) & migrate Qiskit code (`2610.12187`) | `python katas/K9_qrattle_v2_verified_compiler.py` |
 | **K10** | Multi-Language Compiler Benchmark | **`Q-RattleBench-100` (`QRB-100`) & 13-Language Guppy 1.3 Rosette**: execute 50 valid + 50 adversarial traps across `E001`–`E020`, emit all 13 open-source languages, verify live Guppy 1.3/Selene `SoftRZ` elision, upgrade legacy Guppy v0.x → Guppy 1.3 & export `JSONL` + `SARIF 2.1` | `python katas/K10_qrb100_guppy13_rosette_benchmark.py` |
+| **K11** | POPL + Quantum-Journal Proof Triad | **Exact CPTP `MBUndo` Purity (`1.00` vs `0.50`), 80-Run Empirical Audit, Live `Selene` Noise Sweep & AST Lean 4 Noninterference (`56/56`)**: inspect all 80 live SDK runs (`Q-Rattle` 20/20 vs `Guppy 1.3` 5/20, `Qiskit` 2/20, `PyTKET` 2/20), verify `QRattleOperationalSemantics.lean` & emit LaTeX paper tables | `python katas/K11_proof_triad_cptp_lean4_and_live_sdk_audit.py` |
 
 ---
 

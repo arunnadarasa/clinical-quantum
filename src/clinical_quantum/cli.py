@@ -23,8 +23,10 @@ from clinical_quantum.qrattle import (
     compile_qrattle_file,
     export_qrb100_jsonl,
     export_qrb100_sarif,
+    generate_reproducible_paper_tables,
     migrate_legacy_guppy_v0_to_qrattle,
     migrate_qiskit_to_qrattle,
+    run_proof_triad_suite,
     run_qrb100_benchmark,
 )
 from clinical_quantum.recipes import VALID_RECIPE_IDS, run_all_recipes_via_middleware, run_recipe_via_middleware
@@ -112,6 +114,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_bench.add_argument("--live-sdk", action="store_true", help="Execute live Guppy 1.3/HUGR/Selene/GuppyFT/Qiskit/PyTKET locally ($0.00)")
     p_bench.add_argument("--save-snapshot", action="store_true", help="Seal live SDK telemetry snapshot JSON")
     p_bench.add_argument("--format", choices=("json", "jsonl", "sarif"), default="json")
+
+    p_triad = sub.add_parser("proof-triad", help="Run v0.8.0 POPL + Quantum-Journal Proof Triad (80-run empirical audit, CPTP MBUndo, Selene E020, 56 Lean 4)")
+    p_triad.add_argument("--live-sdk", action="store_true", help="Re-execute all 80 live SDK probes & Selene depolarizing sweep locally ($0.00)")
+    p_triad.add_argument("--save-snapshot", action="store_true", help="Seal v080_proof_triad_receipt.json")
+
+    p_paper = sub.add_parser("paper-tables", help="Emit reproducible Markdown or LaTeX paper tables straight from sealed SHA-256 receipts ($0.00)")
+    p_paper.add_argument("--format", choices=("markdown", "latex"), default="markdown")
 
     p_srv = sub.add_parser("serve", help="Serve the offline zero-dependency Docs Portal & Interactive Workbench")
     p_srv.add_argument("--host", default="127.0.0.1")
@@ -276,6 +285,15 @@ def main(argv: list[str] | None = None) -> int:
         else:
             _print_json(res)
         return 0 if (res["all_50_valid_compiled"] and res["all_50_traps_exact_caught"]) else 1
+
+    if args.command == "proof-triad":
+        res = run_proof_triad_suite(live_sdk=bool(args.live_sdk), save_snapshot=bool(args.save_snapshot))
+        _print_json(res)
+        return 0 if (res["all_6_kernels_cptp_verified"] and res["empirical_20_class_totals"]["qrattle"] == 20) else 1
+
+    if args.command == "paper-tables":
+        print(generate_reproducible_paper_tables(fmt=args.format), end="")
+        return 0
 
     if args.command == "serve":
         docs_dir = Path(__file__).resolve().parents[2] / "docs"

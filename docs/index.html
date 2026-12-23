@@ -41,10 +41,10 @@
       <a class="nav-link" href="#governance">SNOMED CT, SDE &amp; DCB0129</a>
       <a class="nav-link" href="#hygiene">QCEC, Dead-SDKs &amp; Radar</a>
       <a class="nav-link" href="#formalgen">FormalGen-CQ &amp; Frontier QEC</a>
-      <a class="nav-link" href="#qrattle">Q-Rattle 2.1 &amp; QRB-100</a>
+      <a class="nav-link" href="#qrattle">Q-Rattle 2.2 &amp; Proof Triad</a>
       <a class="nav-link" href="#jev">Optional Veto-Only Jev</a>
       <div class="nav-group-label">Class-41 Academy</div>
-      <a class="nav-link" href="#katas">10 Learning Katas (K1–K10)</a>
+      <a class="nav-link" href="#katas">11 Learning Katas (K1–K11)</a>
       <a class="nav-link" href="#skills">22 Agent Skills (SKILL.md)</a>
       <a class="nav-link" href="#fork">Fork, Credits &amp; Trademark</a>
       <div class="nav-group-label">Interactive Tool</div>
@@ -66,16 +66,16 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="./workbench/">Launch Interactive Workbench →</a>
-          <a class="btn btn-teal" href="#katas">Explore 10 Class-41 Katas</a>
+          <a class="btn btn-teal" href="#katas">Explore 11 Class-41 Katas</a>
           <a class="btn btn-outline-light" href="#skills">22 Agent Skills</a>
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
-          <span class="meta-pill">v0.7.0 QRB-100 + Guppy 1.3 Rosette</span>
+          <span class="meta-pill">v0.8.0 POPL + Quantum-Journal Proof Triad</span>
           <span class="meta-pill">Zero PHI (H-MEDQ-05)</span>
           <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
-          <span class="meta-pill">44/44 Lean 4 Proofs (0 sorry)</span>
-          <span class="meta-pill">13 Open-Source Quantum Languages</span>
+          <span class="meta-pill">56/56 Lean 4 Proofs (0 sorry)</span>
+          <span class="meta-pill">80 Live Empirical Compiler Runs</span>
           <span class="meta-pill">Zero Node / Air-Gapped</span>
         </div>
       </div>
@@ -83,20 +83,20 @@
       <section class="doc-section" aria-label="Key Architecture Metrics">
         <div class="grid-4">
           <div class="card accent-blue">
-            <div class="kpi-num">QRB-100</div>
-            <div class="kpi-lbl">50 valid + 50 adversarial traps across <strong>20 error classes</strong> &amp; <strong>13 languages</strong></div>
+            <div class="kpi-num">80 Live Runs</div>
+            <div class="kpi-lbl">Empirical <code>E001</code>–<code>E020</code> audit: <strong>Q-Rattle 20/20</strong> vs Guppy 5/20, Qiskit 2/20, PyTKET 2/20</div>
           </div>
           <div class="card accent-teal">
-            <div class="kpi-num">44 / 44</div>
-            <div class="kpi-lbl">Machine-checked Lean 4 theorems (13 MW + 15 FormalGen + 16 Q-Rattle, <code>0 sorry</code>)</div>
+            <div class="kpi-num">56 / 56</div>
+            <div class="kpi-lbl">Lean 4 theorems (13 MW + 15 FormalGen + 16 QRattle + <strong>12 AST OpSem</strong>, <code>0 sorry</code>)</div>
           </div>
           <div class="card accent-blue">
-            <div class="kpi-num">100% SoftRZ</div>
-            <div class="kpi-lbl">Live Guppy 1.3 → HUGR 0.18 → Selene 0.3.8 elision + Qiskit 2.6 / PyTKET 2.18</div>
+            <div class="kpi-num">1.00 vs 0.50</div>
+            <div class="kpi-lbl">Per-kernel CPTP <code>MBUndo</code> purity vs naive drop + live <code>Selene</code> SoftRZ &amp; noise sweep</div>
           </div>
           <div class="card accent-crimson">
             <div class="kpi-num">$0.00</div>
-            <div class="kpi-lbl">Default offline FinOps lock; blocks paid QPU &amp; mock traps</div>
+            <div class="kpi-lbl">Default offline FinOps lock; 100-task <code>QRB-100</code> + <code>CITATION.cff</code> + LaTeX tables</div>
           </div>
         </div>
       </section>
@@ -345,25 +345,21 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="qrattle" class="doc-section">
-        <h2>Q-Rattle 2.1 (<code>q-rattlec</code>) &amp; <code>Q-RattleBench-100</code> (<code>QRB-100</code>)</h2>
+        <h2>Q-Rattle 2.2 (<code>q-rattlec</code>), <code>QRB-100</code> &amp; POPL / Quantum-Journal Proof Triad</h2>
         <p>
-          Upgraded in <code>v0.7.0</code>, <strong>Q-Rattle 2.1</strong> (<code>clinical_quantum.qrattle</code>) is a Rust-inspired,
-          dependently and linearly typed clinical quantum language and canonical 100-task cross-language compiler benchmark (<code>QRB-100</code>).
-          It enforces <strong>20 surgical compile-time error classes (<code>E001</code>–<code>E020</code>)</strong> and lowers verified kernels into
-          <strong>13 open-source quantum languages &amp; IRs</strong> (<code>Q-Rattle</code>, live <strong>Quantinuum Guppy 1.3 / HUGR 0.18</strong>,
-          <code>OpenQASM 3.1</code>, <code>IBM Qiskit 2.6</code>, <code>PyTKET 2.18</code>, <code>Fraunhofer Qrisp</code>, <code>Microsoft Q# / QIR</code>,
-          <code>ETH Silq</code>, <code>Xanadu Catalyst / PennyLane 2.0</code>, <code>Google Cirq + Qualtran</code>, <code>NVIDIA CUDA-Q</code>,
-          <code>Pasqal Pulser / QuEra Bloqade</code>, and <code>PsiQuantum QREF 0.11</code>) plus zero-<code>sorry</code> <code>Lean 4</code> proofs
-          (<code>formal/QRattleV2.lean</code>, <code>16/16</code> core theorems; <code>44/44</code> repo total):
+          Hardened in <code>v0.8.0</code> against hostile peer review, <strong>Q-Rattle 2.2</strong> combines <strong>20 compile-time error classes
+          (<code>E001</code>–<code>E020</code>)</strong> and <strong>13 gate-faithful open-source quantum language emitters</strong> with a complete
+          three-pillar scientific proof suite (<strong>56/56 Lean 4 core theorems</strong>, <code>0 sorry</code>; <code>CITATION.cff</code> + reproducible
+          <code>clinical-quantum paper-tables --format latex</code>):
         </p>
         <ul>
-          <li><strong>Live Quantinuum Guppy 1.3 + Selene 0.3.8 + Guppy FT 0.7.2 Verification:</strong> Emits true Guppy 1.3 syntax (<code>output(tag, measure(q).read())</code>, <code>angle(half_turns)</code>, <code>main.compile()</code>), compiles all 6 flagship kernels to binary HUGR, proves <strong>100% <code>SoftRZRuntime()</code> virtual-Z elision</strong> (<code>9 → 0</code> physical <code>rz</code> gates) at <code>0.00 HQC</code>, and verifies Steane <code>[[7,1,3]]</code> &amp; Iceberg <code>[[8,6,2]]</code> via <code>guppyft.code_def.StabilizerCode</code>.</li>
-          <li><strong>5 New Real-World SDK &amp; Safety Classes (<code>E016</code>–<code>E020</code>):</strong> Blocks legacy Guppy v0.x <code>result()</code> (<code>E016</code>), <code>qnexus 0.52</code> silent <code>max_cost=</code>/<code>n_qubits=</code> config traps (<code>E017</code>), 10 sunset <code>pytket-*</code> extensions &amp; archived SDKs (<code>E018</code>), non-unitary ops inside <code>dagger</code>/<code>control</code> (<code>E019</code>), and unbounded RUS loops / high-noise U(1) post-selection <code>p_2q &ge; 1e-3</code> (<code>E020</code>).</li>
-          <li><strong><code>QRB-100</code> Leaderboard, <code>JSONL</code> &amp; <code>SARIF 2.1</code>:</strong> 50 valid NHS clinical/FTQC/sensing/PQC kernels + 50 adversarial traps showing solo catch rates (<code>Guppy 1.3</code> 18%, <code>Silq</code> 14%, <code>Q#</code> 8%, <code>Qiskit</code>/<code>PyTKET</code>/<code>Qrisp</code> 6% → <strong>100% behind Q-Rattle</strong>).</li>
+          <li><strong>Proof Triad I — 80 Live Empirical Compiler Executions:</strong> Real executable adversarial programs for every class <code>E001</code>–<code>E020</code> run live through <code>q-rattlec 2.2</code> (<strong>20/20 caught</strong>), <code>guppylang 1.3.0</code> (<strong>5/20 caught</strong>; silently compiles <code>discard(anc)</code>, NHS PHI in <code>rz</code>, <code>sirius:mock</code>, corrupted SNOMED &amp; unbounded RUS), <code>qiskit 2.6.2</code> (<strong>2/20</strong>), and <code>pytket 2.18.1</code> (<strong>2/20</strong>).</li>
+          <li><strong>Proof Triad II — Per-Kernel Exact CPTP Semantics &amp; Live <code>Selene</code> Noise Sweep:</strong> Pure-stdlib exact density-matrix verifier proves <code>MBUndo</code> restores data purity <code>Tr(ρ²) = 1.0000</code> (vs <code>0.5000</code> naive ancilla drop), matches live 64-shot <code>Selene 0.3.8 Quest</code> Born probabilities, verifies <strong>100% <code>SoftRZRuntime()</code></strong> virtual-Z elision, and measures monotonic 41-2Q-gate <code>DepolarizingErrorModel</code> leakage (<code>0.8% → 22.5%</code>) justifying <code>E020</code>.</li>
+          <li><strong>Proof Triad III — AST-Level Lean 4 Operational Semantics (<code>formal/QRattleOperationalSemantics.lean</code>):</strong> 12 mechanized PL metatheorems over the actual Q-Rattle AST proving executable typechecker soundness, Pauli-frame reset-folding preservation (<code>arXiv:2605.28439</code>), and true trace-level <code>SecretPHI</code> noninterference (<code>evalTrace e1 s = evalTrace e2 s</code>, <code>arXiv:2611.14147</code>).</li>
         </ul>
         <p>
-          Compile across all 13 languages in <a href="./workbench/"><strong>Workbench Tab 8</strong></a>, inspect the live <code>QRB-100</code> Arena in
-          <a href="./workbench/"><strong>Workbench Tab 9 →</strong></a>, or run <code>clinical-quantum bench --format jsonl</code>.
+          Explore all 13 live targets in <a href="./workbench/"><strong>Workbench Tab 8</strong></a>, inspect the full Proof Triad &amp; LaTeX paper tables in
+          <a href="./workbench/"><strong>Workbench Tab 9 →</strong></a>, or run <code>clinical-quantum proof-triad</code> &amp; <code>clinical-quantum paper-tables --format latex</code>.
         </p>
       </section>
 
@@ -379,10 +375,10 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="katas" class="doc-section">
-        <h2>Class-41 Learning Academy: 10 Runnable Katas (<code>$0.00</code>)</h2>
+        <h2>Class-41 Learning Academy: 11 Runnable Katas (<code>$0.00</code>)</h2>
         <p>Every kata runs offline in seconds with zero cloud spend across GP practices, community pharmacies, hospitals, and quantum labs. Filter by role:</p>
         <div class="chip-rail" role="tablist" aria-label="Filter learning katas by role" style="margin-bottom: 12px;">
-          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 10 Katas</button>
+          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 11 Katas</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="clinician">GP, Pharmacy &amp; CCIO Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="quantum">Quantum Scientist Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="joint">Joint Interdisciplinary</button>
@@ -448,6 +444,12 @@ clinical-quantum serve --port 18780</pre>
             <h3><code>Q-RattleBench-100</code> (<code>QRB-100</code>) &amp; 13-Language Guppy 1.3 Rosette</h3>
             <p>Run all 50 valid + 50 adversarial traps across 20 error classes (<code>E001</code>–<code>E020</code>), emit all 13 open-source languages, upgrade legacy Guppy v0.x → Guppy 1.3, and export <code>JSONL</code> + <code>SARIF 2.1</code>.</p>
             <code>python katas/K10_qrb100_guppy13_rosette_benchmark.py</code>
+          </div>
+          <div class="card accent-crimson kata-card" data-track="joint">
+            <span class="tag crimson">K11 · POPL + Quantum-Journal Proof Triad</span>
+            <h3>CPTP <code>MBUndo</code> Purity, 80-Run Empirical Audit &amp; Lean 4 Trace Noninterference</h3>
+            <p>Verify exact density-matrix <code>MBUndo</code> purity (<code>1.00</code> vs <code>0.50</code>), inspect all 80 live empirical SDK runs, run the <code>Selene</code> noise crossover, check <code>56/56</code> Lean 4 proofs &amp; emit LaTeX paper tables.</p>
+            <code>python katas/K11_proof_triad_cptp_lean4_and_live_sdk_audit.py</code>
           </div>
         </div>
       </section>

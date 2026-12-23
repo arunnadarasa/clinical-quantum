@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from clinical_quantum import (
     LEAN4_FORMALGEN_THEOREMS,
     LEAN4_MIDDLEWARE_THEOREMS,
+    LEAN4_OPSEM_THEOREMS,
     PINNED_JEV_MODEL,
     QRATTLE_ERROR_CATALOG,
     ROSETTE_TARGET_IDS,
@@ -33,6 +34,7 @@ from clinical_quantum import (
     evaluate_proposal_triage,
     export_qrb100_jsonl,
     export_qrb100_sarif,
+    generate_reproducible_paper_tables,
     migrate_legacy_guppy_v0_to_qrattle,
     migrate_qiskit_to_qrattle,
     run_all_recipes_via_middleware,
@@ -43,6 +45,7 @@ from clinical_quantum import (
     run_local_qcec_verification_suite,
     run_middleware_adversarial_self_test,
     run_naive_kg_vs_typed_benchmark,
+    run_proof_triad_suite,
     run_qrb100_benchmark,
     run_skqd_dual_regime_suite,
     simulate_virtual_error_cancellation,
@@ -59,7 +62,8 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "0.7.0"
+    assert __version__ == "0.8.0"
+    assert (ROOT / "CITATION.cff").is_file()
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
     assert "Class 41" in tm
@@ -281,9 +285,9 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
     assert r1["suite_sha256"] == r2["suite_sha256"]
 
 
-def test_all_10_class41_katas_22_skills_and_docs_portal_exist() -> None:
+def test_all_11_class41_katas_22_skills_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
-    assert len(katas) == 10
+    assert len(katas) == 11
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     for k in katas:
         proc = subprocess.run([sys.executable, str(k)], capture_output=True, text=True, env=env, timeout=30)
@@ -342,6 +346,8 @@ def test_all_10_class41_katas_22_skills_and_docs_portal_exist() -> None:
         "formal/ClinicalQuantumMiddleware.lean",
         "formal/FormalGenCQ.lean",
         "formal/QRattleV2.lean",
+        "formal/QRattleOperationalSemantics.lean",
+        "CITATION.cff",
         "skills/README.md",
         "skills/cq-formalgen-composer/SKILL.md",
         "skills/cq-qrattle-lang/SKILL.md",
@@ -358,6 +364,7 @@ def test_all_10_class41_katas_22_skills_and_docs_portal_exist() -> None:
         "docs/workbench/app_data.js",
         "docs/workbench/qrb100.jsonl",
         "docs/workbench/qrb100.sarif.json",
+        "docs/workbench/qrb100_paper_tables.tex",
     ):
         assert (ROOT / rel).is_file(), f"Missing {rel}"
     assert not (ROOT / "node_modules").exists()
@@ -571,6 +578,51 @@ def test_qrb100_13_language_rosette_and_guppy13_benchmark() -> None:
     assert sarif["version"] == "2.1.0"
     assert len(sarif["runs"][0]["tool"]["driver"]["rules"]) == 20
     assert len(sarif["runs"][0]["results"]) == 50
+
+
+def test_v080_popl_quantum_journal_proof_triad_and_paper_tables() -> None:
+    """Verify v0.8.0 Proof Triad: 80 live empirical runs, CPTP MBUndo 1.0 vs 0.5, Selene noise, 12 AST Lean 4 OpSem & LaTeX."""
+    import re
+
+    # Verify AST-level Lean 4 operational semantics has 0 sorry and 0 axioms
+    opsem_txt = (ROOT / "formal" / "QRattleOperationalSemantics.lean").read_text(encoding="utf-8")
+    opsem_nc = re.sub(r"/-.*?-/", "", opsem_txt, flags=re.DOTALL)
+    opsem_nc = re.sub(r"--.*", "", opsem_nc)
+    assert not re.search(r"\bsorry\b", opsem_nc)
+    assert not re.search(r"\baxiom\b", opsem_nc)
+    assert len(LEAN4_OPSEM_THEOREMS) == 12
+    for th in LEAN4_OPSEM_THEOREMS:
+        assert f"theorem {th}" in opsem_nc
+
+    t1 = run_proof_triad_suite(live_sdk=False)
+    t2 = run_proof_triad_suite(live_sdk=False)
+    assert t1["proof_triad_sha256"] == t2["proof_triad_sha256"]
+    assert t1["live_executed"] is True
+    assert t1["total_live_compiler_executions"] == 80
+    assert t1["empirical_20_class_totals"]["qrattle"] == 20
+    assert t1["empirical_20_class_totals"]["guppy"] == 5
+    assert t1["empirical_20_class_totals"]["qiskit"] == 2
+    assert t1["empirical_20_class_totals"]["pytket"] == 2
+    assert t1["all_6_kernels_cptp_verified"] is True
+    assert t1["lean4_total_core_theorems_repo"] == 56
+
+    # Exact CPTP MBUndo purity proof: Bell MBUndo = 1.0 vs Naive Drop = 0.5
+    gp_cptp = next(c for c in t1["cptp_per_kernel_verification"] if c["kernel_name"] == "gp_smr_cyp2c19_pgx_iceberg")
+    assert gp_cptp["mbundo_proof"]["kernel_data_purity_with_mbundo"] == 1.0
+    assert gp_cptp["mbundo_proof"]["kernel_data_purity_with_naive_drop"] == 0.5
+    assert gp_cptp["mbundo_proof"]["canonical_bell_mbundo_fidelity_vs_ideal"] == 1.0
+    assert gp_cptp["mbundo_proof"]["canonical_bell_naive_drop_fidelity_vs_ideal"] == 0.5
+
+    # Live Selene 41-2Q DepolarizingErrorModel monotonic leakage check
+    u1_rows = t1["e020_u1_depolarizing_crossover"]
+    assert len(u1_rows) == 5
+    assert u1_rows[0]["selene_u1_in_subspace_fraction"] > u1_rows[-1]["selene_u1_in_subspace_fraction"]
+
+    # Reproducible Markdown & LaTeX paper tables
+    md = generate_reproducible_paper_tables(fmt="markdown")
+    tex = generate_reproducible_paper_tables(fmt="latex")
+    assert "Table 1" in md and "Table 4" in md and "56" in md
+    assert "\\begin{table}" in tex and "QRattleOperationalSemantics.lean" in tex
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:

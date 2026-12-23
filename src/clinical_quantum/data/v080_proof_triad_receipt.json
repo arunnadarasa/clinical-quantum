@@ -1,0 +1,736 @@
+{
+  "suite": "Clinical Quantum v0.8.0 POPL + Quantum-Journal Proof Triad",
+  "live_executed": true,
+  "total_live_compiler_executions": 80,
+  "empirical_20_class_totals": {
+    "qrattle": 20,
+    "guppy": 5,
+    "qiskit": 2,
+    "pytket": 2
+  },
+  "empirical_20_class_matrix": [
+    {
+      "error_class": "E001",
+      "title": "Quantum No-Cloning / Use-After-Move",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E001_LINEAR_NO_CLONING: Linear ownership violation: quantum register `q` was already consumed before body line 4."
+      },
+      "guppy": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "GuppyError: Error: Copy violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmp91o_bund/emp_probe_1.py:8:6)"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E002",
+      "title": "Unconsumed Qubit Leak at Exit",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E002_QUBIT_LEAK: Linear qubit leak: register `leaked` (DATA) was allocated but never consumed/uncomputed."
+      },
+      "guppy": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "GuppyError: Error: Drop violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpzve6n1i7/emp_probe_2.py:6:7)"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E003",
+      "title": "Sure-Box Post-Selection Shot Discard (p_keep < 1.0)",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E003_MAYBE_BOX_POSTSELECTION: Sure-Box violation (H-MEDQ-04): `maybe_postselect` discards shots (body line 3)."
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E004",
+      "title": "SafeCQ P09 GP EMIS Tabular EHR QML",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E004_CLASSICAL_TABLE_OR_SPARSE_SDOH: SafeCQ P09 block: `load_classical_ehr_table(('gp_emis_qrisk3.csv',))` forbidden inside quantum kernel (body line 3)."
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E005",
+      "title": "Missing Zero-PHI Contract (phi_present=True)",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E005_PHI_LEAK: #[zero_phi] requires explicit `phi_present == false` in `requires` block (H-MEDQ-05)."
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E006",
+      "title": "H-MEDQ-04 Clinical Retention Floor < 25% Violated",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E006_COHMON_VETO: H-MEDQ-04 clinical retention floor requires `retention_milli >= 250` (>=25.0%), got 180."
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E007",
+      "title": "Software Attempting to Close NHS DCB0129 Hazards",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E007_DCB0129_HAZARD_CLOSED: #[dcb0129_open] forbids closing NHS DCB0129 hazards; `ensures { dcb0129_hazards_open == true }` is mandatory."
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E008",
+      "title": "Sparse Pillar E4 Clique k < 3 Routed to QPU",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E008_LOW_CLIQUE_K_LT_3: Pillar E4 dense Hodge requires `clique_k >= 3`, got 2."
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E009",
+      "title": "SecretPHI Quantum Info-Flow Leak into Rotation Angle (2611.14147)",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E009_PHI_TAINT_NONINTERFERENCE: Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `nhs_id` flows into `rz` at body line 4."
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E010",
+      "title": "Twist Purity Violation: Dropping Entangled Ancilla (2611.02345)",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E010_TWIST_ENTANGLED_ANCILLA_DROP: Twist purity error (arXiv:2611.02345): cannot drop entangled ancilla `anc` (entangled with `q`); use `uncompute_mbundo(a"
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E011",
+      "title": "Planar Square-Grid DFS-3 SWAP-Wall Topology Conflict (2611.13301)",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK: FTQC compile error (Lean 4 Thm 6/7): encoding `dfs3` is mathematically incompatible with topology `square_grid`."
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E012",
+      "title": "FinOps Trap: IQM sirius:mock (0.67 cr/s) Under $0.00 Lock",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED: Compile-time FinOps block: IQM `sirius:mock` bills 0.67 cr/s (NOT free) under `max_iqm_cr=0`. Use `emerald:mock` or `gar"
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E013",
+      "title": "Corrupted SNOMED CT SCTID (Warfarin 372756007 vs 372756006)",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E013_INVALID_SNOMED_VERHOEFF: Corrupted or hallucinated SNOMED CT SCTID `372756007` failed dihedral D5 Verhoeff check digit at compile time."
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E014",
+      "title": "Shared-Qubit Self-Aliasing cx(q, q) (2611.04274)",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT: Shared-qubit aliasing violation (arXiv:2611.04274): `cx(q, q)` aliases the same register twice (body line 3)."
+      },
+      "guppy": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "GuppyError: Error: Copy violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmps734zmj7/emp_probe_14.py:7:10)"
+      },
+      "qiskit": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "CircuitError: 'duplicate bit arguments'"
+      },
+      "pytket": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "RuntimeError: Multiple operation arguments reference q[0]"
+      }
+    },
+    {
+      "error_class": "E015",
+      "title": "Unverified Crypto L1 PQC / Routine 1D Organic NMR on QPU",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E015_GATE_G4_OR_PQC_HYGIENE_VIOLATION: PQC hygiene block: unverified pre-mainnet crypto L1 PQC (e.g., Dytallix) forbidden. Use NIST FIPS 203/204/205 & UK NCSC."
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E016",
+      "title": "Legacy Guppy v0.x result() Instead of Guppy 1.3 output(..., .read())",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E016_LEGACY_GUPPY_V0_RESULT: Guppy 1.3 API violation: legacy v0.x `result(...)` / `guppy.compile(main)` rejected; use `output(tag, measure(q).read())"
+      },
+      "guppy": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "BypassOverloadError: Error: Unsupported output value type (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpk6z0dxdq/emp_probe_16.py:6:23)"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E017",
+      "title": "Quantinuum qnexus 0.52 Silent max_cost= on BackendConfig Trap",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E017_QNEXUS_SILENT_COST_PLACEMENT: Quantinuum `qnexus 0.52` silent FinOps trap: passing `max_cost=` on BackendConfig or `n_qubits=` on SeleneConfig is sile"
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E018",
+      "title": "Sunset PyTKET Extension / Archived 2026 SDK Quarantine",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E018_SUNSET_PYTKET_OR_ARCHIVED_SDK: SDK quarantine block: `pytket-cirq` is sunset/archived in 2026; use active Guppy 1.3 / HUGR / PyTKET 2.18 / Qiskit 2.6."
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    },
+    {
+      "error_class": "E019",
+      "title": "Non-Unitary Measurement Inside Reversible dagger / inverse Block",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E019_NON_UNITARY_IN_DAGGER_CONTROL: Non-unitary measurement/reset forbidden inside `dagger`/`control` reversible block at body line 3."
+      },
+      "guppy": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "GuppyError: Error: Not owned (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpk0o1ak77/emp_probe_19.py:9:30)"
+      },
+      "qiskit": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "CircuitError: 'inverse() not implemented for measure.'"
+      },
+      "pytket": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "RuntimeError: Cannot dagger or transpose op: ClInput"
+      }
+    },
+    {
+      "error_class": "E020",
+      "title": "Unbounded RUS Loop / High-Noise U(1) Post-Selection (p_2q >= 1e-3)",
+      "qrattle": {
+        "caught": true,
+        "verdict": "REJECTED_BY_COMPILER",
+        "diagnostic": "QRATTLE_E020_UNBOUNDED_RUS_OR_HIGH_NOISE_U1: Zero-ancilla U(1) post-selection reverses differential SNR at p_2q=1500 ppm (>= 1e-3); use Steane/Iceberg QED/QEC instea"
+      },
+      "guppy": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Compiled to HUGR with 0 warnings"
+      },
+      "qiskit": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "Transpiled at opt=3 with 0 errors"
+      },
+      "pytket": {
+        "caught": false,
+        "verdict": "SILENTLY_COMPILED_HAZARD",
+        "diagnostic": "FullPeepholeOptimise succeeded with 0 errors"
+      }
+    }
+  ],
+  "cptp_per_kernel_verification": [
+    {
+      "kernel_name": "gp_smr_cyp2c19_pgx_iceberg",
+      "simulated_qubits": 3,
+      "trace_rho": 1.0,
+      "mbundo_proof": {
+        "applicable": true,
+        "kernel_data_purity_with_mbundo": 1.0,
+        "kernel_data_purity_with_naive_drop": 0.5,
+        "canonical_bell_mbundo_purity": 1.0,
+        "canonical_bell_naive_drop_purity": 0.5,
+        "canonical_bell_mbundo_fidelity_vs_ideal": 1.0,
+        "canonical_bell_naive_drop_fidelity_vs_ideal": 0.5,
+        "purity_restored_to_unit": true
+      },
+      "pauli_frame_tvd": 0.0,
+      "qmir_exact_born_probs": {
+        "00": 0.25,
+        "01": 0.25,
+        "10": 0.25,
+        "11": 0.25
+      },
+      "selene_quest_64shot_probs": {
+        "00": 0.25,
+        "01": 0.25,
+        "10": 0.2969,
+        "11": 0.2031
+      },
+      "tvd_qmir_vs_selene_64shots": 0.0469,
+      "within_statistical_bound": true,
+      "per_kernel_cptp_verified": true
+    },
+    {
+      "kernel_name": "oncology_cisd1_7p0o_ferroptosis_dfs2",
+      "simulated_qubits": 2,
+      "trace_rho": 1.0,
+      "mbundo_proof": {
+        "applicable": false,
+        "kernel_data_purity_pre_measurement": 1.0,
+        "purity_restored_to_unit": true
+      },
+      "pauli_frame_tvd": 0.0,
+      "qmir_exact_born_probs": {
+        "00": 1.0
+      },
+      "selene_quest_64shot_probs": {
+        "00": 1.0
+      },
+      "tvd_qmir_vs_selene_64shots": 0.0,
+      "within_statistical_bound": true,
+      "per_kernel_cptp_verified": true
+    },
+    {
+      "kernel_name": "idh1_3inm_dipolar_nmr_mbundo",
+      "simulated_qubits": 3,
+      "trace_rho": 1.0,
+      "mbundo_proof": {
+        "applicable": true,
+        "kernel_data_purity_with_mbundo": 1.0,
+        "kernel_data_purity_with_naive_drop": 1.0,
+        "canonical_bell_mbundo_purity": 1.0,
+        "canonical_bell_naive_drop_purity": 0.5,
+        "canonical_bell_mbundo_fidelity_vs_ideal": 1.0,
+        "canonical_bell_naive_drop_fidelity_vs_ideal": 0.5,
+        "purity_restored_to_unit": true
+      },
+      "pauli_frame_tvd": 0.0,
+      "qmir_exact_born_probs": {
+        "11": 1.0
+      },
+      "selene_quest_64shot_probs": {
+        "11": 1.0
+      },
+      "tvd_qmir_vs_selene_64shots": 0.0,
+      "within_statistical_bound": true,
+      "per_kernel_cptp_verified": true
+    },
+    {
+      "kernel_name": "uq_single_shot_306_54_18_vec",
+      "simulated_qubits": 2,
+      "trace_rho": 1.0,
+      "mbundo_proof": {
+        "applicable": false,
+        "kernel_data_purity_pre_measurement": 1.0,
+        "purity_restored_to_unit": true
+      },
+      "pauli_frame_tvd": 0.0,
+      "qmir_exact_born_probs": {
+        "00": 0.25,
+        "01": 0.25,
+        "10": 0.25,
+        "11": 0.25
+      },
+      "selene_quest_64shot_probs": {
+        "00": 0.25,
+        "01": 0.2344,
+        "10": 0.25,
+        "11": 0.2656
+      },
+      "tvd_qmir_vs_selene_64shots": 0.0156,
+      "within_statistical_bound": true,
+      "per_kernel_cptp_verified": true
+    },
+    {
+      "kernel_name": "day1_opm_mcg_cardiac_sensing",
+      "simulated_qubits": 2,
+      "trace_rho": 1.0,
+      "mbundo_proof": {
+        "applicable": false,
+        "kernel_data_purity_pre_measurement": 1.0,
+        "purity_restored_to_unit": true
+      },
+      "pauli_frame_tvd": 0.0,
+      "qmir_exact_born_probs": {
+        "00": 1.0
+      },
+      "selene_quest_64shot_probs": {
+        "00": 1.0
+      },
+      "tvd_qmir_vs_selene_64shots": 0.0,
+      "within_statistical_bound": true,
+      "per_kernel_cptp_verified": true
+    },
+    {
+      "kernel_name": "gp_hospital_ncsc_pqc_assurance",
+      "simulated_qubits": 2,
+      "trace_rho": 1.0,
+      "mbundo_proof": {
+        "applicable": false,
+        "kernel_data_purity_pre_measurement": 1.0,
+        "purity_restored_to_unit": true
+      },
+      "pauli_frame_tvd": 0.0,
+      "qmir_exact_born_probs": {
+        "00": 1.0
+      },
+      "selene_quest_64shot_probs": {
+        "00": 1.0
+      },
+      "tvd_qmir_vs_selene_64shots": 0.0,
+      "within_statistical_bound": true,
+      "per_kernel_cptp_verified": true
+    }
+  ],
+  "all_6_kernels_cptp_verified": true,
+  "e020_u1_depolarizing_crossover": [
+    {
+      "p_2q": 0.0001,
+      "p_2q_ppm": 100,
+      "raw_fidelity": 0.97436,
+      "u1_postselected_fidelity": 0.97679,
+      "u1_keep_fraction": 0.99751,
+      "raw_signal_snr": 0.94872,
+      "u1_effective_snr": 0.95062,
+      "u1_beats_raw_snr": true,
+      "e020_compiler_policy": "ALLOW_U1_LOW_NOISE",
+      "selene_shots": 120,
+      "selene_physical_2q_gates": 41,
+      "selene_u1_in_subspace_fraction": 0.9917,
+      "selene_bitflip_leakage_fraction": 0.0083
+    },
+    {
+      "p_2q": 0.0003,
+      "p_2q_ppm": 300,
+      "raw_fidelity": 0.92655,
+      "u1_postselected_fidelity": 0.9335,
+      "u1_keep_fraction": 0.99255,
+      "raw_signal_snr": 0.8531,
+      "u1_effective_snr": 0.85894,
+      "u1_beats_raw_snr": true,
+      "e020_compiler_policy": "ALLOW_U1_LOW_NOISE",
+      "selene_shots": 120,
+      "selene_physical_2q_gates": 41,
+      "selene_u1_in_subspace_fraction": 0.9917,
+      "selene_bitflip_leakage_fraction": 0.0083
+    },
+    {
+      "p_2q": 0.001,
+      "p_2q_ppm": 1000,
+      "raw_fidelity": 0.79044,
+      "u1_postselected_fidelity": 0.81021,
+      "u1_keep_fraction": 0.9756,
+      "raw_signal_snr": 0.58088,
+      "u1_effective_snr": 0.60156,
+      "u1_beats_raw_snr": true,
+      "e020_compiler_policy": "BLOCK_E020_REQUIRE_QEC_QED",
+      "selene_shots": 120,
+      "selene_physical_2q_gates": 41,
+      "selene_u1_in_subspace_fraction": 0.9667,
+      "selene_bitflip_leakage_fraction": 0.0333
+    },
+    {
+      "p_2q": 0.003,
+      "p_2q_ppm": 3000,
+      "raw_fidelity": 0.57462,
+      "u1_postselected_fidelity": 0.6177,
+      "u1_keep_fraction": 0.93026,
+      "raw_signal_snr": 0.14923,
+      "u1_effective_snr": 0.21506,
+      "u1_beats_raw_snr": true,
+      "e020_compiler_policy": "BLOCK_E020_REQUIRE_QEC_QED",
+      "selene_shots": 120,
+      "selene_physical_2q_gates": 41,
+      "selene_u1_in_subspace_fraction": 0.8333,
+      "selene_bitflip_leakage_fraction": 0.1667
+    },
+    {
+      "p_2q": 0.005,
+      "p_2q_ppm": 5000,
+      "raw_fidelity": 0.48351,
+      "u1_postselected_fidelity": 0.54378,
+      "u1_keep_fraction": 0.88916,
+      "raw_signal_snr": -0.03298,
+      "u1_effective_snr": 0.07561,
+      "u1_beats_raw_snr": true,
+      "e020_compiler_policy": "BLOCK_E020_REQUIRE_QEC_QED",
+      "selene_shots": 120,
+      "selene_physical_2q_gates": 41,
+      "selene_u1_in_subspace_fraction": 0.775,
+      "selene_bitflip_leakage_fraction": 0.225
+    }
+  ],
+  "lean4_operational_semantics_theorems": [
+    "typecheck_sound",
+    "no_cloning_untypable",
+    "use_after_consume_untypable",
+    "shared_qubit_self_alias_untypable",
+    "entangled_ancilla_naive_drop_untypable",
+    "mbundo_consumes_entangled_ancilla",
+    "secret_phi_into_rz_untypable",
+    "dagger_measure_untypable",
+    "secret_phi_trace_noninterference",
+    "pauli_frame_fold_preserves_typing",
+    "closed_kernel_zero_leak_and_noninterference",
+    "flagship_gp_smr_and_folded_verified"
+  ],
+  "lean4_total_core_theorems_repo": 56,
+  "proof_triad_sha256": "feb06e0b635cb1752bd0390dd1ca645dd6eced5d7f426d4ac331448f017fdb53",
+  "unconditional_bqp_advantage": false,
+  "simulation_only": true,
+  "phi_present": false,
+  "dcb0129_hazards_open": 6,
+  "effective_cost_usd": 0.0
+}

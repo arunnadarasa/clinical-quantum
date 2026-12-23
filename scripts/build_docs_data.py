@@ -28,6 +28,8 @@ from clinical_quantum.qrattle import (
     compile_qrattle_corpus,
     export_qrb100_jsonl,
     export_qrb100_sarif,
+    generate_reproducible_paper_tables,
+    run_proof_triad_suite,
     run_qrb100_benchmark,
 )
 from clinical_quantum.recipes import TOP_10_CLINICAL_QUANTUM_RECIPES, run_all_recipes_via_middleware
@@ -48,12 +50,16 @@ def main() -> int:
     frontier = run_frontier_dec23_suite(seed=42)
     qrattle_corpus = compile_qrattle_corpus()
     qrb100 = run_qrb100_benchmark(live_sdk=False)
-    # Write static zero-PHI Open-Bench JSONL and SARIF 2.1 artifacts for direct download from Workbench Tab 9
+    proof_triad = run_proof_triad_suite(live_sdk=False)
+    # Write static zero-PHI Open-Bench JSONL, SARIF 2.1, and reproducible LaTeX/MD paper tables for Tab 9
     wb_dir = ROOT / "docs" / "workbench"
     wb_dir.mkdir(parents=True, exist_ok=True)
     (wb_dir / "qrb100.jsonl").write_text(export_qrb100_jsonl(qrb100), encoding="utf-8")
     (wb_dir / "qrb100.sarif.json").write_text(
         json.dumps(export_qrb100_sarif(qrb100), indent=2) + "\n", encoding="utf-8"
+    )
+    (wb_dir / "qrb100_paper_tables.tex").write_text(
+        generate_reproducible_paper_tables(fmt="latex"), encoding="utf-8"
     )
 
     snomed_data = {}
@@ -123,6 +129,7 @@ def main() -> int:
             for spec in ROSETTE_LANGUAGE_SPECS
         ],
         "qrb100": qrb100,
+        "proof_triad": proof_triad,
     }
 
     out_path = ROOT / "docs" / "workbench" / "app_data.js"

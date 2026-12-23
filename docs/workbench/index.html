@@ -26,8 +26,8 @@
       <button class="tab-btn" type="button" role="tab" data-tab="mw">5. MW, QCEC &amp; SDKs</button>
       <button class="tab-btn" type="button" role="tab" data-tab="radar">6. 27 Biotechs &amp; R1–R10</button>
       <button class="tab-btn" type="button" role="tab" data-tab="formalgen">7. FormalGen Composer</button>
-      <button class="tab-btn" type="button" role="tab" data-tab="qrattle">8. Q-Rattle 2.1 Playground</button>
-      <button class="tab-btn" type="button" role="tab" data-tab="qrb100">9. QRB-100 &amp; Guppy Arena</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="qrattle">8. Q-Rattle 2.2 Playground</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="qrb100">9. QRB-100 &amp; Proof Triad</button>
     </div>
   </nav>
 
@@ -207,7 +207,7 @@
     <!-- TAB 5: OPENMEDQ-MW, QCEC & DEAD SDKS -->
     <section id="tab-mw" class="panel">
       <div class="card">
-        <h2>OpenMedQ-MW Adversarial Audit (8/8), 44 Lean 4 Proofs &amp; Formal QCEC (4/4)</h2>
+        <h2>OpenMedQ-MW Adversarial Audit (8/8), 56 Lean 4 Proofs &amp; Formal QCEC (4/4)</h2>
         <p class="sub">Deterministic snapshot generated directly from the live <code>clinical_quantum</code> Python + Rust + Lean 4 toolchain.</p>
         <div id="mw-kpis" class="grid-4"></div>
         <h3>8/8 Adversarial Middleware Safety Checks</h3>
@@ -395,27 +395,62 @@ qc.reset(0)
       </div>
     </section>
 
-    <!-- TAB 9: QRB-100 & 13-LANGUAGE GUPPY 1.3 ARENA -->
+    <!-- TAB 9: QRB-100 & POPL / QUANTUM-JOURNAL PROOF TRIAD -->
     <section id="tab-qrb100" class="panel">
       <div class="card">
-        <h2><code>Q-RattleBench-100</code> (<code>QRB-100</code>) &amp; 13-Language Open-Source Quantum Arena</h2>
+        <h2><code>Q-RattleBench-100</code> (<code>QRB-100</code>) &amp; POPL / Quantum-Journal Proof Triad</h2>
         <p class="sub">
-          The first clinical &amp; safety-critical quantum compiler benchmark: <strong>50 valid NHS clinical, FTQC, sensing &amp; PQC kernels + 50 adversarial compile-fail traps</strong>
-          across <strong>20 error classes (<code>E001</code>–<code>E020</code>)</strong> and <strong>13 open-source quantum languages</strong>, backed by live <code>$0.00</code>
-          local execution on <strong>Quantinuum Guppy 1.3.0 → HUGR 0.18.8 → Selene 0.3.8 (<code>SoftRZRuntime</code>) + <code>guppyft 0.7.2</code> + IBM Qiskit 2.6.2 + PyTKET 2.18.1</strong>.
+          Grounded strictly in reproducible science: <strong>50 valid + 50 adversarial traps</strong> across <strong>20 error classes (<code>E001</code>–<code>E020</code>)</strong>
+          and <strong>13 gate-faithful open-source quantum languages</strong>, backed by <strong>80 live compiler executions</strong>
+          (<code>q-rattlec</code> vs <code>Guppy 1.3.0</code> vs <code>Qiskit 2.6.2</code> vs <code>PyTKET 2.18.1</code>),
+          per-kernel exact <strong>CPTP density-matrix <code>MBUndo</code> purity (`1.0000` vs `0.5000`) &amp; Born-rule equivalence</strong>,
+          live <strong><code>Selene 0.3.8 DepolarizingErrorModel</code></strong> noise sweeps, and <strong>56/56 machine-checked Lean 4 theorems</strong>
+          (including 12 AST-level operational semantics &amp; trace <code>SecretPHI</code> noninterference proofs, <code>0 sorry</code>).
         </p>
         <div id="qrb-kpis" class="grid-4"></div>
         <div class="btn-row" style="margin-top: 10px;">
           <a class="btn btn-primary" href="./qrb100.jsonl" download="qrb100.jsonl" style="text-decoration:none;">Download QRB-100 JSONL (100 Tasks)</a>
           <a class="btn btn-teal" href="./qrb100.sarif.json" download="qrb100.sarif.json" style="text-decoration:none;">Download SARIF 2.1 (20 Rules / 50 Traps)</a>
+          <a class="btn btn-secondary" href="./qrb100_paper_tables.tex" download="qrb100_paper_tables.tex" style="text-decoration:none;">Download Reproducible LaTeX Paper Tables</a>
         </div>
+      </div>
+
+      <div class="card">
+        <h3>Proof Triad I — 80-Execution Live Empirical Cross-Compiler Adversarial Audit (<code>E001</code>–<code>E020</code>)</h3>
+        <p class="sub">
+          No static capability guesses: 20 real idiomatic adversarial Python/DSL programs were compiled live through <strong><code>q-rattlec v2.2</code></strong>,
+          <strong><code>guppylang 1.3.0</code></strong>, <strong><code>qiskit 2.6.2 (opt=3)</code></strong>, and <strong><code>pytket 2.18.1</code></strong> at <code>$0.00</code>.
+        </p>
+        <div id="triad-empirical-banner"></div>
+        <div id="triad-empirical-wrap" class="table-wrap" style="margin-top: 10px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>Proof Triad II — Per-Kernel Exact CPTP <code>MBUndo</code> Purity (<code>1.0000</code> vs <code>0.5000</code>), Born-Rule Equivalence &amp; Live <code>Selene</code> <code>E020</code> Crossover</h3>
+        <p class="sub">
+          Every flagship kernel is verified individually by our exact density-matrix CPTP reference interpreter (<code>semantics.py</code>) against live 64-shot
+          <code>Selene 0.3.8 Quest</code> execution, alongside a 41-2Q-gate <code>DepolarizingErrorModel</code> sweep proving real monotonic U(1) leakage vs <code>p_2q</code>.
+        </p>
+        <div id="triad-cptp-wrap" class="table-wrap"></div>
+        <h3 style="margin-top: 14px;"><code>E020</code> Zero-Ancilla U(1) Post-Selection Crossover (Exact CPTP Kraus + Live <code>Selene 0.3.8</code> 41-2Q Noise Sweep)</h3>
+        <div id="triad-u1-wrap" class="table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <h3>Proof Triad III — True AST-Level Lean 4 Operational Semantics &amp; Trace Noninterference (<code>56 / 56</code> Core Theorems, <code>0 sorry</code>)</h3>
+        <p class="sub">
+          <code>formal/QRattleOperationalSemantics.lean</code> formalizes the actual Q-Rattle AST (<code>QStmt</code>), linear/purity/taint context <code>Γ</code>,
+          inductive <code>WellTyped</code> judgment, executable typechecker soundness, Pauli-frame reset-folding preservation, and true trace-level
+          <code>SecretPHI</code> noninterference (<code>evalTrace e1 s = evalTrace e2 s</code>).
+        </p>
+        <div id="triad-lean-wrap" class="table-wrap"></div>
       </div>
 
       <div class="card">
         <h3>13-Language Open-Source Safety &amp; Capability Leaderboard (50 Adversarial Traps)</h3>
         <p class="sub">
           Why existing benchmarks (<code>Benchpress</code>, <code>MQT Bench</code>, <code>QASMBench</code>, <code>SupermarQ</code>) miss clinical failure modes:
-          every mainstream language catches <code>0%–18%</code> of clinical/FinOps/PHI/FTQC traps solo — and jumps to <strong>100.0%</strong> behind Q-Rattle 2.1 + OpenMedQ-MW.
+          every mainstream language catches <code>0%–24%</code> of clinical/FinOps/PHI/FTQC traps solo — and jumps to <strong>100.0%</strong> behind Q-Rattle 2.2 + OpenMedQ-MW.
         </p>
         <div id="qrb-leaderboard-wrap" class="table-wrap"></div>
       </div>
