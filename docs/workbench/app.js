@@ -1896,6 +1896,239 @@
       rows.join("") + '</tbody></table>';
   }
 
+  // =========================================================================
+  // TAB 11: DAY-1 NHS CLINICAL BIOPHYSICAL SENSING & PATHWAY LAB (v1.2.0)
+  // =========================================================================
+  var bio = DATA.sensing_biophysics || {};
+  var adultBio = bio.adult_opm_mcg || {};
+  var fetalBio = bio.fetal_mcg || {};
+  var pathBio = bio.nhs_pathway_sensitivity || {};
+
+  var labHero = document.getElementById("lab-hero-banner");
+  if (labHero && adultBio.arrays) {
+    labHero.innerHTML =
+      '<div class="verdict-box pass">' +
+      '<span class="badge pass">REAL 3D BIOT-SAVART FORWARD PHYSICS ($0.00 OFFLINE · ZERO PHI)</span>' +
+      '<span class="badge blue">Adult OPM-MCG Peak: ' + esc(adultBio.peak_field_pt) + ' pT · 14-ch Hybrid r=' + esc(bio.adult_14ch_corr) + '</span>' +
+      '<span class="badge blue">Fetal 2-Dipole fMCG: 151.9 dB Maternal Rejection · Live Q-Rattle E022 Abstention</span>' +
+      '<p style="margin:6px 0 0;"><strong>Biophysics SHA-256: <code>' + esc((bio.biophysics_sha256 || "").slice(0, 16)) + '</code></strong> · ' +
+      'Couples real synthetic magnetic-field SNR &amp; motion artifacts straight into <code>Q-Rattle 2.3</code> (<code>E021</code>–<code>E025</code>) so degraded scans deterministically trigger <code>H-MEDQ-04</code> abstention.</p></div>';
+  }
+
+  function renderAdultLab() {
+    var selArr = document.getElementById("lab-array-select");
+    var selCase = document.getElementById("lab-case-select");
+    var sNoise = document.getElementById("lab-noise-slider");
+    var sMot = document.getElementById("lab-motion-slider");
+    var svgWrap = document.getElementById("lab-dipole-svg-wrap");
+    var verdEl = document.getElementById("lab-adult-verdict");
+    if (!selArr || !svgWrap || !adultBio.arrays) return;
+
+    var cid = selArr.value;
+    var caseMode = selCase ? selCase.value : "ischemia";
+    var noiseFt = parseFloat(sNoise ? sNoise.value : "15");
+    var motVal = parseFloat(sMot ? sMot.value : "6") / 100.0;
+    document.getElementById("lab-noise-val").textContent = noiseFt + " fT/√Hz";
+    document.getElementById("lab-motion-val").textContent = motVal.toFixed(2);
+
+    var arr = adultBio.arrays.find(function (x) { return x.config_id === cid; }) || adultBio.arrays[0];
+    // Real physical SNR scaling from baseline 15 fT/sqrt(Hz) reference
+    var liveSnr = +(arr.clean_snr_db - 20 * Math.log10(noiseFt / 15.0)).toFixed(2);
+    var snrOk = liveSnr >= 20.0;
+    var motOk = motVal <= 0.15;
+    var pass = snrOk && motOk;
+
+    if (verdEl) {
+      var reasons = [];
+      if (!snrOk) reasons.push("SNR " + liveSnr + " dB < 20.0 dB Cramér-Rao floor (E022)");
+      if (!motOk) reasons.push("Motion " + motVal.toFixed(2) + " > 0.15 ceiling (E022)");
+      verdEl.innerHTML =
+        '<div class="verdict-box ' + (pass ? "pass" : "block") + '">' +
+        '<span class="badge ' + (pass ? "pass" : "block") + '">' + (pass ? "Q-RATTLE E021–E025 PASS ($0.00)" : "H-MEDQ-04 ABSTAIN · QRATTLE_E022_SENSOR_ABSTENTION_CRLB") + '</span>' +
+        '<span class="badge blue">Live Effective SNR: ' + esc(liveSnr) + ' dB · Motion: ' + esc(motVal.toFixed(2)) + ' · ' + esc(arr.n_sensors) + ' OPM channels</span>' +
+        '<p style="margin:6px 0 0;">' + (pass
+          ? '<strong>Clinician Review Permitted:</strong> Array preserves dipolar morphology (<code>r=' + esc(arr.pearson_r_full_map) + '</code>, <code>NRMSE=' + esc(arr.nrmse_full_map) + '</code>) alongside 12-lead ECG &amp; hs-cTnI. All 6/6 DCB0129 hazards remain OPEN.'
+          : '<strong>Deterministic Safety Veto:</strong> ' + esc(reasons.join(" · ")) + '. Repeat scan or default directly to NHS standard care (12-lead ECG + hs-cTnI).') +
+        '</p></div>';
+    }
+
+    // Render crisp inline SVG 6x6 thoracic B_z magnetic-field map + active sensor overlay + dipole vector
+    var field = (caseMode === "healthy") ? (adultBio.field_map_healthy_pt || []) : (adultBio.field_map_ischemia_pt || []);
+    var maxAbs = Math.max(1.0, Math.max.apply(null, field.map(Math.abs)));
+    var activeSet = {};
+    (arr.sensor_indices || []).forEach(function (idx) { activeSet[idx] = true; });
+    var deg = (caseMode === "healthy") ? (adultBio.true_angle_healthy_deg || 26.6) : (adultBio.true_angle_ischemia_deg || 68.6);
+    var rad = deg * Math.PI / 180.0;
+
+    var cells = [];
+    var pad = 34;
+    var cell = 44;
+    for (var row = 0; row < 6; row++) {
+      for (var col = 0; col < 6; col++) {
+        var idx = row * 6 + col;
+        var val = field[idx] || 0;
+        var norm = Math.max(-1, Math.min(1, val / maxAbs));
+        var fill = norm >= 0
+          ? "rgb(" + Math.round(248 - 180 * norm) + "," + Math.round(250 - 150 * norm) + "," + Math.round(252 - 55 * norm) + ")"
+          : "rgb(" + Math.round(248 - 55 * (-norm)) + "," + Math.round(250 - 205 * (-norm)) + "," + Math.round(252 - 185 * (-norm)) + ")";
+        var x = pad + col * cell;
+        var y = pad + (5 - row) * cell;
+        cells.push('<rect x="' + x + '" y="' + y + '" width="' + cell + '" height="' + cell + '" fill="' + fill + '" stroke="#e2e8f0" stroke-width="1"/>');
+        var cx = x + cell / 2;
+        var cy = y + cell / 2;
+        if (activeSet[idx]) {
+          cells.push('<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>');
+        } else {
+          cells.push('<circle cx="' + cx + '" cy="' + cy + '" r="2.5" fill="#94a3b8" opacity="0.6"/>');
+        }
+      }
+    }
+    var mid = pad + 3 * cell;
+    var dx = Math.cos(rad) * 58;
+    var dy = -Math.sin(rad) * 58;
+    svgWrap.innerHTML =
+      '<div style="font-size:12px; font-weight:700; color:#0f172a; margin-bottom:6px;">Thoracic B_z Dipole Map (' + (caseMode === "healthy" ? "Healthy Normal" : "Acute Ischemia +42°") + ' · ' + arr.n_sensors + ' Active OPM Sensors)</div>' +
+      '<svg viewBox="0 0 332 332" role="img" aria-label="Thoracic OPM-MCG Magnetic Dipole Map" style="width:100%; max-width:340px; height:auto; display:block; margin:0 auto;">' +
+      cells.join("") +
+      '<line x1="' + (mid - dx * 0.45).toFixed(1) + '" y1="' + (mid - dy * 0.45).toFixed(1) + '" x2="' + (mid + dx).toFixed(1) + '" y2="' + (mid + dy).toFixed(1) + '" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="' + (mid + dx).toFixed(1) + '" cy="' + (mid + dy).toFixed(1) + '" r="5" fill="#0f766e"/>' +
+      '<text x="166" y="20" text-anchor="middle" font-size="11" fill="#334155">Blue = +B_z Pole · Crimson = -B_z Pole · Black = Active OPM</text>' +
+      '<text x="166" y="320" text-anchor="middle" font-size="11" fill="#0f766e" font-weight="700">Dipole Axis: ' + deg.toFixed(1) + '° (240 mm × 240 mm Thorax)</text>' +
+      '</svg>';
+  }
+
+  var adultTbl = document.getElementById("lab-adult-table-wrap");
+  if (adultTbl && adultBio.arrays) {
+    adultTbl.innerHTML =
+      '<table><thead><tr><th>Array Config (2611.17976)</th><th>Channels</th><th>Map r</th><th>NRMSE</th><th>Clean SNR</th><th>Degraded Gate</th></tr></thead><tbody>' +
+      adultBio.arrays.map(function (a) {
+        return '<tr><td><strong>' + esc(a.label) + '</strong></td><td><code>' + esc(a.n_sensors) + '</code></td>' +
+          '<td><code>' + esc(a.pearson_r_full_map) + '</code></td><td><code>' + esc(a.nrmse_full_map) + '</code></td>' +
+          '<td><span class="badge pass">' + esc(a.clean_snr_db) + ' dB PASS</span></td>' +
+          '<td><span class="badge block">' + esc(a.degraded_snr_db) + ' dB E022 ABSTAIN</span></td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+
+  if (document.getElementById("lab-array-select")) {
+    ["lab-array-select", "lab-case-select", "lab-noise-slider", "lab-motion-slider"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", renderAdultLab);
+      if (el) el.addEventListener("change", renderAdultLab);
+    });
+    renderAdultLab();
+  }
+
+  function renderFetalLab(scenarioId) {
+    var scs = fetalBio.scenarios || [];
+    var sc = scs.find(function (x) { return x.scenario_id === scenarioId; }) || scs[0];
+    var verd = document.getElementById("lab-fetal-verdict");
+    var svgW = document.getElementById("lab-fetal-svg-wrap");
+    if (!sc || !svgW) return;
+
+    var pass = !!(sc.qrattle_gate && sc.qrattle_gate.qrattle_compiled);
+    if (verd) {
+      verd.innerHTML =
+        '<div class="verdict-box ' + (pass ? "pass" : "block") + '">' +
+        '<span class="badge ' + (pass ? "pass" : "block") + '">' + (pass ? "Q-RATTLE E021–E025 PASS (AUTOMATED fVCG)" : "H-MEDQ-04 ABSTAIN · QRATTLE_E022_SENSOR_ABSTENTION_CRLB") + '</span>' +
+        '<span class="badge blue">Raw Corr: ' + esc(sc.raw_channel_fetal_corr) + ' → Separated fVCG Corr: ' + esc(sc.separated_fvcg_corr) + '</span>' +
+        '<span class="badge blue">Maternal Rejection: ' + esc(sc.maternal_suppression_db) + ' dB · Fetal HR: ' + esc(sc.estimated_fetal_hr_bpm) + ' bpm (true ' + esc(sc.true_fetal_hr_bpm) + ')</span>' +
+        '<p style="margin:6px 0 0;">Reconstructed Fetal SNR: <code>' + esc(sc.reconstructed_fetal_snr_db) + ' dB</code> · Motion: <code>' + esc(sc.motion_artifact) + '</code> · Comparator: Fetal Doppler Echocardiography.</p></div>';
+    }
+
+    function polyPoints(vals, yTop, yBot) {
+      var mx = Math.max(1e-6, Math.max.apply(null, vals.map(Math.abs)));
+      var n = vals.length;
+      return vals.map(function (v, i) {
+        var x = 44 + (i / Math.max(1, n - 1)) * 612;
+        var yMid = (yTop + yBot) / 2;
+        var y = yMid - (v / mx) * ((yBot - yTop) * 0.42);
+        return x.toFixed(1) + "," + y.toFixed(1);
+      }).join(" ");
+    }
+    var rawPts = polyPoints(sc.plot_raw_mixed_pt || [0, 0], 26, 108);
+    var gtPts = polyPoints(sc.plot_fetal_gt || [0, 0], 144, 232);
+    var estPts = polyPoints(sc.plot_fetal_reconstructed || [0, 0], 144, 232);
+
+    svgW.innerHTML =
+      '<svg viewBox="0 0 680 256" role="img" aria-label="Automated 2-Dipole Fetal MCG Waveform Separation" style="width:100%; height:auto; display:block;">' +
+      '<rect x="44" y="22" width="612" height="90" fill="#ffffff" stroke="#e2e8f0"/>' +
+      '<text x="50" y="16" font-size="11" font-weight="700" fill="#64748b">1. Raw Mixed Thoracic OPM Channel (Dominant 72 bpm Maternal Heart Buries Fetal Signal, r=' + esc(sc.raw_channel_fetal_corr) + ')</text>' +
+      '<polyline fill="none" stroke="#94a3b8" stroke-width="2" points="' + rawPts + '"/>' +
+      '<rect x="44" y="140" width="612" height="96" fill="#ffffff" stroke="#e2e8f0"/>' +
+      '<text x="50" y="134" font-size="11" font-weight="700" fill="#005eb8">2. Automated Biophysical Forward-Model Separated Fetal fVCG (Blue = Reconstructed, Dashed Green = Phantom, r=' + esc(sc.separated_fvcg_corr) + ')</text>' +
+      '<polyline fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3" points="' + gtPts + '"/>' +
+      '<polyline fill="none" stroke="' + (pass ? "#005eb8" : "#9f1239") + '" stroke-width="2.2" points="' + estPts + '"/>' +
+      '<text x="350" y="250" text-anchor="middle" font-size="11" fill="#475569">Time: 0.0 s → 2.0 s (16-ch OPM Forward Inversion, arXiv:2610.32682)</text>' +
+      '</svg>';
+  }
+
+  var fetalTbl = document.getElementById("lab-fetal-table-wrap");
+  if (fetalTbl && fetalBio.scenarios) {
+    fetalTbl.innerHTML =
+      '<table><thead><tr><th>Fetal MCG Scenario (2610.32682)</th><th>Raw r</th><th>Separated fVCG r</th><th>Maternal Suppr.</th><th>Fetal SNR</th><th>Est. / True HR</th><th>Q-Rattle Gate</th></tr></thead><tbody>' +
+      fetalBio.scenarios.map(function (s) {
+        var ok = !!(s.qrattle_gate && s.qrattle_gate.qrattle_compiled);
+        return '<tr><td><strong>' + esc(s.label) + '</strong></td><td><code>' + esc(s.raw_channel_fetal_corr) + '</code></td>' +
+          '<td><code>' + esc(s.separated_fvcg_corr) + '</code></td><td><code>' + esc(s.maternal_suppression_db) + ' dB</code></td>' +
+          '<td><code>' + esc(s.reconstructed_fetal_snr_db) + ' dB</code></td>' +
+          '<td><code>' + esc(s.estimated_fetal_hr_bpm) + ' / ' + esc(s.true_fetal_hr_bpm) + ' bpm</code></td>' +
+          '<td><span class="badge ' + (ok ? "pass" : "block") + '">' + (ok ? "PASS" : "E022 ABSTAIN") + '</span></td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+  if (document.getElementById("lab-fetal-chips")) {
+    document.querySelectorAll("#lab-fetal-chips .chip").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll("#lab-fetal-chips .chip").forEach(function (x) { x.classList.toggle("active", x === btn); });
+        renderFetalLab(btn.getAttribute("data-fetal-id") || "normal_fetal_sinus");
+      });
+    });
+    renderFetalLab("normal_fetal_sinus");
+  }
+
+  function renderNhsPathwaySensitivity() {
+    var volEl = document.getElementById("lab-ed-vol");
+    var hrsEl = document.getElementById("lab-ed-hrs");
+    var sensWrap = document.getElementById("lab-ed-sens-wrap");
+    if (!volEl || !hrsEl || !sensWrap) return;
+    var vol = parseInt(volEl.value, 10);
+    var stdHrs = parseFloat(hrsEl.value) / 10.0;
+    document.getElementById("lab-ed-vol-val").textContent = vol.toLocaleString();
+    document.getElementById("lab-ed-hrs-val").textContent = stdHrs.toFixed(1) + " hrs";
+    var delta = Math.max(0.0, stdHrs - 0.5);
+    var tiers = [
+      { name: "Conservative (10% earlier rule-out)", f: 0.10 },
+      { name: "Base Case (20% earlier rule-out)", f: 0.20 },
+      { name: "Optimistic (30% earlier rule-out)", f: 0.30 }
+    ];
+    sensWrap.innerHTML =
+      '<table><thead><tr><th>Hypothetical ED Chest-Pain Sensitivity Tier</th><th>Patients Impacted / Yr</th><th>ED Trolley-Hours Released / Yr</th><th>Equivalent Trolley-Days / Yr</th></tr></thead><tbody>' +
+      tiers.map(function (t) {
+        var np = Math.round(vol * t.f);
+        var bh = +(np * delta).toFixed(1);
+        return '<tr><td><strong>' + esc(t.name) + '</strong></td><td><code>' + np.toLocaleString() + '</code></td>' +
+          '<td><code>' + bh.toLocaleString() + ' hrs</code></td><td><code>' + (bh / 24).toFixed(1) + ' days</code></td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+  if (document.getElementById("lab-ed-vol")) {
+    ["lab-ed-vol", "lab-ed-hrs"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", renderNhsPathwaySensitivity);
+    });
+    renderNhsPathwaySensitivity();
+  }
+  var pathTbl = document.getElementById("lab-pathways-wrap");
+  if (pathTbl && pathBio.nhs_pathways) {
+    pathTbl.innerHTML =
+      '<table><thead><tr><th>Pathway</th><th>NHS 10-Year Plan Shift</th><th>Day-1 Quantum Modality</th><th>Mandatory NHS Comparator</th><th>Hypothetical Planning Envelope (Not RCT)</th></tr></thead><tbody>' +
+      pathBio.nhs_pathways.map(function (p) {
+        return '<tr><td><code>' + esc(p.pathway_id) + '</code><br><small>' + esc(p.care_setting) + '</small></td>' +
+          '<td><strong>' + esc(p.nhs_10yr_shift) + '</strong></td>' +
+          '<td>' + esc(p.day1_quantum_modality) + '<br><small><code>' + esc(p.pathway_sla_target) + '</code></small></td>' +
+          '<td>' + esc(p.classical_gold_standard) + '</td>' +
+          '<td>' + esc(p.sensitivity_range_summary) + '</td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+
   if (DATA.author) {
     document.getElementById("wb-author").textContent = DATA.author;
   }

@@ -43,6 +43,7 @@ from clinical_quantum import (
     run_50_kernel_ir_roundtrip_suite,
     run_all_recipes_via_middleware,
     run_compositional_mutations,
+    run_day1_sensing_biophysics_suite,
     run_fast_entanglement_spectroscopy_probe,
     run_formalgen_cq_suite,
     run_frontier_dec23_suite,
@@ -73,7 +74,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "1.1.0"
+    assert __version__ == "1.2.0"
     assert (ROOT / "CITATION.cff").is_file()
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
@@ -296,9 +297,9 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
     assert r1["suite_sha256"] == r2["suite_sha256"]
 
 
-def test_all_14_class41_katas_22_skills_and_docs_portal_exist() -> None:
+def test_all_15_class41_katas_22_skills_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
-    assert len(katas) == 14
+    assert len(katas) == 15
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     for k in katas:
         proc = subprocess.run([sys.executable, str(k)], capture_output=True, text=True, env=env, timeout=30)
@@ -810,6 +811,32 @@ def test_v110_uk_qsn_standards_and_arxiv_gate_g4() -> None:
     r_gi = WireRouter.route("Quantum graph isomorphism for molecular graph matching in drug discovery")
     assert r_gi.assigned_wire.value == "WIRE_C_CLASSICAL_ONLY"
     assert r_gi.p09_anti_qram_triggered is True
+
+
+def test_v120_day1_opm_mcg_fmcg_biophysics_and_nhs_pathways() -> None:
+    """Verify v1.2.0 Day-1 Biot-Savart OPM-MCG (2611.17976), 2-Dipole fMCG (2610.32682), E022 abstention & NHS pathways."""
+    s1 = run_day1_sensing_biophysics_suite(seed=42)
+    s2 = run_day1_sensing_biophysics_suite(seed=42)
+    assert s1["biophysics_sha256"] == s2["biophysics_sha256"]
+    assert s1["simulation_only"] is True and s1["phi_present"] is False and s1["effective_cost_usd"] == 0.0
+
+    adult = s1["adult_opm_mcg"]
+    assert 40.0 <= adult["peak_field_pt"] <= 70.0
+    assert len(adult["arrays"]) == 4
+    assert all(a["pearson_r_full_map"] > 0.99 and a["qrattle_gate_clean"]["qrattle_compiled"] for a in adult["arrays"])
+    assert adult["all_degraded_scans_abstained_e022"] is True
+
+    fetal = s1["fetal_mcg"]
+    assert len(fetal["scenarios"]) == 3
+    assert fetal["clean_scenarios_passed"] is True
+    assert fetal["degraded_scenario_abstained_e022"] is True
+    assert fetal["scenarios"][0]["separated_fvcg_corr"] > 0.99
+    assert abs(fetal["scenarios"][0]["estimated_fetal_hr_bpm"] - 142.0) <= 2.0
+    assert abs(fetal["scenarios"][1]["estimated_fetal_hr_bpm"] - 188.0) <= 2.0
+
+    pw = s1["nhs_pathway_sensitivity"]
+    assert pw["simulation_only"] is True and pw["not_completed_rct"] is True and pw["dcb0129_hazards_open"] == 6
+    assert len(pw["nhs_pathways"]) == 4
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:

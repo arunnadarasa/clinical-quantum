@@ -42,6 +42,7 @@ from clinical_quantum.recipes import VALID_RECIPE_IDS, run_all_recipes_via_middl
 from clinical_quantum.safety import WireRouter
 from clinical_quantum.sde_gate import run_nhs_sde_gate
 from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
+from clinical_quantum.sensing_biophysics import run_day1_sensing_biophysics_suite
 from clinical_quantum.skqd import run_skqd_dual_regime_suite
 from clinical_quantum.standards_qsn import run_uk_qsn_standards_conformance_suite
 from clinical_quantum.terminology import SNOMED_PRESETS, render_snomed_summary_markdown, validate_sctid
@@ -167,6 +168,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_sde.add_argument("--sarif", action="store_true", help="Print SARIF 2.1.0 JSON directly to stdout")
 
     sub.add_parser("standards", help="Emit UK QSN / CEN-CENELEC JTC 22 / ISO-IEC JTC 3 standards conformance & 2610.23108/2612.37693 Gate G4 audit")
+
+    p_sl = sub.add_parser("sensing-lab", help="Run Day-1 NHS Biophysical Sensing Lab (Biot-Savart OPM-MCG, 2-Dipole fMCG & NHS Pathway Sensitivity, $0.00)")
+    p_sl.add_argument("--seed", type=int, default=42)
 
     p_srv = sub.add_parser("serve", help="Serve the offline zero-dependency Docs Portal & Interactive Workbench")
     p_srv.add_argument("--host", default="127.0.0.1")
@@ -399,6 +403,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "standards":
         _print_json(run_uk_qsn_standards_conformance_suite())
+        return 0
+
+    if args.command == "sensing-lab":
+        _print_json(run_day1_sensing_biophysics_suite(seed=args.seed))
         return 0
 
     if args.command == "serve":

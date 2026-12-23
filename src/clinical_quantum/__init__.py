@@ -115,6 +115,12 @@ from clinical_quantum.qrattle import (
     verify_kernel_cptp_semantics,
 )
 from clinical_quantum.sde_gate import run_nhs_sde_gate
+from clinical_quantum.sensing_biophysics import (
+    run_adult_opm_mcg_array_benchmark,
+    run_day1_sensing_biophysics_suite,
+    run_fetal_mcg_biophysical_separation,
+    run_nhs_10yr_pathway_sensitivity_model,
+)
 from clinical_quantum.recipes import (
     TOP_10_CLINICAL_QUANTUM_RECIPES,
     VALID_RECIPE_IDS,
@@ -253,15 +259,19 @@ __all__ = [
     "migrate_legacy_guppy_v0_to_qrattle",
     "migrate_qiskit_to_qrattle",
     "run_50_kernel_ir_roundtrip_suite",
+    "run_adult_opm_mcg_array_benchmark",
     "run_all_recipes_via_middleware",
     "run_compositional_mutations",
+    "run_day1_sensing_biophysics_suite",
     "run_fast_entanglement_spectroscopy_probe",
+    "run_fetal_mcg_biophysical_separation",
     "run_formalgen_cq_suite",
     "run_frontier_dec23_suite",
     "run_live_sdk_execution_benchmarks",
     "run_local_qcec_verification_suite",
     "run_middleware_adversarial_self_test",
     "run_naive_kg_vs_typed_benchmark",
+    "run_nhs_10yr_pathway_sensitivity_model",
     "run_nhs_sde_gate",
     "run_proof_triad_suite",
     "run_qrb100_benchmark",

@@ -41,12 +41,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: "Install clinical-quantum (for Python-vs-Rust differential parity)"
+        run: pip install -e .
       - name: "Run cargo test & build release qrattlec (zero external crates)"
         working-directory: rust/clinical-quantum-core
         run: cargo test --verbose && cargo build --release --bin qrattlec
       - name: "Verify 100/100 QRB-100 and 125/125 QRB-125 Rust parity + RLVR oracle"
         run: |
-          PYTHONPATH=src python3 -m clinical_quantum.cli rust-parity --live
-          PYTHONPATH=src python3 -m clinical_quantum.cli qrb125 --live-rust
-          PYTHONPATH=src python3 -m clinical_quantum.cli sde-gate qrattle_kernels/valid qrattle_kernels/sensing --sarif-out /tmp/sde.sarif.json
-          python3 scripts/build_qrattle_vsix.py --out /tmp/clinical-quantum-qrattle-1.0.0.vsix
+          clinical-quantum rust-parity --live
+          clinical-quantum qrb125 --live-rust
+          clinical-quantum sde-gate qrattle_kernels/valid qrattle_kernels/sensing --sarif-out /tmp/sde.sarif.json
+          python3 scripts/build_qrattle_vsix.py --out /tmp/clinical-quantum-qrattle-1.2.0.vsix

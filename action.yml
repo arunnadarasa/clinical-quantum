@@ -27,6 +27,10 @@ outputs:
 runs:
   using: "composite"
   steps:
+    - name: "Ensure clinical-quantum dependencies are available"
+      shell: bash
+      run: |
+        python3 -c "import numpy, scipy" 2>/dev/null || python3 -m pip install --quiet "${{ github.action_path }}"
     - name: "Run Clinical Quantum NHS SDE Safety Gate ($0.00 Offline)"
       id: run-sde-gate
       shell: bash

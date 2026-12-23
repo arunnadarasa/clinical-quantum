@@ -29,6 +29,7 @@
       <button class="tab-btn" type="button" role="tab" data-tab="qrattle">8. Q-Rattle 2.3 Playground</button>
       <button class="tab-btn" type="button" role="tab" data-tab="qrb100">9. QRB-100 &amp; Proof Triad</button>
       <button class="tab-btn" type="button" role="tab" data-tab="blueocean">10. NHS Sensing, IR &amp; RLVR</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="sensinglab">11. Day-1 Sensing Lab</button>
     </div>
   </nav>
 
@@ -579,6 +580,93 @@ clinical-quantum mcp</pre>
         <div id="v110-qsn-wrap" class="table-wrap" style="margin-top: 10px;"></div>
         <h3 style="margin-top: 14px;">Gate G4 Multiscale Audit: <code>arXiv:2610.23108</code> (IQM 54q Emerald + CUDA-Q + 1,200 H100s — <code>QSCI</code> vs Classical <code>HCI</code>) &amp; Domain Boundaries</h3>
         <div id="v110-qsci-wrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 11: DAY-1 NHS CLINICAL BIOPHYSICAL SENSING & PATHWAY LAB (v1.2.0) -->
+    <section id="tab-sensinglab" class="panel">
+      <div class="card">
+        <h2>Day-1 NHS Clinical Biophysical Sensing &amp; Pathway Lab (<code>v1.2.0</code> · Zero-PHI · <code>$0.00</code>)</h2>
+        <p class="sub">
+          Real 3D Biot-Savart magnetic-dipole physics coupled directly to <code>Q-Rattle 2.3</code> (<code>E021</code>–<code>E025</code> &amp; <code>H-MEDQ-04</code> abstention):
+          explore room-temperature <strong>OPM-MCG sensor-array optimization</strong> (<code>arXiv:2611.17976</code>),
+          <strong>automated 2-dipole maternal+fetal MCG separation</strong> (<code>arXiv:2610.32682</code>), and an honest
+          <strong>NHS 10-Year Health Plan pathway sensitivity calculator</strong> (<code>simulation_only = True</code>, <code>6/6 DCB0129 OPEN</code>).
+        </p>
+        <div id="lab-hero-banner"></div>
+      </div>
+
+      <div class="card">
+        <h3>1. Adult OPM-MCG Thoracic Dipole Map &amp; Live <code>Q-Rattle E022</code> Abstention Stress-Test (<code>arXiv:2611.17976</code>)</h3>
+        <p class="sub">
+          Slide sensor noise or patient motion below to watch effective SNR cross the <code>20.0 dB</code> Cramér-Rao floor or <code>0.15</code> motion ceiling and trigger deterministic <code>H-MEDQ-04</code> clinical abstention instead of silent false reassurance.
+        </p>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="lab-array-select">Room-Temperature OPM Array Configuration</label>
+            <select id="lab-array-select">
+              <option value="14ch_opm_hybrid" selected>14-ch Hybrid OPM (-12.5% vs 16-ch, CDC/GP-Hub)</option>
+              <option value="16ch_opm_d_optimal">16-ch D-Optimal OPM (arXiv:2611.17976 Physics)</option>
+              <option value="36ch_cryo_squid_ref">36-ch Fixed Dense Grid (Cryo-SQUID Reference)</option>
+              <option value="8ch_opm_ultraportable">8-ch Ultra-Portable OPM (Compact Stress Test)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="lab-case-select">Synthetic Phantom Cardiac State (Zero-PHI)</label>
+            <select id="lab-case-select">
+              <option value="ischemia" selected>Acute Subendocardial Ischemia (+42° ST-T Dipole Shift)</option>
+              <option value="healthy">Healthy Normal Repolarization Reference</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top: 10px;">
+          <div>
+            <label class="field-label" for="lab-noise-slider">OPM Sensor / Ambient Noise Floor: <strong id="lab-noise-val">15 fT/√Hz</strong></label>
+            <input id="lab-noise-slider" type="range" min="8" max="120" step="1" value="15" style="width:100%; min-height:44px;" />
+          </div>
+          <div>
+            <label class="field-label" for="lab-motion-slider">Patient Motion Artifact Index: <strong id="lab-motion-val">0.06</strong> (Max <code>0.15</code>)</label>
+            <input id="lab-motion-slider" type="range" min="2" max="25" step="1" value="6" style="width:100%; min-height:44px;" />
+          </div>
+        </div>
+        <div id="lab-adult-verdict" style="margin-top: 10px;"></div>
+        <div id="lab-dipole-svg-wrap" style="margin-top: 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px;"></div>
+        <div id="lab-adult-table-wrap" class="table-wrap" style="margin-top: 10px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>2. Automated 2-Dipole Maternal+Fetal <code>fMCG</code> Forward-Model Separator (<code>arXiv:2610.32682</code>)</h3>
+        <p class="sub">
+          Separates weak fetal cardiac dipoles (<code>~3 pT</code>) buried inside strong maternal cardiac fields (<code>~42 pT</code>, <code>151.9 dB</code> rejection) without manual ICA annotation — recovering fetal heart rate and flagging degraded scans automatically via <code>Q-Rattle E022</code>.
+        </p>
+        <div class="chip-rail" id="lab-fetal-chips" aria-label="Select fetal MCG scenario">
+          <button class="chip active" type="button" data-fetal-id="normal_fetal_sinus">Normal Fetal Sinus (142 bpm)</button>
+          <button class="chip" type="button" data-fetal-id="fetal_tachyarrhythmia_lqt">Fetal Tachyarrhythmia (188 bpm)</button>
+          <button class="chip danger" type="button" data-fetal-id="degraded_high_motion_noise">Degraded Unshielded (E022 Abstain)</button>
+        </div>
+        <div id="lab-fetal-verdict" style="margin-top: 10px;"></div>
+        <div id="lab-fetal-svg-wrap" style="margin-top: 10px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px;"></div>
+        <div id="lab-fetal-table-wrap" class="table-wrap" style="margin-top: 10px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>3. Honest NHS 10-Year Health Plan Pathway Sensitivity Model (<code>simulation_only = True</code> · Not an RCT)</h3>
+        <div class="verdict-box block" style="margin-bottom: 10px;">
+          <span class="badge block">SIMULATION ONLY · NOT A COMPLETED RCT · 6/6 NHS DCB0129 OPEN</span>
+          <p style="margin:6px 0 0;">Hypothetical operational planning envelopes parameterized by adjustable NHS Trust assumptions. Every Day-1 quantum sensor requires paired prospective validation against NHS classical gold standards (12-lead ECG/hs-cTnI, Doppler echo, histopathology, central-lab CRP).</p>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="lab-ed-vol">Annual Low-Risk ED Chest-Pain Presentations: <strong id="lab-ed-vol-val">6,000</strong></label>
+            <input id="lab-ed-vol" type="range" min="2000" max="15000" step="500" value="6000" style="width:100%; min-height:44px;" />
+          </div>
+          <div>
+            <label class="field-label" for="lab-ed-hrs">Standard Serial hs-cTnI Rule-Out Wait: <strong id="lab-ed-hrs-val">4.2 hrs</strong></label>
+            <input id="lab-ed-hrs" type="range" min="25" max="60" step="1" value="42" style="width:100%; min-height:44px;" />
+          </div>
+        </div>
+        <div id="lab-ed-sens-wrap" class="table-wrap" style="margin-top: 10px;"></div>
+        <div id="lab-pathways-wrap" class="table-wrap" style="margin-top: 10px;"></div>
       </div>
     </section>
 
