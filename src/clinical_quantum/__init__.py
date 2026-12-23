@@ -143,6 +143,13 @@ from clinical_quantum.sdk_hygiene_and_qcec import (
     verify_clinical_circuit_equivalence,
 )
 from clinical_quantum.skqd import run_skqd_dual_regime_suite
+from clinical_quantum.standards_qsn import (
+    UK_QSN_ROADMAP_CONSULTATION_DEADLINE,
+    UK_QSN_STANDARDS_ALIGNMENT,
+    audit_graph_isomorphism_and_hep_boundaries,
+    audit_multiscale_qsci_vs_hci_2610_23108,
+    run_uk_qsn_standards_conformance_suite,
+)
 from clinical_quantum.terminology import (
     SNOMED_PRESETS,
     FHIRTerminologyClient,
@@ -187,6 +194,8 @@ __all__ = [
     "SNOMED_PRESETS",
     "SOVEREIGN_FDP_INTEROP_SPEC",
     "TOP_10_CLINICAL_QUANTUM_RECIPES",
+    "UK_QSN_ROADMAP_CONSULTATION_DEADLINE",
+    "UK_QSN_STANDARDS_ALIGNMENT",
     "VALID_RECIPE_IDS",
     "VERIFIED_COMPANION_SDKS",
     "AI4QuantumFreezeLock",
@@ -221,6 +230,8 @@ __all__ = [
     "WireType",
     "analytical_u1_depolarizing_crossover_curve",
     "apply_monotonic_jev_veto",
+    "audit_graph_isomorphism_and_hep_boundaries",
+    "audit_multiscale_qsci_vs_hci_2610_23108",
     "audit_sdk_hygiene",
     "build_dcb0129_safety_pack",
     "canonical_sha256",
@@ -260,6 +271,7 @@ __all__ = [
     "run_rust_python_differential_parity",
     "run_stdio_lsp_server",
     "run_stdio_mcp_server",
+    "run_uk_qsn_standards_conformance_suite",
     "score_qrattle_rlvr_source",
     "run_recipe_via_middleware",
     "run_skqd_dual_regime_suite",

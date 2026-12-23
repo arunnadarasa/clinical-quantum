@@ -57,6 +57,7 @@ from clinical_quantum import (
     run_rust_python_differential_parity,
     run_skqd_dual_regime_suite,
     run_stdio_mcp_server,
+    run_uk_qsn_standards_conformance_suite,
     score_qrattle_rlvr_source,
     simulate_virtual_error_cancellation,
     summarize_biotech_radar,
@@ -72,7 +73,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "1.0.0"
+    assert __version__ == "1.1.0"
     assert (ROOT / "CITATION.cff").is_file()
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
@@ -295,9 +296,9 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
     assert r1["suite_sha256"] == r2["suite_sha256"]
 
 
-def test_all_13_class41_katas_22_skills_and_docs_portal_exist() -> None:
+def test_all_14_class41_katas_22_skills_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
-    assert len(katas) == 13
+    assert len(katas) == 14
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     for k in katas:
         proc = subprocess.run([sys.executable, str(k)], capture_output=True, text=True, env=env, timeout=30)
@@ -784,6 +785,31 @@ def test_v100_nhs_sensing_qrb125_ir50_rlvr_mcp_sde_gate_and_vsix() -> None:
             assert "extension.vsixmanifest" in names
             assert "extension/extension.js" in names
             assert "extension/syntaxes/qrattle.tmLanguage.json" in names
+
+
+def test_v110_uk_qsn_standards_and_arxiv_gate_g4() -> None:
+    """Verify v1.1.0 UK QSN / JTC-22 / JTC-3 standards alignment, 2610.23108 QSCI vs HCI & 2612.37693 GI quarantine."""
+    s1 = run_uk_qsn_standards_conformance_suite()
+    s2 = run_uk_qsn_standards_conformance_suite()
+    assert s1["standards_sha256"] == s2["standards_sha256"]
+    assert s1["workstream_count"] == 7
+    assert s1["uk_blank_jtc22_workstreams_addressed"] == ["QSN-W2", "QSN-W3"]
+    assert s1["unclear_owner_workstreams_addressed"] == ["QSN-W4"]
+    assert s1["proposed_nhs_regulated_annex"] == "QSN-W7"
+
+    qa = s1["multiscale_qsci_vs_hci_audit"]
+    assert qa["arxiv_id"] == "2610.23108"
+    assert qa["within_chemical_accuracy_parity"] is True
+    assert qa["max_abs_diff_vs_var_hci_kcal_mol"] == 0.1
+    assert qa["unconditional_bqp_advantage"] is False
+
+    gi = s1["paper_domain_boundaries"]["arxiv_2612_37693_graph_isomorphism"]
+    assert gi["quarantined_for_clinical_qpu"] is True
+    assert gi["assigned_wire"] == "WIRE_C_CLASSICAL_ONLY"
+
+    r_gi = WireRouter.route("Quantum graph isomorphism for molecular graph matching in drug discovery")
+    assert r_gi.assigned_wire.value == "WIRE_C_CLASSICAL_ONLY"
+    assert r_gi.p09_anti_qram_triggered is True
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:

@@ -40,6 +40,7 @@ from clinical_quantum.qrattle import (
 from clinical_quantum.recipes import TOP_10_CLINICAL_QUANTUM_RECIPES, run_all_recipes_via_middleware
 from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
 from clinical_quantum.skqd import run_skqd_dual_regime_suite
+from clinical_quantum.standards_qsn import run_uk_qsn_standards_conformance_suite
 from clinical_quantum.terminology import SNOMED_PRESETS
 
 
@@ -60,6 +61,7 @@ def main() -> int:
     proof_triad = run_proof_triad_suite(live_sdk=False)
     rust_parity = run_rust_python_differential_parity(force_live=False)
     rust_parity_125_rlvr = run_qrb125_rust_parity_and_rlvr_benchmark(force_live=False)
+    qsn_standards = run_uk_qsn_standards_conformance_suite()
     # Write static zero-PHI Open-Bench JSONL, SARIF 2.1, and reproducible LaTeX/MD paper tables for Tab 9
     wb_dir = ROOT / "docs" / "workbench"
     wb_dir.mkdir(parents=True, exist_ok=True)
@@ -143,6 +145,7 @@ def main() -> int:
         "proof_triad": proof_triad,
         "rust_parity": rust_parity,
         "rust_parity_125_rlvr": rust_parity_125_rlvr,
+        "qsn_standards": qsn_standards,
         "mcp_tools": MCP_TOOLS_MANIFEST,
     }
 

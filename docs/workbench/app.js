@@ -1842,6 +1842,60 @@
       }).join("") + '</tbody></table>';
   }
 
+  var qsn = DATA.qsn_standards || {};
+  var qsnBanner = document.getElementById("v110-qsn-banner");
+  if (qsnBanner && qsn.workstream_count) {
+    qsnBanner.innerHTML =
+      '<div class="verdict-box pass">' +
+      '<span class="badge pass">UK QSN / JTC-22 / JTC-3 CONFORMANCE (' + esc(qsn.workstream_count) + ' WORKSTREAMS)</span>' +
+      '<span class="badge blue">2 Blank UK JTC-22 Slots Addressed (QSN-W2 PL · QSN-W3 HAL)</span>' +
+      '<span class="badge blue">Unassigned HPC/AI/QC (QSN-W4) + NHS Annex (QSN-W7)</span>' +
+      '<p style="margin:6px 0 0;"><strong>Consultation Window:</strong> Open through <code>' + esc(qsn.consultation_deadline) + '</code> (SHA-256: <code>' + esc((qsn.standards_sha256 || "").slice(0, 16)) + '</code>). ' +
+      'Maps <code>QRB-125</code>, <code>Q-Rattle 2.3</code>, <code>OpenMedQ-MW</code>, <code>AI4QuantumFreezeLock</code>, and <code>NHS DCB0129</code> directly to UK/European/ISO standards tracks.</p></div>';
+  }
+
+  var qsnWrap = document.getElementById("v110-qsn-wrap");
+  if (qsnWrap && qsn.workstreams) {
+    qsnWrap.innerHTML =
+      '<table><thead><tr><th>ID</th><th>Committee / Horizon</th><th>UK Roadmap Gap</th><th>Clinical Quantum® Artifact &amp; Metric</th></tr></thead><tbody>' +
+      qsn.workstreams.map(function (w) {
+        var gapCls = (w.uk_roadmap_status.indexOf("NO UK") !== -1 || w.uk_roadmap_status.indexOf("ABSENT") !== -1 || w.uk_roadmap_status.indexOf("UNCLEAR") !== -1) ? "block" : "blue";
+        return '<tr><td><code>' + esc(w.workstream_id) + '</code></td>' +
+          '<td><strong>' + esc(w.sdo_committee) + '</strong><br><small>' + esc(w.horizon) + '</small></td>' +
+          '<td><span class="badge ' + gapCls + '">' + esc(w.uk_roadmap_status) + '</span><br><small>' + esc(w.roadmap_item) + '</small></td>' +
+          '<td><strong>' + esc(w.clinical_quantum_artifact) + '</strong><br><small>' + esc(w.verified_metric) + '</small></td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+
+  var qsciWrap = document.getElementById("v110-qsci-wrap");
+  if (qsciWrap && qsn.multiscale_qsci_vs_hci_audit) {
+    var qa = qsn.multiscale_qsci_vs_hci_audit;
+    var pb = qsn.paper_domain_boundaries || {};
+    var gi = pb.arxiv_2612_37693_graph_isomorphism || {};
+    var hep = pb.arxiv_2612_35013_parton_showers || {};
+    var rows = (qa.reaction_barriers || []).map(function (r) {
+      return '<tr><td><strong>arXiv:2610.23108</strong> · ' + esc(r.state) + '</td>' +
+        '<td><code>' + esc(r.qsci_kcal_mol) + ' kcal/mol</code> (IQM 54q QSCI)</td>' +
+        '<td><code>' + esc(r.var_hci_kcal_mol) + '</code> var / <code>' + esc(r.extrap_hci_kcal_mol) + '</code> extrap HCI</td>' +
+        '<td><span class="badge blue">Δ=' + esc(r.abs_diff_vs_var_hci_kcal_mol) + ' kcal/mol · Multiscale Utility (No Unconditional BQP)</span></td></tr>';
+    });
+    rows.push(
+      '<tr><td><strong>arXiv:2612.37693</strong> · Graph Isomorphism FPT</td>' +
+      '<td><code>' + esc(gi.runtime_bound || "poly(n, d^{log d})") + '</code></td>' +
+      '<td>Concurrent classical <code>poly(n, d^{log d})</code> + µs <code>RDKit/nauty</code></td>' +
+      '<td><span class="badge block">QUARANTINED → WIRE_C_CLASSICAL_ONLY</span></td></tr>'
+    );
+    rows.push(
+      '<tr><td><strong>arXiv:2612.35013</strong> · QCD Parton Showers</td>' +
+      '<td>IBM Phoenix unit-weight mid-circuit</td>' +
+      '<td>Non-clinical HEP/QCD (out of NHS scope)</td>' +
+      '<td><span class="badge blue">Non-Clinical · Validates #[sure_box] p_keep=1.0</span></td></tr>'
+    );
+    qsciWrap.innerHTML =
+      '<table><thead><tr><th>Paper / Benchmark</th><th>Quantum Result</th><th>Gate G4 Classical Baseline / Scope</th><th>Clinical Quantum® Epistemic Verdict</th></tr></thead><tbody>' +
+      rows.join("") + '</tbody></table>';
+  }
+
   if (DATA.author) {
     document.getElementById("wb-author").textContent = DATA.author;
   }

@@ -44,7 +44,7 @@
       <a class="nav-link" href="#qrattle">Q-Rattle 2.3 &amp; Proof Triad</a>
       <a class="nav-link" href="#jev">Optional Veto-Only Jev</a>
       <div class="nav-group-label">Class-41 Academy</div>
-      <a class="nav-link" href="#katas">13 Learning Katas (K1–K13)</a>
+      <a class="nav-link" href="#katas">14 Learning Katas (K1–K14)</a>
       <a class="nav-link" href="#skills">22 Agent Skills (SKILL.md)</a>
       <a class="nav-link" href="#fork">Fork, Credits &amp; Trademark</a>
       <div class="nav-group-label">Interactive Tool</div>
@@ -66,12 +66,12 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="./workbench/">Launch Interactive Workbench →</a>
-          <a class="btn btn-teal" href="#katas">Explore 13 Class-41 Katas</a>
+          <a class="btn btn-teal" href="#katas">Explore 14 Class-41 Katas</a>
           <a class="btn btn-outline-light" href="#skills">22 Agent Skills</a>
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
-          <span class="meta-pill">v1.0.0 NHS Blue-Ocean Sensing + IR + RLVR</span>
+          <span class="meta-pill">v1.1.0 UK QSN Standards + Sensing + RLVR</span>
           <span class="meta-pill">Zero PHI (H-MEDQ-05)</span>
           <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
           <span class="meta-pill">66/66 Lean 4 Proofs (0 sorry)</span>
@@ -375,10 +375,10 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="katas" class="doc-section">
-        <h2>Class-41 Learning Academy: 13 Runnable Katas (<code>$0.00</code>)</h2>
+        <h2>Class-41 Learning Academy: 14 Runnable Katas (<code>$0.00</code>)</h2>
         <p>Every kata runs offline in seconds with zero cloud spend across GP practices, community pharmacies, hospitals, and quantum labs. Filter by role:</p>
         <div class="chip-rail" role="tablist" aria-label="Filter learning katas by role" style="margin-bottom: 12px;">
-          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 13 Katas</button>
+          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 14 Katas</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="clinician">GP, Pharmacy &amp; CCIO Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="quantum">Quantum Scientist Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="joint">Joint Interdisciplinary</button>
@@ -462,6 +462,12 @@ clinical-quantum serve --port 18780</pre>
             <h3>Day-1 Sensing (<code>E021</code>–<code>E025</code>), 50/50 IR Round-Trip, 77k/s RLVR, MCP &amp; <code>.vsix</code></h3>
             <p>Run composable <code>QRB-125</code> (QPU + Day-1 Q-BIOMED/NIHR sensing), verify 50/50 live <code>OpenQASM 3.1</code>/<code>HUGR</code>/<code>QREF</code> round-trips, test 6-tool stdio MCP, run the NHS SDE SARIF gate &amp; build the zero-dep <code>.vsix</code>.</p>
             <code>python katas/K13_nhs_sensing_ir_roundtrip_mcp_rlvr_vsix.py</code>
+          </div>
+          <div class="card accent-blue kata-card" data-track="joint">
+            <span class="tag">K14 · UK QSN Standards &amp; Gate G4 Audit</span>
+            <h3>UK QSN / JTC-22 / JTC-3 Alignment, <code>2610.23108</code> QSCI vs HCI &amp; <code>2612.37693</code> GI Guard</h3>
+            <p>Map Clinical Quantum® to all 7 UK QSN Roadmap workstreams (incl. blank UK JTC-22 PL/HAL slots), audit 1M-atom GPCR <code>QSCI</code> vs classical <code>HCI</code>, and block quantum Graph-Isomorphism drug-matching pitches.</p>
+            <code>python katas/K14_uk_qsn_standards_and_multiscale_gate_g4.py</code>
           </div>
         </div>
       </section>

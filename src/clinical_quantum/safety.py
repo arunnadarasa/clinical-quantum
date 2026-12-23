@@ -175,6 +175,10 @@ class WireRouter:
         "1d nmr", "1h nmr", "13c nmr", "small-molecule nmr elucidation",
         "routine organic nmr", "raw nmr structure elucidation", "organic structure elucidation",
     )
+    _GRAPH_ISOMORPHISM_TERMS = (
+        "graph isomorphism", "subgraph isomorphism", "quantum graph matching",
+        "molecular graph matching", "knowledge graph isomorphism",
+    )
     _OTOC_NMR_TERMS = ("otoc", "nmr", "noesy", "dipolar", "spin echo", "idh1", "vorasidenib", "2-hg", "rdc")
     _UNVERIFIED_CRYPTO_PQC_TERMS = ("dytallix", "pre-mainnet l1 pqc", "crypto l1 pqc", "unverified blockchain pqc")
     _CHEM_METALLO_TERMS = (
@@ -217,6 +221,21 @@ class WireRouter:
                 rationale=(
                     "SafeCQ P09 Anti-QRAM firewall quarantines tabular GP/hospital EHR, EMIS/SystmOne, FHIR, "
                     "SDoH, scRNA-seq, and clinic/bed scheduling strictly to classical Wire.C infrastructure."
+                ),
+            )
+
+        if cls._has_term(low, cls._GRAPH_ISOMORPHISM_TERMS):
+            return WireRoutingDecision(
+                problem_summary=problem_description,
+                assigned_wire=WireType.WIRE_C_CLASSICAL,
+                compendium_anchor="Gate G4 Classical Equivalence: arXiv:2612.37693 concurrent classical poly(n, d^{log d}) & RDKit/nauty",
+                repliqa_anchor="NONE (bounded-degree d<=4 chemical/KG matching runs in microseconds on Wire.C)",
+                p09_anti_qram_triggered=True,
+                gate_g4_classical_benchmark_required=True,
+                rationale=(
+                    "Gate G4 anti-hype quarantine (arXiv:2612.37693): parameterized quantum graph isomorphism "
+                    "is matched asymptotically by concurrent classical work in poly(n, d^{log d}) time, and "
+                    "bounded-degree molecular graphs (d <= 4) solve in microseconds via RDKit / nauty on Wire.C."
                 ),
             )
 
