@@ -1,23 +1,22 @@
-"""Q-Rattle 2.0 (`clinical_quantum.qrattle`) — Safety-Critical Clinical Quantum Programming Language.
+"""Q-Rattle 2.1 & `Q-RattleBench-100` (`clinical_quantum.qrattle`) — Safety-Critical Clinical Quantum Compiler & 13-Language Rosette.
 
-A Rust-inspired, dependently & linearly typed clinical-quantum DSL (`*.qrattle`) engineered for
-NHS primary and secondary care governance (`OpenMedQ-MW`), synthesizing 2025–2026 programming
-language verification advances:
-  - Linear qubit ownership & no-cloning (`E001`–`E002`)
-  - Sure-Box trace preservation & SafeCQ P09 tabular firewall (`E003`–`E004`)
-  - Quantum Information-Flow `SecretPHI` taint noninterference (`E009`, arXiv:2611.14147)
-  - Twist purity tracking + automatic Measurement-Based Uncomputation `MBUndo` (`E010`, arXiv:2611.02345)
-  - First-class FTQC code × topology × `AI4QuantumFreezeLock` types (`E011`, arXiv:2611.13301 / 2612.37575)
-  - Compile-time graded FinOps budget effects (`E012`, blocking `sirius:mock` & paid QPUs)
-  - Verhoeff check-digit `#[snomed("...")]` clinical terminology validation (`E013`)
-  - Shared-qubit concurrency & `HAZ-IQM-BATCH-001` homogeneous key checks (`E014`, arXiv:2611.04274)
-  - Intent-level Gate G4 / Google NMR (`2612.28288`) / NIST PQC assertions (`E015`, arXiv:2608.02648)
-  - Symbolic dynamic-circuit Pauli-frame simplification (`arXiv:2605.28439`)
-  - Proof-carrying 4-target lowering: `OpenQASM 3.0`, `Quantinuum Guppy`, `FormalGen-CQ`, `Lean 4 VC`
-    + `MQT QCEC` equivalence verification & Qiskit-to-Q-Rattle safety migration (`arXiv:2610.12187`).
+Enforces 20 surgical compile-time error classes (`E001`–`E020`), lowers verified kernels into
+13 open-source quantum languages/IRs (`Q-Rattle`, `Guppy 1.3 / HUGR`, `OpenQASM 3.1`, `Qiskit 2.6`,
+`PyTKET 2.18`, `Qrisp`, `Q# / QIR`, `Silq`, `Catalyst / PennyLane 2.0`, `Cirq + Qualtran`, `CUDA-Q`,
+`Pulser / Bloqade`, `QREF 0.11`) plus `Lean 4` VCs, and executes the canonical `QRB-100`
+(`50` valid + `50` adversarial trap) benchmark with optional live `$0.00` `Guppy 1.3` / `Selene` /
+`guppyft` / `Qiskit` / `PyTKET` telemetry and `JSONL` / `SARIF 2.1` export.
 """
 from __future__ import annotations
 
+from clinical_quantum.qrattle.benchmark import (
+    build_qrb100_trap_specs,
+    build_qrb100_valid_specs,
+    export_qrb100_jsonl,
+    export_qrb100_sarif,
+    run_live_sdk_execution_benchmarks,
+    run_qrb100_benchmark,
+)
 from clinical_quantum.qrattle.compiler import (
     QRattleCompileError,
     QRattleCompileResult,
@@ -26,8 +25,15 @@ from clinical_quantum.qrattle.compiler import (
     compile_qrattle_source,
     emit_lean4_vc_module,
 )
-from clinical_quantum.qrattle.migrator import migrate_qiskit_to_qrattle
+from clinical_quantum.qrattle.migrator import migrate_legacy_guppy_v0_to_qrattle, migrate_qiskit_to_qrattle
 from clinical_quantum.qrattle.parser import ContractClause, QRattleKernelAST, Stmt, parse_qrattle_source
+from clinical_quantum.qrattle.rosette import (
+    ROSETTE_LANGUAGE_SPECS,
+    ROSETTE_TARGET_IDS,
+    compute_cq_radar_10d,
+    emit_all_rosette_targets,
+    emit_guppy_13,
+)
 from clinical_quantum.qrattle.typecheck import (
     QRATTLE_ERROR_CATALOG,
     QRattleCheckedKernel,
@@ -37,6 +43,8 @@ from clinical_quantum.qrattle.typecheck import (
 
 __all__ = [
     "QRATTLE_ERROR_CATALOG",
+    "ROSETTE_LANGUAGE_SPECS",
+    "ROSETTE_TARGET_IDS",
     "ContractClause",
     "QRattleCheckedKernel",
     "QRattleCompileError",
@@ -44,11 +52,21 @@ __all__ = [
     "QRattleKernelAST",
     "QRattleTypeError",
     "Stmt",
+    "build_qrb100_trap_specs",
+    "build_qrb100_valid_specs",
     "compile_qrattle_corpus",
     "compile_qrattle_file",
     "compile_qrattle_source",
+    "compute_cq_radar_10d",
+    "emit_all_rosette_targets",
+    "emit_guppy_13",
     "emit_lean4_vc_module",
+    "export_qrb100_jsonl",
+    "export_qrb100_sarif",
+    "migrate_legacy_guppy_v0_to_qrattle",
     "migrate_qiskit_to_qrattle",
     "parse_qrattle_source",
+    "run_live_sdk_execution_benchmarks",
+    "run_qrb100_benchmark",
     "typecheck_qrattle_kernel",
 ]

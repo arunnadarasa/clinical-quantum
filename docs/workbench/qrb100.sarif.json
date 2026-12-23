@@ -1,0 +1,1149 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "q-rattlec (Clinical Quantum\u00ae)",
+          "version": "2.1.0",
+          "informationUri": "https://arunnadarasa.github.io/clinical-quantum/#qrattle",
+          "rules": [
+            {
+              "id": "QRATTLE_E001_LINEAR_NO_CLONING",
+              "shortDescription": {
+                "text": "Quantum No-Cloning / linear ownership violation (clone, alias, or use-after-move)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E002_QUBIT_LEAK",
+              "shortDescription": {
+                "text": "Unconsumed linear data or ancilla quantum register at kernel exit."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E003_MAYBE_BOX_POSTSELECTION",
+              "shortDescription": {
+                "text": "Post-selection (`maybe_postselect` or `p_keep < 1.0`) forbidden in `#[sure_box]`."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E004_CLASSICAL_TABLE_OR_SPARSE_SDOH",
+              "shortDescription": {
+                "text": "SafeCQ P09 block: classical EHR/EMIS table or low-treewidth (`<= 4`) graph in `#[exp_only]`."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E005_PHI_LEAK",
+              "shortDescription": {
+                "text": "Missing `requires { phi_present == false }` under `#[zero_phi]` (`H-MEDQ-05`)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E006_COHMON_VETO",
+              "shortDescription": {
+                "text": "Biomarker coherence (`cohmon_milli < 985`) or retention floor (`< 25%`, `H-MEDQ-04`) violated."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E007_DCB0129_HAZARD_CLOSED",
+              "shortDescription": {
+                "text": "NHS DCB0129 hazards cannot be closed by software (`ensures { dcb0129_hazards_open == true }`)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E008_LOW_CLIQUE_K_LT_3",
+              "shortDescription": {
+                "text": "Pillar E4 dense Hodge requires `clique_k >= 3`."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E009_PHI_TAINT_NONINTERFERENCE",
+              "shortDescription": {
+                "text": "Quantum Information-Flow noninterference violation (arXiv:2611.14147): `SecretPHI` leaked into quantum op."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E010_TWIST_ENTANGLED_ANCILLA_DROP",
+              "shortDescription": {
+                "text": "Twist purity / MBUndo violation (arXiv:2611.02345): entangled ancilla dropped without `uncompute_mbundo`."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK",
+              "shortDescription": {
+                "text": "FTQC topology x code conflict (e.g. planar `dfs3`, arXiv:2611.13301) or live QEC mutation."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED",
+              "shortDescription": {
+                "text": "Compile-time FinOps budget exceeded (`sirius:mock` 0.67 cr/s or billable QPU under `$0.00` lock)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E013_INVALID_SNOMED_VERHOEFF",
+              "shortDescription": {
+                "text": "Hallucinated or corrupted `#[snomed(...)]` SCTID failed dihedral D5 Verhoeff check digit."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT",
+              "shortDescription": {
+                "text": "Shared-qubit conflict (arXiv:2611.04274) or mixed `HAZ-IQM-BATCH-001` measurement keys."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E015_GATE_G4_OR_PQC_HYGIENE_VIOLATION",
+              "shortDescription": {
+                "text": "Gate G4 / PQC hygiene block (unverified crypto PQC, routine 1D NMR on QPU, or broken `|>` pipeline)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E016_LEGACY_GUPPY_V0_RESULT",
+              "shortDescription": {
+                "text": "Legacy Guppy v0.x `result(...)` / `guppy.compile(...)` syntax rejected; require Guppy 1.3 `output(..., measure(q).read())` & `main.compile()`."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E017_QNEXUS_SILENT_COST_PLACEMENT",
+              "shortDescription": {
+                "text": "Quantinuum `qnexus 0.52` silent FinOps trap: `max_cost=` on BackendConfig or `n_qubits=` on SeleneConfig is silently ignored; pass on `qnx.execute(...)`."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E018_SUNSET_PYTKET_OR_ARCHIVED_SDK",
+              "shortDescription": {
+                "text": "Sunset `pytket` extension (10 removed packages) or archived 2026 quantum SDK (`strawberryfields`, `torchquantum`, `qadence`, `projectq`) quarantined."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E019_NON_UNITARY_IN_DAGGER_CONTROL",
+              "shortDescription": {
+                "text": "Reversible functor error: measurement, reset, or dynamic loop forbidden inside `dagger` / `control` (Guppy / Q# / Silq `qfree`)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "QRATTLE_E020_UNBOUNDED_RUS_OR_HIGH_NOISE_U1",
+              "shortDescription": {
+                "text": "Unbounded repeat-until-success loop without `#[rus_max_iter]` cap, or zero-ancilla U(1) post-selection enabled at high noise `p_2q >= 1e-3`."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "QRATTLE_E001_LINEAR_NO_CLONING",
+          "level": "error",
+          "message": {
+            "text": "Quantum No-Cloning Theorem violation: `clone_qubit` is forbidden (body line 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t01_e001_clone_qubit.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E001_LINEAR_NO_CLONING",
+          "level": "error",
+          "message": {
+            "text": "Linear ownership violation: quantum register `q` was already consumed before body line 4."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t02_e001_use_after_move.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E001_LINEAR_NO_CLONING",
+          "level": "error",
+          "message": {
+            "text": "Use of undeclared linear quantum register `ghost_q` at body line 3."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t03_e001_undeclared_qreg.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E002_QUBIT_LEAK",
+          "level": "error",
+          "message": {
+            "text": "Linear qubit leak: register `leaked` (DATA) was allocated but never consumed/uncomputed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t04_e002_unconsumed_qreg.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E002_QUBIT_LEAK",
+          "level": "error",
+          "message": {
+            "text": "Linear qubit leak: register `anc` (ANCILLA) was allocated but never consumed/uncomputed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t05_e002_unconsumed_ancilla.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E002_QUBIT_LEAK",
+          "level": "error",
+          "message": {
+            "text": "Q-Rattle kernel must explicitly return a `ClinicalMeasurement<N>`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t06_e002_missing_return.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E003_MAYBE_BOX_POSTSELECTION",
+          "level": "error",
+          "message": {
+            "text": "Sure-Box violation (H-MEDQ-04): `maybe_postselect` discards shots (body line 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t07_e003_maybe_postselect_stmt.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E003_MAYBE_BOX_POSTSELECTION",
+          "level": "error",
+          "message": {
+            "text": "#[sure_box] requires `ensures { p_keep_milli == 1000 }` (100% trace preservation)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t08_e003_pkeep_lt_1000.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E003_MAYBE_BOX_POSTSELECTION",
+          "level": "error",
+          "message": {
+            "text": "#[sure_box] kernel must invoke deterministic `sure_measure_ff`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t09_e003_missing_sure_ff.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E004_CLASSICAL_TABLE_OR_SPARSE_SDOH",
+          "level": "error",
+          "message": {
+            "text": "SafeCQ P09 block: `load_classical_ehr_table(('gp_emis_qrisk3.csv',))` forbidden inside quantum kernel (body line 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t10_e004_gp_emis_tabular_qml.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E004_CLASSICAL_TABLE_OR_SPARSE_SDOH",
+          "level": "error",
+          "message": {
+            "text": "#[exp_only] hard-blocks classical GP EMIS/SystmOne & hospital EHR tables (`is_classical_table == false` violated)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t11_e004_is_classical_table_true.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E004_CLASSICAL_TABLE_OR_SPARSE_SDOH",
+          "level": "error",
+          "message": {
+            "text": "#[exp_only] rejects low-treewidth sparse graphs (treewidth_bound=3 <= 4); route to Wire.C."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t12_e004_low_treewidth_sdoh.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E005_PHI_LEAK",
+          "level": "error",
+          "message": {
+            "text": "#[zero_phi] requires explicit `phi_present == false` in `requires` block (H-MEDQ-05)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t13_e005_phi_present_true.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E005_PHI_LEAK",
+          "level": "error",
+          "message": {
+            "text": "#[zero_phi] requires explicit `phi_present == false` in `requires` block (H-MEDQ-05)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t14_e005_phi_clause_omitted.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E006_COHMON_VETO",
+          "level": "error",
+          "message": {
+            "text": "Biomarker preservation requires `cohmon_milli >= 985`, got 940."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t15_e006_cohmon_below_985.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E006_COHMON_VETO",
+          "level": "error",
+          "message": {
+            "text": "H-MEDQ-04 clinical retention floor requires `retention_milli >= 250` (>=25.0%), got 180."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t16_e006_retention_below_25pct.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E007_DCB0129_HAZARD_CLOSED",
+          "level": "error",
+          "message": {
+            "text": "#[dcb0129_open] forbids closing NHS DCB0129 hazards; `ensures { dcb0129_hazards_open == true }` is mandatory."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t17_e007_dcb0129_closed_false.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E007_DCB0129_HAZARD_CLOSED",
+          "level": "error",
+          "message": {
+            "text": "#[dcb0129_open] forbids closing NHS DCB0129 hazards; `ensures { dcb0129_hazards_open == true }` is mandatory."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t18_e007_dcb0129_clause_omitted.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E008_LOW_CLIQUE_K_LT_3",
+          "level": "error",
+          "message": {
+            "text": "Pillar E4 dense Hodge requires `clique_k >= 3`, got 2."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t19_e008_pillar_e4_clique_k2.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E008_LOW_CLIQUE_K_LT_3",
+          "level": "error",
+          "message": {
+            "text": "Pillar E4 dense Hodge requires `clique_k >= 3`, got 0."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t20_e008_pillar_e4_clique_omitted.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E009_PHI_TAINT_NONINTERFERENCE",
+          "level": "error",
+          "message": {
+            "text": "Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `nhs_id` flows into `rz` at body line 4."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t21_e009_secret_phi_into_rz.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E009_PHI_TAINT_NONINTERFERENCE",
+          "level": "error",
+          "message": {
+            "text": "Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `dob` flows into `combine_classical` at body line 5."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t22_e009_secret_phi_into_combine.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E009_PHI_TAINT_NONINTERFERENCE",
+          "level": "error",
+          "message": {
+            "text": "Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `postcode` flows into `return` at body line 5."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t23_e009_secret_phi_direct_return.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E010_TWIST_ENTANGLED_ANCILLA_DROP",
+          "level": "error",
+          "message": {
+            "text": "Twist purity error (arXiv:2611.02345): cannot drop entangled ancilla `anc` (entangled with `q`); use `uncompute_mbundo(anc, q)`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t24_e010_entangled_ancilla_naive_drop.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E010_TWIST_ENTANGLED_ANCILLA_DROP",
+          "level": "error",
+          "message": {
+            "text": "Twist purity error: measuring entangled ancilla `anc` directly corrupts data; use `uncompute_mbundo`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t25_e010_entangled_ancilla_direct_meas.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E010_TWIST_ENTANGLED_ANCILLA_DROP",
+          "level": "error",
+          "message": {
+            "text": "`q1` is not an ancilla register"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t26_e010_mbundo_on_data_not_ancilla.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK",
+          "level": "error",
+          "message": {
+            "text": "FTQC compile error (Lean 4 Thm 6/7): encoding `dfs3` is mathematically incompatible with topology `square_grid`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t27_e011_planar_square_grid_dfs3.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK",
+          "level": "error",
+          "message": {
+            "text": "FTQC compile error (Lean 4 Thm 6/7): encoding `dfs3` is mathematically incompatible with topology `heavy_hex`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t28_e011_planar_heavy_hex_dfs3.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK",
+          "level": "error",
+          "message": {
+            "text": "AI4QuantumFreezeLock violation: autonomous live QEC/decoder mutation is strictly prohibited."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t29_e011_live_qec_mutation.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK",
+          "level": "error",
+          "message": {
+            "text": "#[freeze_lock] requires pinned >=16-char SHA-256 digest, got `short`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t30_e011_short_freeze_lock.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED",
+          "level": "error",
+          "message": {
+            "text": "Compile-time FinOps block: IQM `sirius:mock` bills 0.67 cr/s (NOT free) under `max_iqm_cr=0`. Use `emerald:mock` or `garnet:mock`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t31_e012_iqm_sirius_mock_trap.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED",
+          "level": "error",
+          "message": {
+            "text": "Compile-time FinOps block: billable backend `Helios-1` rejected under `#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t32_e012_paid_quantinuum_helios1.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED",
+          "level": "error",
+          "message": {
+            "text": "Compile-time FinOps block: billable backend `ibm_fez` rejected under `#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t33_e012_paid_ibm_fez.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED",
+          "level": "error",
+          "message": {
+            "text": "Compile-time FinOps block: billable backend `FRESNEL` rejected under `#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t34_e012_paid_pasqal_fresnel.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E013_INVALID_SNOMED_VERHOEFF",
+          "level": "error",
+          "message": {
+            "text": "Corrupted or hallucinated SNOMED CT SCTID `372756007` failed dihedral D5 Verhoeff check digit at compile time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t35_e013_corrupted_warfarin_sctid.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E013_INVALID_SNOMED_VERHOEFF",
+          "level": "error",
+          "message": {
+            "text": "Corrupted or hallucinated SNOMED CT SCTID `386952009` failed dihedral D5 Verhoeff check digit at compile time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t36_e013_corrupted_clopidogrel_sctid.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E013_INVALID_SNOMED_VERHOEFF",
+          "level": "error",
+          "message": {
+            "text": "Corrupted or hallucinated SNOMED CT SCTID `999999999` failed dihedral D5 Verhoeff check digit at compile time."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t37_e013_hallucinated_sctid.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT",
+          "level": "error",
+          "message": {
+            "text": "Shared-qubit aliasing violation (arXiv:2611.04274): `cx(q, q)` aliases the same register twice (body line 3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t38_e014_shared_qubit_cx_self.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT",
+          "level": "error",
+          "message": {
+            "text": "Shared-qubit aliasing in entangle_ancilla(q, q)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t39_e014_shared_qubit_entangle_self.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT",
+          "level": "error",
+          "message": {
+            "text": "HAZ-IQM-BATCH-001 compile-time block: mixed measurement keys ('key_r0_a0', 'key_r1_anc', 'c_main') within one square-grid/IQM batch corrupts readout registers; split into homogeneous kernels."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t40_e014_mixed_iqm_batch_keys.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E015_GATE_G4_OR_PQC_HYGIENE_VIOLATION",
+          "level": "error",
+          "message": {
+            "text": "PQC hygiene block: unverified pre-mainnet crypto L1 PQC (e.g., Dytallix) forbidden. Use NIST FIPS 203/204/205 & UK NCSC."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t41_e015_dytallix_unverified_pqc.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E015_GATE_G4_OR_PQC_HYGIENE_VIOLATION",
+          "level": "error",
+          "message": {
+            "text": "Gate G4 boundary (Google Research arXiv:2612.28288, 95%): routine 1D/2D organic NMR routes to Wire.C, not QPU."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t42_e015_routine_1d_nmr_on_qpu.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E015_GATE_G4_OR_PQC_HYGIENE_VIOLATION",
+          "level": "error",
+          "message": {
+            "text": "Unknown FormalGen-CQ mechanism in `pipeline` block: \"Unknown FormalGen-CQ mechanism ID: 'M99_UNKNOWN_MECHANISM'\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t43_e015_broken_formalgen_pipeline.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E016_LEGACY_GUPPY_V0_RESULT",
+          "level": "error",
+          "message": {
+            "text": "Guppy 1.3 API violation: legacy v0.x `result(...)` / `guppy.compile(main)` rejected; use `output(tag, measure(q).read())` and `main.compile()`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t44_e016_legacy_guppy_v0_attr.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E016_LEGACY_GUPPY_V0_RESULT",
+          "level": "error",
+          "message": {
+            "text": "Legacy Guppy v0.x `result(...)` forbidden at body line 3; emit Guppy 1.3 `output(tag, measure(q).read())`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t45_e016_legacy_guppy_result_stmt.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E017_QNEXUS_SILENT_COST_PLACEMENT",
+          "level": "error",
+          "message": {
+            "text": "Quantinuum `qnexus 0.52` silent FinOps trap: passing `max_cost=` on BackendConfig or `n_qubits=` on SeleneConfig is silently ignored; move to `qnx.execute(...)`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t46_e017_qnexus_max_cost_on_config.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E017_QNEXUS_SILENT_COST_PLACEMENT",
+          "level": "error",
+          "message": {
+            "text": "`qnexus 0.52` silent FinOps trap at body line 3: move `max_cost=` / `n_qubits=` onto `qnx.execute(...)`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t47_e017_qnexus_nqubits_on_selene.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E018_SUNSET_PYTKET_OR_ARCHIVED_SDK",
+          "level": "error",
+          "message": {
+            "text": "SDK quarantine block: `pytket-cirq` is sunset/archived in 2026; use active Guppy 1.3 / HUGR / PyTKET 2.18 / Qiskit 2.6."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t48_e018_sunset_pytket_cirq_and_sf.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E019_NON_UNITARY_IN_DAGGER_CONTROL",
+          "level": "error",
+          "message": {
+            "text": "Non-unitary measurement/reset forbidden inside `dagger`/`control` reversible block at body line 3."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t49_e019_dagger_measure_illegal.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QRATTLE_E020_UNBOUNDED_RUS_OR_HIGH_NOISE_U1",
+          "level": "error",
+          "message": {
+            "text": "Zero-ancilla U(1) post-selection reverses differential SNR at p_2q=1500 ppm (>= 1e-3); use Steane/Iceberg QED/QEC instead."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "qrb100/traps/t50_e020_unbounded_rus_and_u1_noise.qrattle"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

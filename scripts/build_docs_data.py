@@ -22,7 +22,14 @@ from clinical_quantum.dcb0129 import (
 from clinical_quantum.formalgen import run_formalgen_cq_suite
 from clinical_quantum.frontier_qec_and_diagnostics import run_frontier_dec23_suite
 from clinical_quantum.middleware import LEAN4_MIDDLEWARE_THEOREMS, run_middleware_adversarial_self_test
-from clinical_quantum.qrattle import QRATTLE_ERROR_CATALOG, compile_qrattle_corpus
+from clinical_quantum.qrattle import (
+    QRATTLE_ERROR_CATALOG,
+    ROSETTE_LANGUAGE_SPECS,
+    compile_qrattle_corpus,
+    export_qrb100_jsonl,
+    export_qrb100_sarif,
+    run_qrb100_benchmark,
+)
 from clinical_quantum.recipes import TOP_10_CLINICAL_QUANTUM_RECIPES, run_all_recipes_via_middleware
 from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
 from clinical_quantum.skqd import run_skqd_dual_regime_suite
@@ -40,6 +47,14 @@ def main() -> int:
     formalgen = run_formalgen_cq_suite()
     frontier = run_frontier_dec23_suite(seed=42)
     qrattle_corpus = compile_qrattle_corpus()
+    qrb100 = run_qrb100_benchmark(live_sdk=False)
+    # Write static zero-PHI Open-Bench JSONL and SARIF 2.1 artifacts for direct download from Workbench Tab 9
+    wb_dir = ROOT / "docs" / "workbench"
+    wb_dir.mkdir(parents=True, exist_ok=True)
+    (wb_dir / "qrb100.jsonl").write_text(export_qrb100_jsonl(qrb100), encoding="utf-8")
+    (wb_dir / "qrb100.sarif.json").write_text(
+        json.dumps(export_qrb100_sarif(qrb100), indent=2) + "\n", encoding="utf-8"
+    )
 
     snomed_data = {}
     for key, fn in SNOMED_PRESETS.items():
@@ -103,6 +118,11 @@ def main() -> int:
         "frontier": frontier,
         "qrattle_corpus": qrattle_corpus,
         "qrattle_error_catalog": QRATTLE_ERROR_CATALOG,
+        "rosette_languages": [
+            {k: (sorted(v) if isinstance(v, set) else v) for k, v in spec.items()}
+            for spec in ROSETTE_LANGUAGE_SPECS
+        ],
+        "qrb100": qrb100,
     }
 
     out_path = ROOT / "docs" / "workbench" / "app_data.js"

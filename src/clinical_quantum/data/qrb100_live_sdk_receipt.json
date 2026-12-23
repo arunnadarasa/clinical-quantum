@@ -1,0 +1,257 @@
+{
+  "live_executed": true,
+  "sdk_versions": {
+    "guppylang": "1.3.0",
+    "hugr": "0.18.8",
+    "selene_sim": "0.3.8",
+    "guppyft": "0.7.2",
+    "qiskit": "2.6.2",
+    "pytket": "2.18.1"
+  },
+  "guppy_selene_runs": [
+    {
+      "kernel_name": "gp_smr_cyp2c19_pgx_iceberg",
+      "compile_ms": 268.15,
+      "hugr_bytes": 4371,
+      "hugr_nodes": 64,
+      "n_qubits": 3,
+      "simple_rz_count": 9,
+      "softrz_rz_count": 0,
+      "softrz_elision_pct": 100.0,
+      "rxy_1q_count": 7,
+      "rzz_2q_count": 2,
+      "measure_count": 3,
+      "max_allocated_qubits": 3,
+      "reference_hqc_1k_shots": 13.4,
+      "effective_hqc": 0.0
+    },
+    {
+      "kernel_name": "oncology_cisd1_7p0o_ferroptosis_dfs2",
+      "compile_ms": 52.53,
+      "hugr_bytes": 4096,
+      "hugr_nodes": 51,
+      "n_qubits": 2,
+      "simple_rz_count": 7,
+      "softrz_rz_count": 0,
+      "softrz_elision_pct": 100.0,
+      "rxy_1q_count": 4,
+      "rzz_2q_count": 2,
+      "measure_count": 2,
+      "max_allocated_qubits": 2,
+      "reference_hqc_1k_shots": 11.8,
+      "effective_hqc": 0.0
+    },
+    {
+      "kernel_name": "idh1_3inm_dipolar_nmr_mbundo",
+      "compile_ms": 52.77,
+      "hugr_bytes": 4251,
+      "hugr_nodes": 57,
+      "n_qubits": 3,
+      "simple_rz_count": 6,
+      "softrz_rz_count": 0,
+      "softrz_elision_pct": 100.0,
+      "rxy_1q_count": 8,
+      "rzz_2q_count": 2,
+      "measure_count": 3,
+      "max_allocated_qubits": 3,
+      "reference_hqc_1k_shots": 13.6,
+      "effective_hqc": 0.0
+    },
+    {
+      "kernel_name": "uq_single_shot_306_54_18_vec",
+      "compile_ms": 50.11,
+      "hugr_bytes": 3918,
+      "hugr_nodes": 38,
+      "n_qubits": 2,
+      "simple_rz_count": 5,
+      "softrz_rz_count": 0,
+      "softrz_elision_pct": 100.0,
+      "rxy_1q_count": 4,
+      "rzz_2q_count": 1,
+      "measure_count": 2,
+      "max_allocated_qubits": 2,
+      "reference_hqc_1k_shots": 9.8,
+      "effective_hqc": 0.0
+    },
+    {
+      "kernel_name": "day1_opm_mcg_cardiac_sensing",
+      "compile_ms": 45.93,
+      "hugr_bytes": 3378,
+      "hugr_nodes": 28,
+      "n_qubits": 2,
+      "simple_rz_count": 0,
+      "softrz_rz_count": 0,
+      "softrz_elision_pct": 100.0,
+      "rxy_1q_count": 0,
+      "rzz_2q_count": 0,
+      "measure_count": 2,
+      "max_allocated_qubits": 2,
+      "reference_hqc_1k_shots": 7.0,
+      "effective_hqc": 0.0
+    },
+    {
+      "kernel_name": "gp_hospital_ncsc_pqc_assurance",
+      "compile_ms": 79.43,
+      "hugr_bytes": 3381,
+      "hugr_nodes": 28,
+      "n_qubits": 2,
+      "simple_rz_count": 0,
+      "softrz_rz_count": 0,
+      "softrz_elision_pct": 100.0,
+      "rxy_1q_count": 0,
+      "rzz_2q_count": 0,
+      "measure_count": 2,
+      "max_allocated_qubits": 2,
+      "reference_hqc_1k_shots": 7.0,
+      "effective_hqc": 0.0
+    }
+  ],
+  "guppyft_verification": {
+    "live_executed": true,
+    "guppyft_version": "0.7.2",
+    "steane_7_1_3": {
+      "n": 7,
+      "k": 1,
+      "d": 3,
+      "verified": true
+    },
+    "iceberg_8_6_2": {
+      "n": 8,
+      "k": 6,
+      "d": 2,
+      "verified": true
+    }
+  },
+  "qiskit_opt3_runs": [
+    {
+      "kernel_name": "gp_smr_cyp2c19_pgx_iceberg",
+      "transpile_ms": 19.18,
+      "n_qubits": 3,
+      "depth": 12,
+      "n_cx_2q": 2,
+      "n_rz": 6,
+      "n_sx": 3,
+      "n_measure": 3,
+      "effective_usd": 0.0
+    },
+    {
+      "kernel_name": "oncology_cisd1_7p0o_ferroptosis_dfs2",
+      "transpile_ms": 1.19,
+      "n_qubits": 2,
+      "depth": 4,
+      "n_cx_2q": 0,
+      "n_rz": 1,
+      "n_sx": 0,
+      "n_measure": 2,
+      "effective_usd": 0.0
+    },
+    {
+      "kernel_name": "idh1_3inm_dipolar_nmr_mbundo",
+      "transpile_ms": 3.66,
+      "n_qubits": 3,
+      "depth": 10,
+      "n_cx_2q": 2,
+      "n_rz": 3,
+      "n_sx": 1,
+      "n_measure": 3,
+      "effective_usd": 0.0
+    },
+    {
+      "kernel_name": "uq_single_shot_306_54_18_vec",
+      "transpile_ms": 2.43,
+      "n_qubits": 2,
+      "depth": 7,
+      "n_cx_2q": 1,
+      "n_rz": 4,
+      "n_sx": 2,
+      "n_measure": 2,
+      "effective_usd": 0.0
+    },
+    {
+      "kernel_name": "day1_opm_mcg_cardiac_sensing",
+      "transpile_ms": 1.3,
+      "n_qubits": 2,
+      "depth": 3,
+      "n_cx_2q": 0,
+      "n_rz": 0,
+      "n_sx": 0,
+      "n_measure": 2,
+      "effective_usd": 0.0
+    },
+    {
+      "kernel_name": "gp_hospital_ncsc_pqc_assurance",
+      "transpile_ms": 1.32,
+      "n_qubits": 2,
+      "depth": 3,
+      "n_cx_2q": 0,
+      "n_rz": 0,
+      "n_sx": 0,
+      "n_measure": 2,
+      "effective_usd": 0.0
+    }
+  ],
+  "pytket_opt_runs": [
+    {
+      "kernel_name": "gp_smr_cyp2c19_pgx_iceberg",
+      "optimize_ms": 21.35,
+      "n_qubits": 3,
+      "raw_gates": 12,
+      "opt_gates": 10,
+      "n_2q": 2,
+      "depth": 8,
+      "effective_usd": 0.0
+    },
+    {
+      "kernel_name": "oncology_cisd1_7p0o_ferroptosis_dfs2",
+      "optimize_ms": 1.58,
+      "n_qubits": 2,
+      "raw_gates": 8,
+      "opt_gates": 3,
+      "n_2q": 0,
+      "depth": 3,
+      "effective_usd": 0.0
+    },
+    {
+      "kernel_name": "idh1_3inm_dipolar_nmr_mbundo",
+      "optimize_ms": 13.93,
+      "n_qubits": 3,
+      "raw_gates": 11,
+      "opt_gates": 10,
+      "n_2q": 2,
+      "depth": 8,
+      "effective_usd": 0.0
+    },
+    {
+      "kernel_name": "uq_single_shot_306_54_18_vec",
+      "optimize_ms": 6.93,
+      "n_qubits": 2,
+      "raw_gates": 7,
+      "opt_gates": 6,
+      "n_2q": 1,
+      "depth": 5,
+      "effective_usd": 0.0
+    },
+    {
+      "kernel_name": "day1_opm_mcg_cardiac_sensing",
+      "optimize_ms": 1.46,
+      "n_qubits": 2,
+      "raw_gates": 3,
+      "opt_gates": 3,
+      "n_2q": 0,
+      "depth": 3,
+      "effective_usd": 0.0
+    },
+    {
+      "kernel_name": "gp_hospital_ncsc_pqc_assurance",
+      "optimize_ms": 1.95,
+      "n_qubits": 2,
+      "raw_gates": 3,
+      "opt_gates": 3,
+      "n_2q": 0,
+      "depth": 3,
+      "effective_usd": 0.0
+    }
+  ],
+  "effective_cost_usd": 0.0,
+  "effective_hqc": 0.0
+}

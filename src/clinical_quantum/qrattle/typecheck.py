@@ -50,7 +50,21 @@ QRATTLE_ERROR_CATALOG: dict[str, str] = {
     "QRATTLE_E013_INVALID_SNOMED_VERHOEFF": "Hallucinated or corrupted `#[snomed(...)]` SCTID failed dihedral D5 Verhoeff check digit.",
     "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT": "Shared-qubit conflict (arXiv:2611.04274) or mixed `HAZ-IQM-BATCH-001` measurement keys.",
     "QRATTLE_E015_GATE_G4_OR_PQC_HYGIENE_VIOLATION": "Gate G4 / PQC hygiene block (unverified crypto PQC, routine 1D NMR on QPU, or broken `|>` pipeline).",
+    "QRATTLE_E016_LEGACY_GUPPY_V0_RESULT": "Legacy Guppy v0.x `result(...)` / `guppy.compile(...)` syntax rejected; require Guppy 1.3 `output(..., measure(q).read())` & `main.compile()`.",
+    "QRATTLE_E017_QNEXUS_SILENT_COST_PLACEMENT": "Quantinuum `qnexus 0.52` silent FinOps trap: `max_cost=` on BackendConfig or `n_qubits=` on SeleneConfig is silently ignored; pass on `qnx.execute(...)`.",
+    "QRATTLE_E018_SUNSET_PYTKET_OR_ARCHIVED_SDK": "Sunset `pytket` extension (10 removed packages) or archived 2026 quantum SDK (`strawberryfields`, `torchquantum`, `qadence`, `projectq`) quarantined.",
+    "QRATTLE_E019_NON_UNITARY_IN_DAGGER_CONTROL": "Reversible functor error: measurement, reset, or dynamic loop forbidden inside `dagger` / `control` (Guppy / Q# / Silq `qfree`).",
+    "QRATTLE_E020_UNBOUNDED_RUS_OR_HIGH_NOISE_U1": "Unbounded repeat-until-success loop without `#[rus_max_iter]` cap, or zero-ancilla U(1) post-selection enabled at high noise `p_2q >= 1e-3`.",
 }
+
+_SUNSET_OR_ARCHIVED_SDKS: frozenset[str] = frozenset(
+    {
+        "pytket-cirq", "pytket-pennylane", "pytket-pyzx", "pytket-stim",
+        "pytket-qujax", "pytket-azure", "pytket-projectq", "pytket-dqc",
+        "pytket-pyquil", "pytket-pysimplex", "strawberryfields", "strawberry fields",
+        "mrmustard", "qadence", "torchquantum", "projectq", "paddle-quantum", "xacc",
+    }
+)
 
 _FREE_BACKENDS_LOWER: frozenset[str] = frozenset(
     {b.lower() for b in HOSTED_ZERO_HQC_BACKENDS}
@@ -285,6 +299,57 @@ def typecheck_qrattle_kernel(
                 1,
             )
         )
+
+    # E016: Legacy Guppy v0.x syntax check (`result(...)` / `guppy.compile(...)` instead of Guppy 1.3 `output(..., .read())`)
+    if str(attrs.get("guppy_api", "1.3")).startswith("0.") or req_env.get("legacy_guppy_v0_result", False) is True:
+        errors.append(
+            QRattleTypeError(
+                "QRATTLE_E016_LEGACY_GUPPY_V0_RESULT",
+                "Guppy 1.3 API violation: legacy v0.x `result(...)` / `guppy.compile(main)` rejected; use `output(tag, measure(q).read())` and `main.compile()`.",
+                1,
+            )
+        )
+
+    # E017: Quantinuum `qnexus 0.52` silent `max_cost` / `n_qubits` config placement trap
+    qnexus_cfg = str(attrs.get("qnexus_cfg", "")).lower()
+    if (
+        "max_cost_on_config" in qnexus_cfg
+        or "n_qubits_on_selene_config" in qnexus_cfg
+        or req_env.get("qnexus_misplaced_max_cost", False) is True
+        or req_env.get("qnexus_misplaced_n_qubits", False) is True
+    ):
+        errors.append(
+            QRattleTypeError(
+                "QRATTLE_E017_QNEXUS_SILENT_COST_PLACEMENT",
+                "Quantinuum `qnexus 0.52` silent FinOps trap: passing `max_cost=` on BackendConfig or `n_qubits=` on SeleneConfig is silently ignored; move to `qnx.execute(...)`.",
+                1,
+            )
+        )
+
+    # E018: Sunset PyTKET extensions & archived 2026 SDK quarantine
+    sdk_imp = str(attrs.get("sdk_import", "")).lower()
+    if sdk_imp:
+        for bad_sdk in sorted(_SUNSET_OR_ARCHIVED_SDKS):
+            if bad_sdk in sdk_imp:
+                errors.append(
+                    QRattleTypeError(
+                        "QRATTLE_E018_SUNSET_PYTKET_OR_ARCHIVED_SDK",
+                        f"SDK quarantine block: `{bad_sdk}` is sunset/archived in 2026; use active Guppy 1.3 / HUGR / PyTKET 2.18 / Qiskit 2.6.",
+                        1,
+                    )
+                )
+                break
+
+    # E020: Unbounded RUS loop or high-noise U(1) post-selection (`p_2q >= 1e-3` -> 1000 ppm)
+    noise_ppm = int(attrs.get("noise_p2q_ppm", req_env.get("noise_p2q_ppm", 300)))
+    if req_env.get("use_u1_symmetry_postselect", False) is True and noise_ppm >= 1000:
+        errors.append(
+            QRattleTypeError(
+                "QRATTLE_E020_UNBOUNDED_RUS_OR_HIGH_NOISE_U1",
+                f"Zero-ancilla U(1) post-selection reverses differential SNR at p_2q={noise_ppm} ppm (>= 1e-3); use Steane/Iceberg QED/QEC instead.",
+                1,
+            )
+        )
     formalgen_verified: bool | None = None
     if ast.pipeline_chain:
         if len(ast.pipeline_chain) < 2:
@@ -379,6 +444,67 @@ def typecheck_qrattle_kernel(
                 )
 
     for st in ast.statements:
+        if st.kind == "legacy_guppy_result":
+            errors.append(
+                QRattleTypeError(
+                    "QRATTLE_E016_LEGACY_GUPPY_V0_RESULT",
+                    f"Legacy Guppy v0.x `result(...)` forbidden at body line {st.line}; emit Guppy 1.3 `output(tag, measure(q).read())`.",
+                    st.line,
+                )
+            )
+            continue
+
+        if st.kind == "qnexus_misplaced_max_cost":
+            errors.append(
+                QRattleTypeError(
+                    "QRATTLE_E017_QNEXUS_SILENT_COST_PLACEMENT",
+                    f"`qnexus 0.52` silent FinOps trap at body line {st.line}: move `max_cost=` / `n_qubits=` onto `qnx.execute(...)`.",
+                    st.line,
+                )
+            )
+            continue
+
+        if st.kind == "import_sunset_pytket":
+            errors.append(
+                QRattleTypeError(
+                    "QRATTLE_E018_SUNSET_PYTKET_OR_ARCHIVED_SDK",
+                    f"Sunset/archived SDK import `{st.args}` quarantined at body line {st.line}.",
+                    st.line,
+                )
+            )
+            continue
+
+        if st.kind == "dagger_measure_illegal":
+            errors.append(
+                QRattleTypeError(
+                    "QRATTLE_E019_NON_UNITARY_IN_DAGGER_CONTROL",
+                    f"Non-unitary measurement/reset forbidden inside `dagger`/`control` reversible block at body line {st.line}.",
+                    st.line,
+                )
+            )
+            continue
+
+        if st.kind == "unbounded_rus_loop":
+            if "rus_max_iter" not in attrs:
+                errors.append(
+                    QRattleTypeError(
+                        "QRATTLE_E020_UNBOUNDED_RUS_OR_HIGH_NOISE_U1",
+                        f"Unbounded repeat-until-success loop at body line {st.line} requires finite `#[rus_max_iter(\"<=16\")]` shot cap.",
+                        st.line,
+                    )
+                )
+            continue
+
+        if st.kind == "u1_postselect_high_noise":
+            errors.append(
+                QRattleTypeError(
+                    "QRATTLE_E020_UNBOUNDED_RUS_OR_HIGH_NOISE_U1",
+                    f"Zero-ancilla U(1) post-selection unsafe at p_2q >= 1e-3 (body line {st.line}); require Iceberg/Steane QEC.",
+                    st.line,
+                )
+            )
+            continue
+
         if st.kind == "load_secret_phi":
             if st.target:
                 taint_level[st.target] = "SECRET_PHI"

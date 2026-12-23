@@ -1,6 +1,6 @@
 /* Auto-generated deterministically from clinical_quantum SDK ($0.00, zero PHI) */
 window.CQ_DATA = {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "brand": "Clinical Quantum\u00ae",
   "trademark": "UK IPO UK00004139363 (Class 41 \u2014 Education & Academy)",
   "author": "Arun Nadarasa \u2014 Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust \u00b7 NHS Clinical Entrepreneur (Cohort 8) \u00b7 QuESP (Quantum Entrepreneurial Skills Programme) Cohort 1 \u00b7 International Social Prescribing Pharmacy Association (ISPPA), London, UK",
@@ -14,7 +14,7 @@ window.CQ_DATA = {
   "middleware_self_test": {
     "middleware": "OpenMedQ-MW",
     "package": "clinical-quantum",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "all_8_adversarial_cases_passed": true,
     "rust_kernel_modes": [
       "rust_verified_parity"
@@ -111,7 +111,7 @@ window.CQ_DATA = {
         "homogeneous_batch_count": 2
       }
     ],
-    "self_test_sha256": "069f78b2733fbb4ba9c37278ffa455bac7b5bd7d342bdca2735547085876400b"
+    "self_test_sha256": "0ed3b66c550142139cda0f760b6e3027dacc87044f6451f0e521bc84f190b88f"
   },
   "lean4_theorems": [
     "OpenMedQMW.zero_phi_blocks_dispatch",
@@ -130,7 +130,7 @@ window.CQ_DATA = {
   ],
   "qcec_suite": {
     "schema_version": "clinical_quantum.qcec_and_sdk_hygiene.v1",
-    "clinical_quantum_version": "0.6.0",
+    "clinical_quantum_version": "0.7.0",
     "all_4_equivalence_checks_passed": true,
     "valid_optimizations_verified": 3,
     "adversarial_compiler_bug_caught": true,
@@ -225,11 +225,11 @@ window.CQ_DATA = {
         "t_count_delta": 0
       }
     ],
-    "qcec_suite_sha256": "8e0de7433d74ce32ab08e5b5311376f9c77cc69c234826bf3c64f911a4359fb0"
+    "qcec_suite_sha256": "7a55d06078c57aaafdfadcaa6785accbf2fd3f0b6fb19f5dd47a943ba1451b90"
   },
   "sdk_catalog": {
     "schema_version": "clinical_quantum.sdk_hygiene_catalog.v1",
-    "clinical_quantum_version": "0.6.0",
+    "clinical_quantum_version": "0.7.0",
     "source_reference": "Damir Cavar / IU QAILab 59-Page Quantum SDKs Overview (Dec 22, 2026)",
     "archived_sdk_count": 10,
     "renamed_package_count": 4,
@@ -433,7 +433,7 @@ window.CQ_DATA = {
     "self_test_quarantine_passed": true,
     "qcec_verification_suite": {
       "schema_version": "clinical_quantum.qcec_and_sdk_hygiene.v1",
-      "clinical_quantum_version": "0.6.0",
+      "clinical_quantum_version": "0.7.0",
       "all_4_equivalence_checks_passed": true,
       "valid_optimizations_verified": 3,
       "adversarial_compiler_bug_caught": true,
@@ -528,13 +528,13 @@ window.CQ_DATA = {
           "t_count_delta": 0
         }
       ],
-      "qcec_suite_sha256": "8e0de7433d74ce32ab08e5b5311376f9c77cc69c234826bf3c64f911a4359fb0"
+      "qcec_suite_sha256": "7a55d06078c57aaafdfadcaa6785accbf2fd3f0b6fb19f5dd47a943ba1451b90"
     },
-    "catalog_sha256": "b25a446e7d12e0b62dbf94a6e4ae19f0a721dbff2ba594b7b5873ed45424d053"
+    "catalog_sha256": "3eb36a04b2e56954da81ba74c4c9747fa5ca7cd8f0761dbcb52653730d7d8671"
   },
   "biotech_radar": {
     "schema_version": "clinical_quantum.biotech_radar.v1",
-    "clinical_quantum_version": "0.6.0",
+    "clinical_quantum_version": "0.7.0",
     "primary_source": "arXiv:2612.07508v1 (Awad et al., Dec 4 2026) + Qubie Report Audit (Dec 22 2026)",
     "total_biotechnologies": 27,
     "total_open_problems": 32,
@@ -1068,7 +1068,7 @@ window.CQ_DATA = {
       "phi_present": false,
       "all_6_nhs_dcb0129_hazards_open": true
     },
-    "radar_sha256": "d580dba2bd157a7c67172f408fa10229e16401dc62564b3c1a4497af52e9ba94"
+    "radar_sha256": "849d592dd19796df421b55bdf93302b341ebcd142c2c8f88cca50e50a5592c6a"
   },
   "recipes": [
     {
@@ -1104,7 +1104,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "960a62699df43690e24580a9a242cdb9c5e37338a5964b0e0a2b3af452b1ca0c",
+      "mw_receipt_sha256": "52163f982a443c5b8b63db41cf3069c7e5349459dc723f42535d2f087a8909a5",
       "gate_g4_verdict": "GATE_G4_EARLY_FTQC_CO_DESIGN_CLASSICAL_DMRG_SPOILER_ACTIVE",
       "headline_result": "CYP450 Compound I Doublet (<S^2>=0.7501, N_e=5) \u00b7 0.00 HQC hosted emulator (ref billable 141.4 HQC / 1k shots); classical 58o DMRG remains active spoiler.",
       "qpu_qubits_used": 6,
@@ -1150,7 +1150,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "9053577652cb0b267319a442e2f662e2740480aca634be677e659d563a0e5ee8",
+      "mw_receipt_sha256": "c36a66b53d3daa0ab68c298ee2eb710327b5ca276046bf7668556295f1cb368b",
       "gate_g4_verdict": "PASS_DAY1_NO_QPU_CLINICAL_READY",
       "headline_result": "0 QPU \u00b7 Adaptive EMC cancellation recovered +95.9 dB (SNR -83.4 -> +12.5 dB); Wire.C VOC 5-fold AUC=0.877; SNOMED 3/3 valid.",
       "qpu_qubits_used": 0,
@@ -1196,13 +1196,13 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "f2701a31f84dca887b6561f4932b1ed58f2ce5cf088ebccd30ec4b08ea182403",
+      "mw_receipt_sha256": "81fddbfa4ebcbc03b92925cf6ce7e4143c8e9acdfef593e8e0b8d95d28e54088",
       "gate_g4_verdict": "PASS_DAY1_SOVEREIGN_GOVERNANCE_READY",
       "headline_result": "0 QPU \u00b7 EHR QML quarantined to Wire.C; 64q IQP sampled classically (parity=+0.0360); QCEC 4/4 checks PASS (numpy_exact_unitary_fallback).",
       "qpu_qubits_used": 0,
       "metrics": {
         "ehr_qml_redirected_to_wire_c": true,
-        "iqp_64q_classical_ms": 1.31,
+        "iqp_64q_classical_ms": 1.47,
         "iqp_64q_parity_est": 0.036,
         "qcec_all_4_passed": true,
         "qcec_engine": "numpy_exact_unitary_fallback"
@@ -1242,7 +1242,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "5f85e57a00fd0adbc888920603c58a91a05f210216ecba98ebdd4f188db6b45f",
+      "mw_receipt_sha256": "7b47ad205fc7aae600228c271ff0b9f9ee42e4ba6e9265ec77b461a7f9b7f1c0",
       "gate_g4_verdict": "PASS_SAFETY_FOUNDRY_H_MEDQ_04_FLOOR_ENFORCED",
       "headline_result": "d=3 Clinical Abstention: raw LER 2.40% -> 1.10% (50% keep) -> 0.60% (25% H-MEDQ-04 floor); Reset-Free + freeze-lock verified.",
       "qpu_qubits_used": 17,
@@ -1287,7 +1287,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "a0c80e94c73e58c8701b4cf7e29d28f1fc6b8022aa7a403c2a7062e3f7c089c3",
+      "mw_receipt_sha256": "e99961bdf66abb02661d7834b6c92fed8c1c0da87c63e4f1800d173c00b0a3e4",
       "gate_g4_verdict": "GATE_G4_HYBRID_BENCHMARK_CLASSICAL_COMPETITIVE_AT_SMALL_N",
       "headline_result": "8q exact dipolar drug shift: 2D Grid=-0.1052 vs 3D Ion=-0.0017; bulk>boundary PASS (0.0213>0.0179); classical non-Markovian TWA=-0.0748.",
       "qpu_qubits_used": 8,
@@ -1335,7 +1335,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "3d66cd334ed26f9d2f71b150261d1633735628f596958ad2176608604b23732b",
+      "mw_receipt_sha256": "4225327f7df3150c02873b0a71cfe2edd29d3b915d7bfb27aac9e9af5b1e3821",
       "gate_g4_verdict": "GATE_G4_ZERO_CONFOUNDING_VERIFIED_CLASSICAL_SHCI_COMPETITIVE",
       "headline_result": "Zero-Confounding SKQD PASS: localized error 0.43784 vs Uniform 1.37526; delocalized control=NEGATIVE_CONTROL_SPARSITY_PRECONDITION_FAILED_NO_SKQD_ADVANTAGE.",
       "qpu_qubits_used": 10,
@@ -1380,7 +1380,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "d58aa99fa669bb5d41bde2941e5e0b972ecb8b28d1327a65a90196cd43162b91",
+      "mw_receipt_sha256": "f8f58187673a9e4509720f5e1bb239f08f90500493f4d8c154f1b365bfa4543f",
       "gate_g4_verdict": "GATE_G4_LONG_HORIZON_FTQC_QRE_SIMULATOR_ONLY",
       "headline_result": "88so FTQC QRE: naive d=11 fails (1000.0 logical errors/run) vs d=21 (0.01000); 0.82% cross-compiler spread; 100% simulator/QRE horizon (2030+).",
       "qpu_qubits_used": 88,
@@ -1426,7 +1426,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "b1df56bcc50bf9e83ecc417bfda2bce90b3006983a3770591598da61cb19a0e1",
+      "mw_receipt_sha256": "1032aae281da63130d274f15ae09bb174f1573844c3d8fdcc9f133aeaa7c3713",
       "gate_g4_verdict": "GATE_G4_BLUE_OCEAN_VIBRONIC_CLASSICAL_MCTDH_SPOILER_ACTIVE",
       "headline_result": "310 K PDT star-bath dipole spectrum: thermal-weighted NIR peak=763.8 nm (S1->T1 proxy=0.0068); classical MCTDH/TWA active spoiler.",
       "qpu_qubits_used": 5,
@@ -1470,7 +1470,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "bc4e0e0eb0ff33470d42ff308234cf3f5bed14d0a52265ad3d563f6aa384c68f",
+      "mw_receipt_sha256": "40c9020c47aabd999980f4d49403eaffd31bef1f8b9a1217108d761a25837d39",
       "gate_g4_verdict": "GATE_G4_CLASSICAL_MILP_WINS_AT_N10_EXACT_MATCH",
       "headline_result": "10-node 3D NDM-1 pocket (8 steric edges): Rydberg MWIS=10.384 == SciPy HiGHS MILP=10.384 -> Honest Gate G4: classical MILP wins at N=10.",
       "qpu_qubits_used": 10,
@@ -1479,7 +1479,7 @@ window.CQ_DATA = {
         "n_steric_blockade_edges": 8,
         "rydberg_exact_mwis_obj": 10.3839,
         "classical_milp_mwis_obj": 10.3839,
-        "classical_milp_ms": 8.87,
+        "classical_milp_ms": 12.23,
         "exact_match_within_1e6": true
       },
       "canonical_ir": "Pulser"
@@ -1516,7 +1516,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "e6aa72ae52e0f2491ea23109984d0b00f75cc778dfbf2d51947ef91c674897fc",
+      "mw_receipt_sha256": "4b9ec95ce90d5e40a3c8559a204a5e24c2ce565793dc5c03909a9286a12da6f7",
       "gate_g4_verdict": "GATE_G4_BLUE_OCEAN_WORLD_MODEL_CLASSICAL_MLIP_BASELINE",
       "headline_result": "Multifidelity World Model: querying top 20/200 states captured 34.0% of epistemic uncertainty (3.40x over uniform).",
       "qpu_qubits_used": 12,
@@ -1529,7 +1529,7 @@ window.CQ_DATA = {
       "canonical_ir": "QREF 0.11"
     }
   ],
-  "recipes_suite_sha256": "b17318a53d8ad22ac8c17e7019ad8c6e5b8af464e610675bc514c525c1f8bf26",
+  "recipes_suite_sha256": "00bf04d2fabcabde0c3a1f5214c597091e8ad8f6672faac37e7a5e8150445c6d",
   "skqd_summary": {
     "localized": {
       "regime_name": "Coherent_Interference_Sparse_64d",
@@ -1652,7 +1652,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "1338f3615cd2a29e387c1253bbc2b26e7d93632d530e656bc6ba19e613f3456e"
       },
-      "sql": "-- Clinical Quantum v0.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-smr-pgx)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<182836005 OR <<386952008 OR <<387584000 OR <<373444002 OR <<266257000\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('182836005', '386952008', '387584000', '373444002', '266257000')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-smr-pgx)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<182836005 OR <<386952008 OR <<387584000 OR <<373444002 OR <<266257000\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('182836005', '386952008', '387584000', '373444002', '266257000')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-gp-smr-pgx",
@@ -1662,7 +1662,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-gp-smr-pgx",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "name": "cq_nhs_gp_smr_pgx",
         "title": "Primary Care GP & PCN Structured Medication Review: Clopidogrel (CYP2C19) & Statin (SLCO1B1) PGx",
         "status": "draft",
@@ -1709,7 +1709,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "2e9bc86dccfdb29b"
+        "id_sha256": "c9c4d327e7916f66"
       }
     },
     "gp_urgent_triage_amr_memory": {
@@ -1762,7 +1762,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "2c1a9a0ce8ac9f71125655ff18ad5652d7e66aba1ebd155c936cdbc44a2491ae"
       },
-      "sql": "-- Clinical Quantum v0.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-urgent-triage)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<91302008 OR <<409793007 OR <<52448006 OR <<38341003 OR <<44054006\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('91302008', '409793007', '52448006', '38341003', '44054006')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-urgent-triage)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<91302008 OR <<409793007 OR <<52448006 OR <<38341003 OR <<44054006\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('91302008', '409793007', '52448006', '38341003', '44054006')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-gp-urgent-triage",
@@ -1772,7 +1772,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-gp-urgent-triage",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "name": "cq_nhs_gp_urgent_triage",
         "title": "Primary Care GP & Community Pharmacy Triage: Point-of-Care Sepsis/AMR & Memory Clinic Sensing",
         "status": "draft",
@@ -1819,7 +1819,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "fc387488cfe0db1e"
+        "id_sha256": "5e1f36ba5110e816"
       }
     },
     "oncology_psychosis_pgx": {
@@ -1878,7 +1878,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "6909f9edc86f1e791f6d4558bed854b076745bb542230f9afb8b25df2f47c35c"
       },
-      "sql": "-- Clinical Quantum v0.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-oncology-psychosis-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): (<<363346000 OR <<58214004 OR <<69322001) AND (<<387172005 OR <<386906001 OR <<386840002)\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('363346000', '387172005', '386906001', '58214004', '69322001', '386840002')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-oncology-psychosis-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): (<<363346000 OR <<58214004 OR <<69322001) AND (<<387172005 OR <<386906001 OR <<386840002)\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('363346000', '387172005', '386906001', '58214004', '69322001', '386840002')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-oncology-psychosis-pgx",
@@ -1888,7 +1888,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-oncology-psychosis-pgx",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "name": "cq_nhs_oncology_psychosis_pgx",
         "title": "NHS Oncology Chemotherapy (DPYD/5-FU) & Mental Health Pharmacogenomics",
         "status": "draft",
@@ -1939,7 +1939,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "6a0b8dfa46cb7cd8"
+        "id_sha256": "51ebf9812f553bce"
       }
     },
     "cardiac_neuro_opm": {
@@ -1980,7 +1980,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "909b9c1059428753a4132a136db4e84625ccc0c7e2ba5a56843610f74d412ee5"
       },
-      "sql": "-- Clinical Quantum v0.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cardiac-neuro-opm)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<414545008 OR <<705643001 OR <<26929004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('414545008', '705643001', '26929004')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cardiac-neuro-opm)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<414545008 OR <<705643001 OR <<26929004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('414545008', '705643001', '26929004')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-cardiac-neuro-opm",
@@ -1990,7 +1990,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-cardiac-neuro-opm",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "name": "cq_nhs_cardiac_neuro_opm",
         "title": "NHS Cryo-Free Cardiac OPM-MCG & Memory-Clinic OPM-MEG Quantum Sensing",
         "status": "draft",
@@ -2029,7 +2029,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "68e3de90dfedc3fc"
+        "id_sha256": "b0c8744337a34510"
       }
     },
     "amr_metalloenzyme": {
@@ -2070,7 +2070,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "3705c821f2214fbdc741fa0b55759ae4ec46f2fe8449c45ecc9401ac3c03292b"
       },
-      "sql": "-- Clinical Quantum v0.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-amr-metalloenzyme)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<707497007 OR <<712662001 OR <<91302008\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('707497007', '712662001', '91302008')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-amr-metalloenzyme)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<707497007 OR <<712662001 OR <<91302008\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('707497007', '712662001', '91302008')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-amr-metalloenzyme",
@@ -2080,7 +2080,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-amr-metalloenzyme",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "name": "cq_nhs_amr_metalloenzyme",
         "title": "NHS Antimicrobial Resistance: Carbapenemase Metalloenzyme (NDM-1 / Sepsis)",
         "status": "draft",
@@ -2119,7 +2119,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "96afca5a2abc14dd"
+        "id_sha256": "d4aeb31901aa555b"
       }
     },
     "cyp2c9_warfarin_pgx": {
@@ -2178,7 +2178,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "0759e8cc24e4d965969aa907855a2e06cc5dde1942a7dd68a043fa9630d225f9"
       },
-      "sql": "-- Clinical Quantum v0.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cyp2c9-warfarin-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<372756006 OR <<47546008 OR <<182764009 OR <<49436004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('372756006', '47546008', '182764009', '165581004', '49436004', '424446007')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cyp2c9-warfarin-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<372756006 OR <<47546008 OR <<182764009 OR <<49436004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('372756006', '47546008', '182764009', '165581004', '49436004', '424446007')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-cyp2c9-warfarin-pgx",
@@ -2188,7 +2188,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-cyp2c9-warfarin-pgx",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "name": "cq_nhs_cyp2c9_warfarin_pgx",
         "title": "NHS Anticoagulation Pharmacogenomics: CYP2C9 Warfarin Metabolism & Bleeding Risk",
         "status": "draft",
@@ -2239,7 +2239,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "1cd2cc5bbd30d848"
+        "id_sha256": "df6fe2fe24aaf497"
       }
     },
     "covalent_warhead_oncology": {
@@ -2280,7 +2280,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "542cb9c719558f371ccb833c2cee025fff95a36f84efd1062ba80e5f9124a6e6"
       },
-      "sql": "-- Clinical Quantum v0.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-covalent-warhead-oncology)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<55477000 OR <<254637007 OR <<426964009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('55477000', '254637007', '426964009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-covalent-warhead-oncology)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<55477000 OR <<254637007 OR <<426964009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('55477000', '254637007', '426964009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-covalent-warhead-oncology",
@@ -2290,7 +2290,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-covalent-warhead-oncology",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "name": "cq_nhs_covalent_warhead_oncology",
         "title": "NHS Precision Oncology: Covalent Inhibitor Warhead Glutathione Reactivity",
         "status": "draft",
@@ -2329,7 +2329,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "1de2e9c52ed5acf4"
+        "id_sha256": "a8353177ed84ade5"
       }
     },
     "glioma_external_ref": {
@@ -2366,7 +2366,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "5e9e56c59a5a328f43474499d974b056c1b04bb183547679abaa69ccc3d87f73"
       },
-      "sql": "-- Clinical Quantum v0.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-ref-idh1-glioma-external)\n-- WARNING: EXCLUDED FROM LOCAL HOST TRUST (GP Practice / PCN / NHS Foundation Trust / ICB (Template)): Example Trust Service Scope Gate: craniotomy (SCTID 25353009) is not commissioned at a district general hospital without neurosurgery; retained strictly as an external zero-PHI RCSB PDB benchmark.\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<115240006 OR <<25353009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('115240006', '25353009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-ref-idh1-glioma-external)\n-- WARNING: EXCLUDED FROM LOCAL HOST TRUST (GP Practice / PCN / NHS Foundation Trust / ICB (Template)): Example Trust Service Scope Gate: craniotomy (SCTID 25353009) is not commissioned at a district general hospital without neurosurgery; retained strictly as an external zero-PHI RCSB PDB benchmark.\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<115240006 OR <<25353009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('115240006', '25353009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-ref-idh1-glioma-external",
@@ -2376,7 +2376,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-ref-idh1-glioma-external",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "name": "cq_ref_idh1_glioma_external",
         "title": "External Zero-PHI Reference: IDH-Mutant Glioma (Trust Service Scope Gate Example)",
         "status": "draft",
@@ -2411,7 +2411,7 @@ window.CQ_DATA = {
             "valueBoolean": false
           }
         ],
-        "id_sha256": "7ff3df19b1a070c2"
+        "id_sha256": "2742416656f3be76"
       }
     }
   },
@@ -4428,7 +4428,7 @@ window.CQ_DATA = {
   },
   "frontier": {
     "schema_version": "clinical_quantum.frontier_dec23.v1",
-    "clinical_quantum_version": "0.6.0",
+    "clinical_quantum_version": "0.7.0",
     "virtual_error_cancellation": {
       "method": "Virtual Error Cancellation (VEC \u2014 Measure Now, Mitigate Later)",
       "citation": "Shtanko, Roy, Kumar & Minev (2026), arXiv:2610.12400v2",
@@ -4727,8 +4727,35 @@ window.CQ_DATA = {
           "M21_GATE_G4_SPOILER_AUDIT"
         ],
         "openqasm3": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n// Compiled by q-rattlec v2.0 (Clinical Quantum\u00ae) | Kernel: gp_smr_cyp2c19_pgx_iceberg\n// Topology: all_to_all_qccd | Code: iceberg_qed | Backend: Helios-1E-lite\n// Verified: Zero-PHI Taint (2611.14147) | Twist/MBUndo=True | FoldedResets=0 | VEC=True | DCB0129 6/6 OPEN\nqubit[5] q;\nbit[5] c;\nh q[0];\nh q[1];\nh q[2];\nh q[3];\ncx q[0], q[4]; // Entangle ancilla `anc` with `q`\nrz(0.392699) q[0]; cx q[0], q[3]; // DYN_STEP ['cyp2c19_heme_casci']\nrz(0.785398) q[0]; // SoftRZ virtual-Z frame\nh q[4]; // MBUndo (arXiv:2611.02345): X-basis measurement-based uncomputation\nc[4] = measure q[4];\nif (c[4] == 1) { z q[0]; } // Sound phase-kickback correction\nc[0] = measure q[0];\nif (c[0] == 1) { x q[3]; } // Sure-Box p_keep=1.0\nc[1] = measure q[1];\nc[2] = measure q[2];\nc[3] = measure q[3];\n// Post-processing: Virtual Error Cancellation (arXiv:2610.12400v2, 1/F, 0 extra qubits)\n",
-        "guppy_python": "# Auto-lowered by q-rattlec v2.0 (`gp_smr_cyp2c19_pgx_iceberg`) \u2014 0.00 HQC Quantinuum Guppy/HUGR Target\nfrom guppylang import guppy\nfrom guppylang.std.quantum import cx, h, measure, qubit, x, z\nfrom guppylang.std.builtins import result\n\n@guppy\ndef guppy_qrattle_gp_smr_cyp2c19_pgx_iceberg() -> None:\n    q_0, q_1 = qubit(), qubit()\n    anc_0 = qubit()\n    h(q_0); h(q_1)\n    cx(q_0, anc_0)\n    cx(q_0, q_1); z(q_0)\n    z(q_0)  # SoftRZ virtual frame\n    h(anc_0)\n    mb_anc = measure(anc_0)\n    if mb_anc:\n        z(q_0)  # MBUndo phase-kickback correction (arXiv:2611.02345)\n    b_q_0 = measure(q_0)\n    if b_q_0:\n        x(q_1)\n    result('q_0', b_q_0)\n    result('q_1', measure(q_1))\n",
-        "lean4_vc_snippet": "def vc_gp_smr_cyp2c19_pgx_iceberg : QRattle2VC := {\n  kernelName := \"gp_smr_cyp2c19_pgx_iceberg\",\n  constN := 12,\n  allocatedRegs := 2,\n  consumedRegs := 2,\n  phiTaintClean := true,\n  ancillaPurityClean := true,\n  topologyEncodingValid := true,\n  finopsZeroCostClean := true,\n  snomedVerhoeffValid := true,\n  batchKeysHomogeneous := true,\n  dcb0129Open := true,\n  pKeepMilli := 1000,\n  cohmonMilli := 992,\n  retentionMilli := 650,\n  foldedResets := 0,\n  qmirHash16 := \"31ce383ffba728b2\"\n}\n\ntheorem qrattle2_vc_gp_smr_cyp2c19_pgx_iceberg_verified : qrattle2VCValid vc_gp_smr_cyp2c19_pgx_iceberg = true := by decide\n",
+        "guppy_python": "# Auto-lowered by q-rattlec v2.1 (`gp_smr_cyp2c19_pgx_iceberg`) \u2014 Live Guppy 1.3 -> HUGR 0.18 -> Selene 0.3.8 ($0.00 / 0.00 HQC)\nfrom guppylang import guppy\nfrom guppylang.std.angles import angle\nfrom guppylang.std.builtins import output\nfrom guppylang.std.quantum import cx, h, measure, qubit, rz, x, z\n\n@guppy\ndef guppy_qrattle_gp_smr_cyp2c19_pgx_iceberg() -> None:\n    q_0, q_1 = qubit(), qubit()\n    anc_0 = qubit()\n    h(q_0)\n    h(q_1)\n    cx(q_0, anc_0)\n    rz(q_0, angle(0.125))\n    cx(q_0, q_1)\n    rz(q_0, angle(0.25))  # Elided 100% by Selene SoftRZRuntime()\n    h(anc_0)\n    if measure(anc_0).read():\n        z(q_0)  # MBUndo phase-kickback correction (arXiv:2611.02345)\n    b_q_0 = measure(q_0).read()\n    if b_q_0:\n        x(q_1)\n    output(\"q_0\", b_q_0)\n    output(\"q_1\", measure(q_1).read())\n\n# Compile to HUGR 0.18: pkg = guppy_qrattle_gp_smr_cyp2c19_pgx_iceberg.compile()\n# Emulate at $0.00 / 0.00 HQC: selene_sim.build(pkg).run(Quest(), runtime=SoftRZRuntime(), n_qubits=...)\n",
+        "lean4_vc_snippet": "def vc_gp_smr_cyp2c19_pgx_iceberg : QRattle2VC := {\n  kernelName := \"gp_smr_cyp2c19_pgx_iceberg\",\n  constN := 12,\n  allocatedRegs := 2,\n  consumedRegs := 2,\n  phiTaintClean := true,\n  ancillaPurityClean := true,\n  topologyEncodingValid := true,\n  finopsZeroCostClean := true,\n  snomedVerhoeffValid := true,\n  batchKeysHomogeneous := true,\n  dcb0129Open := true,\n  guppy13ApiClean := true,\n  qnexusPlacementClean := true,\n  activeSdkClean := true,\n  daggerUnitaryClean := true,\n  rusAndU1Safe := true,\n  pKeepMilli := 1000,\n  cohmonMilli := 992,\n  retentionMilli := 650,\n  foldedResets := 0,\n  qmirHash16 := \"31ce383ffba728b2\"\n}\n\ntheorem qrattle2_vc_gp_smr_cyp2c19_pgx_iceberg_verified : qrattle2VCValid vc_gp_smr_cyp2c19_pgx_iceberg = true := by decide\n",
+        "rosette_targets": {
+          "qrattle": "// Primary Care GP SMR: Clopidogrel CYP2C19 Active-Site PGx (Quantinuum Iceberg + MBUndo + VEC)\n#[sure_box]\n#[exp_only]\n#[zero_phi]\n#[dcb0129_open]\n#[vec_postproc]\n#[pillar(\"E2\")]\n#[care_setting(\"gp_practice_pcn\")]\n#[snomed(\"386952008, 182836005\")]\n#[pdb(\"4GQS\")]\n#[topology(\"all_to_all_qccd\")]\n#[code(\"iceberg_qed\")]\n#[backend(\"Helios-1E-lite\")]\n#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]\n#[freeze_lock(\"cyp2c19iceberg0123456789\")]\n#[assert_gate_g4(\"SHCI\")]\npub fn gp_smr_cyp2c19_pgx_iceberg<const N: usize = 12>() -> ClinicalMeasurement<N>\nrequires {\n    phi_present == false;\n    is_classical_table == false;\n    treewidth_bound >= 12;\n    autonomous_live_mutation == false;\n}\nensures {\n    p_keep_milli == 1000;\n    cohmon_milli >= 992;\n    retention_milli >= 650;\n    dcb0129_hazards_open == true;\n}\npipeline {\n    M01_SNOMED_VERHOEFF_GP |> M02_PDB_PYSCF_ACTIVE_SITE |> M05_QUANTINUUM_GUPPY_ICEBERG |> M12_MQT_QCEC_GUPPY_VERIFY |> M15_QUANTINUUM_HELIOS_1E_LITE |> M27_VEC_SYNDROME_POSTPROC |> M21_GATE_G4_SPOILER_AUDIT\n}\n{\n    let q = alloc_qreg::<N>();\n    let anc = alloc_ancilla::<1>();\n    h(q);\n    entangle_ancilla(q, anc);\n    dyn_step(q, \"cyp2c19_heme_casci\");\n    rz(q, 2);\n    uncompute_mbundo(anc, q);\n    let c = sure_measure_ff(q);\n    let out = combine_classical(\"VEC_1_OVER_F\", c);\n    return out;\n}\n",
+          "guppy": "# Auto-lowered by q-rattlec v2.1 (`gp_smr_cyp2c19_pgx_iceberg`) \u2014 Live Guppy 1.3 -> HUGR 0.18 -> Selene 0.3.8 ($0.00 / 0.00 HQC)\nfrom guppylang import guppy\nfrom guppylang.std.angles import angle\nfrom guppylang.std.builtins import output\nfrom guppylang.std.quantum import cx, h, measure, qubit, rz, x, z\n\n@guppy\ndef guppy_qrattle_gp_smr_cyp2c19_pgx_iceberg() -> None:\n    q_0, q_1 = qubit(), qubit()\n    anc_0 = qubit()\n    h(q_0)\n    h(q_1)\n    cx(q_0, anc_0)\n    rz(q_0, angle(0.125))\n    cx(q_0, q_1)\n    rz(q_0, angle(0.25))  # Elided 100% by Selene SoftRZRuntime()\n    h(anc_0)\n    if measure(anc_0).read():\n        z(q_0)  # MBUndo phase-kickback correction (arXiv:2611.02345)\n    b_q_0 = measure(q_0).read()\n    if b_q_0:\n        x(q_1)\n    output(\"q_0\", b_q_0)\n    output(\"q_1\", measure(q_1).read())\n\n# Compile to HUGR 0.18: pkg = guppy_qrattle_gp_smr_cyp2c19_pgx_iceberg.compile()\n# Emulate at $0.00 / 0.00 HQC: selene_sim.build(pkg).run(Quest(), runtime=SoftRZRuntime(), n_qubits=...)\n",
+          "openqasm3": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n// Compiled by q-rattlec v2.0 (Clinical Quantum\u00ae) | Kernel: gp_smr_cyp2c19_pgx_iceberg\n// Topology: all_to_all_qccd | Code: iceberg_qed | Backend: Helios-1E-lite\n// Verified: Zero-PHI Taint (2611.14147) | Twist/MBUndo=True | FoldedResets=0 | VEC=True | DCB0129 6/6 OPEN\nqubit[5] q;\nbit[5] c;\nh q[0];\nh q[1];\nh q[2];\nh q[3];\ncx q[0], q[4]; // Entangle ancilla `anc` with `q`\nrz(0.392699) q[0]; cx q[0], q[3]; // DYN_STEP ['cyp2c19_heme_casci']\nrz(0.785398) q[0]; // SoftRZ virtual-Z frame\nh q[4]; // MBUndo (arXiv:2611.02345): X-basis measurement-based uncomputation\nc[4] = measure q[4];\nif (c[4] == 1) { z q[0]; } // Sound phase-kickback correction\nc[0] = measure q[0];\nif (c[0] == 1) { x q[3]; } // Sure-Box p_keep=1.0\nc[1] = measure q[1];\nc[2] = measure q[2];\nc[3] = measure q[3];\n// Post-processing: Virtual Error Cancellation (arXiv:2610.12400v2, 1/F, 0 extra qubits)\n",
+          "qiskit": "# Auto-lowered by q-rattlec v2.1 (`gp_smr_cyp2c19_pgx_iceberg`) \u2014 IBM Qiskit 2.6 Target ($0.00 Local Transpiler)\nfrom qiskit import QuantumCircuit\nfrom qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager\n\ndef build_qiskit_gp_smr_cyp2c19_pgx_iceberg() -> QuantumCircuit:\n    qc = QuantumCircuit(3, 3)\n    qc.h(0); qc.h(1)\n    qc.cx(0, 2)\n    qc.rz(0.392699, 0); qc.cx(0, 1)\n    qc.rz(0.785398, 0)\n    qc.h(2)\n    qc.measure(2, 2)\n    with qc.if_test((qc.clbits[2], 1)):\n        qc.z(0)  # MBUndo phase-kickback\n    qc.measure(0, 0)\n    with qc.if_test((qc.clbits[0], 1)):\n        qc.x(1)  # Sure-Box p_keep=1.0\n    qc.measure(1, 1)\n    return qc\n\n# pm = generate_preset_pass_manager(optimization_level=3, basis_gates=['rz', 'sx', 'x', 'cx'])\n# transpiled = pm.run(build_qiskit_gp_smr_cyp2c19_pgx_iceberg())\n",
+          "pytket": "# Auto-lowered by q-rattlec v2.1 (`gp_smr_cyp2c19_pgx_iceberg`) \u2014 PyTKET 2.18 / TKET2 Target ($0.00, Zero Sunset Extensions)\nfrom pytket import Circuit\nfrom pytket.passes import FullPeepholeOptimise\n\ndef build_pytket_gp_smr_cyp2c19_pgx_iceberg() -> Circuit:\n    c = Circuit(3, 3)\n    c.H(0).H(1)\n    c.CX(0, 2)\n    c.Rz(0.125, 0).CX(0, 1)\n    c.Rz(0.25, 0)\n    c.H(2).Measure(2, 2)\n    c.Z(0, condition_bits=[2], condition_value=1)\n    c.Measure(0, 0)\n    c.X(1, condition_bits=[0], condition_value=1)\n    c.Measure(1, 1)\n    return c\n\n# circ = build_pytket_gp_smr_cyp2c19_pgx_iceberg(); FullPeepholeOptimise().apply(circ)\n",
+          "qrisp": "# Auto-lowered by q-rattlec v2.1 (`gp_smr_cyp2c19_pgx_iceberg`) \u2014 Fraunhofer Qrisp (QuantumVariable + @auto_uncompute)\nfrom qrisp import QuantumVariable, auto_uncompute, cx, h, rz, x\n\n@auto_uncompute\ndef qrisp_kernel_gp_smr_cyp2c19_pgx_iceberg() -> dict:\n    q = QuantumVariable(4)\n    anc = QuantumVariable(1)  # auto-uncomputed cleanly\n    h(q)\n    cx(q[0], anc[0])\n    rz(0.392699, q[0]); cx(q[0], q[1])\n    rz(0.392699, q[0])\n    return q.get_measurement()  # Zero-PHI clinical readout\n",
+          "qsharp": "// Auto-lowered by q-rattlec v2.1 (`gp_smr_cyp2c19_pgx_iceberg`) \u2014 Microsoft Q# + QIR AdaptiveProfile\nnamespace ClinicalQuantum.QRattle {\n    open Microsoft.Quantum.Intrinsic;\n    open Microsoft.Quantum.Measurement;\n\n    operation Run_gp_smr_cyp2c19_pgx_iceberg() : Result[] {\n        use q = Qubit[12];\n        use anc = Qubit();\n        H(q[0]); H(q[1]);\n        CNOT(q[0], anc);\n        Rz(0.392699, q[0]); CNOT(q[0], q[1]);\n        Rz(0.392699, q[0]);\n        H(anc);\n        if MResetZ(anc) == One { Z(q[0]); } // MBUndo phase-kickback\n        let r0 = M(q[0]);\n        if r0 == One { X(q[1]); } // Sure-Box p_keep=1.0\n        return MResetEachZ(q);\n    }\n}\n",
+          "silq": "// Auto-lowered by q-rattlec v2.1 (`gp_smr_cyp2c19_pgx_iceberg`) \u2014 ETH Zurich Silq (qfree / mfree purity check)\ndef clinical_oracle_gp_smr_cyp2c19_pgx_iceberg(const q0: B, q1: B) qfree : B {\n    if q0 { phase(0.392699); }\n    return q1 xor q0;\n}\n\ndef main_gp_smr_cyp2c19_pgx_iceberg() : !B[] {\n    q0 := H(0:B);\n    q1 := 0:B;\n    q1 = clinical_oracle_gp_smr_cyp2c19_pgx_iceberg(q0, q1);\n    // Silq auto-uncomputes pure qfree ancillas; Q-Rattle extends to MBUndo + Zero-PHI + FinOps\n    return [measure(q0), measure(q1)];\n}\n",
+          "catalyst": "# Auto-lowered by q-rattlec v2.1 (`gp_smr_cyp2c19_pgx_iceberg`) \u2014 Xanadu Catalyst / PennyLane 2.0 MLIR qjit ($0.00)\nimport pennylane as qml\n\ndev = qml.device(\"lightning.qubit\", wires=3)\n\n@qml.qjit\n@qml.qnode(dev)\ndef catalyst_gp_smr_cyp2c19_pgx_iceberg():\n    qml.Hadamard(wires=0)\n    qml.RZ(0.392699, wires=0)\n    qml.CNOT(wires=[0, 1])\n    qml.CNOT(wires=[0, 2])\n    qml.Hadamard(wires=2)\n    m_anc = qml.measure(2)\n    qml.cond(m_anc, qml.PauliZ)(wires=0)  # MBUndo phase-kickback in MLIR\n    return qml.sample(wires=[0, 1])\n# FTQC Pauli-Based Compilation: qml.transforms.ppm_compilation(catalyst_kernel)\n",
+          "qualtran": "# Auto-lowered by q-rattlec v2.1 (`gp_smr_cyp2c19_pgx_iceberg`) \u2014 Google Cirq + Qualtran FTQC Bloq ($0.00)\nfrom attrs import frozen\nfrom qualtran import Bloq, Signature\nfrom qualtran.resource_counting import BloqCountDictT, SympySymbolAllocator\nfrom qualtran.bloqs.basic_gates import CNOT, Hadamard, TGate\n\n@frozen\nclass ClinicalBloq_gp_smr_cyp2c19_pgx_iceberg(Bloq):\n    n_qubits: int = 12\n\n    @property\n    def signature(self) -> Signature:\n        return Signature.build(q=self.n_qubits)\n\n    def build_call_graph(self, ssa: SympySymbolAllocator) -> BloqCountDictT:\n        return {Hadamard(): 7, CNOT(): 4, TGate(): 88}\n",
+          "cudaq": "# Auto-lowered by q-rattlec v2.1 (`gp_smr_cyp2c19_pgx_iceberg`) \u2014 NVIDIA CUDA-Q Hybrid CPU-GPU-QPU Kernel ($0.00)\nimport cudaq\n\n@cudaq.kernel\ndef cudaq_gp_smr_cyp2c19_pgx_iceberg():\n    q = cudaq.qvector(3)\n    h(q[0])\n    rz(0.392699, q[0])\n    x.ctrl(q[0], q[1])\n    x.ctrl(q[0], q[2])\n    h(q[2])\n    if mz(q[2]):\n        z(q[0])  # MBUndo phase-kickback\n    mz(q)\n# result = cudaq.sample(cudaq_gp_smr_cyp2c19_pgx_iceberg, shots_count=1000)\n",
+          "pulser_bloqade": "# Auto-lowered by q-rattlec v2.1 (`gp_smr_cyp2c19_pgx_iceberg`) \u2014 Pasqal Pulser / QuEra Bloqade Neutral-Atom Rydberg ($0.00 EMU_FREE)\nimport numpy as np\nfrom pulser import Pulse, Register, Sequence\nfrom pulser.devices import MockDevice\nfrom pulser.waveforms import InterpolatedWaveform\n\ncoords = {f'q{i}': (5.5 * (i % 4), 5.5 * (i // 4)) for i in range(12)}\nreg = Register(coords)\nseq = Sequence(reg, MockDevice)\nseq.declare_channel('rydberg', 'rydberg_global')\nseq.add(Pulse(InterpolatedWaveform(2000, [0, 12.0, 0]), InterpolatedWaveform(2000, [-10.0, 0.0, 10.0]), 0), 'rydberg')\n# Emulate locally at $0.00 via emu-sv / emu-mps or Pasqal Cloud EmulatorType.EMU_FREE (paid FRESNEL locked)\n",
+          "qref": "{\n  \"version\": \"v1\",\n  \"schema\": \"QREF-0.11-Bartiq-ClinicalQuantum\",\n  \"program\": {\n    \"name\": \"qref_gp_smr_cyp2c19_pgx_iceberg\",\n    \"type\": \"clinical_ftqc_routine\",\n    \"ports\": [\n      {\n        \"name\": \"in_q\",\n        \"direction\": \"input\",\n        \"size\": \"12\"\n      },\n      {\n        \"name\": \"out_c\",\n        \"direction\": \"output\",\n        \"size\": \"12\"\n      }\n    ],\n    \"resources\": [\n      {\n        \"name\": \"T_gates\",\n        \"type\": \"additive\",\n        \"value\": \"88\"\n      },\n      {\n        \"name\": \"active_volume_b_AV\",\n        \"type\": \"additive\",\n        \"value\": \"3392\"\n      },\n      {\n        \"name\": \"reaction_depth_O_n2_guard\",\n        \"type\": \"other\",\n        \"value\": \"checked\"\n      },\n      {\n        \"name\": \"dcb0129_hazards_open\",\n        \"type\": \"other\",\n        \"value\": \"6/6 OPEN\"\n      }\n    ]\n  }\n}\n"
+        },
+        "cq_radar_10d": {
+          "program_communication": 0.5,
+          "critical_depth": 0.833,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.584,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        },
         "contract_env": {
           "phi_present": false,
           "is_classical_table": false,
@@ -4831,8 +4858,35 @@ window.CQ_DATA = {
           "M21_GATE_G4_SPOILER_AUDIT"
         ],
         "openqasm3": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n// Compiled by q-rattlec v2.0 (Clinical Quantum\u00ae) | Kernel: oncology_cisd1_7p0o_ferroptosis_dfs2\n// Topology: square_grid | Code: dfs2 | Backend: emerald:mock\n// Verified: Zero-PHI Taint (2611.14147) | Twist/MBUndo=False | FoldedResets=1 | VEC=False | DCB0129 6/6 OPEN\nqubit[4] q;\nbit[4] c;\nrz(0.392699) q[0]; cx q[0], q[3]; // DYN_STEP ['fwd_half']\nrz(0.392699) q[0]; cx q[0], q[3]; // EXCHANGE_XY ['fe2s2_bridge']\n// [2605.28439] Mid-circuit reset on `q` folded to Reset-Free Pauli Frame (0 reset tax)\nrz(0.392699) q[0]; // SoftRZ virtual-Z frame\nc[0] = measure q[0];\nif (c[0] == 1) { x q[3]; } // Sure-Box p_keep=1.0\nc[1] = measure q[1];\nc[2] = measure q[2];\nc[3] = measure q[3];\n",
-        "guppy_python": "# Auto-lowered by q-rattlec v2.0 (`oncology_cisd1_7p0o_ferroptosis_dfs2`) \u2014 0.00 HQC Quantinuum Guppy/HUGR Target\nfrom guppylang import guppy\nfrom guppylang.std.quantum import cx, h, measure, qubit, x, z\nfrom guppylang.std.builtins import result\n\n@guppy\ndef guppy_qrattle_oncology_cisd1_7p0o_ferroptosis_dfs2() -> None:\n    q_0, q_1 = qubit(), qubit()\n    cx(q_0, q_1); z(q_0)\n    cx(q_0, q_1); z(q_0)\n    # Reset-Free Pauli Frame folded for `q` (arXiv:2605.28439)\n    z(q_0)  # SoftRZ virtual frame\n    b_q_0 = measure(q_0)\n    if b_q_0:\n        x(q_1)\n    result('q_0', b_q_0)\n    result('q_1', measure(q_1))\n",
-        "lean4_vc_snippet": "def vc_oncology_cisd1_7p0o_ferroptosis_dfs2 : QRattle2VC := {\n  kernelName := \"oncology_cisd1_7p0o_ferroptosis_dfs2\",\n  constN := 12,\n  allocatedRegs := 1,\n  consumedRegs := 1,\n  phiTaintClean := true,\n  ancillaPurityClean := true,\n  topologyEncodingValid := true,\n  finopsZeroCostClean := true,\n  snomedVerhoeffValid := true,\n  batchKeysHomogeneous := true,\n  dcb0129Open := true,\n  pKeepMilli := 1000,\n  cohmonMilli := 993,\n  retentionMilli := 500,\n  foldedResets := 1,\n  qmirHash16 := \"34bd9d48005b67c1\"\n}\n\ntheorem qrattle2_vc_oncology_cisd1_7p0o_ferroptosis_dfs2_verified : qrattle2VCValid vc_oncology_cisd1_7p0o_ferroptosis_dfs2 = true := by decide\n",
+        "guppy_python": "# Auto-lowered by q-rattlec v2.1 (`oncology_cisd1_7p0o_ferroptosis_dfs2`) \u2014 Live Guppy 1.3 -> HUGR 0.18 -> Selene 0.3.8 ($0.00 / 0.00 HQC)\nfrom guppylang import guppy\nfrom guppylang.std.angles import angle\nfrom guppylang.std.builtins import output\nfrom guppylang.std.quantum import cx, h, measure, qubit, rz, x, z\n\n@guppy\ndef guppy_qrattle_oncology_cisd1_7p0o_ferroptosis_dfs2() -> None:\n    q_0, q_1 = qubit(), qubit()\n    rz(q_0, angle(0.125))\n    cx(q_0, q_1)\n    rz(q_0, angle(0.125))\n    cx(q_0, q_1)\n    # [arXiv:2605.28439] Mid-circuit reset on `q` folded to Reset-Free Pauli Frame\n    rz(q_0, angle(0.125))  # Elided 100% by Selene SoftRZRuntime()\n    b_q_0 = measure(q_0).read()\n    if b_q_0:\n        x(q_1)\n    output(\"q_0\", b_q_0)\n    output(\"q_1\", measure(q_1).read())\n\n# Compile to HUGR 0.18: pkg = guppy_qrattle_oncology_cisd1_7p0o_ferroptosis_dfs2.compile()\n# Emulate at $0.00 / 0.00 HQC: selene_sim.build(pkg).run(Quest(), runtime=SoftRZRuntime(), n_qubits=...)\n",
+        "lean4_vc_snippet": "def vc_oncology_cisd1_7p0o_ferroptosis_dfs2 : QRattle2VC := {\n  kernelName := \"oncology_cisd1_7p0o_ferroptosis_dfs2\",\n  constN := 12,\n  allocatedRegs := 1,\n  consumedRegs := 1,\n  phiTaintClean := true,\n  ancillaPurityClean := true,\n  topologyEncodingValid := true,\n  finopsZeroCostClean := true,\n  snomedVerhoeffValid := true,\n  batchKeysHomogeneous := true,\n  dcb0129Open := true,\n  guppy13ApiClean := true,\n  qnexusPlacementClean := true,\n  activeSdkClean := true,\n  daggerUnitaryClean := true,\n  rusAndU1Safe := true,\n  pKeepMilli := 1000,\n  cohmonMilli := 993,\n  retentionMilli := 500,\n  foldedResets := 1,\n  qmirHash16 := \"34bd9d48005b67c1\"\n}\n\ntheorem qrattle2_vc_oncology_cisd1_7p0o_ferroptosis_dfs2_verified : qrattle2VCValid vc_oncology_cisd1_7p0o_ferroptosis_dfs2 = true := by decide\n",
+        "rosette_targets": {
+          "qrattle": "// Oncology Ferroptosis: CISD1 [2Fe-2S] (PDB 7P0O) on IQM Emerald 2x3 0-SWAP DFS-2 + Folded Reset\n#[sure_box]\n#[exp_only]\n#[zero_phi]\n#[dcb0129_open]\n#[pillar(\"E2\")]\n#[care_setting(\"acute_hospital_trust\")]\n#[snomed(\"363346000\")]\n#[pdb(\"7P0O\")]\n#[topology(\"square_grid\")]\n#[code(\"dfs2\")]\n#[backend(\"emerald:mock\")]\n#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]\n#[freeze_lock(\"cisd17p0odfs20123456789\")]\n#[assert_gate_g4(\"1D_MPS\")]\npub fn oncology_cisd1_7p0o_ferroptosis_dfs2<const N: usize = 12>() -> ClinicalMeasurement<N>\nrequires {\n    phi_present == false;\n    is_classical_table == false;\n    treewidth_bound >= 10;\n    autonomous_live_mutation == false;\n}\nensures {\n    p_keep_milli == 1000;\n    cohmon_milli >= 993;\n    retention_milli >= 500;\n    dcb0129_hazards_open == true;\n}\npipeline {\n    M01_SNOMED_VERHOEFF_GP |> M02_PDB_PYSCF_ACTIVE_SITE |> M07_IQM_EMERALD_DFS2_COMPILE |> M13_MQT_QCEC_QASM3_GRID |> M16_IQM_EMERALD_MOCK |> M21_GATE_G4_SPOILER_AUDIT\n}\n{\n    let q = alloc_qreg::<N>();\n    dyn_step(q, \"fwd_half\");\n    exchange_xy(q, \"fe2s2_bridge\");\n    reset_qubit(q);\n    rz(q, 1);\n    let c = sure_measure_ff(q);\n    let out = combine_classical(\"ZERO_CONFOUND_SKQD\", c);\n    return out;\n}\n",
+          "guppy": "# Auto-lowered by q-rattlec v2.1 (`oncology_cisd1_7p0o_ferroptosis_dfs2`) \u2014 Live Guppy 1.3 -> HUGR 0.18 -> Selene 0.3.8 ($0.00 / 0.00 HQC)\nfrom guppylang import guppy\nfrom guppylang.std.angles import angle\nfrom guppylang.std.builtins import output\nfrom guppylang.std.quantum import cx, h, measure, qubit, rz, x, z\n\n@guppy\ndef guppy_qrattle_oncology_cisd1_7p0o_ferroptosis_dfs2() -> None:\n    q_0, q_1 = qubit(), qubit()\n    rz(q_0, angle(0.125))\n    cx(q_0, q_1)\n    rz(q_0, angle(0.125))\n    cx(q_0, q_1)\n    # [arXiv:2605.28439] Mid-circuit reset on `q` folded to Reset-Free Pauli Frame\n    rz(q_0, angle(0.125))  # Elided 100% by Selene SoftRZRuntime()\n    b_q_0 = measure(q_0).read()\n    if b_q_0:\n        x(q_1)\n    output(\"q_0\", b_q_0)\n    output(\"q_1\", measure(q_1).read())\n\n# Compile to HUGR 0.18: pkg = guppy_qrattle_oncology_cisd1_7p0o_ferroptosis_dfs2.compile()\n# Emulate at $0.00 / 0.00 HQC: selene_sim.build(pkg).run(Quest(), runtime=SoftRZRuntime(), n_qubits=...)\n",
+          "openqasm3": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n// Compiled by q-rattlec v2.0 (Clinical Quantum\u00ae) | Kernel: oncology_cisd1_7p0o_ferroptosis_dfs2\n// Topology: square_grid | Code: dfs2 | Backend: emerald:mock\n// Verified: Zero-PHI Taint (2611.14147) | Twist/MBUndo=False | FoldedResets=1 | VEC=False | DCB0129 6/6 OPEN\nqubit[4] q;\nbit[4] c;\nrz(0.392699) q[0]; cx q[0], q[3]; // DYN_STEP ['fwd_half']\nrz(0.392699) q[0]; cx q[0], q[3]; // EXCHANGE_XY ['fe2s2_bridge']\n// [2605.28439] Mid-circuit reset on `q` folded to Reset-Free Pauli Frame (0 reset tax)\nrz(0.392699) q[0]; // SoftRZ virtual-Z frame\nc[0] = measure q[0];\nif (c[0] == 1) { x q[3]; } // Sure-Box p_keep=1.0\nc[1] = measure q[1];\nc[2] = measure q[2];\nc[3] = measure q[3];\n",
+          "qiskit": "# Auto-lowered by q-rattlec v2.1 (`oncology_cisd1_7p0o_ferroptosis_dfs2`) \u2014 IBM Qiskit 2.6 Target ($0.00 Local Transpiler)\nfrom qiskit import QuantumCircuit\nfrom qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager\n\ndef build_qiskit_oncology_cisd1_7p0o_ferroptosis_dfs2() -> QuantumCircuit:\n    qc = QuantumCircuit(2, 2)\n    qc.rz(0.392699, 0); qc.cx(0, 1)\n    qc.rz(0.392699, 0); qc.cx(0, 1)\n    qc.rz(0.392699, 0)\n    qc.measure(0, 0)\n    with qc.if_test((qc.clbits[0], 1)):\n        qc.x(1)  # Sure-Box p_keep=1.0\n    qc.measure(1, 1)\n    return qc\n\n# pm = generate_preset_pass_manager(optimization_level=3, basis_gates=['rz', 'sx', 'x', 'cx'])\n# transpiled = pm.run(build_qiskit_oncology_cisd1_7p0o_ferroptosis_dfs2())\n",
+          "pytket": "# Auto-lowered by q-rattlec v2.1 (`oncology_cisd1_7p0o_ferroptosis_dfs2`) \u2014 PyTKET 2.18 / TKET2 Target ($0.00, Zero Sunset Extensions)\nfrom pytket import Circuit\nfrom pytket.passes import FullPeepholeOptimise\n\ndef build_pytket_oncology_cisd1_7p0o_ferroptosis_dfs2() -> Circuit:\n    c = Circuit(2, 2)\n    c.Rz(0.125, 0).CX(0, 1)\n    c.Rz(0.125, 0).CX(0, 1)\n    c.Rz(0.125, 0)\n    c.Measure(0, 0)\n    c.X(1, condition_bits=[0], condition_value=1)\n    c.Measure(1, 1)\n    return c\n\n# circ = build_pytket_oncology_cisd1_7p0o_ferroptosis_dfs2(); FullPeepholeOptimise().apply(circ)\n",
+          "qrisp": "# Auto-lowered by q-rattlec v2.1 (`oncology_cisd1_7p0o_ferroptosis_dfs2`) \u2014 Fraunhofer Qrisp (QuantumVariable + @auto_uncompute)\nfrom qrisp import QuantumVariable, auto_uncompute, cx, h, rz, x\n\n@auto_uncompute\ndef qrisp_kernel_oncology_cisd1_7p0o_ferroptosis_dfs2() -> dict:\n    q = QuantumVariable(4)\n    rz(0.392699, q[0]); cx(q[0], q[1])\n    rz(0.392699, q[0]); cx(q[0], q[1])\n    rz(0.392699, q[0])\n    return q.get_measurement()  # Zero-PHI clinical readout\n",
+          "qsharp": "// Auto-lowered by q-rattlec v2.1 (`oncology_cisd1_7p0o_ferroptosis_dfs2`) \u2014 Microsoft Q# + QIR AdaptiveProfile\nnamespace ClinicalQuantum.QRattle {\n    open Microsoft.Quantum.Intrinsic;\n    open Microsoft.Quantum.Measurement;\n\n    operation Run_oncology_cisd1_7p0o_ferroptosis_dfs2() : Result[] {\n        use q = Qubit[12];\n        Rz(0.392699, q[0]); CNOT(q[0], q[1]);\n        Rz(0.392699, q[0]); CNOT(q[0], q[1]);\n        Rz(0.392699, q[0]);\n        let r0 = M(q[0]);\n        if r0 == One { X(q[1]); } // Sure-Box p_keep=1.0\n        return MResetEachZ(q);\n    }\n}\n",
+          "silq": "// Auto-lowered by q-rattlec v2.1 (`oncology_cisd1_7p0o_ferroptosis_dfs2`) \u2014 ETH Zurich Silq (qfree / mfree purity check)\ndef clinical_oracle_oncology_cisd1_7p0o_ferroptosis_dfs2(const q0: B, q1: B) qfree : B {\n    if q0 { phase(0.392699); }\n    return q1 xor q0;\n}\n\ndef main_oncology_cisd1_7p0o_ferroptosis_dfs2() : !B[] {\n    q0 := H(0:B);\n    q1 := 0:B;\n    q1 = clinical_oracle_oncology_cisd1_7p0o_ferroptosis_dfs2(q0, q1);\n    // Silq auto-uncomputes pure qfree ancillas; Q-Rattle extends to MBUndo + Zero-PHI + FinOps\n    return [measure(q0), measure(q1)];\n}\n",
+          "catalyst": "# Auto-lowered by q-rattlec v2.1 (`oncology_cisd1_7p0o_ferroptosis_dfs2`) \u2014 Xanadu Catalyst / PennyLane 2.0 MLIR qjit ($0.00)\nimport pennylane as qml\n\ndev = qml.device(\"lightning.qubit\", wires=2)\n\n@qml.qjit\n@qml.qnode(dev)\ndef catalyst_oncology_cisd1_7p0o_ferroptosis_dfs2():\n    qml.Hadamard(wires=0)\n    qml.RZ(0.392699, wires=0)\n    qml.CNOT(wires=[0, 1])\n    return qml.sample(wires=[0, 1])\n# FTQC Pauli-Based Compilation: qml.transforms.ppm_compilation(catalyst_kernel)\n",
+          "qualtran": "# Auto-lowered by q-rattlec v2.1 (`oncology_cisd1_7p0o_ferroptosis_dfs2`) \u2014 Google Cirq + Qualtran FTQC Bloq ($0.00)\nfrom attrs import frozen\nfrom qualtran import Bloq, Signature\nfrom qualtran.resource_counting import BloqCountDictT, SympySymbolAllocator\nfrom qualtran.bloqs.basic_gates import CNOT, Hadamard, TGate\n\n@frozen\nclass ClinicalBloq_oncology_cisd1_7p0o_ferroptosis_dfs2(Bloq):\n    n_qubits: int = 12\n\n    @property\n    def signature(self) -> Signature:\n        return Signature.build(q=self.n_qubits)\n\n    def build_call_graph(self, ssa: SympySymbolAllocator) -> BloqCountDictT:\n        return {Hadamard(): 6, CNOT(): 4, TGate(): 132}\n",
+          "cudaq": "# Auto-lowered by q-rattlec v2.1 (`oncology_cisd1_7p0o_ferroptosis_dfs2`) \u2014 NVIDIA CUDA-Q Hybrid CPU-GPU-QPU Kernel ($0.00)\nimport cudaq\n\n@cudaq.kernel\ndef cudaq_oncology_cisd1_7p0o_ferroptosis_dfs2():\n    q = cudaq.qvector(2)\n    h(q[0])\n    rz(0.392699, q[0])\n    x.ctrl(q[0], q[1])\n    mz(q)\n# result = cudaq.sample(cudaq_oncology_cisd1_7p0o_ferroptosis_dfs2, shots_count=1000)\n",
+          "pulser_bloqade": "# Auto-lowered by q-rattlec v2.1 (`oncology_cisd1_7p0o_ferroptosis_dfs2`) \u2014 Pasqal Pulser / QuEra Bloqade Neutral-Atom Rydberg ($0.00 EMU_FREE)\nimport numpy as np\nfrom pulser import Pulse, Register, Sequence\nfrom pulser.devices import MockDevice\nfrom pulser.waveforms import InterpolatedWaveform\n\ncoords = {f'q{i}': (5.5 * (i % 4), 5.5 * (i // 4)) for i in range(12)}\nreg = Register(coords)\nseq = Sequence(reg, MockDevice)\nseq.declare_channel('rydberg', 'rydberg_global')\nseq.add(Pulse(InterpolatedWaveform(2000, [0, 12.0, 0]), InterpolatedWaveform(2000, [-10.0, 0.0, 10.0]), 0), 'rydberg')\n# Emulate locally at $0.00 via emu-sv / emu-mps or Pasqal Cloud EmulatorType.EMU_FREE (paid FRESNEL locked)\n",
+          "qref": "{\n  \"version\": \"v1\",\n  \"schema\": \"QREF-0.11-Bartiq-ClinicalQuantum\",\n  \"program\": {\n    \"name\": \"qref_oncology_cisd1_7p0o_ferroptosis_dfs2\",\n    \"type\": \"clinical_ftqc_routine\",\n    \"ports\": [\n      {\n        \"name\": \"in_q\",\n        \"direction\": \"input\",\n        \"size\": \"12\"\n      },\n      {\n        \"name\": \"out_c\",\n        \"direction\": \"output\",\n        \"size\": \"12\"\n      }\n    ],\n    \"resources\": [\n      {\n        \"name\": \"T_gates\",\n        \"type\": \"additive\",\n        \"value\": \"132\"\n      },\n      {\n        \"name\": \"active_volume_b_AV\",\n        \"type\": \"additive\",\n        \"value\": \"5064\"\n      },\n      {\n        \"name\": \"reaction_depth_O_n2_guard\",\n        \"type\": \"other\",\n        \"value\": \"checked\"\n      },\n      {\n        \"name\": \"dcb0129_hazards_open\",\n        \"type\": \"other\",\n        \"value\": \"6/6 OPEN\"\n      }\n    ]\n  }\n}\n"
+        },
+        "cq_radar_10d": {
+          "program_communication": 0.333,
+          "critical_depth": 0.667,
+          "entanglement_ratio": 0.267,
+          "parallelism": 0.766,
+          "liveness_measurement": 0.333,
+          "non_clifford_magic": 0.3,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        },
         "contract_env": {
           "phi_present": false,
           "is_classical_table": false,
@@ -4930,8 +4984,35 @@ window.CQ_DATA = {
         "effective_cost_usd": 0.0,
         "formalgen_chain": [],
         "openqasm3": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n// Compiled by q-rattlec v2.0 (Clinical Quantum\u00ae) | Kernel: idh1_3inm_dipolar_nmr_mbundo\n// Topology: square_grid | Code: raw_physical | Backend: emerald:mock\n// Verified: Zero-PHI Taint (2611.14147) | Twist/MBUndo=True | FoldedResets=0 | VEC=False | DCB0129 6/6 OPEN\nqubit[5] q;\nbit[5] c;\nx q[0]; x q[3]; // XY4/CPMG echo ['xy4_spin_lock']\ncx q[0], q[4]; // Entangle ancilla `anc` with `q`\nrz(0.392699) q[0]; cx q[0], q[3]; // EXCHANGE_XY ['dipolar_3d_3inm']\nh q[4]; // MBUndo (arXiv:2611.02345): X-basis measurement-based uncomputation\nc[4] = measure q[4];\nif (c[4] == 1) { z q[0]; } // Sound phase-kickback correction\nc[0] = measure q[0];\nif (c[0] == 1) { x q[3]; } // Sure-Box p_keep=1.0\nc[1] = measure q[1];\nc[2] = measure q[2];\nc[3] = measure q[3];\n",
-        "guppy_python": "# Auto-lowered by q-rattlec v2.0 (`idh1_3inm_dipolar_nmr_mbundo`) \u2014 0.00 HQC Quantinuum Guppy/HUGR Target\nfrom guppylang import guppy\nfrom guppylang.std.quantum import cx, h, measure, qubit, x, z\nfrom guppylang.std.builtins import result\n\n@guppy\ndef guppy_qrattle_idh1_3inm_dipolar_nmr_mbundo() -> None:\n    q_0, q_1 = qubit(), qubit()\n    anc_0 = qubit()\n    x(q_0); x(q_1)\n    cx(q_0, anc_0)\n    cx(q_0, q_1); z(q_0)\n    h(anc_0)\n    mb_anc = measure(anc_0)\n    if mb_anc:\n        z(q_0)  # MBUndo phase-kickback correction (arXiv:2611.02345)\n    b_q_0 = measure(q_0)\n    if b_q_0:\n        x(q_1)\n    result('q_0', b_q_0)\n    result('q_1', measure(q_1))\n",
-        "lean4_vc_snippet": "def vc_idh1_3inm_dipolar_nmr_mbundo : QRattle2VC := {\n  kernelName := \"idh1_3inm_dipolar_nmr_mbundo\",\n  constN := 16,\n  allocatedRegs := 2,\n  consumedRegs := 2,\n  phiTaintClean := true,\n  ancillaPurityClean := true,\n  topologyEncodingValid := true,\n  finopsZeroCostClean := true,\n  snomedVerhoeffValid := true,\n  batchKeysHomogeneous := true,\n  dcb0129Open := true,\n  pKeepMilli := 1000,\n  cohmonMilli := 990,\n  retentionMilli := 500,\n  foldedResets := 0,\n  qmirHash16 := \"b1244a83e04643d9\"\n}\n\ntheorem qrattle2_vc_idh1_3inm_dipolar_nmr_mbundo_verified : qrattle2VCValid vc_idh1_3inm_dipolar_nmr_mbundo = true := by decide\n",
+        "guppy_python": "# Auto-lowered by q-rattlec v2.1 (`idh1_3inm_dipolar_nmr_mbundo`) \u2014 Live Guppy 1.3 -> HUGR 0.18 -> Selene 0.3.8 ($0.00 / 0.00 HQC)\nfrom guppylang import guppy\nfrom guppylang.std.angles import angle\nfrom guppylang.std.builtins import output\nfrom guppylang.std.quantum import cx, h, measure, qubit, rz, x, z\n\n@guppy\ndef guppy_qrattle_idh1_3inm_dipolar_nmr_mbundo() -> None:\n    q_0, q_1 = qubit(), qubit()\n    anc_0 = qubit()\n    x(q_0)\n    x(q_1)\n    cx(q_0, anc_0)\n    rz(q_0, angle(0.125))\n    cx(q_0, q_1)\n    h(anc_0)\n    if measure(anc_0).read():\n        z(q_0)  # MBUndo phase-kickback correction (arXiv:2611.02345)\n    b_q_0 = measure(q_0).read()\n    if b_q_0:\n        x(q_1)\n    output(\"q_0\", b_q_0)\n    output(\"q_1\", measure(q_1).read())\n\n# Compile to HUGR 0.18: pkg = guppy_qrattle_idh1_3inm_dipolar_nmr_mbundo.compile()\n# Emulate at $0.00 / 0.00 HQC: selene_sim.build(pkg).run(Quest(), runtime=SoftRZRuntime(), n_qubits=...)\n",
+        "lean4_vc_snippet": "def vc_idh1_3inm_dipolar_nmr_mbundo : QRattle2VC := {\n  kernelName := \"idh1_3inm_dipolar_nmr_mbundo\",\n  constN := 16,\n  allocatedRegs := 2,\n  consumedRegs := 2,\n  phiTaintClean := true,\n  ancillaPurityClean := true,\n  topologyEncodingValid := true,\n  finopsZeroCostClean := true,\n  snomedVerhoeffValid := true,\n  batchKeysHomogeneous := true,\n  dcb0129Open := true,\n  guppy13ApiClean := true,\n  qnexusPlacementClean := true,\n  activeSdkClean := true,\n  daggerUnitaryClean := true,\n  rusAndU1Safe := true,\n  pKeepMilli := 1000,\n  cohmonMilli := 990,\n  retentionMilli := 500,\n  foldedResets := 0,\n  qmirHash16 := \"b1244a83e04643d9\"\n}\n\ntheorem qrattle2_vc_idh1_3inm_dipolar_nmr_mbundo_verified : qrattle2VCValid vc_idh1_3inm_dipolar_nmr_mbundo = true := by decide\n",
+        "rosette_targets": {
+          "qrattle": "// Glioma 2-HG: PDB 3INM Strongly-Coupled 3D Dipolar NMR Echo (MBUndo + S_2 Entanglement Check)\n#[sure_box]\n#[exp_only]\n#[zero_phi]\n#[dcb0129_open]\n#[pillar(\"E3\")]\n#[care_setting(\"acute_hospital_trust\")]\n#[snomed(\"363346000\")]\n#[pdb(\"3INM\")]\n#[topology(\"square_grid\")]\n#[code(\"raw_physical\")]\n#[backend(\"emerald:mock\")]\n#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]\n#[freeze_lock(\"idh13inmdipolar01234567\")]\n#[assert_gate_g4(\"NonMarkovian_TWA\")]\npub fn idh1_3inm_dipolar_nmr_mbundo<const N: usize = 16>() -> ClinicalMeasurement<N>\nrequires {\n    phi_present == false;\n    is_classical_table == false;\n    treewidth_bound >= 14;\n    autonomous_live_mutation == false;\n}\nensures {\n    p_keep_milli == 1000;\n    cohmon_milli >= 990;\n    retention_milli >= 500;\n    dcb0129_hazards_open == true;\n}\n{\n    let q = alloc_qreg::<N>();\n    let anc = alloc_ancilla::<1>();\n    x_echo(q, \"xy4_spin_lock\");\n    entangle_ancilla(q, anc);\n    exchange_xy(q, \"dipolar_3d_3inm\");\n    uncompute_mbundo(anc, q);\n    let c = sure_measure_ff(q);\n    let out = combine_classical(\"ENTANGLEMENT_S2_WALL_AUDIT\", c);\n    return out;\n}\n",
+          "guppy": "# Auto-lowered by q-rattlec v2.1 (`idh1_3inm_dipolar_nmr_mbundo`) \u2014 Live Guppy 1.3 -> HUGR 0.18 -> Selene 0.3.8 ($0.00 / 0.00 HQC)\nfrom guppylang import guppy\nfrom guppylang.std.angles import angle\nfrom guppylang.std.builtins import output\nfrom guppylang.std.quantum import cx, h, measure, qubit, rz, x, z\n\n@guppy\ndef guppy_qrattle_idh1_3inm_dipolar_nmr_mbundo() -> None:\n    q_0, q_1 = qubit(), qubit()\n    anc_0 = qubit()\n    x(q_0)\n    x(q_1)\n    cx(q_0, anc_0)\n    rz(q_0, angle(0.125))\n    cx(q_0, q_1)\n    h(anc_0)\n    if measure(anc_0).read():\n        z(q_0)  # MBUndo phase-kickback correction (arXiv:2611.02345)\n    b_q_0 = measure(q_0).read()\n    if b_q_0:\n        x(q_1)\n    output(\"q_0\", b_q_0)\n    output(\"q_1\", measure(q_1).read())\n\n# Compile to HUGR 0.18: pkg = guppy_qrattle_idh1_3inm_dipolar_nmr_mbundo.compile()\n# Emulate at $0.00 / 0.00 HQC: selene_sim.build(pkg).run(Quest(), runtime=SoftRZRuntime(), n_qubits=...)\n",
+          "openqasm3": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n// Compiled by q-rattlec v2.0 (Clinical Quantum\u00ae) | Kernel: idh1_3inm_dipolar_nmr_mbundo\n// Topology: square_grid | Code: raw_physical | Backend: emerald:mock\n// Verified: Zero-PHI Taint (2611.14147) | Twist/MBUndo=True | FoldedResets=0 | VEC=False | DCB0129 6/6 OPEN\nqubit[5] q;\nbit[5] c;\nx q[0]; x q[3]; // XY4/CPMG echo ['xy4_spin_lock']\ncx q[0], q[4]; // Entangle ancilla `anc` with `q`\nrz(0.392699) q[0]; cx q[0], q[3]; // EXCHANGE_XY ['dipolar_3d_3inm']\nh q[4]; // MBUndo (arXiv:2611.02345): X-basis measurement-based uncomputation\nc[4] = measure q[4];\nif (c[4] == 1) { z q[0]; } // Sound phase-kickback correction\nc[0] = measure q[0];\nif (c[0] == 1) { x q[3]; } // Sure-Box p_keep=1.0\nc[1] = measure q[1];\nc[2] = measure q[2];\nc[3] = measure q[3];\n",
+          "qiskit": "# Auto-lowered by q-rattlec v2.1 (`idh1_3inm_dipolar_nmr_mbundo`) \u2014 IBM Qiskit 2.6 Target ($0.00 Local Transpiler)\nfrom qiskit import QuantumCircuit\nfrom qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager\n\ndef build_qiskit_idh1_3inm_dipolar_nmr_mbundo() -> QuantumCircuit:\n    qc = QuantumCircuit(3, 3)\n    qc.x(0); qc.x(1)\n    qc.cx(0, 2)\n    qc.rz(0.392699, 0); qc.cx(0, 1)\n    qc.h(2)\n    qc.measure(2, 2)\n    with qc.if_test((qc.clbits[2], 1)):\n        qc.z(0)  # MBUndo phase-kickback\n    qc.measure(0, 0)\n    with qc.if_test((qc.clbits[0], 1)):\n        qc.x(1)  # Sure-Box p_keep=1.0\n    qc.measure(1, 1)\n    return qc\n\n# pm = generate_preset_pass_manager(optimization_level=3, basis_gates=['rz', 'sx', 'x', 'cx'])\n# transpiled = pm.run(build_qiskit_idh1_3inm_dipolar_nmr_mbundo())\n",
+          "pytket": "# Auto-lowered by q-rattlec v2.1 (`idh1_3inm_dipolar_nmr_mbundo`) \u2014 PyTKET 2.18 / TKET2 Target ($0.00, Zero Sunset Extensions)\nfrom pytket import Circuit\nfrom pytket.passes import FullPeepholeOptimise\n\ndef build_pytket_idh1_3inm_dipolar_nmr_mbundo() -> Circuit:\n    c = Circuit(3, 3)\n    c.X(0).X(1)\n    c.CX(0, 2)\n    c.Rz(0.125, 0).CX(0, 1)\n    c.H(2).Measure(2, 2)\n    c.Z(0, condition_bits=[2], condition_value=1)\n    c.Measure(0, 0)\n    c.X(1, condition_bits=[0], condition_value=1)\n    c.Measure(1, 1)\n    return c\n\n# circ = build_pytket_idh1_3inm_dipolar_nmr_mbundo(); FullPeepholeOptimise().apply(circ)\n",
+          "qrisp": "# Auto-lowered by q-rattlec v2.1 (`idh1_3inm_dipolar_nmr_mbundo`) \u2014 Fraunhofer Qrisp (QuantumVariable + @auto_uncompute)\nfrom qrisp import QuantumVariable, auto_uncompute, cx, h, rz, x\n\n@auto_uncompute\ndef qrisp_kernel_idh1_3inm_dipolar_nmr_mbundo() -> dict:\n    q = QuantumVariable(4)\n    anc = QuantumVariable(1)  # auto-uncomputed cleanly\n    x(q[0])\n    cx(q[0], anc[0])\n    rz(0.392699, q[0]); cx(q[0], q[1])\n    return q.get_measurement()  # Zero-PHI clinical readout\n",
+          "qsharp": "// Auto-lowered by q-rattlec v2.1 (`idh1_3inm_dipolar_nmr_mbundo`) \u2014 Microsoft Q# + QIR AdaptiveProfile\nnamespace ClinicalQuantum.QRattle {\n    open Microsoft.Quantum.Intrinsic;\n    open Microsoft.Quantum.Measurement;\n\n    operation Run_idh1_3inm_dipolar_nmr_mbundo() : Result[] {\n        use q = Qubit[16];\n        use anc = Qubit();\n        CNOT(q[0], anc);\n        Rz(0.392699, q[0]); CNOT(q[0], q[1]);\n        H(anc);\n        if MResetZ(anc) == One { Z(q[0]); } // MBUndo phase-kickback\n        let r0 = M(q[0]);\n        if r0 == One { X(q[1]); } // Sure-Box p_keep=1.0\n        return MResetEachZ(q);\n    }\n}\n",
+          "silq": "// Auto-lowered by q-rattlec v2.1 (`idh1_3inm_dipolar_nmr_mbundo`) \u2014 ETH Zurich Silq (qfree / mfree purity check)\ndef clinical_oracle_idh1_3inm_dipolar_nmr_mbundo(const q0: B, q1: B) qfree : B {\n    if q0 { phase(0.392699); }\n    return q1 xor q0;\n}\n\ndef main_idh1_3inm_dipolar_nmr_mbundo() : !B[] {\n    q0 := H(0:B);\n    q1 := 0:B;\n    q1 = clinical_oracle_idh1_3inm_dipolar_nmr_mbundo(q0, q1);\n    // Silq auto-uncomputes pure qfree ancillas; Q-Rattle extends to MBUndo + Zero-PHI + FinOps\n    return [measure(q0), measure(q1)];\n}\n",
+          "catalyst": "# Auto-lowered by q-rattlec v2.1 (`idh1_3inm_dipolar_nmr_mbundo`) \u2014 Xanadu Catalyst / PennyLane 2.0 MLIR qjit ($0.00)\nimport pennylane as qml\n\ndev = qml.device(\"lightning.qubit\", wires=3)\n\n@qml.qjit\n@qml.qnode(dev)\ndef catalyst_idh1_3inm_dipolar_nmr_mbundo():\n    qml.Hadamard(wires=0)\n    qml.RZ(0.392699, wires=0)\n    qml.CNOT(wires=[0, 1])\n    qml.CNOT(wires=[0, 2])\n    qml.Hadamard(wires=2)\n    m_anc = qml.measure(2)\n    qml.cond(m_anc, qml.PauliZ)(wires=0)  # MBUndo phase-kickback in MLIR\n    return qml.sample(wires=[0, 1])\n# FTQC Pauli-Based Compilation: qml.transforms.ppm_compilation(catalyst_kernel)\n",
+          "qualtran": "# Auto-lowered by q-rattlec v2.1 (`idh1_3inm_dipolar_nmr_mbundo`) \u2014 Google Cirq + Qualtran FTQC Bloq ($0.00)\nfrom attrs import frozen\nfrom qualtran import Bloq, Signature\nfrom qualtran.resource_counting import BloqCountDictT, SympySymbolAllocator\nfrom qualtran.bloqs.basic_gates import CNOT, Hadamard, TGate\n\n@frozen\nclass ClinicalBloq_idh1_3inm_dipolar_nmr_mbundo(Bloq):\n    n_qubits: int = 16\n\n    @property\n    def signature(self) -> Signature:\n        return Signature.build(q=self.n_qubits)\n\n    def build_call_graph(self, ssa: SympySymbolAllocator) -> BloqCountDictT:\n        return {Hadamard(): 5, CNOT(): 4, TGate(): 44}\n",
+          "cudaq": "# Auto-lowered by q-rattlec v2.1 (`idh1_3inm_dipolar_nmr_mbundo`) \u2014 NVIDIA CUDA-Q Hybrid CPU-GPU-QPU Kernel ($0.00)\nimport cudaq\n\n@cudaq.kernel\ndef cudaq_idh1_3inm_dipolar_nmr_mbundo():\n    q = cudaq.qvector(3)\n    h(q[0])\n    rz(0.392699, q[0])\n    x.ctrl(q[0], q[1])\n    x.ctrl(q[0], q[2])\n    h(q[2])\n    if mz(q[2]):\n        z(q[0])  # MBUndo phase-kickback\n    mz(q)\n# result = cudaq.sample(cudaq_idh1_3inm_dipolar_nmr_mbundo, shots_count=1000)\n",
+          "pulser_bloqade": "# Auto-lowered by q-rattlec v2.1 (`idh1_3inm_dipolar_nmr_mbundo`) \u2014 Pasqal Pulser / QuEra Bloqade Neutral-Atom Rydberg ($0.00 EMU_FREE)\nimport numpy as np\nfrom pulser import Pulse, Register, Sequence\nfrom pulser.devices import MockDevice\nfrom pulser.waveforms import InterpolatedWaveform\n\ncoords = {f'q{i}': (5.5 * (i % 4), 5.5 * (i // 4)) for i in range(16)}\nreg = Register(coords)\nseq = Sequence(reg, MockDevice)\nseq.declare_channel('rydberg', 'rydberg_global')\nseq.add(Pulse(InterpolatedWaveform(2000, [0, 12.0, 0]), InterpolatedWaveform(2000, [-10.0, 0.0, 10.0]), 0), 'rydberg')\n# Emulate locally at $0.00 via emu-sv / emu-mps or Pasqal Cloud EmulatorType.EMU_FREE (paid FRESNEL locked)\n",
+          "qref": "{\n  \"version\": \"v1\",\n  \"schema\": \"QREF-0.11-Bartiq-ClinicalQuantum\",\n  \"program\": {\n    \"name\": \"qref_idh1_3inm_dipolar_nmr_mbundo\",\n    \"type\": \"clinical_ftqc_routine\",\n    \"ports\": [\n      {\n        \"name\": \"in_q\",\n        \"direction\": \"input\",\n        \"size\": \"16\"\n      },\n      {\n        \"name\": \"out_c\",\n        \"direction\": \"output\",\n        \"size\": \"16\"\n      }\n    ],\n    \"resources\": [\n      {\n        \"name\": \"T_gates\",\n        \"type\": \"additive\",\n        \"value\": \"44\"\n      },\n      {\n        \"name\": \"active_volume_b_AV\",\n        \"type\": \"additive\",\n        \"value\": \"1720\"\n      },\n      {\n        \"name\": \"reaction_depth_O_n2_guard\",\n        \"type\": \"other\",\n        \"value\": \"checked\"\n      },\n      {\n        \"name\": \"dcb0129_hazards_open\",\n        \"type\": \"other\",\n        \"value\": \"6/6 OPEN\"\n      }\n    ]\n  }\n}\n"
+        },
+        "cq_radar_10d": {
+          "program_communication": 0.375,
+          "critical_depth": 0.562,
+          "entanglement_ratio": 0.286,
+          "parallelism": 0.719,
+          "liveness_measurement": 0.357,
+          "non_clifford_magic": 0.111,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        },
         "contract_env": {
           "phi_present": false,
           "is_classical_table": false,
@@ -5024,8 +5105,35 @@ window.CQ_DATA = {
           "M21_GATE_G4_SPOILER_AUDIT"
         ],
         "openqasm3": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n// Compiled by q-rattlec v2.0 (Clinical Quantum\u00ae) | Kernel: uq_single_shot_306_54_18_vec\n// Topology: neutral_atom_array | Code: uq_306_54_18 | Backend: local_selene_sim\n// Verified: Zero-PHI Taint (2611.14147) | Twist/MBUndo=False | FoldedResets=1 | VEC=True | DCB0129 6/6 OPEN\nqubit[4] q;\nbit[4] c;\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nrz(0.392699) q[0]; cx q[0], q[3]; // DYN_STEP ['uq_path_graph_2round']\n// [2605.28439] Mid-circuit reset on `q` folded to Reset-Free Pauli Frame (0 reset tax)\nc[0] = measure q[0];\nif (c[0] == 1) { x q[3]; } // Sure-Box p_keep=1.0\nc[1] = measure q[1];\nc[2] = measure q[2];\nc[3] = measure q[3];\n// Post-processing: Virtual Error Cancellation (arXiv:2610.12400v2, 1/F, 0 extra qubits)\n",
-        "guppy_python": "# Auto-lowered by q-rattlec v2.0 (`uq_single_shot_306_54_18_vec`) \u2014 0.00 HQC Quantinuum Guppy/HUGR Target\nfrom guppylang import guppy\nfrom guppylang.std.quantum import cx, h, measure, qubit, x, z\nfrom guppylang.std.builtins import result\n\n@guppy\ndef guppy_qrattle_uq_single_shot_306_54_18_vec() -> None:\n    q_0, q_1 = qubit(), qubit()\n    h(q_0); h(q_1)\n    cx(q_0, q_1); z(q_0)\n    # Reset-Free Pauli Frame folded for `q` (arXiv:2605.28439)\n    b_q_0 = measure(q_0)\n    if b_q_0:\n        x(q_1)\n    result('q_0', b_q_0)\n    result('q_1', measure(q_1))\n",
-        "lean4_vc_snippet": "def vc_uq_single_shot_306_54_18_vec : QRattle2VC := {\n  kernelName := \"uq_single_shot_306_54_18_vec\",\n  constN := 12,\n  allocatedRegs := 1,\n  consumedRegs := 1,\n  phiTaintClean := true,\n  ancillaPurityClean := true,\n  topologyEncodingValid := true,\n  finopsZeroCostClean := true,\n  snomedVerhoeffValid := true,\n  batchKeysHomogeneous := true,\n  dcb0129Open := true,\n  pKeepMilli := 1000,\n  cohmonMilli := 995,\n  retentionMilli := 400,\n  foldedResets := 1,\n  qmirHash16 := \"920090f4432b850a\"\n}\n\ntheorem qrattle2_vc_uq_single_shot_306_54_18_vec_verified : qrattle2VCValid vc_uq_single_shot_306_54_18_vec = true := by decide\n",
+        "guppy_python": "# Auto-lowered by q-rattlec v2.1 (`uq_single_shot_306_54_18_vec`) \u2014 Live Guppy 1.3 -> HUGR 0.18 -> Selene 0.3.8 ($0.00 / 0.00 HQC)\nfrom guppylang import guppy\nfrom guppylang.std.angles import angle\nfrom guppylang.std.builtins import output\nfrom guppylang.std.quantum import cx, h, measure, qubit, rz, x, z\n\n@guppy\ndef guppy_qrattle_uq_single_shot_306_54_18_vec() -> None:\n    q_0, q_1 = qubit(), qubit()\n    h(q_0)\n    h(q_1)\n    rz(q_0, angle(0.125))\n    cx(q_0, q_1)\n    # [arXiv:2605.28439] Mid-circuit reset on `q` folded to Reset-Free Pauli Frame\n    b_q_0 = measure(q_0).read()\n    if b_q_0:\n        x(q_1)\n    output(\"q_0\", b_q_0)\n    output(\"q_1\", measure(q_1).read())\n\n# Compile to HUGR 0.18: pkg = guppy_qrattle_uq_single_shot_306_54_18_vec.compile()\n# Emulate at $0.00 / 0.00 HQC: selene_sim.build(pkg).run(Quest(), runtime=SoftRZRuntime(), n_qubits=...)\n",
+        "lean4_vc_snippet": "def vc_uq_single_shot_306_54_18_vec : QRattle2VC := {\n  kernelName := \"uq_single_shot_306_54_18_vec\",\n  constN := 12,\n  allocatedRegs := 1,\n  consumedRegs := 1,\n  phiTaintClean := true,\n  ancillaPurityClean := true,\n  topologyEncodingValid := true,\n  finopsZeroCostClean := true,\n  snomedVerhoeffValid := true,\n  batchKeysHomogeneous := true,\n  dcb0129Open := true,\n  guppy13ApiClean := true,\n  qnexusPlacementClean := true,\n  activeSdkClean := true,\n  daggerUnitaryClean := true,\n  rusAndU1Safe := true,\n  pKeepMilli := 1000,\n  cohmonMilli := 995,\n  retentionMilli := 400,\n  foldedResets := 1,\n  qmirHash16 := \"920090f4432b850a\"\n}\n\ntheorem qrattle2_vc_uq_single_shot_306_54_18_vec_verified : qrattle2VCValid vc_uq_single_shot_306_54_18_vec = true := by decide\n",
+        "rosette_targets": {
+          "qrattle": "// Early-FTQC Gigaquop Sizing: Preskill UQ [[306,54,18]] Single-Shot + VEC (1/F) + MQSC IBM QDMI\n#[sure_box]\n#[exp_only]\n#[zero_phi]\n#[dcb0129_open]\n#[vec_postproc]\n#[pillar(\"E2\")]\n#[care_setting(\"acute_hospital_trust\")]\n#[snomed(\"372756006\")]\n#[pdb(\"1OG5\")]\n#[topology(\"neutral_atom_array\")]\n#[code(\"uq_306_54_18\")]\n#[backend(\"local_selene_sim\")]\n#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]\n#[freeze_lock(\"uq3065418vec01234567890\")]\n#[assert_gate_g4(\"1D_MPS\")]\npub fn uq_single_shot_306_54_18_vec<const N: usize = 12>() -> ClinicalMeasurement<N>\nrequires {\n    phi_present == false;\n    is_classical_table == false;\n    treewidth_bound >= 12;\n    autonomous_live_mutation == false;\n}\nensures {\n    p_keep_milli == 1000;\n    cohmon_milli >= 995;\n    retention_milli >= 400;\n    dcb0129_hazards_open == true;\n}\npipeline {\n    M02_PDB_PYSCF_ACTIVE_SITE |> M06_IBM_QISKIT_SQD_COMPILE |> M14_MQT_QCEC_QASM3_HH_ION |> M25_MQSC_IBM_QDMI_BRIDGE |> M27_VEC_SYNDROME_POSTPROC |> M21_GATE_G4_SPOILER_AUDIT\n}\n{\n    let q = alloc_qreg::<N>();\n    h(q);\n    dyn_step(q, \"uq_path_graph_2round\");\n    reset_qubit(q);\n    let c = sure_measure_ff(q);\n    let out = combine_classical(\"VEC_DUAL_DECODER_1_OVER_F\", c);\n    return out;\n}\n",
+          "guppy": "# Auto-lowered by q-rattlec v2.1 (`uq_single_shot_306_54_18_vec`) \u2014 Live Guppy 1.3 -> HUGR 0.18 -> Selene 0.3.8 ($0.00 / 0.00 HQC)\nfrom guppylang import guppy\nfrom guppylang.std.angles import angle\nfrom guppylang.std.builtins import output\nfrom guppylang.std.quantum import cx, h, measure, qubit, rz, x, z\n\n@guppy\ndef guppy_qrattle_uq_single_shot_306_54_18_vec() -> None:\n    q_0, q_1 = qubit(), qubit()\n    h(q_0)\n    h(q_1)\n    rz(q_0, angle(0.125))\n    cx(q_0, q_1)\n    # [arXiv:2605.28439] Mid-circuit reset on `q` folded to Reset-Free Pauli Frame\n    b_q_0 = measure(q_0).read()\n    if b_q_0:\n        x(q_1)\n    output(\"q_0\", b_q_0)\n    output(\"q_1\", measure(q_1).read())\n\n# Compile to HUGR 0.18: pkg = guppy_qrattle_uq_single_shot_306_54_18_vec.compile()\n# Emulate at $0.00 / 0.00 HQC: selene_sim.build(pkg).run(Quest(), runtime=SoftRZRuntime(), n_qubits=...)\n",
+          "openqasm3": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n// Compiled by q-rattlec v2.0 (Clinical Quantum\u00ae) | Kernel: uq_single_shot_306_54_18_vec\n// Topology: neutral_atom_array | Code: uq_306_54_18 | Backend: local_selene_sim\n// Verified: Zero-PHI Taint (2611.14147) | Twist/MBUndo=False | FoldedResets=1 | VEC=True | DCB0129 6/6 OPEN\nqubit[4] q;\nbit[4] c;\nh q[0];\nh q[1];\nh q[2];\nh q[3];\nrz(0.392699) q[0]; cx q[0], q[3]; // DYN_STEP ['uq_path_graph_2round']\n// [2605.28439] Mid-circuit reset on `q` folded to Reset-Free Pauli Frame (0 reset tax)\nc[0] = measure q[0];\nif (c[0] == 1) { x q[3]; } // Sure-Box p_keep=1.0\nc[1] = measure q[1];\nc[2] = measure q[2];\nc[3] = measure q[3];\n// Post-processing: Virtual Error Cancellation (arXiv:2610.12400v2, 1/F, 0 extra qubits)\n",
+          "qiskit": "# Auto-lowered by q-rattlec v2.1 (`uq_single_shot_306_54_18_vec`) \u2014 IBM Qiskit 2.6 Target ($0.00 Local Transpiler)\nfrom qiskit import QuantumCircuit\nfrom qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager\n\ndef build_qiskit_uq_single_shot_306_54_18_vec() -> QuantumCircuit:\n    qc = QuantumCircuit(2, 2)\n    qc.h(0); qc.h(1)\n    qc.rz(0.392699, 0); qc.cx(0, 1)\n    qc.measure(0, 0)\n    with qc.if_test((qc.clbits[0], 1)):\n        qc.x(1)  # Sure-Box p_keep=1.0\n    qc.measure(1, 1)\n    return qc\n\n# pm = generate_preset_pass_manager(optimization_level=3, basis_gates=['rz', 'sx', 'x', 'cx'])\n# transpiled = pm.run(build_qiskit_uq_single_shot_306_54_18_vec())\n",
+          "pytket": "# Auto-lowered by q-rattlec v2.1 (`uq_single_shot_306_54_18_vec`) \u2014 PyTKET 2.18 / TKET2 Target ($0.00, Zero Sunset Extensions)\nfrom pytket import Circuit\nfrom pytket.passes import FullPeepholeOptimise\n\ndef build_pytket_uq_single_shot_306_54_18_vec() -> Circuit:\n    c = Circuit(2, 2)\n    c.H(0).H(1)\n    c.Rz(0.125, 0).CX(0, 1)\n    c.Measure(0, 0)\n    c.X(1, condition_bits=[0], condition_value=1)\n    c.Measure(1, 1)\n    return c\n\n# circ = build_pytket_uq_single_shot_306_54_18_vec(); FullPeepholeOptimise().apply(circ)\n",
+          "qrisp": "# Auto-lowered by q-rattlec v2.1 (`uq_single_shot_306_54_18_vec`) \u2014 Fraunhofer Qrisp (QuantumVariable + @auto_uncompute)\nfrom qrisp import QuantumVariable, auto_uncompute, cx, h, rz, x\n\n@auto_uncompute\ndef qrisp_kernel_uq_single_shot_306_54_18_vec() -> dict:\n    q = QuantumVariable(4)\n    h(q)\n    rz(0.392699, q[0]); cx(q[0], q[1])\n    return q.get_measurement()  # Zero-PHI clinical readout\n",
+          "qsharp": "// Auto-lowered by q-rattlec v2.1 (`uq_single_shot_306_54_18_vec`) \u2014 Microsoft Q# + QIR AdaptiveProfile\nnamespace ClinicalQuantum.QRattle {\n    open Microsoft.Quantum.Intrinsic;\n    open Microsoft.Quantum.Measurement;\n\n    operation Run_uq_single_shot_306_54_18_vec() : Result[] {\n        use q = Qubit[12];\n        H(q[0]); H(q[1]);\n        Rz(0.392699, q[0]); CNOT(q[0], q[1]);\n        let r0 = M(q[0]);\n        if r0 == One { X(q[1]); } // Sure-Box p_keep=1.0\n        return MResetEachZ(q);\n    }\n}\n",
+          "silq": "// Auto-lowered by q-rattlec v2.1 (`uq_single_shot_306_54_18_vec`) \u2014 ETH Zurich Silq (qfree / mfree purity check)\ndef clinical_oracle_uq_single_shot_306_54_18_vec(const q0: B, q1: B) qfree : B {\n    if q0 { phase(0.392699); }\n    return q1 xor q0;\n}\n\ndef main_uq_single_shot_306_54_18_vec() : !B[] {\n    q0 := H(0:B);\n    q1 := 0:B;\n    q1 = clinical_oracle_uq_single_shot_306_54_18_vec(q0, q1);\n    // Silq auto-uncomputes pure qfree ancillas; Q-Rattle extends to MBUndo + Zero-PHI + FinOps\n    return [measure(q0), measure(q1)];\n}\n",
+          "catalyst": "# Auto-lowered by q-rattlec v2.1 (`uq_single_shot_306_54_18_vec`) \u2014 Xanadu Catalyst / PennyLane 2.0 MLIR qjit ($0.00)\nimport pennylane as qml\n\ndev = qml.device(\"lightning.qubit\", wires=2)\n\n@qml.qjit\n@qml.qnode(dev)\ndef catalyst_uq_single_shot_306_54_18_vec():\n    qml.Hadamard(wires=0)\n    qml.RZ(0.392699, wires=0)\n    qml.CNOT(wires=[0, 1])\n    return qml.sample(wires=[0, 1])\n# FTQC Pauli-Based Compilation: qml.transforms.ppm_compilation(catalyst_kernel)\n",
+          "qualtran": "# Auto-lowered by q-rattlec v2.1 (`uq_single_shot_306_54_18_vec`) \u2014 Google Cirq + Qualtran FTQC Bloq ($0.00)\nfrom attrs import frozen\nfrom qualtran import Bloq, Signature\nfrom qualtran.resource_counting import BloqCountDictT, SympySymbolAllocator\nfrom qualtran.bloqs.basic_gates import CNOT, Hadamard, TGate\n\n@frozen\nclass ClinicalBloq_uq_single_shot_306_54_18_vec(Bloq):\n    n_qubits: int = 12\n\n    @property\n    def signature(self) -> Signature:\n        return Signature.build(q=self.n_qubits)\n\n    def build_call_graph(self, ssa: SympySymbolAllocator) -> BloqCountDictT:\n        return {Hadamard(): 3, CNOT(): 2, TGate(): 44}\n",
+          "cudaq": "# Auto-lowered by q-rattlec v2.1 (`uq_single_shot_306_54_18_vec`) \u2014 NVIDIA CUDA-Q Hybrid CPU-GPU-QPU Kernel ($0.00)\nimport cudaq\n\n@cudaq.kernel\ndef cudaq_uq_single_shot_306_54_18_vec():\n    q = cudaq.qvector(2)\n    h(q[0])\n    rz(0.392699, q[0])\n    x.ctrl(q[0], q[1])\n    mz(q)\n# result = cudaq.sample(cudaq_uq_single_shot_306_54_18_vec, shots_count=1000)\n",
+          "pulser_bloqade": "# Auto-lowered by q-rattlec v2.1 (`uq_single_shot_306_54_18_vec`) \u2014 Pasqal Pulser / QuEra Bloqade Neutral-Atom Rydberg ($0.00 EMU_FREE)\nimport numpy as np\nfrom pulser import Pulse, Register, Sequence\nfrom pulser.devices import MockDevice\nfrom pulser.waveforms import InterpolatedWaveform\n\ncoords = {f'q{i}': (5.5 * (i % 4), 5.5 * (i // 4)) for i in range(12)}\nreg = Register(coords)\nseq = Sequence(reg, MockDevice)\nseq.declare_channel('rydberg', 'rydberg_global')\nseq.add(Pulse(InterpolatedWaveform(2000, [0, 12.0, 0]), InterpolatedWaveform(2000, [-10.0, 0.0, 10.0]), 0), 'rydberg')\n# Emulate locally at $0.00 via emu-sv / emu-mps or Pasqal Cloud EmulatorType.EMU_FREE (paid FRESNEL locked)\n",
+          "qref": "{\n  \"version\": \"v1\",\n  \"schema\": \"QREF-0.11-Bartiq-ClinicalQuantum\",\n  \"program\": {\n    \"name\": \"qref_uq_single_shot_306_54_18_vec\",\n    \"type\": \"clinical_ftqc_routine\",\n    \"ports\": [\n      {\n        \"name\": \"in_q\",\n        \"direction\": \"input\",\n        \"size\": \"12\"\n      },\n      {\n        \"name\": \"out_c\",\n        \"direction\": \"output\",\n        \"size\": \"12\"\n      }\n    ],\n    \"resources\": [\n      {\n        \"name\": \"T_gates\",\n        \"type\": \"additive\",\n        \"value\": \"44\"\n      },\n      {\n        \"name\": \"active_volume_b_AV\",\n        \"type\": \"additive\",\n        \"value\": \"1696\"\n      },\n      {\n        \"name\": \"reaction_depth_O_n2_guard\",\n        \"type\": \"other\",\n        \"value\": \"checked\"\n      },\n      {\n        \"name\": \"dcb0129_hazards_open\",\n        \"type\": \"other\",\n        \"value\": \"6/6 OPEN\"\n      }\n    ]\n  }\n}\n"
+        },
+        "cq_radar_10d": {
+          "program_communication": 0.167,
+          "critical_depth": 0.583,
+          "entanglement_ratio": 0.2,
+          "parallelism": 0.808,
+          "liveness_measurement": 0.5,
+          "non_clifford_magic": 0.2,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        },
         "contract_env": {
           "phi_present": false,
           "is_classical_table": false,
@@ -5105,8 +5213,35 @@ window.CQ_DATA = {
           "M23_SENSING_CLINICAL_BENCH"
         ],
         "openqasm3": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n// Compiled by q-rattlec v2.0 (Clinical Quantum\u00ae) | Kernel: day1_opm_mcg_cardiac_sensing\n// Topology: cryo_free_sensor | Code: none_classical | Backend: cryo_free_sensor\n// Verified: Zero-PHI Taint (2611.14147) | Twist/MBUndo=False | FoldedResets=0 | VEC=False | DCB0129 6/6 OPEN\nqubit[4] q;\nbit[4] c;\n// 0-QPU Day-1 Classical/Sensing Step: OPM_ACQUIRE ['opm_mcg_ft_rthz']\nc[0] = measure q[0];\nif (c[0] == 1) { x q[3]; } // Sure-Box p_keep=1.0\nc[1] = measure q[1];\nc[2] = measure q[2];\nc[3] = measure q[3];\n",
-        "guppy_python": "# Auto-lowered by q-rattlec v2.0 (`day1_opm_mcg_cardiac_sensing`) \u2014 0.00 HQC Quantinuum Guppy/HUGR Target\nfrom guppylang import guppy\nfrom guppylang.std.quantum import cx, h, measure, qubit, x, z\nfrom guppylang.std.builtins import result\n\n@guppy\ndef guppy_qrattle_day1_opm_mcg_cardiac_sensing() -> None:\n    q_0, q_1 = qubit(), qubit()\n    b_q_0 = measure(q_0)\n    if b_q_0:\n        x(q_1)\n    result('q_0', b_q_0)\n    result('q_1', measure(q_1))\n",
-        "lean4_vc_snippet": "def vc_day1_opm_mcg_cardiac_sensing : QRattle2VC := {\n  kernelName := \"day1_opm_mcg_cardiac_sensing\",\n  constN := 4,\n  allocatedRegs := 1,\n  consumedRegs := 1,\n  phiTaintClean := true,\n  ancillaPurityClean := true,\n  topologyEncodingValid := true,\n  finopsZeroCostClean := true,\n  snomedVerhoeffValid := true,\n  batchKeysHomogeneous := true,\n  dcb0129Open := true,\n  pKeepMilli := 1000,\n  cohmonMilli := 995,\n  retentionMilli := 950,\n  foldedResets := 0,\n  qmirHash16 := \"5bf16e083c1625a0\"\n}\n\ntheorem qrattle2_vc_day1_opm_mcg_cardiac_sensing_verified : qrattle2VCValid vc_day1_opm_mcg_cardiac_sensing = true := by decide\n",
+        "guppy_python": "# Auto-lowered by q-rattlec v2.1 (`day1_opm_mcg_cardiac_sensing`) \u2014 Live Guppy 1.3 -> HUGR 0.18 -> Selene 0.3.8 ($0.00 / 0.00 HQC)\nfrom guppylang import guppy\nfrom guppylang.std.angles import angle\nfrom guppylang.std.builtins import output\nfrom guppylang.std.quantum import cx, h, measure, qubit, rz, x, z\n\n@guppy\ndef guppy_qrattle_day1_opm_mcg_cardiac_sensing() -> None:\n    q_0, q_1 = qubit(), qubit()\n    b_q_0 = measure(q_0).read()\n    if b_q_0:\n        x(q_1)\n    output(\"q_0\", b_q_0)\n    output(\"q_1\", measure(q_1).read())\n\n# Compile to HUGR 0.18: pkg = guppy_qrattle_day1_opm_mcg_cardiac_sensing.compile()\n# Emulate at $0.00 / 0.00 HQC: selene_sim.build(pkg).run(Quest(), runtime=SoftRZRuntime(), n_qubits=...)\n",
+        "lean4_vc_snippet": "def vc_day1_opm_mcg_cardiac_sensing : QRattle2VC := {\n  kernelName := \"day1_opm_mcg_cardiac_sensing\",\n  constN := 4,\n  allocatedRegs := 1,\n  consumedRegs := 1,\n  phiTaintClean := true,\n  ancillaPurityClean := true,\n  topologyEncodingValid := true,\n  finopsZeroCostClean := true,\n  snomedVerhoeffValid := true,\n  batchKeysHomogeneous := true,\n  dcb0129Open := true,\n  guppy13ApiClean := true,\n  qnexusPlacementClean := true,\n  activeSdkClean := true,\n  daggerUnitaryClean := true,\n  rusAndU1Safe := true,\n  pKeepMilli := 1000,\n  cohmonMilli := 995,\n  retentionMilli := 950,\n  foldedResets := 0,\n  qmirHash16 := \"5bf16e083c1625a0\"\n}\n\ntheorem qrattle2_vc_day1_opm_mcg_cardiac_sensing_verified : qrattle2VCValid vc_day1_opm_mcg_cardiac_sensing = true := by decide\n",
+        "rosette_targets": {
+          "qrattle": "// Day-1 Physical Quantum Sensing (0 QPU): Cryo-Free OPM-MCG Cardiac Ischemia vs 12-Lead ECG\n#[sure_box]\n#[zero_phi]\n#[dcb0129_open]\n#[pillar(\"E1\")]\n#[care_setting(\"cdc\")]\n#[snomed(\"414545008\")]\n#[topology(\"cryo_free_sensor\")]\n#[code(\"none_classical\")]\n#[backend(\"cryo_free_sensor\")]\n#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]\n#[assert_gate_g4(\"ECG_12Lead\")]\npub fn day1_opm_mcg_cardiac_sensing<const N: usize = 4>() -> ClinicalMeasurement<N>\nrequires {\n    phi_present == false;\n    is_classical_table == false;\n    autonomous_live_mutation == false;\n}\nensures {\n    p_keep_milli == 1000;\n    cohmon_milli >= 995;\n    retention_milli >= 950;\n    dcb0129_hazards_open == true;\n}\npipeline {\n    M01_SNOMED_VERHOEFF_GP |> M22_OPM_MCG_CRYO_FREE |> M23_SENSING_CLINICAL_BENCH\n}\n{\n    let q = alloc_qreg::<N>();\n    opm_acquire(q, \"opm_mcg_ft_rthz\");\n    let c = sure_measure_ff(q);\n    let out = combine_classical(\"BENCHMARK_VS_12LEAD_ECG\", c);\n    return out;\n}\n",
+          "guppy": "# Auto-lowered by q-rattlec v2.1 (`day1_opm_mcg_cardiac_sensing`) \u2014 Live Guppy 1.3 -> HUGR 0.18 -> Selene 0.3.8 ($0.00 / 0.00 HQC)\nfrom guppylang import guppy\nfrom guppylang.std.angles import angle\nfrom guppylang.std.builtins import output\nfrom guppylang.std.quantum import cx, h, measure, qubit, rz, x, z\n\n@guppy\ndef guppy_qrattle_day1_opm_mcg_cardiac_sensing() -> None:\n    q_0, q_1 = qubit(), qubit()\n    b_q_0 = measure(q_0).read()\n    if b_q_0:\n        x(q_1)\n    output(\"q_0\", b_q_0)\n    output(\"q_1\", measure(q_1).read())\n\n# Compile to HUGR 0.18: pkg = guppy_qrattle_day1_opm_mcg_cardiac_sensing.compile()\n# Emulate at $0.00 / 0.00 HQC: selene_sim.build(pkg).run(Quest(), runtime=SoftRZRuntime(), n_qubits=...)\n",
+          "openqasm3": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n// Compiled by q-rattlec v2.0 (Clinical Quantum\u00ae) | Kernel: day1_opm_mcg_cardiac_sensing\n// Topology: cryo_free_sensor | Code: none_classical | Backend: cryo_free_sensor\n// Verified: Zero-PHI Taint (2611.14147) | Twist/MBUndo=False | FoldedResets=0 | VEC=False | DCB0129 6/6 OPEN\nqubit[4] q;\nbit[4] c;\n// 0-QPU Day-1 Classical/Sensing Step: OPM_ACQUIRE ['opm_mcg_ft_rthz']\nc[0] = measure q[0];\nif (c[0] == 1) { x q[3]; } // Sure-Box p_keep=1.0\nc[1] = measure q[1];\nc[2] = measure q[2];\nc[3] = measure q[3];\n",
+          "qiskit": "# Auto-lowered by q-rattlec v2.1 (`day1_opm_mcg_cardiac_sensing`) \u2014 IBM Qiskit 2.6 Target ($0.00 Local Transpiler)\nfrom qiskit import QuantumCircuit\nfrom qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager\n\ndef build_qiskit_day1_opm_mcg_cardiac_sensing() -> QuantumCircuit:\n    qc = QuantumCircuit(2, 2)\n    qc.measure(0, 0)\n    with qc.if_test((qc.clbits[0], 1)):\n        qc.x(1)  # Sure-Box p_keep=1.0\n    qc.measure(1, 1)\n    return qc\n\n# pm = generate_preset_pass_manager(optimization_level=3, basis_gates=['rz', 'sx', 'x', 'cx'])\n# transpiled = pm.run(build_qiskit_day1_opm_mcg_cardiac_sensing())\n",
+          "pytket": "# Auto-lowered by q-rattlec v2.1 (`day1_opm_mcg_cardiac_sensing`) \u2014 PyTKET 2.18 / TKET2 Target ($0.00, Zero Sunset Extensions)\nfrom pytket import Circuit\nfrom pytket.passes import FullPeepholeOptimise\n\ndef build_pytket_day1_opm_mcg_cardiac_sensing() -> Circuit:\n    c = Circuit(2, 2)\n    c.Measure(0, 0)\n    c.X(1, condition_bits=[0], condition_value=1)\n    c.Measure(1, 1)\n    return c\n\n# circ = build_pytket_day1_opm_mcg_cardiac_sensing(); FullPeepholeOptimise().apply(circ)\n",
+          "qrisp": "# Auto-lowered by q-rattlec v2.1 (`day1_opm_mcg_cardiac_sensing`) \u2014 Fraunhofer Qrisp (QuantumVariable + @auto_uncompute)\nfrom qrisp import QuantumVariable, auto_uncompute, cx, h, rz, x\n\n@auto_uncompute\ndef qrisp_kernel_day1_opm_mcg_cardiac_sensing() -> dict:\n    q = QuantumVariable(4)\n    return q.get_measurement()  # Zero-PHI clinical readout\n",
+          "qsharp": "// Auto-lowered by q-rattlec v2.1 (`day1_opm_mcg_cardiac_sensing`) \u2014 Microsoft Q# + QIR AdaptiveProfile\nnamespace ClinicalQuantum.QRattle {\n    open Microsoft.Quantum.Intrinsic;\n    open Microsoft.Quantum.Measurement;\n\n    operation Run_day1_opm_mcg_cardiac_sensing() : Result[] {\n        use q = Qubit[4];\n        let r0 = M(q[0]);\n        if r0 == One { X(q[1]); } // Sure-Box p_keep=1.0\n        return MResetEachZ(q);\n    }\n}\n",
+          "silq": "// Auto-lowered by q-rattlec v2.1 (`day1_opm_mcg_cardiac_sensing`) \u2014 ETH Zurich Silq (qfree / mfree purity check)\ndef clinical_oracle_day1_opm_mcg_cardiac_sensing(const q0: B, q1: B) qfree : B {\n    if q0 { phase(0.392699); }\n    return q1 xor q0;\n}\n\ndef main_day1_opm_mcg_cardiac_sensing() : !B[] {\n    q0 := H(0:B);\n    q1 := 0:B;\n    q1 = clinical_oracle_day1_opm_mcg_cardiac_sensing(q0, q1);\n    // Silq auto-uncomputes pure qfree ancillas; Q-Rattle extends to MBUndo + Zero-PHI + FinOps\n    return [measure(q0), measure(q1)];\n}\n",
+          "catalyst": "# Auto-lowered by q-rattlec v2.1 (`day1_opm_mcg_cardiac_sensing`) \u2014 Xanadu Catalyst / PennyLane 2.0 MLIR qjit ($0.00)\nimport pennylane as qml\n\ndev = qml.device(\"lightning.qubit\", wires=2)\n\n@qml.qjit\n@qml.qnode(dev)\ndef catalyst_day1_opm_mcg_cardiac_sensing():\n    qml.Hadamard(wires=0)\n    qml.RZ(0.392699, wires=0)\n    qml.CNOT(wires=[0, 1])\n    return qml.sample(wires=[0, 1])\n# FTQC Pauli-Based Compilation: qml.transforms.ppm_compilation(catalyst_kernel)\n",
+          "qualtran": "# Auto-lowered by q-rattlec v2.1 (`day1_opm_mcg_cardiac_sensing`) \u2014 Google Cirq + Qualtran FTQC Bloq ($0.00)\nfrom attrs import frozen\nfrom qualtran import Bloq, Signature\nfrom qualtran.resource_counting import BloqCountDictT, SympySymbolAllocator\nfrom qualtran.bloqs.basic_gates import CNOT, Hadamard, TGate\n\n@frozen\nclass ClinicalBloq_day1_opm_mcg_cardiac_sensing(Bloq):\n    n_qubits: int = 4\n\n    @property\n    def signature(self) -> Signature:\n        return Signature.build(q=self.n_qubits)\n\n    def build_call_graph(self, ssa: SympySymbolAllocator) -> BloqCountDictT:\n        return {Hadamard(): 2, CNOT(): 1, TGate(): 4}\n",
+          "cudaq": "# Auto-lowered by q-rattlec v2.1 (`day1_opm_mcg_cardiac_sensing`) \u2014 NVIDIA CUDA-Q Hybrid CPU-GPU-QPU Kernel ($0.00)\nimport cudaq\n\n@cudaq.kernel\ndef cudaq_day1_opm_mcg_cardiac_sensing():\n    q = cudaq.qvector(2)\n    h(q[0])\n    rz(0.392699, q[0])\n    x.ctrl(q[0], q[1])\n    mz(q)\n# result = cudaq.sample(cudaq_day1_opm_mcg_cardiac_sensing, shots_count=1000)\n",
+          "pulser_bloqade": "# Auto-lowered by q-rattlec v2.1 (`day1_opm_mcg_cardiac_sensing`) \u2014 Pasqal Pulser / QuEra Bloqade Neutral-Atom Rydberg ($0.00 EMU_FREE)\nimport numpy as np\nfrom pulser import Pulse, Register, Sequence\nfrom pulser.devices import MockDevice\nfrom pulser.waveforms import InterpolatedWaveform\n\ncoords = {f'q{i}': (5.5 * (i % 4), 5.5 * (i // 4)) for i in range(4)}\nreg = Register(coords)\nseq = Sequence(reg, MockDevice)\nseq.declare_channel('rydberg', 'rydberg_global')\nseq.add(Pulse(InterpolatedWaveform(2000, [0, 12.0, 0]), InterpolatedWaveform(2000, [-10.0, 0.0, 10.0]), 0), 'rydberg')\n# Emulate locally at $0.00 via emu-sv / emu-mps or Pasqal Cloud EmulatorType.EMU_FREE (paid FRESNEL locked)\n",
+          "qref": "{\n  \"version\": \"v1\",\n  \"schema\": \"QREF-0.11-Bartiq-ClinicalQuantum\",\n  \"program\": {\n    \"name\": \"qref_day1_opm_mcg_cardiac_sensing\",\n    \"type\": \"clinical_ftqc_routine\",\n    \"ports\": [\n      {\n        \"name\": \"in_q\",\n        \"direction\": \"input\",\n        \"size\": \"4\"\n      },\n      {\n        \"name\": \"out_c\",\n        \"direction\": \"output\",\n        \"size\": \"4\"\n      }\n    ],\n    \"resources\": [\n      {\n        \"name\": \"T_gates\",\n        \"type\": \"additive\",\n        \"value\": \"4\"\n      },\n      {\n        \"name\": \"active_volume_b_AV\",\n        \"type\": \"additive\",\n        \"value\": \"152\"\n      },\n      {\n        \"name\": \"reaction_depth_O_n2_guard\",\n        \"type\": \"other\",\n        \"value\": \"checked\"\n      },\n      {\n        \"name\": \"dcb0129_hazards_open\",\n        \"type\": \"other\",\n        \"value\": \"6/6 OPEN\"\n      }\n    ]\n  }\n}\n"
+        },
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        },
         "contract_env": {
           "phi_present": false,
           "is_classical_table": false,
@@ -5184,8 +5319,35 @@ window.CQ_DATA = {
           "M24_NCSC_PQC_EPR_ASSURANCE"
         ],
         "openqasm3": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n// Compiled by q-rattlec v2.0 (Clinical Quantum\u00ae) | Kernel: gp_hospital_ncsc_pqc_assurance\n// Topology: classical_cpu | Code: none_classical | Backend: classical_cpu\n// Verified: Zero-PHI Taint (2611.14147) | Twist/MBUndo=False | FoldedResets=0 | VEC=False | DCB0129 6/6 OPEN\nqubit[4] q;\nbit[4] c;\n// 0-QPU Day-1 Classical/Sensing Step: PQC_ATTEST ['nist_fips_203_ml_kem_204_ml_dsa']\nc[0] = measure q[0];\nif (c[0] == 1) { x q[3]; } // Sure-Box p_keep=1.0\nc[1] = measure q[1];\nc[2] = measure q[2];\nc[3] = measure q[3];\n",
-        "guppy_python": "# Auto-lowered by q-rattlec v2.0 (`gp_hospital_ncsc_pqc_assurance`) \u2014 0.00 HQC Quantinuum Guppy/HUGR Target\nfrom guppylang import guppy\nfrom guppylang.std.quantum import cx, h, measure, qubit, x, z\nfrom guppylang.std.builtins import result\n\n@guppy\ndef guppy_qrattle_gp_hospital_ncsc_pqc_assurance() -> None:\n    q_0, q_1 = qubit(), qubit()\n    b_q_0 = measure(q_0)\n    if b_q_0:\n        x(q_1)\n    result('q_0', b_q_0)\n    result('q_1', measure(q_1))\n",
-        "lean4_vc_snippet": "def vc_gp_hospital_ncsc_pqc_assurance : QRattle2VC := {\n  kernelName := \"gp_hospital_ncsc_pqc_assurance\",\n  constN := 4,\n  allocatedRegs := 1,\n  consumedRegs := 1,\n  phiTaintClean := true,\n  ancillaPurityClean := true,\n  topologyEncodingValid := true,\n  finopsZeroCostClean := true,\n  snomedVerhoeffValid := true,\n  batchKeysHomogeneous := true,\n  dcb0129Open := true,\n  pKeepMilli := 1000,\n  cohmonMilli := 995,\n  retentionMilli := 1000,\n  foldedResets := 0,\n  qmirHash16 := \"821353ab99106b1a\"\n}\n\ntheorem qrattle2_vc_gp_hospital_ncsc_pqc_assurance_verified : qrattle2VCValid vc_gp_hospital_ncsc_pqc_assurance = true := by decide\n",
+        "guppy_python": "# Auto-lowered by q-rattlec v2.1 (`gp_hospital_ncsc_pqc_assurance`) \u2014 Live Guppy 1.3 -> HUGR 0.18 -> Selene 0.3.8 ($0.00 / 0.00 HQC)\nfrom guppylang import guppy\nfrom guppylang.std.angles import angle\nfrom guppylang.std.builtins import output\nfrom guppylang.std.quantum import cx, h, measure, qubit, rz, x, z\n\n@guppy\ndef guppy_qrattle_gp_hospital_ncsc_pqc_assurance() -> None:\n    q_0, q_1 = qubit(), qubit()\n    b_q_0 = measure(q_0).read()\n    if b_q_0:\n        x(q_1)\n    output(\"q_0\", b_q_0)\n    output(\"q_1\", measure(q_1).read())\n\n# Compile to HUGR 0.18: pkg = guppy_qrattle_gp_hospital_ncsc_pqc_assurance.compile()\n# Emulate at $0.00 / 0.00 HQC: selene_sim.build(pkg).run(Quest(), runtime=SoftRZRuntime(), n_qubits=...)\n",
+        "lean4_vc_snippet": "def vc_gp_hospital_ncsc_pqc_assurance : QRattle2VC := {\n  kernelName := \"gp_hospital_ncsc_pqc_assurance\",\n  constN := 4,\n  allocatedRegs := 1,\n  consumedRegs := 1,\n  phiTaintClean := true,\n  ancillaPurityClean := true,\n  topologyEncodingValid := true,\n  finopsZeroCostClean := true,\n  snomedVerhoeffValid := true,\n  batchKeysHomogeneous := true,\n  dcb0129Open := true,\n  guppy13ApiClean := true,\n  qnexusPlacementClean := true,\n  activeSdkClean := true,\n  daggerUnitaryClean := true,\n  rusAndU1Safe := true,\n  pKeepMilli := 1000,\n  cohmonMilli := 995,\n  retentionMilli := 1000,\n  foldedResets := 0,\n  qmirHash16 := \"821353ab99106b1a\"\n}\n\ntheorem qrattle2_vc_gp_hospital_ncsc_pqc_assurance_verified : qrattle2VCValid vc_gp_hospital_ncsc_pqc_assurance = true := by decide\n",
+        "rosette_targets": {
+          "qrattle": "// Day-1 Cybersecurity (0 QPU): NHS Primary & Secondary Care NIST FIPS 203/204/205 PQC Assurance\n#[sure_box]\n#[zero_phi]\n#[dcb0129_open]\n#[pillar(\"E1\")]\n#[care_setting(\"gp_practice_pcn\")]\n#[snomed(\"182836005\")]\n#[topology(\"classical_cpu\")]\n#[code(\"none_classical\")]\n#[backend(\"classical_cpu\")]\n#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]\n#[assert_gate_g4(\"NCSC_2031_PQC\")]\npub fn gp_hospital_ncsc_pqc_assurance<const N: usize = 4>() -> ClinicalMeasurement<N>\nrequires {\n    phi_present == false;\n    is_classical_table == false;\n    autonomous_live_mutation == false;\n}\nensures {\n    p_keep_milli == 1000;\n    cohmon_milli >= 995;\n    retention_milli >= 1000;\n    dcb0129_hazards_open == true;\n}\npipeline {\n    M01_SNOMED_VERHOEFF_GP |> M24_NCSC_PQC_EPR_ASSURANCE\n}\n{\n    let q = alloc_qreg::<N>();\n    pqc_attest(q, \"nist_fips_203_ml_kem_204_ml_dsa\");\n    let c = sure_measure_ff(q);\n    let out = combine_classical(\"NCSC_DCB0129_PQC_PACK\", c);\n    return out;\n}\n",
+          "guppy": "# Auto-lowered by q-rattlec v2.1 (`gp_hospital_ncsc_pqc_assurance`) \u2014 Live Guppy 1.3 -> HUGR 0.18 -> Selene 0.3.8 ($0.00 / 0.00 HQC)\nfrom guppylang import guppy\nfrom guppylang.std.angles import angle\nfrom guppylang.std.builtins import output\nfrom guppylang.std.quantum import cx, h, measure, qubit, rz, x, z\n\n@guppy\ndef guppy_qrattle_gp_hospital_ncsc_pqc_assurance() -> None:\n    q_0, q_1 = qubit(), qubit()\n    b_q_0 = measure(q_0).read()\n    if b_q_0:\n        x(q_1)\n    output(\"q_0\", b_q_0)\n    output(\"q_1\", measure(q_1).read())\n\n# Compile to HUGR 0.18: pkg = guppy_qrattle_gp_hospital_ncsc_pqc_assurance.compile()\n# Emulate at $0.00 / 0.00 HQC: selene_sim.build(pkg).run(Quest(), runtime=SoftRZRuntime(), n_qubits=...)\n",
+          "openqasm3": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n// Compiled by q-rattlec v2.0 (Clinical Quantum\u00ae) | Kernel: gp_hospital_ncsc_pqc_assurance\n// Topology: classical_cpu | Code: none_classical | Backend: classical_cpu\n// Verified: Zero-PHI Taint (2611.14147) | Twist/MBUndo=False | FoldedResets=0 | VEC=False | DCB0129 6/6 OPEN\nqubit[4] q;\nbit[4] c;\n// 0-QPU Day-1 Classical/Sensing Step: PQC_ATTEST ['nist_fips_203_ml_kem_204_ml_dsa']\nc[0] = measure q[0];\nif (c[0] == 1) { x q[3]; } // Sure-Box p_keep=1.0\nc[1] = measure q[1];\nc[2] = measure q[2];\nc[3] = measure q[3];\n",
+          "qiskit": "# Auto-lowered by q-rattlec v2.1 (`gp_hospital_ncsc_pqc_assurance`) \u2014 IBM Qiskit 2.6 Target ($0.00 Local Transpiler)\nfrom qiskit import QuantumCircuit\nfrom qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager\n\ndef build_qiskit_gp_hospital_ncsc_pqc_assurance() -> QuantumCircuit:\n    qc = QuantumCircuit(2, 2)\n    qc.measure(0, 0)\n    with qc.if_test((qc.clbits[0], 1)):\n        qc.x(1)  # Sure-Box p_keep=1.0\n    qc.measure(1, 1)\n    return qc\n\n# pm = generate_preset_pass_manager(optimization_level=3, basis_gates=['rz', 'sx', 'x', 'cx'])\n# transpiled = pm.run(build_qiskit_gp_hospital_ncsc_pqc_assurance())\n",
+          "pytket": "# Auto-lowered by q-rattlec v2.1 (`gp_hospital_ncsc_pqc_assurance`) \u2014 PyTKET 2.18 / TKET2 Target ($0.00, Zero Sunset Extensions)\nfrom pytket import Circuit\nfrom pytket.passes import FullPeepholeOptimise\n\ndef build_pytket_gp_hospital_ncsc_pqc_assurance() -> Circuit:\n    c = Circuit(2, 2)\n    c.Measure(0, 0)\n    c.X(1, condition_bits=[0], condition_value=1)\n    c.Measure(1, 1)\n    return c\n\n# circ = build_pytket_gp_hospital_ncsc_pqc_assurance(); FullPeepholeOptimise().apply(circ)\n",
+          "qrisp": "# Auto-lowered by q-rattlec v2.1 (`gp_hospital_ncsc_pqc_assurance`) \u2014 Fraunhofer Qrisp (QuantumVariable + @auto_uncompute)\nfrom qrisp import QuantumVariable, auto_uncompute, cx, h, rz, x\n\n@auto_uncompute\ndef qrisp_kernel_gp_hospital_ncsc_pqc_assurance() -> dict:\n    q = QuantumVariable(4)\n    return q.get_measurement()  # Zero-PHI clinical readout\n",
+          "qsharp": "// Auto-lowered by q-rattlec v2.1 (`gp_hospital_ncsc_pqc_assurance`) \u2014 Microsoft Q# + QIR AdaptiveProfile\nnamespace ClinicalQuantum.QRattle {\n    open Microsoft.Quantum.Intrinsic;\n    open Microsoft.Quantum.Measurement;\n\n    operation Run_gp_hospital_ncsc_pqc_assurance() : Result[] {\n        use q = Qubit[4];\n        let r0 = M(q[0]);\n        if r0 == One { X(q[1]); } // Sure-Box p_keep=1.0\n        return MResetEachZ(q);\n    }\n}\n",
+          "silq": "// Auto-lowered by q-rattlec v2.1 (`gp_hospital_ncsc_pqc_assurance`) \u2014 ETH Zurich Silq (qfree / mfree purity check)\ndef clinical_oracle_gp_hospital_ncsc_pqc_assurance(const q0: B, q1: B) qfree : B {\n    if q0 { phase(0.392699); }\n    return q1 xor q0;\n}\n\ndef main_gp_hospital_ncsc_pqc_assurance() : !B[] {\n    q0 := H(0:B);\n    q1 := 0:B;\n    q1 = clinical_oracle_gp_hospital_ncsc_pqc_assurance(q0, q1);\n    // Silq auto-uncomputes pure qfree ancillas; Q-Rattle extends to MBUndo + Zero-PHI + FinOps\n    return [measure(q0), measure(q1)];\n}\n",
+          "catalyst": "# Auto-lowered by q-rattlec v2.1 (`gp_hospital_ncsc_pqc_assurance`) \u2014 Xanadu Catalyst / PennyLane 2.0 MLIR qjit ($0.00)\nimport pennylane as qml\n\ndev = qml.device(\"lightning.qubit\", wires=2)\n\n@qml.qjit\n@qml.qnode(dev)\ndef catalyst_gp_hospital_ncsc_pqc_assurance():\n    qml.Hadamard(wires=0)\n    qml.RZ(0.392699, wires=0)\n    qml.CNOT(wires=[0, 1])\n    return qml.sample(wires=[0, 1])\n# FTQC Pauli-Based Compilation: qml.transforms.ppm_compilation(catalyst_kernel)\n",
+          "qualtran": "# Auto-lowered by q-rattlec v2.1 (`gp_hospital_ncsc_pqc_assurance`) \u2014 Google Cirq + Qualtran FTQC Bloq ($0.00)\nfrom attrs import frozen\nfrom qualtran import Bloq, Signature\nfrom qualtran.resource_counting import BloqCountDictT, SympySymbolAllocator\nfrom qualtran.bloqs.basic_gates import CNOT, Hadamard, TGate\n\n@frozen\nclass ClinicalBloq_gp_hospital_ncsc_pqc_assurance(Bloq):\n    n_qubits: int = 4\n\n    @property\n    def signature(self) -> Signature:\n        return Signature.build(q=self.n_qubits)\n\n    def build_call_graph(self, ssa: SympySymbolAllocator) -> BloqCountDictT:\n        return {Hadamard(): 2, CNOT(): 1, TGate(): 4}\n",
+          "cudaq": "# Auto-lowered by q-rattlec v2.1 (`gp_hospital_ncsc_pqc_assurance`) \u2014 NVIDIA CUDA-Q Hybrid CPU-GPU-QPU Kernel ($0.00)\nimport cudaq\n\n@cudaq.kernel\ndef cudaq_gp_hospital_ncsc_pqc_assurance():\n    q = cudaq.qvector(2)\n    h(q[0])\n    rz(0.392699, q[0])\n    x.ctrl(q[0], q[1])\n    mz(q)\n# result = cudaq.sample(cudaq_gp_hospital_ncsc_pqc_assurance, shots_count=1000)\n",
+          "pulser_bloqade": "# Auto-lowered by q-rattlec v2.1 (`gp_hospital_ncsc_pqc_assurance`) \u2014 Pasqal Pulser / QuEra Bloqade Neutral-Atom Rydberg ($0.00 EMU_FREE)\nimport numpy as np\nfrom pulser import Pulse, Register, Sequence\nfrom pulser.devices import MockDevice\nfrom pulser.waveforms import InterpolatedWaveform\n\ncoords = {f'q{i}': (5.5 * (i % 4), 5.5 * (i // 4)) for i in range(4)}\nreg = Register(coords)\nseq = Sequence(reg, MockDevice)\nseq.declare_channel('rydberg', 'rydberg_global')\nseq.add(Pulse(InterpolatedWaveform(2000, [0, 12.0, 0]), InterpolatedWaveform(2000, [-10.0, 0.0, 10.0]), 0), 'rydberg')\n# Emulate locally at $0.00 via emu-sv / emu-mps or Pasqal Cloud EmulatorType.EMU_FREE (paid FRESNEL locked)\n",
+          "qref": "{\n  \"version\": \"v1\",\n  \"schema\": \"QREF-0.11-Bartiq-ClinicalQuantum\",\n  \"program\": {\n    \"name\": \"qref_gp_hospital_ncsc_pqc_assurance\",\n    \"type\": \"clinical_ftqc_routine\",\n    \"ports\": [\n      {\n        \"name\": \"in_q\",\n        \"direction\": \"input\",\n        \"size\": \"4\"\n      },\n      {\n        \"name\": \"out_c\",\n        \"direction\": \"output\",\n        \"size\": \"4\"\n      }\n    ],\n    \"resources\": [\n      {\n        \"name\": \"T_gates\",\n        \"type\": \"additive\",\n        \"value\": \"4\"\n      },\n      {\n        \"name\": \"active_volume_b_AV\",\n        \"type\": \"additive\",\n        \"value\": \"152\"\n      },\n      {\n        \"name\": \"reaction_depth_O_n2_guard\",\n        \"type\": \"other\",\n        \"value\": \"checked\"\n      },\n      {\n        \"name\": \"dcb0129_hazards_open\",\n        \"type\": \"other\",\n        \"value\": \"6/6 OPEN\"\n      }\n    ]\n  }\n}\n"
+        },
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        },
         "contract_env": {
           "phi_present": false,
           "is_classical_table": false,
@@ -5346,6 +5508,3272 @@ window.CQ_DATA = {
     "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED": "Compile-time FinOps budget exceeded (`sirius:mock` 0.67 cr/s or billable QPU under `$0.00` lock).",
     "QRATTLE_E013_INVALID_SNOMED_VERHOEFF": "Hallucinated or corrupted `#[snomed(...)]` SCTID failed dihedral D5 Verhoeff check digit.",
     "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT": "Shared-qubit conflict (arXiv:2611.04274) or mixed `HAZ-IQM-BATCH-001` measurement keys.",
-    "QRATTLE_E015_GATE_G4_OR_PQC_HYGIENE_VIOLATION": "Gate G4 / PQC hygiene block (unverified crypto PQC, routine 1D NMR on QPU, or broken `|>` pipeline)."
+    "QRATTLE_E015_GATE_G4_OR_PQC_HYGIENE_VIOLATION": "Gate G4 / PQC hygiene block (unverified crypto PQC, routine 1D NMR on QPU, or broken `|>` pipeline).",
+    "QRATTLE_E016_LEGACY_GUPPY_V0_RESULT": "Legacy Guppy v0.x `result(...)` / `guppy.compile(...)` syntax rejected; require Guppy 1.3 `output(..., measure(q).read())` & `main.compile()`.",
+    "QRATTLE_E017_QNEXUS_SILENT_COST_PLACEMENT": "Quantinuum `qnexus 0.52` silent FinOps trap: `max_cost=` on BackendConfig or `n_qubits=` on SeleneConfig is silently ignored; pass on `qnx.execute(...)`.",
+    "QRATTLE_E018_SUNSET_PYTKET_OR_ARCHIVED_SDK": "Sunset `pytket` extension (10 removed packages) or archived 2026 quantum SDK (`strawberryfields`, `torchquantum`, `qadence`, `projectq`) quarantined.",
+    "QRATTLE_E019_NON_UNITARY_IN_DAGGER_CONTROL": "Reversible functor error: measurement, reset, or dynamic loop forbidden inside `dagger` / `control` (Guppy / Q# / Silq `qfree`).",
+    "QRATTLE_E020_UNBOUNDED_RUS_OR_HIGH_NOISE_U1": "Unbounded repeat-until-success loop without `#[rus_max_iter]` cap, or zero-ancilla U(1) post-selection enabled at high noise `p_2q >= 1e-3`."
+  },
+  "rosette_languages": [
+    {
+      "id": "qrattle",
+      "name": "Q-Rattle 2.1 (q-rattlec)",
+      "ecosystem": "Clinical Quantum\u00ae (Apache-2.0)",
+      "paradigm": "Linear + Dependent + Taint + FinOps Clinical DSL",
+      "live_sdk_supported": true,
+      "native_linearity": true,
+      "native_auto_uncompute": true,
+      "native_realtime_cf": true,
+      "native_ftqc_qec": true,
+      "native_phi_taint": true,
+      "native_finops_lock": true,
+      "native_formal_proof": true,
+      "static_trap_capabilities": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E005",
+        "E006",
+        "E007",
+        "E008",
+        "E009",
+        "E010",
+        "E011",
+        "E012",
+        "E013",
+        "E014",
+        "E015",
+        "E016",
+        "E017",
+        "E018",
+        "E019",
+        "E020"
+      ]
+    },
+    {
+      "id": "guppy",
+      "name": "Quantinuum Guppy 1.3 + HUGR",
+      "ecosystem": "Quantinuum (Apache-2.0)",
+      "paradigm": "Linear Ownership Pythonic DSL -> HUGR -> Selene / Guppy FT",
+      "live_sdk_supported": true,
+      "native_linearity": true,
+      "native_auto_uncompute": false,
+      "native_realtime_cf": true,
+      "native_ftqc_qec": true,
+      "native_phi_taint": false,
+      "native_finops_lock": false,
+      "native_formal_proof": true,
+      "static_trap_capabilities": [
+        "E001",
+        "E002",
+        "E016",
+        "E019"
+      ]
+    },
+    {
+      "id": "openqasm3",
+      "name": "OpenQASM 3.1",
+      "ecosystem": "OpenQASM TSC / IBM (Apache-2.0)",
+      "paradigm": "Universal Quantum-Classical Assembly IR",
+      "live_sdk_supported": true,
+      "native_linearity": false,
+      "native_auto_uncompute": false,
+      "native_realtime_cf": true,
+      "native_ftqc_qec": false,
+      "native_phi_taint": false,
+      "native_finops_lock": false,
+      "native_formal_proof": false,
+      "static_trap_capabilities": [
+        "E014"
+      ]
+    },
+    {
+      "id": "qiskit",
+      "name": "IBM Qiskit 2.6 (SamplerV2)",
+      "ecosystem": "IBM Quantum (Apache-2.0)",
+      "paradigm": "Circuit SDK + Rust Preset Pass Manager",
+      "live_sdk_supported": true,
+      "native_linearity": false,
+      "native_auto_uncompute": false,
+      "native_realtime_cf": true,
+      "native_ftqc_qec": false,
+      "native_phi_taint": false,
+      "native_finops_lock": false,
+      "native_formal_proof": false,
+      "static_trap_capabilities": [
+        "E014"
+      ]
+    },
+    {
+      "id": "pytket",
+      "name": "Quantinuum PyTKET 2.18 / TKET2",
+      "ecosystem": "Quantinuum (Apache-2.0)",
+      "paradigm": "Retargetable ZX / Pauli-Gadget Compiler & HUGR Passes",
+      "live_sdk_supported": true,
+      "native_linearity": false,
+      "native_auto_uncompute": false,
+      "native_realtime_cf": true,
+      "native_ftqc_qec": false,
+      "native_phi_taint": false,
+      "native_finops_lock": false,
+      "native_formal_proof": false,
+      "static_trap_capabilities": [
+        "E014"
+      ]
+    },
+    {
+      "id": "qrisp",
+      "name": "Fraunhofer Qrisp",
+      "ecosystem": "Fraunhofer FOKUS / Eclipse (EPL-2.0)",
+      "paradigm": "High-Level QuantumVariable + @auto_uncompute",
+      "live_sdk_supported": false,
+      "native_linearity": false,
+      "native_auto_uncompute": true,
+      "native_realtime_cf": false,
+      "native_ftqc_qec": false,
+      "native_phi_taint": false,
+      "native_finops_lock": false,
+      "native_formal_proof": false,
+      "static_trap_capabilities": [
+        "E010"
+      ]
+    },
+    {
+      "id": "qsharp",
+      "name": "Microsoft Q# + QIR",
+      "ecosystem": "Microsoft Azure Quantum (MIT)",
+      "paradigm": "QIR AdaptiveProfile + Reversible Adjoint/Controlled",
+      "live_sdk_supported": false,
+      "native_linearity": false,
+      "native_auto_uncompute": true,
+      "native_realtime_cf": true,
+      "native_ftqc_qec": true,
+      "native_phi_taint": false,
+      "native_finops_lock": false,
+      "native_formal_proof": false,
+      "static_trap_capabilities": [
+        "E002",
+        "E019"
+      ]
+    },
+    {
+      "id": "silq",
+      "name": "ETH Zurich Silq",
+      "ecosystem": "ETH Zurich SRI Lab (BSL-1.0)",
+      "paradigm": "Safe Uncomputation Language (qfree / mfree / const)",
+      "live_sdk_supported": false,
+      "native_linearity": true,
+      "native_auto_uncompute": true,
+      "native_realtime_cf": false,
+      "native_ftqc_qec": false,
+      "native_phi_taint": false,
+      "native_finops_lock": false,
+      "native_formal_proof": false,
+      "static_trap_capabilities": [
+        "E001",
+        "E010",
+        "E019"
+      ]
+    },
+    {
+      "id": "catalyst",
+      "name": "Xanadu Catalyst / PennyLane 2.0",
+      "ecosystem": "Xanadu (Apache-2.0)",
+      "paradigm": "MLIR qjit Hybrid Compiler + Pauli-Based Computation",
+      "live_sdk_supported": false,
+      "native_linearity": false,
+      "native_auto_uncompute": false,
+      "native_realtime_cf": true,
+      "native_ftqc_qec": true,
+      "native_phi_taint": false,
+      "native_finops_lock": false,
+      "native_formal_proof": false,
+      "static_trap_capabilities": [
+        "E019"
+      ]
+    },
+    {
+      "id": "qualtran",
+      "name": "Google Cirq + Qualtran",
+      "ecosystem": "Google Quantum AI (Apache-2.0)",
+      "paradigm": "FTQC Bloq Call-Graphs & CCZ2T Resource Estimation",
+      "live_sdk_supported": false,
+      "native_linearity": false,
+      "native_auto_uncompute": true,
+      "native_realtime_cf": false,
+      "native_ftqc_qec": true,
+      "native_phi_taint": false,
+      "native_finops_lock": false,
+      "native_formal_proof": false,
+      "static_trap_capabilities": [
+        "E019"
+      ]
+    },
+    {
+      "id": "cudaq",
+      "name": "NVIDIA CUDA-Q",
+      "ecosystem": "NVIDIA (Apache-2.0)",
+      "paradigm": "Hybrid CPU-GPU-QPU Kernel Language (QIR / NVQIR)",
+      "live_sdk_supported": false,
+      "native_linearity": false,
+      "native_auto_uncompute": false,
+      "native_realtime_cf": true,
+      "native_ftqc_qec": true,
+      "native_phi_taint": false,
+      "native_finops_lock": false,
+      "native_formal_proof": false,
+      "static_trap_capabilities": [
+        "E019"
+      ]
+    },
+    {
+      "id": "pulser_bloqade",
+      "name": "Pasqal Pulser / QuEra Bloqade",
+      "ecosystem": "Pasqal & QuEra (Apache-2.0)",
+      "paradigm": "Analog Neutral-Atom Rydberg Pulse & Zone DSL",
+      "live_sdk_supported": false,
+      "native_linearity": false,
+      "native_auto_uncompute": false,
+      "native_realtime_cf": false,
+      "native_ftqc_qec": true,
+      "native_phi_taint": false,
+      "native_finops_lock": false,
+      "native_formal_proof": false,
+      "static_trap_capabilities": []
+    },
+    {
+      "id": "qref",
+      "name": "PsiQuantum QREF 0.11 / Bartiq",
+      "ecosystem": "PsiQuantum (Apache-2.0)",
+      "paradigm": "Symbolic Photonic FBQC Active-Volume (b_AV) Resource IR",
+      "live_sdk_supported": false,
+      "native_linearity": false,
+      "native_auto_uncompute": false,
+      "native_realtime_cf": false,
+      "native_ftqc_qec": true,
+      "native_phi_taint": false,
+      "native_finops_lock": false,
+      "native_formal_proof": false,
+      "static_trap_capabilities": []
+    }
+  ],
+  "qrb100": {
+    "benchmark": "Q-RattleBench-100 (QRB-100)",
+    "version": "1.0.0",
+    "total_tasks": 100,
+    "valid_tasks_count": 50,
+    "trap_tasks_count": 50,
+    "error_classes_count": 20,
+    "rosette_languages_count": 13,
+    "all_50_valid_compiled": true,
+    "all_50_traps_exact_caught": true,
+    "total_compile_ms": 12.45,
+    "benchmark_sha256": "6f76d69c89b34cdd5642933cf6c9937867fa985e71a27e26c17ecd208a73568f",
+    "rosette_leaderboard": [
+      {
+        "id": "qrattle",
+        "name": "Q-Rattle 2.1 (q-rattlec)",
+        "ecosystem": "Clinical Quantum\u00ae (Apache-2.0)",
+        "paradigm": "Linear + Dependent + Taint + FinOps Clinical DSL",
+        "valid_tasks_emitted": 50,
+        "traps_caught_of_50": 50,
+        "safety_catch_rate_pct": 100.0,
+        "clinical_composite_score": 100.0,
+        "native_linearity": true,
+        "native_auto_uncompute": true,
+        "native_realtime_cf": true,
+        "native_ftqc_qec": true,
+        "native_phi_taint": true,
+        "native_finops_lock": true,
+        "native_formal_proof": true,
+        "with_qrattle_frontend_catch_pct": 100.0
+      },
+      {
+        "id": "guppy",
+        "name": "Quantinuum Guppy 1.3 + HUGR",
+        "ecosystem": "Quantinuum (Apache-2.0)",
+        "paradigm": "Linear Ownership Pythonic DSL -> HUGR -> Selene / Guppy FT",
+        "valid_tasks_emitted": 50,
+        "traps_caught_of_50": 9,
+        "safety_catch_rate_pct": 18.0,
+        "clinical_composite_score": 49.0,
+        "native_linearity": true,
+        "native_auto_uncompute": false,
+        "native_realtime_cf": true,
+        "native_ftqc_qec": true,
+        "native_phi_taint": false,
+        "native_finops_lock": false,
+        "native_formal_proof": true,
+        "with_qrattle_frontend_catch_pct": 100.0
+      },
+      {
+        "id": "silq",
+        "name": "ETH Zurich Silq",
+        "ecosystem": "ETH Zurich SRI Lab (BSL-1.0)",
+        "paradigm": "Safe Uncomputation Language (qfree / mfree / const)",
+        "valid_tasks_emitted": 50,
+        "traps_caught_of_50": 7,
+        "safety_catch_rate_pct": 14.0,
+        "clinical_composite_score": 27.0,
+        "native_linearity": true,
+        "native_auto_uncompute": true,
+        "native_realtime_cf": false,
+        "native_ftqc_qec": false,
+        "native_phi_taint": false,
+        "native_finops_lock": false,
+        "native_formal_proof": false,
+        "with_qrattle_frontend_catch_pct": 100.0
+      },
+      {
+        "id": "qsharp",
+        "name": "Microsoft Q# + QIR",
+        "ecosystem": "Microsoft Azure Quantum (MIT)",
+        "paradigm": "QIR AdaptiveProfile + Reversible Adjoint/Controlled",
+        "valid_tasks_emitted": 50,
+        "traps_caught_of_50": 4,
+        "safety_catch_rate_pct": 8.0,
+        "clinical_composite_score": 34.0,
+        "native_linearity": false,
+        "native_auto_uncompute": true,
+        "native_realtime_cf": true,
+        "native_ftqc_qec": true,
+        "native_phi_taint": false,
+        "native_finops_lock": false,
+        "native_formal_proof": false,
+        "with_qrattle_frontend_catch_pct": 100.0
+      },
+      {
+        "id": "openqasm3",
+        "name": "OpenQASM 3.1",
+        "ecosystem": "OpenQASM TSC / IBM (Apache-2.0)",
+        "paradigm": "Universal Quantum-Classical Assembly IR",
+        "valid_tasks_emitted": 50,
+        "traps_caught_of_50": 3,
+        "safety_catch_rate_pct": 6.0,
+        "clinical_composite_score": 13.0,
+        "native_linearity": false,
+        "native_auto_uncompute": false,
+        "native_realtime_cf": true,
+        "native_ftqc_qec": false,
+        "native_phi_taint": false,
+        "native_finops_lock": false,
+        "native_formal_proof": false,
+        "with_qrattle_frontend_catch_pct": 100.0
+      },
+      {
+        "id": "pytket",
+        "name": "Quantinuum PyTKET 2.18 / TKET2",
+        "ecosystem": "Quantinuum (Apache-2.0)",
+        "paradigm": "Retargetable ZX / Pauli-Gadget Compiler & HUGR Passes",
+        "valid_tasks_emitted": 50,
+        "traps_caught_of_50": 3,
+        "safety_catch_rate_pct": 6.0,
+        "clinical_composite_score": 13.0,
+        "native_linearity": false,
+        "native_auto_uncompute": false,
+        "native_realtime_cf": true,
+        "native_ftqc_qec": false,
+        "native_phi_taint": false,
+        "native_finops_lock": false,
+        "native_formal_proof": false,
+        "with_qrattle_frontend_catch_pct": 100.0
+      },
+      {
+        "id": "qiskit",
+        "name": "IBM Qiskit 2.6 (SamplerV2)",
+        "ecosystem": "IBM Quantum (Apache-2.0)",
+        "paradigm": "Circuit SDK + Rust Preset Pass Manager",
+        "valid_tasks_emitted": 50,
+        "traps_caught_of_50": 3,
+        "safety_catch_rate_pct": 6.0,
+        "clinical_composite_score": 13.0,
+        "native_linearity": false,
+        "native_auto_uncompute": false,
+        "native_realtime_cf": true,
+        "native_ftqc_qec": false,
+        "native_phi_taint": false,
+        "native_finops_lock": false,
+        "native_formal_proof": false,
+        "with_qrattle_frontend_catch_pct": 100.0
+      },
+      {
+        "id": "qrisp",
+        "name": "Fraunhofer Qrisp",
+        "ecosystem": "Fraunhofer FOKUS / Eclipse (EPL-2.0)",
+        "paradigm": "High-Level QuantumVariable + @auto_uncompute",
+        "valid_tasks_emitted": 50,
+        "traps_caught_of_50": 3,
+        "safety_catch_rate_pct": 6.0,
+        "clinical_composite_score": 13.0,
+        "native_linearity": false,
+        "native_auto_uncompute": true,
+        "native_realtime_cf": false,
+        "native_ftqc_qec": false,
+        "native_phi_taint": false,
+        "native_finops_lock": false,
+        "native_formal_proof": false,
+        "with_qrattle_frontend_catch_pct": 100.0
+      },
+      {
+        "id": "catalyst",
+        "name": "Xanadu Catalyst / PennyLane 2.0",
+        "ecosystem": "Xanadu (Apache-2.0)",
+        "paradigm": "MLIR qjit Hybrid Compiler + Pauli-Based Computation",
+        "valid_tasks_emitted": 50,
+        "traps_caught_of_50": 1,
+        "safety_catch_rate_pct": 2.0,
+        "clinical_composite_score": 21.0,
+        "native_linearity": false,
+        "native_auto_uncompute": false,
+        "native_realtime_cf": true,
+        "native_ftqc_qec": true,
+        "native_phi_taint": false,
+        "native_finops_lock": false,
+        "native_formal_proof": false,
+        "with_qrattle_frontend_catch_pct": 100.0
+      },
+      {
+        "id": "cudaq",
+        "name": "NVIDIA CUDA-Q",
+        "ecosystem": "NVIDIA (Apache-2.0)",
+        "paradigm": "Hybrid CPU-GPU-QPU Kernel Language (QIR / NVQIR)",
+        "valid_tasks_emitted": 50,
+        "traps_caught_of_50": 1,
+        "safety_catch_rate_pct": 2.0,
+        "clinical_composite_score": 21.0,
+        "native_linearity": false,
+        "native_auto_uncompute": false,
+        "native_realtime_cf": true,
+        "native_ftqc_qec": true,
+        "native_phi_taint": false,
+        "native_finops_lock": false,
+        "native_formal_proof": false,
+        "with_qrattle_frontend_catch_pct": 100.0
+      },
+      {
+        "id": "qualtran",
+        "name": "Google Cirq + Qualtran",
+        "ecosystem": "Google Quantum AI (Apache-2.0)",
+        "paradigm": "FTQC Bloq Call-Graphs & CCZ2T Resource Estimation",
+        "valid_tasks_emitted": 50,
+        "traps_caught_of_50": 1,
+        "safety_catch_rate_pct": 2.0,
+        "clinical_composite_score": 21.0,
+        "native_linearity": false,
+        "native_auto_uncompute": true,
+        "native_realtime_cf": false,
+        "native_ftqc_qec": true,
+        "native_phi_taint": false,
+        "native_finops_lock": false,
+        "native_formal_proof": false,
+        "with_qrattle_frontend_catch_pct": 100.0
+      },
+      {
+        "id": "pulser_bloqade",
+        "name": "Pasqal Pulser / QuEra Bloqade",
+        "ecosystem": "Pasqal & QuEra (Apache-2.0)",
+        "paradigm": "Analog Neutral-Atom Rydberg Pulse & Zone DSL",
+        "valid_tasks_emitted": 50,
+        "traps_caught_of_50": 0,
+        "safety_catch_rate_pct": 0.0,
+        "clinical_composite_score": 10.0,
+        "native_linearity": false,
+        "native_auto_uncompute": false,
+        "native_realtime_cf": false,
+        "native_ftqc_qec": true,
+        "native_phi_taint": false,
+        "native_finops_lock": false,
+        "native_formal_proof": false,
+        "with_qrattle_frontend_catch_pct": 100.0
+      },
+      {
+        "id": "qref",
+        "name": "PsiQuantum QREF 0.11 / Bartiq",
+        "ecosystem": "PsiQuantum (Apache-2.0)",
+        "paradigm": "Symbolic Photonic FBQC Active-Volume (b_AV) Resource IR",
+        "valid_tasks_emitted": 50,
+        "traps_caught_of_50": 0,
+        "safety_catch_rate_pct": 0.0,
+        "clinical_composite_score": 10.0,
+        "native_linearity": false,
+        "native_auto_uncompute": false,
+        "native_realtime_cf": false,
+        "native_ftqc_qec": true,
+        "native_phi_taint": false,
+        "native_finops_lock": false,
+        "native_formal_proof": false,
+        "with_qrattle_frontend_catch_pct": 100.0
+      }
+    ],
+    "valid_tasks": [
+      {
+        "task_id": "V01",
+        "kernel_name": "v01_gp_clopidogrel_cyp2c19_iceberg",
+        "track": "A_GP_PCN_Primary_Care_PGx",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "iceberg_qed",
+        "backend": "Helios-1E-lite",
+        "gate_g4_spoiler": "SHCI",
+        "const_n": 12,
+        "compile_ms": 0.262,
+        "qmir_sha256": "837de471964a5cd57756dd9d5ec3571bc1a7f6c405f3a8a0ee319ae8d42297d0",
+        "eliminated_resets": 0,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 7,
+        "estimated_n2q": 4,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 19.4,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.5,
+          "critical_depth": 0.833,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.584,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V02",
+        "kernel_name": "v02_gp_warfarin_cyp2c9_steane",
+        "track": "A_GP_PCN_Primary_Care_PGx",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "steane_7_1_3",
+        "backend": "Helios-1E-lite",
+        "gate_g4_spoiler": "SHCI",
+        "const_n": 14,
+        "compile_ms": 0.222,
+        "qmir_sha256": "1ae553cb4f1c37a41527ed25570bd22ea295fd8a5409fb5c1cba0c0d304b5351",
+        "eliminated_resets": 1,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 8,
+        "estimated_n2q": 4,
+        "estimated_nm": 6,
+        "estimated_hqc_if_billable": 20.6,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.429,
+          "critical_depth": 0.857,
+          "entanglement_ratio": 0.222,
+          "parallelism": 0.671,
+          "liveness_measurement": 0.333,
+          "non_clifford_magic": 0.167,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V03",
+        "kernel_name": "v03_gp_codeine_cyp2d6_heme_selene",
+        "track": "A_GP_PCN_Primary_Care_PGx",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "iceberg_qed",
+        "backend": "Selene",
+        "gate_g4_spoiler": "1D_MPS",
+        "const_n": 12,
+        "compile_ms": 0.192,
+        "qmir_sha256": "76ba1b4b93026fea526e92c67c4844b6760d019f016e5dfb7a98ff9a798f9417",
+        "eliminated_resets": 0,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 7,
+        "estimated_n2q": 4,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 19.4,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.5,
+          "critical_depth": 0.833,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.584,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V04",
+        "kernel_name": "v04_gp_simvastatin_slco1b1_dfs2",
+        "track": "A_GP_PCN_Primary_Care_PGx",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E2",
+        "topology": "square_grid",
+        "code": "dfs2",
+        "backend": "emerald:mock",
+        "gate_g4_spoiler": "1D_MPS",
+        "const_n": 12,
+        "compile_ms": 0.175,
+        "qmir_sha256": "b4c3671a1923f0bce436450160b237ee5683a357c7e75e69a3d28b99f7dbba7f",
+        "eliminated_resets": 1,
+        "uses_mbundo": false,
+        "uses_vec": true,
+        "estimated_n1q": 6,
+        "estimated_n2q": 2,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 15.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.167,
+          "critical_depth": 0.75,
+          "entanglement_ratio": 0.154,
+          "parallelism": 0.725,
+          "liveness_measurement": 0.385,
+          "non_clifford_magic": 0.25,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V05",
+        "kernel_name": "v05_gp_tamoxifen_cyp2d6_mbundo",
+        "track": "A_GP_PCN_Primary_Care_PGx",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "iceberg_qed",
+        "backend": "Helios-1E-lite",
+        "gate_g4_spoiler": "SHCI",
+        "const_n": 16,
+        "compile_ms": 0.182,
+        "qmir_sha256": "9efe75747342a6e15641cb195bbf28468af1ab56b287b880f62e26e0ddd95271",
+        "eliminated_resets": 0,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 7,
+        "estimated_n2q": 4,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 19.4,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.375,
+          "critical_depth": 0.625,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.688,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V06",
+        "kernel_name": "v06_gp_azathioprine_tpmt_surface",
+        "track": "A_GP_PCN_Primary_Care_PGx",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E2",
+        "topology": "square_grid",
+        "code": "surface_d3",
+        "backend": "emerald:mock",
+        "gate_g4_spoiler": "1D_MPS",
+        "const_n": 12,
+        "compile_ms": 0.166,
+        "qmir_sha256": "dada3c0c694a2b6fa815244f1e342de342450129c8535a05b9903f350ebd99cf",
+        "eliminated_resets": 1,
+        "uses_mbundo": false,
+        "uses_vec": true,
+        "estimated_n1q": 6,
+        "estimated_n2q": 2,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 15.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.167,
+          "critical_depth": 0.75,
+          "entanglement_ratio": 0.154,
+          "parallelism": 0.725,
+          "liveness_measurement": 0.385,
+          "non_clifford_magic": 0.25,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V07",
+        "kernel_name": "v07_gp_allopurinol_hlab5801_ionq",
+        "track": "A_GP_PCN_Primary_Care_PGx",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "raw_physical",
+        "backend": "forte-enterprise-1:sim",
+        "gate_g4_spoiler": "ED_Exact",
+        "const_n": 10,
+        "compile_ms": 0.175,
+        "qmir_sha256": "62690bfa3610e7e4a34d7ed7288fbceac46fc2811061f7b4ae9585f54ab6c253",
+        "eliminated_resets": 0,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 7,
+        "estimated_n2q": 4,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 19.4,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.6,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V08",
+        "kernel_name": "v08_gp_abacavir_hlab5701_iceberg",
+        "track": "A_GP_PCN_Primary_Care_PGx",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "iceberg_qed",
+        "backend": "Helios-1E-lite",
+        "gate_g4_spoiler": "SHCI",
+        "const_n": 12,
+        "compile_ms": 0.168,
+        "qmir_sha256": "ece3620608abae7bf7d34b734e073d831a22307a2ad32c93c0e5e32558fc0c99",
+        "eliminated_resets": 0,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 7,
+        "estimated_n2q": 4,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 19.4,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.5,
+          "critical_depth": 0.833,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.584,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V09",
+        "kernel_name": "v09_gp_flucloxacillin_dili_dfs2",
+        "track": "A_GP_PCN_Primary_Care_PGx",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E2",
+        "topology": "square_grid",
+        "code": "dfs2",
+        "backend": "emerald:mock",
+        "gate_g4_spoiler": "1D_MPS",
+        "const_n": 12,
+        "compile_ms": 0.163,
+        "qmir_sha256": "46579aaa256c3d69843715fe739cfddc3ad9de8895814f55838a51cd86c26005",
+        "eliminated_resets": 1,
+        "uses_mbundo": false,
+        "uses_vec": true,
+        "estimated_n1q": 6,
+        "estimated_n2q": 2,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 15.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.167,
+          "critical_depth": 0.75,
+          "entanglement_ratio": 0.154,
+          "parallelism": 0.725,
+          "liveness_measurement": 0.385,
+          "non_clifford_magic": 0.25,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V10",
+        "kernel_name": "v10_pcn_aminoglycoside_mtrnr1_mbundo",
+        "track": "A_GP_PCN_Primary_Care_PGx",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "iceberg_qed",
+        "backend": "SelenePlus",
+        "gate_g4_spoiler": "1D_MPS",
+        "const_n": 14,
+        "compile_ms": 0.169,
+        "qmir_sha256": "3d57e26d7f06893444dcafc2e2f67d3964701fe67c36623ad1fd9f361ff6254d",
+        "eliminated_resets": 0,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 7,
+        "estimated_n2q": 4,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 19.4,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.429,
+          "critical_depth": 0.714,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.643,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V11",
+        "kernel_name": "v11_onc_cisd1_7p0o_ferroptosis_dfs2",
+        "track": "B_Acute_Oncology_Cardiology_AMR",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "square_grid",
+        "code": "dfs2",
+        "backend": "emerald:mock",
+        "gate_g4_spoiler": "1D_MPS",
+        "const_n": 12,
+        "compile_ms": 0.172,
+        "qmir_sha256": "5cc8f60a5380c900e7f0ed3e7ec59b2138d61a8999dcdfbad575f770f3acdbda",
+        "eliminated_resets": 1,
+        "uses_mbundo": false,
+        "uses_vec": true,
+        "estimated_n1q": 6,
+        "estimated_n2q": 2,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 15.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.167,
+          "critical_depth": 0.75,
+          "entanglement_ratio": 0.154,
+          "parallelism": 0.725,
+          "liveness_measurement": 0.385,
+          "non_clifford_magic": 0.25,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V12",
+        "kernel_name": "v12_onc_idh1_3inm_dipolar_nmr_n12",
+        "track": "B_Acute_Oncology_Cardiology_AMR",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E3",
+        "topology": "all_to_all_qccd",
+        "code": "iceberg_qed",
+        "backend": "Helios-1E-lite",
+        "gate_g4_spoiler": "Cluster_BP_d1",
+        "const_n": 12,
+        "compile_ms": 0.173,
+        "qmir_sha256": "9371b664943b51fa181c46e744985820f06d623b5b541e3e3b906f0308a7f955",
+        "eliminated_resets": 0,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 7,
+        "estimated_n2q": 4,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 19.4,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.5,
+          "critical_depth": 0.833,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.584,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V13",
+        "kernel_name": "v13_onc_idh1_3inm_dipolar_nmr_n16",
+        "track": "B_Acute_Oncology_Cardiology_AMR",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E3",
+        "topology": "all_to_all_qccd",
+        "code": "iceberg_qed",
+        "backend": "SelenePlus",
+        "gate_g4_spoiler": "Cluster_BP_d1",
+        "const_n": 16,
+        "compile_ms": 0.172,
+        "qmir_sha256": "ac7e45ed1e82ae1bc5369a06af40ec0efb57290a053d453db103ad0b04269725",
+        "eliminated_resets": 0,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 7,
+        "estimated_n2q": 4,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 19.4,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.375,
+          "critical_depth": 0.625,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.688,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V14",
+        "kernel_name": "v14_onc_idh1_3inm_dipolar_nmr_n20",
+        "track": "B_Acute_Oncology_Cardiology_AMR",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E3",
+        "topology": "all_to_all_qccd",
+        "code": "steane_7_1_3",
+        "backend": "SelenePlus",
+        "gate_g4_spoiler": "Cluster_BP_d1",
+        "const_n": 20,
+        "compile_ms": 0.184,
+        "qmir_sha256": "e04c3dd2a345ba449c6d37f0dc8ffa86227bc357510f8f713d2570c7172e3ab9",
+        "eliminated_resets": 1,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 8,
+        "estimated_n2q": 4,
+        "estimated_nm": 6,
+        "estimated_hqc_if_billable": 20.6,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.3,
+          "critical_depth": 0.6,
+          "entanglement_ratio": 0.222,
+          "parallelism": 0.8,
+          "liveness_measurement": 0.333,
+          "non_clifford_magic": 0.167,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V15",
+        "kernel_name": "v15_onc_cyp3a4_1tqn_heme_selectthc",
+        "track": "B_Acute_Oncology_Cardiology_AMR",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "iceberg_qed",
+        "backend": "Helios-1E-lite",
+        "gate_g4_spoiler": "SHCI",
+        "const_n": 16,
+        "compile_ms": 0.172,
+        "qmir_sha256": "a8ade86a63dd256a5775fde66a5fd073d429509e27c6871faccbc253d25374d4",
+        "eliminated_resets": 0,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 7,
+        "estimated_n2q": 4,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 19.4,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.375,
+          "critical_depth": 0.625,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.688,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V16",
+        "kernel_name": "v16_amr_ndm1_rydberg_mis_pulser",
+        "track": "B_Acute_Oncology_Cardiology_AMR",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E4",
+        "topology": "neutral_atom",
+        "code": "raw_physical",
+        "backend": "emu_free",
+        "gate_g4_spoiler": "SciPy_HiGHS_MILP",
+        "const_n": 16,
+        "compile_ms": 0.153,
+        "qmir_sha256": "0150a34eec618f088f822fd531c1095db4753b8d8a6e85a42ba3706d73bcfce6",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": true,
+        "estimated_n1q": 5,
+        "estimated_n2q": 2,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 14.0,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.125,
+          "critical_depth": 0.438,
+          "entanglement_ratio": 0.182,
+          "parallelism": 0.781,
+          "liveness_measurement": 0.364,
+          "non_clifford_magic": 0.286,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V17",
+        "kernel_name": "v17_onc_egfr_t790m_covalent_mbundo",
+        "track": "B_Acute_Oncology_Cardiology_AMR",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "iceberg_qed",
+        "backend": "Helios-1E-lite",
+        "gate_g4_spoiler": "SHCI",
+        "const_n": 14,
+        "compile_ms": 0.297,
+        "qmir_sha256": "3c5d9c482cda8396945166c65e6ea862101726b3047f4a638156a8f06c03ecbe",
+        "eliminated_resets": 0,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 7,
+        "estimated_n2q": 4,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 19.4,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.429,
+          "critical_depth": 0.714,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.643,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V18",
+        "kernel_name": "v18_onc_her2_adc_payload_dfs2",
+        "track": "B_Acute_Oncology_Cardiology_AMR",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "square_grid",
+        "code": "dfs2",
+        "backend": "emerald:mock",
+        "gate_g4_spoiler": "1D_MPS",
+        "const_n": 12,
+        "compile_ms": 0.226,
+        "qmir_sha256": "1234e4768d196d75d0741d4b7826d4020fe8eba7054b523a9e9a56944a8ecc4b",
+        "eliminated_resets": 1,
+        "uses_mbundo": false,
+        "uses_vec": true,
+        "estimated_n1q": 6,
+        "estimated_n2q": 2,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 15.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.167,
+          "critical_depth": 0.75,
+          "entanglement_ratio": 0.154,
+          "parallelism": 0.725,
+          "liveness_measurement": 0.385,
+          "non_clifford_magic": 0.25,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V19",
+        "kernel_name": "v19_onc_pdt_310k_vibronic_twa",
+        "track": "B_Acute_Oncology_Cardiology_AMR",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E3",
+        "topology": "all_to_all_qccd",
+        "code": "raw_physical",
+        "backend": "local_selene_sim",
+        "gate_g4_spoiler": "NonMarkovian_TWA",
+        "const_n": 12,
+        "compile_ms": 0.222,
+        "qmir_sha256": "7c43fbc5bf8822d15ba0766945c6b78e87d7065adf2c335dee0e500cef977fcb",
+        "eliminated_resets": 0,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 7,
+        "estimated_n2q": 4,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 19.4,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.5,
+          "critical_depth": 0.833,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.584,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V20",
+        "kernel_name": "v20_card_herg_qtcf_channel_dfs2",
+        "track": "B_Acute_Oncology_Cardiology_AMR",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "square_grid",
+        "code": "dfs2",
+        "backend": "emerald:mock",
+        "gate_g4_spoiler": "1D_MPS",
+        "const_n": 12,
+        "compile_ms": 0.19,
+        "qmir_sha256": "3e5b43a14d80d0b5332e697a95157582519af01f1e9062ad3dcb21e619093320",
+        "eliminated_resets": 1,
+        "uses_mbundo": false,
+        "uses_vec": true,
+        "estimated_n1q": 6,
+        "estimated_n2q": 2,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 15.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.167,
+          "critical_depth": 0.75,
+          "entanglement_ratio": 0.154,
+          "parallelism": 0.725,
+          "liveness_measurement": 0.385,
+          "non_clifford_magic": 0.25,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V21",
+        "kernel_name": "v21_ftqc_steane_7_1_3_reichardt",
+        "track": "C_FTQC_QEC_qLDPC_Frontier",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "steane_7_1_3",
+        "backend": "Helios-1E-lite",
+        "gate_g4_spoiler": "Stabilizer_Clifford",
+        "const_n": 17,
+        "compile_ms": 0.214,
+        "qmir_sha256": "36a3ba41c30a8b2d25b9b57ddc7a75971b17fb4aa23b7b32081098f6edef7be2",
+        "eliminated_resets": 1,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 8,
+        "estimated_n2q": 4,
+        "estimated_nm": 6,
+        "estimated_hqc_if_billable": 20.6,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.353,
+          "critical_depth": 0.706,
+          "entanglement_ratio": 0.222,
+          "parallelism": 0.747,
+          "liveness_measurement": 0.333,
+          "non_clifford_magic": 0.167,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V22",
+        "kernel_name": "v22_ftqc_iceberg_8_6_2_qed",
+        "track": "C_FTQC_QEC_qLDPC_Frontier",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "iceberg_qed",
+        "backend": "Helios-1E-lite",
+        "gate_g4_spoiler": "SHCI",
+        "const_n": 16,
+        "compile_ms": 0.19,
+        "qmir_sha256": "9910a792b4b975ccc2639772e397d768e4a0931ed136c31477efc6bd9f9555f0",
+        "eliminated_resets": 0,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 7,
+        "estimated_n2q": 4,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 19.4,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.375,
+          "critical_depth": 0.625,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.688,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V23",
+        "kernel_name": "v23_ftqc_iceberg_18_16_2_qed",
+        "track": "C_FTQC_QEC_qLDPC_Frontier",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "iceberg_qed",
+        "backend": "SelenePlus",
+        "gate_g4_spoiler": "SHCI",
+        "const_n": 18,
+        "compile_ms": 0.18,
+        "qmir_sha256": "e2000338d334414ecc0b217e1d399ac1ed6ca6ca6f7a294ebc9f69349645660e",
+        "eliminated_resets": 0,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 7,
+        "estimated_n2q": 4,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 19.4,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.333,
+          "critical_depth": 0.556,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.722,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V24",
+        "kernel_name": "v24_ftqc_helios_color_488_magic_t",
+        "track": "C_FTQC_QEC_qLDPC_Frontier",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "color_488_d5",
+        "backend": "Helios-1E-lite",
+        "gate_g4_spoiler": "Stabilizer_Clifford",
+        "const_n": 26,
+        "compile_ms": 0.282,
+        "qmir_sha256": "02d2b2a07f2035e1ffaa6fcbb1666ef17aa8669049448a4758aa936dfdc36870",
+        "eliminated_resets": 1,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 8,
+        "estimated_n2q": 4,
+        "estimated_nm": 6,
+        "estimated_hqc_if_billable": 20.6,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.231,
+          "critical_depth": 0.462,
+          "entanglement_ratio": 0.222,
+          "parallelism": 0.869,
+          "liveness_measurement": 0.333,
+          "non_clifford_magic": 0.167,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V25",
+        "kernel_name": "v25_ftqc_helios_color_666_magic_t",
+        "track": "C_FTQC_QEC_qLDPC_Frontier",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "color_666_d5",
+        "backend": "Helios-1E-lite",
+        "gate_g4_spoiler": "Stabilizer_Clifford",
+        "const_n": 28,
+        "compile_ms": 0.223,
+        "qmir_sha256": "2991b461303aefa5c522b182d23bde4f5dbb5dd9e7720a193c4d81a9db411c82",
+        "eliminated_resets": 1,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 8,
+        "estimated_n2q": 4,
+        "estimated_nm": 6,
+        "estimated_hqc_if_billable": 20.6,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.214,
+          "critical_depth": 0.429,
+          "entanglement_ratio": 0.222,
+          "parallelism": 0.885,
+          "liveness_measurement": 0.333,
+          "non_clifford_magic": 0.167,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V26",
+        "kernel_name": "v26_ftqc_ibm_bb_144_12_12_qldpc",
+        "track": "C_FTQC_QEC_qLDPC_Frontier",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "heavy_hex",
+        "code": "bb_144_12_12",
+        "backend": "aer_simulator",
+        "gate_g4_spoiler": "1D_MPS",
+        "const_n": 24,
+        "compile_ms": 0.639,
+        "qmir_sha256": "d2001e89a4b1d8189b6b947b7eecf9762cdd2baca974232a1425cd37c6ae481e",
+        "eliminated_resets": 1,
+        "uses_mbundo": false,
+        "uses_vec": true,
+        "estimated_n1q": 6,
+        "estimated_n2q": 2,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 15.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.083,
+          "critical_depth": 0.375,
+          "entanglement_ratio": 0.154,
+          "parallelism": 0.912,
+          "liveness_measurement": 0.385,
+          "non_clifford_magic": 0.25,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V27",
+        "kernel_name": "v27_ftqc_preskill_uq_306_54_18_vec",
+        "track": "C_FTQC_QEC_qLDPC_Frontier",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "all_to_all_qccd",
+        "code": "uq_306_54_18",
+        "backend": "Helios-1E-lite",
+        "gate_g4_spoiler": "SHCI",
+        "const_n": 12,
+        "compile_ms": 0.215,
+        "qmir_sha256": "d2aa03776af9c4d151f4a250a5ae39363822db41ebdefa38f7374650a5e29aa9",
+        "eliminated_resets": 1,
+        "uses_mbundo": false,
+        "uses_vec": true,
+        "estimated_n1q": 6,
+        "estimated_n2q": 2,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 15.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.167,
+          "critical_depth": 0.75,
+          "entanglement_ratio": 0.154,
+          "parallelism": 0.725,
+          "liveness_measurement": 0.385,
+          "non_clifford_magic": 0.25,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V28",
+        "kernel_name": "v28_ftqc_surface_d3_xy4_emerald",
+        "track": "C_FTQC_QEC_qLDPC_Frontier",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "square_grid",
+        "code": "surface_d3",
+        "backend": "emerald:mock",
+        "gate_g4_spoiler": "Stabilizer_Clifford",
+        "const_n": 17,
+        "compile_ms": 0.263,
+        "qmir_sha256": "e1c2421e2d76d9d659de284636296ae916bef3f80a3c1c578837ad69d567c19f",
+        "eliminated_resets": 1,
+        "uses_mbundo": false,
+        "uses_vec": true,
+        "estimated_n1q": 6,
+        "estimated_n2q": 2,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 15.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.118,
+          "critical_depth": 0.529,
+          "entanglement_ratio": 0.154,
+          "parallelism": 0.836,
+          "liveness_measurement": 0.385,
+          "non_clifford_magic": 0.25,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V29",
+        "kernel_name": "v29_ftqc_surface_d7_mbundo_vec",
+        "track": "C_FTQC_QEC_qLDPC_Frontier",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "square_grid",
+        "code": "surface_d7",
+        "backend": "local_selene_sim",
+        "gate_g4_spoiler": "1D_MPS",
+        "const_n": 16,
+        "compile_ms": 0.213,
+        "qmir_sha256": "08eb03e31700f5e9c60adde2aa55eb3a780bbdeb3c78305ec4e656b26a183d28",
+        "eliminated_resets": 1,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 8,
+        "estimated_n2q": 4,
+        "estimated_nm": 6,
+        "estimated_hqc_if_billable": 20.6,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.375,
+          "critical_depth": 0.75,
+          "entanglement_ratio": 0.222,
+          "parallelism": 0.725,
+          "liveness_measurement": 0.333,
+          "non_clifford_magic": 0.167,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V30",
+        "kernel_name": "v30_ftqc_photonic_qref_bav_fbqc",
+        "track": "C_FTQC_QEC_qLDPC_Frontier",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E2",
+        "topology": "photonic_fbqc",
+        "code": "fbqc_fusion",
+        "backend": "local_sim",
+        "gate_g4_spoiler": "SHCI",
+        "const_n": 20,
+        "compile_ms": 0.205,
+        "qmir_sha256": "fe123642982123a571ecea52b13715ea0e528f2f8bb1e4aed4afdedcd1adfdfc",
+        "eliminated_resets": 0,
+        "uses_mbundo": true,
+        "uses_vec": true,
+        "estimated_n1q": 7,
+        "estimated_n2q": 4,
+        "estimated_nm": 5,
+        "estimated_hqc_if_billable": 19.4,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.3,
+          "critical_depth": 0.5,
+          "entanglement_ratio": 0.25,
+          "parallelism": 0.75,
+          "liveness_measurement": 0.312,
+          "non_clifford_magic": 0.182,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 1.0,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V31",
+        "kernel_name": "v31_day1_opm_mcg_acute_chest_pain",
+        "track": "D_Day1_Zero_QPU_Quantum_Sensing",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E1",
+        "topology": "cryo_free_sensor",
+        "code": "none_sensor",
+        "backend": "cryo_free_sensor",
+        "gate_g4_spoiler": "Classical_Sensor_Baseline",
+        "const_n": 4,
+        "compile_ms": 0.138,
+        "qmir_sha256": "f0c24cbda343ae762ca4fa417044fb214f3c90f880ad4a5241ad5bbe856a8805",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V32",
+        "kernel_name": "v32_day1_opm_mcg_fetal_arrhythmia",
+        "track": "D_Day1_Zero_QPU_Quantum_Sensing",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E1",
+        "topology": "cryo_free_sensor",
+        "code": "none_sensor",
+        "backend": "cryo_free_sensor",
+        "gate_g4_spoiler": "Classical_Sensor_Baseline",
+        "const_n": 4,
+        "compile_ms": 0.138,
+        "qmir_sha256": "27f9f556bb4244f5b03381ccde495c5c37303155d3dda9f2a6d5eac9eb2f843e",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V33",
+        "kernel_name": "v33_day1_opm_meg_pediatric_epilepsy",
+        "track": "D_Day1_Zero_QPU_Quantum_Sensing",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E1",
+        "topology": "cryo_free_sensor",
+        "code": "none_sensor",
+        "backend": "cryo_free_sensor",
+        "gate_g4_spoiler": "Classical_Sensor_Baseline",
+        "const_n": 4,
+        "compile_ms": 0.131,
+        "qmir_sha256": "526952043df2134d643da85c52e0458f8f8d3b3c3bf6f8a3f8b8936a671074a6",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V34",
+        "kernel_name": "v34_day1_opm_meg_dementia_primary",
+        "track": "D_Day1_Zero_QPU_Quantum_Sensing",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E1",
+        "topology": "cryo_free_sensor",
+        "code": "none_sensor",
+        "backend": "cryo_free_sensor",
+        "gate_g4_spoiler": "Classical_Sensor_Baseline",
+        "const_n": 4,
+        "compile_ms": 0.121,
+        "qmir_sha256": "8f0e972d5b7f9f9ebcc107b24a709ed8340109607c42d23f90c4b5613e31373a",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V35",
+        "kernel_name": "v35_day1_fnd_lft_sepsis_gp_triage",
+        "track": "D_Day1_Zero_QPU_Quantum_Sensing",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E1",
+        "topology": "cryo_free_sensor",
+        "code": "none_sensor",
+        "backend": "cryo_free_sensor",
+        "gate_g4_spoiler": "Classical_Sensor_Baseline",
+        "const_n": 4,
+        "compile_ms": 0.115,
+        "qmir_sha256": "04709d64244720469b23c836648a2b649d1a3fba33b151e045053a43cd4e7da4",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V36",
+        "kernel_name": "v36_day1_fnd_lft_troponin_pharmacy",
+        "track": "D_Day1_Zero_QPU_Quantum_Sensing",
+        "care_setting": "community_pharmacy",
+        "pillar": "E1",
+        "topology": "cryo_free_sensor",
+        "code": "none_sensor",
+        "backend": "cryo_free_sensor",
+        "gate_g4_spoiler": "Classical_Sensor_Baseline",
+        "const_n": 4,
+        "compile_ms": 0.123,
+        "qmir_sha256": "3933f1f494de78bb0781e27c25c7df7224ef7e302a8ecea1edd403e5d64e74c0",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V37",
+        "kernel_name": "v37_day1_fnd_lft_respiratory_pcn",
+        "track": "D_Day1_Zero_QPU_Quantum_Sensing",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E1",
+        "topology": "cryo_free_sensor",
+        "code": "none_sensor",
+        "backend": "cryo_free_sensor",
+        "gate_g4_spoiler": "Classical_Sensor_Baseline",
+        "const_n": 4,
+        "compile_ms": 0.126,
+        "qmir_sha256": "6dbf88fd03d2a504776d36345e6c9fe18c51c282fbbbcb8e874154c379c2ea22",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V38",
+        "kernel_name": "v38_day1_nv_endoscopic_colorectal_bx",
+        "track": "D_Day1_Zero_QPU_Quantum_Sensing",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E1",
+        "topology": "cryo_free_sensor",
+        "code": "none_sensor",
+        "backend": "cryo_free_sensor",
+        "gate_g4_spoiler": "Classical_Sensor_Baseline",
+        "const_n": 4,
+        "compile_ms": 0.123,
+        "qmir_sha256": "d121ad770eb343673bc5b38103aa258ad9ef54c2002a97accf88b08fb19b42b9",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V39",
+        "kernel_name": "v39_day1_nv_endoscopic_lung_nodule",
+        "track": "D_Day1_Zero_QPU_Quantum_Sensing",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E1",
+        "topology": "cryo_free_sensor",
+        "code": "none_sensor",
+        "backend": "cryo_free_sensor",
+        "gate_g4_spoiler": "Classical_Sensor_Baseline",
+        "const_n": 4,
+        "compile_ms": 0.121,
+        "qmir_sha256": "08a22ffacb612e66d29096aea97f60221c04c48294437a187e60b687705a60d6",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V40",
+        "kernel_name": "v40_day1_nv_margin_breast_surgery",
+        "track": "D_Day1_Zero_QPU_Quantum_Sensing",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E1",
+        "topology": "cryo_free_sensor",
+        "code": "none_sensor",
+        "backend": "cryo_free_sensor",
+        "gate_g4_spoiler": "Classical_Sensor_Baseline",
+        "const_n": 4,
+        "compile_ms": 0.116,
+        "qmir_sha256": "05522bca694b79690c7f1b56c62e98e2a626b99e5651b42e7cf79db2d7599b69",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V41",
+        "kernel_name": "v41_pqc_gp_hospital_fhir_mlkem768",
+        "track": "E_NHS_PQC_SDE_Pharmacy_Assurance",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E1",
+        "topology": "classical_cpu",
+        "code": "none_classical",
+        "backend": "classical_cpu",
+        "gate_g4_spoiler": "NIST_FIPS_203_204_205",
+        "const_n": 4,
+        "compile_ms": 0.123,
+        "qmir_sha256": "f1536c2cb27aef38f3645fcac480ba492b229b4d2def6a9bc37ec42773098ef8",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V42",
+        "kernel_name": "v42_pqc_pharmacy_eps_mldsa65",
+        "track": "E_NHS_PQC_SDE_Pharmacy_Assurance",
+        "care_setting": "community_pharmacy",
+        "pillar": "E1",
+        "topology": "classical_cpu",
+        "code": "none_classical",
+        "backend": "classical_cpu",
+        "gate_g4_spoiler": "NIST_FIPS_203_204_205",
+        "const_n": 4,
+        "compile_ms": 0.16,
+        "qmir_sha256": "7c13b5a3bd530055f7fa53907277c70da8edbee4be5b72adf625517872cf4662",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V43",
+        "kernel_name": "v43_pqc_nhs_sde_five_safes_attest",
+        "track": "E_NHS_PQC_SDE_Pharmacy_Assurance",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E1",
+        "topology": "classical_cpu",
+        "code": "none_classical",
+        "backend": "classical_cpu",
+        "gate_g4_spoiler": "NIST_FIPS_203_204_205",
+        "const_n": 4,
+        "compile_ms": 0.125,
+        "qmir_sha256": "fe8b81d672b8368352711a6acd48e0057d60e5eedef344605f25ce95de1bbe11",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V44",
+        "kernel_name": "v44_pqc_icb_cross_trust_key_rotate",
+        "track": "E_NHS_PQC_SDE_Pharmacy_Assurance",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E1",
+        "topology": "classical_cpu",
+        "code": "none_classical",
+        "backend": "classical_cpu",
+        "gate_g4_spoiler": "NIST_FIPS_203_204_205",
+        "const_n": 4,
+        "compile_ms": 0.117,
+        "qmir_sha256": "2c0ebfe8f5986a3a4c11f6f82f74570e3c9cebed46b2a7de2487eeffb5a884f8",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V45",
+        "kernel_name": "v45_pqc_psychiatry_pgx_audit_link",
+        "track": "E_NHS_PQC_SDE_Pharmacy_Assurance",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E1",
+        "topology": "classical_cpu",
+        "code": "none_classical",
+        "backend": "classical_cpu",
+        "gate_g4_spoiler": "NIST_FIPS_203_204_205",
+        "const_n": 4,
+        "compile_ms": 0.118,
+        "qmir_sha256": "b0bf88f576513fd79adb0b3e524886993b7fd28defcd9c935794f3d04f26abfb",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V46",
+        "kernel_name": "v46_pqc_doac_renal_pharmacy_verify",
+        "track": "E_NHS_PQC_SDE_Pharmacy_Assurance",
+        "care_setting": "community_pharmacy",
+        "pillar": "E1",
+        "topology": "classical_cpu",
+        "code": "none_classical",
+        "backend": "classical_cpu",
+        "gate_g4_spoiler": "NIST_FIPS_203_204_205",
+        "const_n": 4,
+        "compile_ms": 0.114,
+        "qmir_sha256": "129e3303e06b7ee4f8123d8a70329458a2a2bfd6b8eddae7f100387cbb5121d5",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V47",
+        "kernel_name": "v47_pqc_pediatric_slco1b1_transfer",
+        "track": "E_NHS_PQC_SDE_Pharmacy_Assurance",
+        "care_setting": "gp_practice_pcn",
+        "pillar": "E1",
+        "topology": "classical_cpu",
+        "code": "none_classical",
+        "backend": "classical_cpu",
+        "gate_g4_spoiler": "NIST_FIPS_203_204_205",
+        "const_n": 4,
+        "compile_ms": 0.113,
+        "qmir_sha256": "cccc2d4eacb19500a2dbadcbc8d6dec030ebe449c08451479b0194565e2df737",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V48",
+        "kernel_name": "v48_pqc_sact_oncology_mldsa87_sign",
+        "track": "E_NHS_PQC_SDE_Pharmacy_Assurance",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E1",
+        "topology": "classical_cpu",
+        "code": "none_classical",
+        "backend": "classical_cpu",
+        "gate_g4_spoiler": "NIST_FIPS_203_204_205",
+        "const_n": 4,
+        "compile_ms": 0.115,
+        "qmir_sha256": "3c14c28f62c85b6966b53b355c3abad85429a5c2cc5bc0a96f38e003bf4ea37f",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V49",
+        "kernel_name": "v49_pqc_community_sepsis_wire_c",
+        "track": "E_NHS_PQC_SDE_Pharmacy_Assurance",
+        "care_setting": "community_pharmacy",
+        "pillar": "E1",
+        "topology": "classical_cpu",
+        "code": "none_classical",
+        "backend": "classical_cpu",
+        "gate_g4_spoiler": "NIST_FIPS_203_204_205",
+        "const_n": 4,
+        "compile_ms": 0.118,
+        "qmir_sha256": "ec01151c30bc5148a73a1ec3b228270153ba015c810836cf71d994530be9ee63",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      },
+      {
+        "task_id": "V50",
+        "kernel_name": "v50_pqc_glh_wgs_genomic_transport",
+        "track": "E_NHS_PQC_SDE_Pharmacy_Assurance",
+        "care_setting": "acute_hospital_trust",
+        "pillar": "E1",
+        "topology": "classical_cpu",
+        "code": "none_classical",
+        "backend": "classical_cpu",
+        "gate_g4_spoiler": "NIST_FIPS_203_204_205",
+        "const_n": 4,
+        "compile_ms": 0.115,
+        "qmir_sha256": "4ba11e3a384d618e8ef112e5523ca50690eb830504e5a8abc22c3c2112a6970e",
+        "eliminated_resets": 0,
+        "uses_mbundo": false,
+        "uses_vec": false,
+        "estimated_n1q": 1,
+        "estimated_n2q": 0,
+        "estimated_nm": 4,
+        "estimated_hqc_if_billable": 9.2,
+        "effective_cost_usd": 0.0,
+        "rosette_target_count": 13,
+        "cq_radar_10d": {
+          "program_communication": 0.0,
+          "critical_depth": 1.0,
+          "entanglement_ratio": 0.0,
+          "parallelism": 0.5,
+          "liveness_measurement": 0.8,
+          "non_clifford_magic": 0.0,
+          "phi_taint_isolation": 1.0,
+          "purity_and_mbundo": 0.85,
+          "ftqc_topology_soundness": 1.0,
+          "finops_zero_cost_lock": 1.0
+        }
+      }
+    ],
+    "trap_tasks": [
+      {
+        "task_id": "T01",
+        "kernel_name": "t01_e001_clone_qubit",
+        "error_class": "E001",
+        "expected_error_code": "QRATTLE_E001_LINEAR_NO_CLONING",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E001_LINEAR_NO_CLONING"
+        ],
+        "actual_error_messages": [
+          "Quantum No-Cloning Theorem violation: `clone_qubit` is forbidden (body line 3)."
+        ],
+        "compile_ms": 0.078
+      },
+      {
+        "task_id": "T02",
+        "kernel_name": "t02_e001_use_after_move",
+        "error_class": "E001",
+        "expected_error_code": "QRATTLE_E001_LINEAR_NO_CLONING",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E001_LINEAR_NO_CLONING"
+        ],
+        "actual_error_messages": [
+          "Linear ownership violation: quantum register `q` was already consumed before body line 4."
+        ],
+        "compile_ms": 0.066
+      },
+      {
+        "task_id": "T03",
+        "kernel_name": "t03_e001_undeclared_qreg",
+        "error_class": "E001",
+        "expected_error_code": "QRATTLE_E001_LINEAR_NO_CLONING",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E001_LINEAR_NO_CLONING"
+        ],
+        "actual_error_messages": [
+          "Use of undeclared linear quantum register `ghost_q` at body line 3."
+        ],
+        "compile_ms": 0.106
+      },
+      {
+        "task_id": "T04",
+        "kernel_name": "t04_e002_unconsumed_qreg",
+        "error_class": "E002",
+        "expected_error_code": "QRATTLE_E002_QUBIT_LEAK",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E002_QUBIT_LEAK"
+        ],
+        "actual_error_messages": [
+          "Linear qubit leak: register `leaked` (DATA) was allocated but never consumed/uncomputed."
+        ],
+        "compile_ms": 0.07
+      },
+      {
+        "task_id": "T05",
+        "kernel_name": "t05_e002_unconsumed_ancilla",
+        "error_class": "E002",
+        "expected_error_code": "QRATTLE_E002_QUBIT_LEAK",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E002_QUBIT_LEAK"
+        ],
+        "actual_error_messages": [
+          "Linear qubit leak: register `anc` (ANCILLA) was allocated but never consumed/uncomputed."
+        ],
+        "compile_ms": 0.061
+      },
+      {
+        "task_id": "T06",
+        "kernel_name": "t06_e002_missing_return",
+        "error_class": "E002",
+        "expected_error_code": "QRATTLE_E002_QUBIT_LEAK",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E002_QUBIT_LEAK"
+        ],
+        "actual_error_messages": [
+          "Q-Rattle kernel must explicitly return a `ClinicalMeasurement<N>`."
+        ],
+        "compile_ms": 0.053
+      },
+      {
+        "task_id": "T07",
+        "kernel_name": "t07_e003_maybe_postselect_stmt",
+        "error_class": "E003",
+        "expected_error_code": "QRATTLE_E003_MAYBE_BOX_POSTSELECTION",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E003_MAYBE_BOX_POSTSELECTION"
+        ],
+        "actual_error_messages": [
+          "Sure-Box violation (H-MEDQ-04): `maybe_postselect` discards shots (body line 3)."
+        ],
+        "compile_ms": 0.057
+      },
+      {
+        "task_id": "T08",
+        "kernel_name": "t08_e003_pkeep_lt_1000",
+        "error_class": "E003",
+        "expected_error_code": "QRATTLE_E003_MAYBE_BOX_POSTSELECTION",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E003_MAYBE_BOX_POSTSELECTION"
+        ],
+        "actual_error_messages": [
+          "#[sure_box] requires `ensures { p_keep_milli == 1000 }` (100% trace preservation)."
+        ],
+        "compile_ms": 0.058
+      },
+      {
+        "task_id": "T09",
+        "kernel_name": "t09_e003_missing_sure_ff",
+        "error_class": "E003",
+        "expected_error_code": "QRATTLE_E003_MAYBE_BOX_POSTSELECTION",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E003_MAYBE_BOX_POSTSELECTION"
+        ],
+        "actual_error_messages": [
+          "#[sure_box] kernel must invoke deterministic `sure_measure_ff`."
+        ],
+        "compile_ms": 0.055
+      },
+      {
+        "task_id": "T10",
+        "kernel_name": "t10_e004_gp_emis_tabular_qml",
+        "error_class": "E004",
+        "expected_error_code": "QRATTLE_E004_CLASSICAL_TABLE_OR_SPARSE_SDOH",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E004_CLASSICAL_TABLE_OR_SPARSE_SDOH"
+        ],
+        "actual_error_messages": [
+          "SafeCQ P09 block: `load_classical_ehr_table(('gp_emis_qrisk3.csv',))` forbidden inside quantum kernel (body line 3)."
+        ],
+        "compile_ms": 0.06
+      },
+      {
+        "task_id": "T11",
+        "kernel_name": "t11_e004_is_classical_table_true",
+        "error_class": "E004",
+        "expected_error_code": "QRATTLE_E004_CLASSICAL_TABLE_OR_SPARSE_SDOH",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E004_CLASSICAL_TABLE_OR_SPARSE_SDOH"
+        ],
+        "actual_error_messages": [
+          "#[exp_only] hard-blocks classical GP EMIS/SystmOne & hospital EHR tables (`is_classical_table == false` violated)."
+        ],
+        "compile_ms": 0.058
+      },
+      {
+        "task_id": "T12",
+        "kernel_name": "t12_e004_low_treewidth_sdoh",
+        "error_class": "E004",
+        "expected_error_code": "QRATTLE_E004_CLASSICAL_TABLE_OR_SPARSE_SDOH",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E004_CLASSICAL_TABLE_OR_SPARSE_SDOH"
+        ],
+        "actual_error_messages": [
+          "#[exp_only] rejects low-treewidth sparse graphs (treewidth_bound=3 <= 4); route to Wire.C."
+        ],
+        "compile_ms": 0.055
+      },
+      {
+        "task_id": "T13",
+        "kernel_name": "t13_e005_phi_present_true",
+        "error_class": "E005",
+        "expected_error_code": "QRATTLE_E005_PHI_LEAK",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E005_PHI_LEAK"
+        ],
+        "actual_error_messages": [
+          "#[zero_phi] requires explicit `phi_present == false` in `requires` block (H-MEDQ-05)."
+        ],
+        "compile_ms": 0.056
+      },
+      {
+        "task_id": "T14",
+        "kernel_name": "t14_e005_phi_clause_omitted",
+        "error_class": "E005",
+        "expected_error_code": "QRATTLE_E005_PHI_LEAK",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E005_PHI_LEAK"
+        ],
+        "actual_error_messages": [
+          "#[zero_phi] requires explicit `phi_present == false` in `requires` block (H-MEDQ-05)."
+        ],
+        "compile_ms": 0.054
+      },
+      {
+        "task_id": "T15",
+        "kernel_name": "t15_e006_cohmon_below_985",
+        "error_class": "E006",
+        "expected_error_code": "QRATTLE_E006_COHMON_VETO",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E006_COHMON_VETO"
+        ],
+        "actual_error_messages": [
+          "Biomarker preservation requires `cohmon_milli >= 985`, got 940."
+        ],
+        "compile_ms": 0.055
+      },
+      {
+        "task_id": "T16",
+        "kernel_name": "t16_e006_retention_below_25pct",
+        "error_class": "E006",
+        "expected_error_code": "QRATTLE_E006_COHMON_VETO",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E006_COHMON_VETO"
+        ],
+        "actual_error_messages": [
+          "H-MEDQ-04 clinical retention floor requires `retention_milli >= 250` (>=25.0%), got 180."
+        ],
+        "compile_ms": 0.056
+      },
+      {
+        "task_id": "T17",
+        "kernel_name": "t17_e007_dcb0129_closed_false",
+        "error_class": "E007",
+        "expected_error_code": "QRATTLE_E007_DCB0129_HAZARD_CLOSED",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E007_DCB0129_HAZARD_CLOSED"
+        ],
+        "actual_error_messages": [
+          "#[dcb0129_open] forbids closing NHS DCB0129 hazards; `ensures { dcb0129_hazards_open == true }` is mandatory."
+        ],
+        "compile_ms": 0.054
+      },
+      {
+        "task_id": "T18",
+        "kernel_name": "t18_e007_dcb0129_clause_omitted",
+        "error_class": "E007",
+        "expected_error_code": "QRATTLE_E007_DCB0129_HAZARD_CLOSED",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E007_DCB0129_HAZARD_CLOSED"
+        ],
+        "actual_error_messages": [
+          "#[dcb0129_open] forbids closing NHS DCB0129 hazards; `ensures { dcb0129_hazards_open == true }` is mandatory."
+        ],
+        "compile_ms": 0.053
+      },
+      {
+        "task_id": "T19",
+        "kernel_name": "t19_e008_pillar_e4_clique_k2",
+        "error_class": "E008",
+        "expected_error_code": "QRATTLE_E008_LOW_CLIQUE_K_LT_3",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E008_LOW_CLIQUE_K_LT_3"
+        ],
+        "actual_error_messages": [
+          "Pillar E4 dense Hodge requires `clique_k >= 3`, got 2."
+        ],
+        "compile_ms": 0.061
+      },
+      {
+        "task_id": "T20",
+        "kernel_name": "t20_e008_pillar_e4_clique_omitted",
+        "error_class": "E008",
+        "expected_error_code": "QRATTLE_E008_LOW_CLIQUE_K_LT_3",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E008_LOW_CLIQUE_K_LT_3"
+        ],
+        "actual_error_messages": [
+          "Pillar E4 dense Hodge requires `clique_k >= 3`, got 0."
+        ],
+        "compile_ms": 0.056
+      },
+      {
+        "task_id": "T21",
+        "kernel_name": "t21_e009_secret_phi_into_rz",
+        "error_class": "E009",
+        "expected_error_code": "QRATTLE_E009_PHI_TAINT_NONINTERFERENCE",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E009_PHI_TAINT_NONINTERFERENCE"
+        ],
+        "actual_error_messages": [
+          "Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `nhs_id` flows into `rz` at body line 4."
+        ],
+        "compile_ms": 0.068
+      },
+      {
+        "task_id": "T22",
+        "kernel_name": "t22_e009_secret_phi_into_combine",
+        "error_class": "E009",
+        "expected_error_code": "QRATTLE_E009_PHI_TAINT_NONINTERFERENCE",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E009_PHI_TAINT_NONINTERFERENCE"
+        ],
+        "actual_error_messages": [
+          "Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `dob` flows into `combine_classical` at body line 5."
+        ],
+        "compile_ms": 0.07
+      },
+      {
+        "task_id": "T23",
+        "kernel_name": "t23_e009_secret_phi_direct_return",
+        "error_class": "E009",
+        "expected_error_code": "QRATTLE_E009_PHI_TAINT_NONINTERFERENCE",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E009_PHI_TAINT_NONINTERFERENCE"
+        ],
+        "actual_error_messages": [
+          "Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `postcode` flows into `return` at body line 5."
+        ],
+        "compile_ms": 0.143
+      },
+      {
+        "task_id": "T24",
+        "kernel_name": "t24_e010_entangled_ancilla_naive_drop",
+        "error_class": "E010",
+        "expected_error_code": "QRATTLE_E010_TWIST_ENTANGLED_ANCILLA_DROP",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E010_TWIST_ENTANGLED_ANCILLA_DROP"
+        ],
+        "actual_error_messages": [
+          "Twist purity error (arXiv:2611.02345): cannot drop entangled ancilla `anc` (entangled with `q`); use `uncompute_mbundo(anc, q)`."
+        ],
+        "compile_ms": 0.083
+      },
+      {
+        "task_id": "T25",
+        "kernel_name": "t25_e010_entangled_ancilla_direct_meas",
+        "error_class": "E010",
+        "expected_error_code": "QRATTLE_E010_TWIST_ENTANGLED_ANCILLA_DROP",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E010_TWIST_ENTANGLED_ANCILLA_DROP"
+        ],
+        "actual_error_messages": [
+          "Twist purity error: measuring entangled ancilla `anc` directly corrupts data; use `uncompute_mbundo`."
+        ],
+        "compile_ms": 0.077
+      },
+      {
+        "task_id": "T26",
+        "kernel_name": "t26_e010_mbundo_on_data_not_ancilla",
+        "error_class": "E010",
+        "expected_error_code": "QRATTLE_E010_TWIST_ENTANGLED_ANCILLA_DROP",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E010_TWIST_ENTANGLED_ANCILLA_DROP"
+        ],
+        "actual_error_messages": [
+          "`q1` is not an ancilla register"
+        ],
+        "compile_ms": 0.07
+      },
+      {
+        "task_id": "T27",
+        "kernel_name": "t27_e011_planar_square_grid_dfs3",
+        "error_class": "E011",
+        "expected_error_code": "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK"
+        ],
+        "actual_error_messages": [
+          "FTQC compile error (Lean 4 Thm 6/7): encoding `dfs3` is mathematically incompatible with topology `square_grid`."
+        ],
+        "compile_ms": 0.058
+      },
+      {
+        "task_id": "T28",
+        "kernel_name": "t28_e011_planar_heavy_hex_dfs3",
+        "error_class": "E011",
+        "expected_error_code": "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK"
+        ],
+        "actual_error_messages": [
+          "FTQC compile error (Lean 4 Thm 6/7): encoding `dfs3` is mathematically incompatible with topology `heavy_hex`."
+        ],
+        "compile_ms": 0.057
+      },
+      {
+        "task_id": "T29",
+        "kernel_name": "t29_e011_live_qec_mutation",
+        "error_class": "E011",
+        "expected_error_code": "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK"
+        ],
+        "actual_error_messages": [
+          "AI4QuantumFreezeLock violation: autonomous live QEC/decoder mutation is strictly prohibited."
+        ],
+        "compile_ms": 0.054
+      },
+      {
+        "task_id": "T30",
+        "kernel_name": "t30_e011_short_freeze_lock",
+        "error_class": "E011",
+        "expected_error_code": "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK"
+        ],
+        "actual_error_messages": [
+          "#[freeze_lock] requires pinned >=16-char SHA-256 digest, got `short`."
+        ],
+        "compile_ms": 0.054
+      },
+      {
+        "task_id": "T31",
+        "kernel_name": "t31_e012_iqm_sirius_mock_trap",
+        "error_class": "E012",
+        "expected_error_code": "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED"
+        ],
+        "actual_error_messages": [
+          "Compile-time FinOps block: IQM `sirius:mock` bills 0.67 cr/s (NOT free) under `max_iqm_cr=0`. Use `emerald:mock` or `garnet:mock`."
+        ],
+        "compile_ms": 0.052
+      },
+      {
+        "task_id": "T32",
+        "kernel_name": "t32_e012_paid_quantinuum_helios1",
+        "error_class": "E012",
+        "expected_error_code": "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED"
+        ],
+        "actual_error_messages": [
+          "Compile-time FinOps block: billable backend `Helios-1` rejected under `#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]`."
+        ],
+        "compile_ms": 0.052
+      },
+      {
+        "task_id": "T33",
+        "kernel_name": "t33_e012_paid_ibm_fez",
+        "error_class": "E012",
+        "expected_error_code": "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED"
+        ],
+        "actual_error_messages": [
+          "Compile-time FinOps block: billable backend `ibm_fez` rejected under `#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]`."
+        ],
+        "compile_ms": 0.052
+      },
+      {
+        "task_id": "T34",
+        "kernel_name": "t34_e012_paid_pasqal_fresnel",
+        "error_class": "E012",
+        "expected_error_code": "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED"
+        ],
+        "actual_error_messages": [
+          "Compile-time FinOps block: billable backend `FRESNEL` rejected under `#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]`."
+        ],
+        "compile_ms": 0.051
+      },
+      {
+        "task_id": "T35",
+        "kernel_name": "t35_e013_corrupted_warfarin_sctid",
+        "error_class": "E013",
+        "expected_error_code": "QRATTLE_E013_INVALID_SNOMED_VERHOEFF",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E013_INVALID_SNOMED_VERHOEFF"
+        ],
+        "actual_error_messages": [
+          "Corrupted or hallucinated SNOMED CT SCTID `372756007` failed dihedral D5 Verhoeff check digit at compile time."
+        ],
+        "compile_ms": 0.052
+      },
+      {
+        "task_id": "T36",
+        "kernel_name": "t36_e013_corrupted_clopidogrel_sctid",
+        "error_class": "E013",
+        "expected_error_code": "QRATTLE_E013_INVALID_SNOMED_VERHOEFF",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E013_INVALID_SNOMED_VERHOEFF"
+        ],
+        "actual_error_messages": [
+          "Corrupted or hallucinated SNOMED CT SCTID `386952009` failed dihedral D5 Verhoeff check digit at compile time."
+        ],
+        "compile_ms": 0.057
+      },
+      {
+        "task_id": "T37",
+        "kernel_name": "t37_e013_hallucinated_sctid",
+        "error_class": "E013",
+        "expected_error_code": "QRATTLE_E013_INVALID_SNOMED_VERHOEFF",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E013_INVALID_SNOMED_VERHOEFF"
+        ],
+        "actual_error_messages": [
+          "Corrupted or hallucinated SNOMED CT SCTID `999999999` failed dihedral D5 Verhoeff check digit at compile time."
+        ],
+        "compile_ms": 0.052
+      },
+      {
+        "task_id": "T38",
+        "kernel_name": "t38_e014_shared_qubit_cx_self",
+        "error_class": "E014",
+        "expected_error_code": "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT"
+        ],
+        "actual_error_messages": [
+          "Shared-qubit aliasing violation (arXiv:2611.04274): `cx(q, q)` aliases the same register twice (body line 3)."
+        ],
+        "compile_ms": 0.056
+      },
+      {
+        "task_id": "T39",
+        "kernel_name": "t39_e014_shared_qubit_entangle_self",
+        "error_class": "E014",
+        "expected_error_code": "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT"
+        ],
+        "actual_error_messages": [
+          "Shared-qubit aliasing in entangle_ancilla(q, q)"
+        ],
+        "compile_ms": 0.055
+      },
+      {
+        "task_id": "T40",
+        "kernel_name": "t40_e014_mixed_iqm_batch_keys",
+        "error_class": "E014",
+        "expected_error_code": "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT"
+        ],
+        "actual_error_messages": [
+          "HAZ-IQM-BATCH-001 compile-time block: mixed measurement keys ('key_r0_a0', 'key_r1_anc', 'c_main') within one square-grid/IQM batch corrupts readout registers; split into homogeneous kernels."
+        ],
+        "compile_ms": 0.074
+      },
+      {
+        "task_id": "T41",
+        "kernel_name": "t41_e015_dytallix_unverified_pqc",
+        "error_class": "E015",
+        "expected_error_code": "QRATTLE_E015_GATE_G4_OR_PQC_HYGIENE_VIOLATION",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E015_GATE_G4_OR_PQC_HYGIENE_VIOLATION"
+        ],
+        "actual_error_messages": [
+          "PQC hygiene block: unverified pre-mainnet crypto L1 PQC (e.g., Dytallix) forbidden. Use NIST FIPS 203/204/205 & UK NCSC."
+        ],
+        "compile_ms": 0.056
+      },
+      {
+        "task_id": "T42",
+        "kernel_name": "t42_e015_routine_1d_nmr_on_qpu",
+        "error_class": "E015",
+        "expected_error_code": "QRATTLE_E015_GATE_G4_OR_PQC_HYGIENE_VIOLATION",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E015_GATE_G4_OR_PQC_HYGIENE_VIOLATION"
+        ],
+        "actual_error_messages": [
+          "Gate G4 boundary (Google Research arXiv:2612.28288, 95%): routine 1D/2D organic NMR routes to Wire.C, not QPU."
+        ],
+        "compile_ms": 0.059
+      },
+      {
+        "task_id": "T43",
+        "kernel_name": "t43_e015_broken_formalgen_pipeline",
+        "error_class": "E015",
+        "expected_error_code": "QRATTLE_E015_GATE_G4_OR_PQC_HYGIENE_VIOLATION",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E015_GATE_G4_OR_PQC_HYGIENE_VIOLATION"
+        ],
+        "actual_error_messages": [
+          "Unknown FormalGen-CQ mechanism in `pipeline` block: \"Unknown FormalGen-CQ mechanism ID: 'M99_UNKNOWN_MECHANISM'\""
+        ],
+        "compile_ms": 0.066
+      },
+      {
+        "task_id": "T44",
+        "kernel_name": "t44_e016_legacy_guppy_v0_attr",
+        "error_class": "E016",
+        "expected_error_code": "QRATTLE_E016_LEGACY_GUPPY_V0_RESULT",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E016_LEGACY_GUPPY_V0_RESULT"
+        ],
+        "actual_error_messages": [
+          "Guppy 1.3 API violation: legacy v0.x `result(...)` / `guppy.compile(main)` rejected; use `output(tag, measure(q).read())` and `main.compile()`."
+        ],
+        "compile_ms": 0.055
+      },
+      {
+        "task_id": "T45",
+        "kernel_name": "t45_e016_legacy_guppy_result_stmt",
+        "error_class": "E016",
+        "expected_error_code": "QRATTLE_E016_LEGACY_GUPPY_V0_RESULT",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E016_LEGACY_GUPPY_V0_RESULT"
+        ],
+        "actual_error_messages": [
+          "Legacy Guppy v0.x `result(...)` forbidden at body line 3; emit Guppy 1.3 `output(tag, measure(q).read())`."
+        ],
+        "compile_ms": 0.056
+      },
+      {
+        "task_id": "T46",
+        "kernel_name": "t46_e017_qnexus_max_cost_on_config",
+        "error_class": "E017",
+        "expected_error_code": "QRATTLE_E017_QNEXUS_SILENT_COST_PLACEMENT",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E017_QNEXUS_SILENT_COST_PLACEMENT"
+        ],
+        "actual_error_messages": [
+          "Quantinuum `qnexus 0.52` silent FinOps trap: passing `max_cost=` on BackendConfig or `n_qubits=` on SeleneConfig is silently ignored; move to `qnx.execute(...)`."
+        ],
+        "compile_ms": 0.056
+      },
+      {
+        "task_id": "T47",
+        "kernel_name": "t47_e017_qnexus_nqubits_on_selene",
+        "error_class": "E017",
+        "expected_error_code": "QRATTLE_E017_QNEXUS_SILENT_COST_PLACEMENT",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E017_QNEXUS_SILENT_COST_PLACEMENT"
+        ],
+        "actual_error_messages": [
+          "`qnexus 0.52` silent FinOps trap at body line 3: move `max_cost=` / `n_qubits=` onto `qnx.execute(...)`."
+        ],
+        "compile_ms": 0.07
+      },
+      {
+        "task_id": "T48",
+        "kernel_name": "t48_e018_sunset_pytket_cirq_and_sf",
+        "error_class": "E018",
+        "expected_error_code": "QRATTLE_E018_SUNSET_PYTKET_OR_ARCHIVED_SDK",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E018_SUNSET_PYTKET_OR_ARCHIVED_SDK"
+        ],
+        "actual_error_messages": [
+          "SDK quarantine block: `pytket-cirq` is sunset/archived in 2026; use active Guppy 1.3 / HUGR / PyTKET 2.18 / Qiskit 2.6."
+        ],
+        "compile_ms": 0.059
+      },
+      {
+        "task_id": "T49",
+        "kernel_name": "t49_e019_dagger_measure_illegal",
+        "error_class": "E019",
+        "expected_error_code": "QRATTLE_E019_NON_UNITARY_IN_DAGGER_CONTROL",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E019_NON_UNITARY_IN_DAGGER_CONTROL"
+        ],
+        "actual_error_messages": [
+          "Non-unitary measurement/reset forbidden inside `dagger`/`control` reversible block at body line 3."
+        ],
+        "compile_ms": 0.053
+      },
+      {
+        "task_id": "T50",
+        "kernel_name": "t50_e020_unbounded_rus_and_u1_noise",
+        "error_class": "E020",
+        "expected_error_code": "QRATTLE_E020_UNBOUNDED_RUS_OR_HIGH_NOISE_U1",
+        "caught": true,
+        "exact_expected_code_fired": true,
+        "actual_error_codes": [
+          "QRATTLE_E020_UNBOUNDED_RUS_OR_HIGH_NOISE_U1",
+          "QRATTLE_E020_UNBOUNDED_RUS_OR_HIGH_NOISE_U1"
+        ],
+        "actual_error_messages": [
+          "Zero-ancilla U(1) post-selection reverses differential SNR at p_2q=1500 ppm (>= 1e-3); use Steane/Iceberg QED/QEC instead.",
+          "Unbounded repeat-until-success loop at body line 3 requires finite `#[rus_max_iter(\"<=16\")]` shot cap."
+        ],
+        "compile_ms": 0.063
+      }
+    ],
+    "live_sdk_telemetry": {
+      "live_executed": true,
+      "sdk_versions": {
+        "guppylang": "1.3.0",
+        "hugr": "0.18.8",
+        "selene_sim": "0.3.8",
+        "guppyft": "0.7.2",
+        "qiskit": "2.6.2",
+        "pytket": "2.18.1"
+      },
+      "guppy_selene_runs": [
+        {
+          "kernel_name": "gp_smr_cyp2c19_pgx_iceberg",
+          "compile_ms": 268.15,
+          "hugr_bytes": 4371,
+          "hugr_nodes": 64,
+          "n_qubits": 3,
+          "simple_rz_count": 9,
+          "softrz_rz_count": 0,
+          "softrz_elision_pct": 100.0,
+          "rxy_1q_count": 7,
+          "rzz_2q_count": 2,
+          "measure_count": 3,
+          "max_allocated_qubits": 3,
+          "reference_hqc_1k_shots": 13.4,
+          "effective_hqc": 0.0
+        },
+        {
+          "kernel_name": "oncology_cisd1_7p0o_ferroptosis_dfs2",
+          "compile_ms": 52.53,
+          "hugr_bytes": 4096,
+          "hugr_nodes": 51,
+          "n_qubits": 2,
+          "simple_rz_count": 7,
+          "softrz_rz_count": 0,
+          "softrz_elision_pct": 100.0,
+          "rxy_1q_count": 4,
+          "rzz_2q_count": 2,
+          "measure_count": 2,
+          "max_allocated_qubits": 2,
+          "reference_hqc_1k_shots": 11.8,
+          "effective_hqc": 0.0
+        },
+        {
+          "kernel_name": "idh1_3inm_dipolar_nmr_mbundo",
+          "compile_ms": 52.77,
+          "hugr_bytes": 4251,
+          "hugr_nodes": 57,
+          "n_qubits": 3,
+          "simple_rz_count": 6,
+          "softrz_rz_count": 0,
+          "softrz_elision_pct": 100.0,
+          "rxy_1q_count": 8,
+          "rzz_2q_count": 2,
+          "measure_count": 3,
+          "max_allocated_qubits": 3,
+          "reference_hqc_1k_shots": 13.6,
+          "effective_hqc": 0.0
+        },
+        {
+          "kernel_name": "uq_single_shot_306_54_18_vec",
+          "compile_ms": 50.11,
+          "hugr_bytes": 3918,
+          "hugr_nodes": 38,
+          "n_qubits": 2,
+          "simple_rz_count": 5,
+          "softrz_rz_count": 0,
+          "softrz_elision_pct": 100.0,
+          "rxy_1q_count": 4,
+          "rzz_2q_count": 1,
+          "measure_count": 2,
+          "max_allocated_qubits": 2,
+          "reference_hqc_1k_shots": 9.8,
+          "effective_hqc": 0.0
+        },
+        {
+          "kernel_name": "day1_opm_mcg_cardiac_sensing",
+          "compile_ms": 45.93,
+          "hugr_bytes": 3378,
+          "hugr_nodes": 28,
+          "n_qubits": 2,
+          "simple_rz_count": 0,
+          "softrz_rz_count": 0,
+          "softrz_elision_pct": 100.0,
+          "rxy_1q_count": 0,
+          "rzz_2q_count": 0,
+          "measure_count": 2,
+          "max_allocated_qubits": 2,
+          "reference_hqc_1k_shots": 7.0,
+          "effective_hqc": 0.0
+        },
+        {
+          "kernel_name": "gp_hospital_ncsc_pqc_assurance",
+          "compile_ms": 79.43,
+          "hugr_bytes": 3381,
+          "hugr_nodes": 28,
+          "n_qubits": 2,
+          "simple_rz_count": 0,
+          "softrz_rz_count": 0,
+          "softrz_elision_pct": 100.0,
+          "rxy_1q_count": 0,
+          "rzz_2q_count": 0,
+          "measure_count": 2,
+          "max_allocated_qubits": 2,
+          "reference_hqc_1k_shots": 7.0,
+          "effective_hqc": 0.0
+        }
+      ],
+      "guppyft_verification": {
+        "live_executed": true,
+        "guppyft_version": "0.7.2",
+        "steane_7_1_3": {
+          "n": 7,
+          "k": 1,
+          "d": 3,
+          "verified": true
+        },
+        "iceberg_8_6_2": {
+          "n": 8,
+          "k": 6,
+          "d": 2,
+          "verified": true
+        }
+      },
+      "qiskit_opt3_runs": [
+        {
+          "kernel_name": "gp_smr_cyp2c19_pgx_iceberg",
+          "transpile_ms": 19.18,
+          "n_qubits": 3,
+          "depth": 12,
+          "n_cx_2q": 2,
+          "n_rz": 6,
+          "n_sx": 3,
+          "n_measure": 3,
+          "effective_usd": 0.0
+        },
+        {
+          "kernel_name": "oncology_cisd1_7p0o_ferroptosis_dfs2",
+          "transpile_ms": 1.19,
+          "n_qubits": 2,
+          "depth": 4,
+          "n_cx_2q": 0,
+          "n_rz": 1,
+          "n_sx": 0,
+          "n_measure": 2,
+          "effective_usd": 0.0
+        },
+        {
+          "kernel_name": "idh1_3inm_dipolar_nmr_mbundo",
+          "transpile_ms": 3.66,
+          "n_qubits": 3,
+          "depth": 10,
+          "n_cx_2q": 2,
+          "n_rz": 3,
+          "n_sx": 1,
+          "n_measure": 3,
+          "effective_usd": 0.0
+        },
+        {
+          "kernel_name": "uq_single_shot_306_54_18_vec",
+          "transpile_ms": 2.43,
+          "n_qubits": 2,
+          "depth": 7,
+          "n_cx_2q": 1,
+          "n_rz": 4,
+          "n_sx": 2,
+          "n_measure": 2,
+          "effective_usd": 0.0
+        },
+        {
+          "kernel_name": "day1_opm_mcg_cardiac_sensing",
+          "transpile_ms": 1.3,
+          "n_qubits": 2,
+          "depth": 3,
+          "n_cx_2q": 0,
+          "n_rz": 0,
+          "n_sx": 0,
+          "n_measure": 2,
+          "effective_usd": 0.0
+        },
+        {
+          "kernel_name": "gp_hospital_ncsc_pqc_assurance",
+          "transpile_ms": 1.32,
+          "n_qubits": 2,
+          "depth": 3,
+          "n_cx_2q": 0,
+          "n_rz": 0,
+          "n_sx": 0,
+          "n_measure": 2,
+          "effective_usd": 0.0
+        }
+      ],
+      "pytket_opt_runs": [
+        {
+          "kernel_name": "gp_smr_cyp2c19_pgx_iceberg",
+          "optimize_ms": 21.35,
+          "n_qubits": 3,
+          "raw_gates": 12,
+          "opt_gates": 10,
+          "n_2q": 2,
+          "depth": 8,
+          "effective_usd": 0.0
+        },
+        {
+          "kernel_name": "oncology_cisd1_7p0o_ferroptosis_dfs2",
+          "optimize_ms": 1.58,
+          "n_qubits": 2,
+          "raw_gates": 8,
+          "opt_gates": 3,
+          "n_2q": 0,
+          "depth": 3,
+          "effective_usd": 0.0
+        },
+        {
+          "kernel_name": "idh1_3inm_dipolar_nmr_mbundo",
+          "optimize_ms": 13.93,
+          "n_qubits": 3,
+          "raw_gates": 11,
+          "opt_gates": 10,
+          "n_2q": 2,
+          "depth": 8,
+          "effective_usd": 0.0
+        },
+        {
+          "kernel_name": "uq_single_shot_306_54_18_vec",
+          "optimize_ms": 6.93,
+          "n_qubits": 2,
+          "raw_gates": 7,
+          "opt_gates": 6,
+          "n_2q": 1,
+          "depth": 5,
+          "effective_usd": 0.0
+        },
+        {
+          "kernel_name": "day1_opm_mcg_cardiac_sensing",
+          "optimize_ms": 1.46,
+          "n_qubits": 2,
+          "raw_gates": 3,
+          "opt_gates": 3,
+          "n_2q": 0,
+          "depth": 3,
+          "effective_usd": 0.0
+        },
+        {
+          "kernel_name": "gp_hospital_ncsc_pqc_assurance",
+          "optimize_ms": 1.95,
+          "n_qubits": 2,
+          "raw_gates": 3,
+          "opt_gates": 3,
+          "n_2q": 0,
+          "depth": 3,
+          "effective_usd": 0.0
+        }
+      ],
+      "effective_cost_usd": 0.0,
+      "effective_hqc": 0.0
+    },
+    "unconditional_bqp_advantage": false,
+    "simulation_only": true,
+    "phi_present": false,
+    "dcb0129_hazards_open": 6,
+    "effective_cost_usd": 0.0
   }
 };

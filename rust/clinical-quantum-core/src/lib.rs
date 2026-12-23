@@ -172,6 +172,42 @@ pub fn check_qrattle_and_dcb0129_contract(
     (reasons.is_empty(), reasons)
 }
 
+/// Q-Rattle 2.1 SDK, Guppy 1.3, qnexus 0.52, Reversible Functor & U(1) Noise Guard (E016-E020).
+pub fn check_qrattle_v21_sdk_and_guppy_guards(
+    legacy_guppy_v0_result: bool,
+    qnexus_misplaced_cost_cfg: bool,
+    sdk_import: &str,
+    non_unitary_in_dagger: bool,
+    unbounded_rus_loop: bool,
+    u1_postselect_p2q_ppm: u32,
+) -> (bool, Vec<String>) {
+    let mut reasons = Vec::new();
+    if legacy_guppy_v0_result {
+        reasons.push("QRATTLE_E016: Legacy Guppy v0.x result() rejected; require Guppy 1.3 output(tag, measure(q).read())".to_string());
+    }
+    if qnexus_misplaced_cost_cfg {
+        reasons.push("QRATTLE_E017: qnexus 0.52 silent trap (max_cost/n_qubits on config ignored); move to qnx.execute(...)".to_string());
+    }
+    let low_sdk = sdk_import.to_ascii_lowercase();
+    for bad in [
+        "pytket-cirq", "pytket-pennylane", "pytket-pyzx", "pytket-stim",
+        "pytket-qujax", "pytket-azure", "pytket-projectq", "pytket-dqc",
+        "pytket-pyquil", "pytket-pysimplex", "strawberryfields", "torchquantum",
+    ] {
+        if low_sdk.contains(bad) {
+            reasons.push(format!("QRATTLE_E018: Sunset/archived SDK '{}' quarantined", bad));
+            break;
+        }
+    }
+    if non_unitary_in_dagger {
+        reasons.push("QRATTLE_E019: Non-unitary measurement/reset forbidden inside dagger/control".to_string());
+    }
+    if unbounded_rus_loop || u1_postselect_p2q_ppm >= 1000 {
+        reasons.push("QRATTLE_E020: Unbounded RUS loop or high-noise U(1) post-selection (p_2q >= 1e-3) blocked".to_string());
+    }
+    (reasons.is_empty(), reasons)
+}
+
 /// Dec 2026 Archived / Dead Quantum SDK Quarantine (IU QAILab 59-page directory).
 pub fn scan_archived_sdk_quarantine(text: &str) -> Vec<String> {
     let low = text.to_ascii_lowercase();
@@ -303,5 +339,22 @@ mod tests {
         assert_eq!(openmedq_qdmi_preflight_gate(0, 0, 1, 0, 0, 0, 500, 1, 1, 0), 64);
         assert_eq!(openmedq_qdmi_preflight_gate(0, 0, 1, 0, 0, 0, 500, 0, 0, 0), 128);
         assert_eq!(openmedq_qdmi_preflight_gate(1, 0, 1, 0, 0, 0, 500, 0, 1, 0), 1);
+    }
+
+    #[test]
+    fn test_qrattle_v21_guppy13_qnexus_and_u1_guards() {
+        assert!(check_qrattle_v21_sdk_and_guppy_guards(false, false, "guppylang", false, false, 300).0);
+        assert!(!check_qrattle_v21_sdk_and_guppy_guards(true, false, "guppylang", false, false, 300).0);
+        assert!(!check_qrattle_v21_sdk_and_guppy_guards(false, true, "guppylang", false, false, 300).0);
+        assert!(!check_qrattle_v21_sdk_and_guppy_guards(false, false, "pytket-cirq", false, false, 300).0);
+        assert!(!check_qrattle_v21_sdk_and_guppy_guards(false, false, "guppylang", true, false, 300).0);
+        assert!(!check_qrattle_v21_sdk_and_guppy_guards(false, false, "guppylang", false, false, 1500).0);
+    }
+
+    #[test]
+    fn test_qrattle_v21_unbounded_rus_guard() {
+        let (ok, reasons) = check_qrattle_v21_sdk_and_guppy_guards(false, false, "qiskit", false, true, 200);
+        assert!(!ok);
+        assert!(reasons.iter().any(|r| r.contains("QRATTLE_E020")));
     }
 }

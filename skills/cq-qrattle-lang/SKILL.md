@@ -1,46 +1,41 @@
 ---
 name: cq-qrattle-lang
 description: >-
-  Clinical Quantum Q-Rattle 2.0 (`q-rattlec`) safety-critical quantum programming language skill.
-  Compiles dependently & linearly typed `.qrattle` kernels with 15 compile-time error classes
-  (no-cloning, Quantum Info-Flow SecretPHI taint arXiv:2611.14147, Twist purity + MBUndo
-  arXiv:2611.02345, FTQC topology/FreezeLock arXiv:2611.13301, graded $0.00 FinOps budgets,
-  Verhoeff SNOMED CT, HAZ-IQM-BATCH-001 disjointness arXiv:2611.04274, and dynamic Pauli-frame
-  reset folding arXiv:2605.28439) to OpenQASM 3, Guppy, FormalGen-CQ, and Lean 4 VCs at $0.00.
+  Clinical Quantum Q-Rattle 2.1 (`q-rattlec`) & Q-RattleBench-100 (`QRB-100`) verified compiler
+  and 13-language open-source rosette skill. Compiles dependently & linearly typed `.qrattle`
+  kernels with 20 compile-time error classes (`E001`-`E020`, including SecretPHI taint
+  arXiv:2611.14147, Twist + MBUndo arXiv:2611.02345, FTQC topology/FreezeLock arXiv:2611.13301,
+  $0.00 FinOps, Verhoeff SNOMED CT, legacy Guppy v0.x result(), qnexus 0.52 silent config traps,
+  10 sunset pytket extensions, dagger purity, and bounded RUS/U(1) guards) into 13 open-source
+  languages (live Guppy 1.3/HUGR/Selene SoftRZ, OpenQASM 3.1, Qiskit 2.6, PyTKET 2.18, Qrisp,
+  Q#/QIR, Silq, Catalyst, Qualtran, CUDA-Q, Pulser/Bloqade, QREF 0.11) + Lean 4 VCs at $0.00.
 license: Apache-2.0
-version: "0.6.0"
+version: "0.7.0"
 compatibility: "agentskills.io (Google Antigravity, OpenClaw, Hermes Agent, OpenCode, Claude Code, Codex, Grok Build)"
 metadata:
   category: "clinical-governance"
   hermes:
-    tags: [quantum, q-rattle, compiler, linear-types, mbundo, taint-analysis, lean4, clinical-quantum]
+    tags: [quantum, q-rattle, qrb-100, guppy, hugr, selene, benchmark, compiler, linear-types, lean4, clinical-quantum]
   openclaw:
     category: "clinical-governance"
 ---
 
-# Clinical Quantum Safety-Critical Language: Q-Rattle 2.0 (`cq-qrattle-lang`)
+# Clinical Quantum Q-Rattle 2.1 & `Q-RattleBench-100` (`cq-qrattle-lang`)
 
-## Scientific Foundations
-- Quantum Info-Flow Noninterference (`SecretPHI` taint): Zhang, Ying & Xia (Nov 2026), `arXiv:2611.14147`
-- Measurement-Based Uncomputation (`MBUndo`) & Twist Purity: Yang & Yuan (Nov 2026), `arXiv:2611.02345`
-- Dynamic Circuit Symbolic Simplification (Reset-Free Pauli Frames): Fulginiti, Chen, Mendl & Seidl (May 2026), `arXiv:2605.28439`
-- FTQC-Aware Code/Topology Compilation: Miniskar et al. (Nov 2026), `arXiv:2611.13301`
-- Shared-Qubit Concurrency & Batch Safety: Mingsheng Ying (Nov 2026), `arXiv:2611.04274`
-- Autonomous Qiskit → Q-Rattle Safety Migration: Brown et al. (Oct 2026), `arXiv:2610.12187`
-- Lean 4 Soundness Proofs: `formal/QRattleV2.lean` (`8/8` theorems, `0 sorry` — `36/36` total repo Lean 4 proofs)
-
-## Clinical Quantum® Guardrails
-1. **Compile-Time Safety Before Any Shot:** Never send raw unverified Qiskit/Cirq scripts directly to cloud hardware. Wrap or migrate clinical quantum kernels into `.qrattle` (`clinical-quantum compile --migrate-qiskit ...`) so all **15 error classes (`QRATTLE_E001`–`QRATTLE_E015`)** fire before runtime.
-2. **Zero-PHI Taint Noninterference (`E009`):** Even if `#[zero_phi]` is declared, `q-rattlec` statically rejects any `SecretPHI` variable flowing into quantum rotations, controls, or outputs.
-3. **Sound Ancilla Uncomputation (`E010`):** Use `alloc_ancilla::<K>()` paired with `uncompute_mbundo(anc, data)` rather than naive drops; `q-rattlec` lowers `MBUndo` into `H` → `measure` → classical `Z` correction across OpenQASM 3 and Guppy.
-4. **Proof-Carrying Multi-Target Lowering (`$0.00`):** Every compiled `.qrattle` kernel passes `MQT QCEC` equivalence verification and emits executable `OpenQASM 3.0`, `Quantinuum Guppy`, `FormalGen-CQ` pipelines, and zero-`sorry` `Lean 4` VCs (`unconditional_bqp_advantage = False`, `simulation_only = True`, `6/6` NHS DCB0129 hazards `OPEN`).
+## Scientific & Multi-Language Benchmark Foundations
+- **20 Compile-Time Error Classes (`E001`–`E020`):** Linear no-cloning, qubit leaks, Sure-Box, SafeCQ P09, Zero-PHI, `SecretPHI` quantum info-flow noninterference (`arXiv:2611.14147`), Twist purity + `MBUndo` (`arXiv:2611.02345`), FTQC topology/FreezeLock (`arXiv:2611.13301`), graded `$0.00` FinOps, Verhoeff SNOMED CT, `HAZ-IQM-BATCH-001` (`arXiv:2611.04274`), Gate G4 / PQC hygiene, plus **5 real-world SDK/Guppy guards**: `E016` legacy Guppy v0.x `result()`, `E017` `qnexus 0.52` silent `max_cost`/`n_qubits` config traps, `E018` 10 sunset `pytket-*` extensions & archived SDKs, `E019` non-unitary ops in `dagger`/`control`, and `E020` unbounded RUS / high-noise U(1) post-selection (`p_2q >= 1e-3`).
+- **13-Language Open-Source Rosette:** Lowers one `.qrattle` kernel deterministically to `Q-Rattle`, live `Guppy 1.3` (`output(tag, measure(q).read())`, `angle(half_turns)`, `main.compile()` → `HUGR 0.18` → `Selene 0.3.8` `SoftRZRuntime`), `OpenQASM 3.1`, `Qiskit 2.6`, `PyTKET 2.18`, `Qrisp`, `Q#/QIR`, `Silq`, `Catalyst/PennyLane 2.0`, `Cirq+Qualtran`, `CUDA-Q`, `Pulser/Bloqade`, and `QREF 0.11` + `Lean 4` VCs.
+- **Canonical `QRB-100` Suite:** `50` valid NHS primary-to-tertiary/FTQC/sensing/PQC kernels + `50` surgical compile-fail traps with `JSONL` (Hugging Face / Open-Bench) and `SARIF 2.1` (GitHub Code Scanning) export.
+- **Lean 4 Proofs:** `formal/QRattleV2.lean` (`16/16` core theorems, `0 sorry` — **`44/44` total repo Lean 4 proofs**).
 
 ## Standard Offline `$0.00` Commands
 ```bash
 clinical-quantum compile --check-all
-clinical-quantum compile qrattle_kernels/valid/01_gp_smr_cyp2c19_pgx_iceberg.qrattle --target openqasm3
 clinical-quantum compile qrattle_kernels/valid/01_gp_smr_cyp2c19_pgx_iceberg.qrattle --target guppy
-clinical-quantum compile qrattle_kernels/valid/01_gp_smr_cyp2c19_pgx_iceberg.qrattle --target lean4
+clinical-quantum compile qrattle_kernels/valid/01_gp_smr_cyp2c19_pgx_iceberg.qrattle --target qrisp
+clinical-quantum bench --live-sdk
+clinical-quantum bench --format jsonl > qrb100.jsonl
+clinical-quantum bench --format sarif > qrb100.sarif.json
 lean formal/QRattleV2.lean
-python katas/K9_qrattle_v2_verified_compiler.py
+python katas/K10_qrb100_guppy13_rosette_benchmark.py
 ```

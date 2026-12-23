@@ -10,9 +10,9 @@
 | :--- | :--- | :--- |
 | **Python SDK & CLI** | `src/clinical_quantum/` | Public API, CLI (`clinical-quantum`), 8-Stage Lifecycle tools, SNOMED CT Verhoeff, DCB0129 + CSC-QT, Multi-Vendor FinOps, QCEC, SKQD, 10 Recipes, opt-in monotonic Jev |
 | **Rust Safety Kernel** | `rust/clinical-quantum-core/` | Zero-dep `std`-only Zero-PHI Mod-11 scanner, FinOps lock, topology guard, `HAZ-IQM-BATCH-001` batch splitter & `extern "C"` QDMI gate (100% pure-Python fallback) |
-| **Q-Rattle 2.0 Compiler** | `src/clinical_quantum/qrattle/` + `qrattle_kernels/` | 15-pass linear/taint/MBUndo/FTQC/FinOps/SNOMED compiler (`q-rattlec`) + 6 valid & 10 trap `.qrattle` kernels + Qiskit migrator |
-| **Lean 4 Proofs** | `formal/ClinicalQuantumMiddleware.lean` + `formal/FormalGenCQ.lean` + `formal/QRattleV2.lean` | 36 machine-checked safety, compiler, licence-boundary & categorical proof-reuse theorems (`0 sorry`, zero custom axioms) |
-| **Class-41 Katas** | `katas/K1..K9_*.py` | 9 runnable `$0.00` educational katas across GP, pharmacy, hospital, FormalGen-CQ, VEC/qLDPC, Q-Rattle 2.0 & quantum tracks |
+| **Q-Rattle 2.1 & `QRB-100`** | `src/clinical_quantum/qrattle/` + `qrattle_kernels/` | 20-class (`E001`–`E020`) compiler (`q-rattlec`), 13-language rosette (live Guppy 1.3/HUGR/Selene, OpenQASM 3.1, Qiskit 2.6, PyTKET 2.18, Qrisp, Q#/QIR, Silq, Catalyst, Qualtran, CUDA-Q, Pulser/Bloqade, QREF), 100-task `QRB-100` benchmark + Qiskit & legacy Guppy migrators |
+| **Lean 4 Proofs** | `formal/ClinicalQuantumMiddleware.lean` + `formal/FormalGenCQ.lean` + `formal/QRattleV2.lean` | 44 machine-checked core safety, compiler, SoftRZ, licence-boundary & categorical proof-reuse theorems (`0 sorry`, zero custom axioms) |
+| **Class-41 Katas** | `katas/K1..K10_*.py` | 10 runnable `$0.00` educational katas across GP, pharmacy, hospital, FormalGen-CQ, VEC/qLDPC, Q-Rattle 2.1 & `QRB-100` tracks |
 | **Agent Skills Pack** | `skills/*/SKILL.md` | 22 `agentskills.io`-compliant zero-PII skills (6 governance/language/verification · 11 QPU/HPC/cloud · 5 chemistry/sensing/QUBO) |
 | **Agent Plugin & Fail-Closed Hooks** | `plugin.json`, `.cursor-plugin/plugin.json`, `.cursor/hooks.json`, `hooks/hooks.json`, `scripts/clinical_quantum_hook.py` | Open `agent-plugins.org` v1.1.0 + Grok Build plugin manifests and zero-dependency stdlib fail-closed Zero-PHI (`H-MEDQ-05`) & `$0.00` FinOps hooks |
 | **GitHub Pages Portal & Workbench** | `docs/` | Zero-dependency vanilla HTML/CSS/JS Docs Portal (`docs/index.html`) + Client-Side Workbench (`docs/workbench/`, deterministic `app_data.js` built by `scripts/build_docs_data.py`) |
@@ -28,7 +28,7 @@ python3 scripts/build_docs_data.py
 # 2. Verify Python 3.11+ compatibility (avoid backslashes inside f-string expressions)
 python3 -m py_compile src/clinical_quantum/*.py katas/K*.py scripts/build_docs_data.py tests/test_clinical_quantum_core.py
 
-# 3. Verify Rust core kernel (8/8 tests) & Lean 4 formal proofs (36/36 theorems, 0 sorry)
+# 3. Verify Rust core kernel (10/10 tests) & Lean 4 formal proofs (44/44 core theorems, 0 sorry)
 (cd rust/clinical-quantum-core && cargo test)
 lean formal/ClinicalQuantumMiddleware.lean && lean formal/FormalGenCQ.lean && lean formal/QRattleV2.lean
 

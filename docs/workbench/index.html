@@ -26,7 +26,8 @@
       <button class="tab-btn" type="button" role="tab" data-tab="mw">5. MW, QCEC &amp; SDKs</button>
       <button class="tab-btn" type="button" role="tab" data-tab="radar">6. 27 Biotechs &amp; R1–R10</button>
       <button class="tab-btn" type="button" role="tab" data-tab="formalgen">7. FormalGen Composer</button>
-      <button class="tab-btn" type="button" role="tab" data-tab="qrattle">8. Q-Rattle 2.0 Playground</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="qrattle">8. Q-Rattle 2.1 Playground</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="qrb100">9. QRB-100 &amp; Guppy Arena</button>
     </div>
   </nav>
 
@@ -206,7 +207,7 @@
     <!-- TAB 5: OPENMEDQ-MW, QCEC & DEAD SDKS -->
     <section id="tab-mw" class="panel">
       <div class="card">
-        <h2>OpenMedQ-MW Adversarial Audit (8/8), 28 Lean 4 Proofs &amp; Formal QCEC (4/4)</h2>
+        <h2>OpenMedQ-MW Adversarial Audit (8/8), 44 Lean 4 Proofs &amp; Formal QCEC (4/4)</h2>
         <p class="sub">Deterministic snapshot generated directly from the live <code>clinical_quantum</code> Python + Rust + Lean 4 toolchain.</p>
         <div id="mw-kpis" class="grid-4"></div>
         <h3>8/8 Adversarial Middleware Safety Checks</h3>
@@ -315,23 +316,24 @@
       </div>
     </section>
 
-    <!-- TAB 8: Q-RATTLE 2.0 VERIFIED COMPILER PLAYGROUND -->
+    <!-- TAB 8: Q-RATTLE 2.1 VERIFIED COMPILER & 13-LANGUAGE ROSETTE PLAYGROUND -->
     <section id="tab-qrattle" class="panel">
       <div class="card">
-        <h2>Q-Rattle 2.0 (<code>q-rattlec</code>) — Safety-Critical Clinical Quantum Language Playground</h2>
+        <h2>Q-Rattle 2.1 (<code>q-rattlec</code>) — 20-Class Verified Compiler &amp; 13-Language Rosette</h2>
         <p class="sub">
-          Edit and compile real <code>.qrattle</code> kernels 100% client-side with zero PHI: enforces all <strong>15 compile-time error classes</strong>
-          (linear no-cloning, Ying <code>SecretPHI</code> taint noninterference <code>2611.14147</code>, Twist purity + <code>MBUndo</code> <code>2611.02345</code>,
-          FTQC topology/FreezeLock <code>2611.13301</code>, graded <code>$0.00</code> FinOps, Verhoeff SNOMED CT, and <code>HAZ-IQM-BATCH-001</code> disjointness <code>2611.04274</code>),
-          folds dynamic resets into Reset-Free Pauli Frames (<code>2605.28439</code>), and lowers to <code>OpenQASM 3.0</code>, <code>Guppy</code>, and <code>Lean 4 VC</code>.
+          Edit and compile real <code>.qrattle</code> kernels 100% client-side with zero PHI: enforces all <strong>20 compile-time error classes (<code>E001</code>–<code>E020</code>)</strong>
+          including Ying <code>SecretPHI</code> taint (<code>2611.14147</code>), Twist + <code>MBUndo</code> (<code>2611.02345</code>), FTQC topology/FreezeLock (<code>2611.13301</code>),
+          <code>$0.00</code> FinOps, Verhoeff SNOMED CT, <code>HAZ-IQM-BATCH-001</code>, legacy Guppy v0.x <code>result()</code> (<code>E016</code>), <code>qnexus 0.52</code> silent config traps (<code>E017</code>),
+          sunset <code>pytket-*</code> quarantine (<code>E018</code>), reversible <code>dagger</code> purity (<code>E019</code>), and bounded RUS / high-noise U(1) guards (<code>E020</code>) — lowering to
+          <strong>13 open-source quantum languages + Lean 4 VC</strong>.
         </p>
         <div id="qr-kpis" class="grid-4"></div>
       </div>
 
       <div class="card">
-        <h3>Live <code>.qrattle</code> Editor &amp; Multi-Target Compiler</h3>
-        <p class="sub">Load a flagship valid kernel or an adversarial compile-fail trap, or edit the code directly (try breaking a SNOMED digit, swapping <code>dfs2</code> → <code>dfs3</code>, or targeting <code>sirius:mock</code>):</p>
-        <div class="chip-rail" id="qr-presets" aria-label="Q-Rattle 2.0 kernel presets">
+        <h3>Live <code>.qrattle</code> Editor &amp; 13-Language Multi-Target Compiler</h3>
+        <p class="sub">Load a flagship valid kernel or an adversarial compile-fail trap, or edit the code directly (try breaking a SNOMED digit, swapping <code>dfs2</code> → <code>dfs3</code>, targeting <code>sirius:mock</code>, or using legacy Guppy v0.x <code>result()</code>):</p>
+        <div class="chip-rail" id="qr-presets" aria-label="Q-Rattle 2.1 kernel presets">
           <button class="chip" type="button" data-qr-preset="valid:01_gp_smr_cyp2c19_pgx_iceberg.qrattle">Valid: GP SMR CYP2C19 + MBUndo</button>
           <button class="chip" type="button" data-qr-preset="valid:02_oncology_cisd1_7p0o_ferroptosis_dfs2.qrattle">Valid: CISD1 DFS-2 + Folded Reset</button>
           <button class="chip" type="button" data-qr-preset="valid:04_uq_single_shot_306_54_18_vec.qrattle">Valid: UQ Single-Shot + VEC</button>
@@ -342,26 +344,38 @@
           <button class="chip danger" type="button" data-qr-preset="fail:fail_08_sirius_mock_budget_exceeded.qrattle">Trap E012: sirius:mock Budget</button>
           <button class="chip danger" type="button" data-qr-preset="fail:fail_09_corrupted_snomed_verhoeff.qrattle">Trap E013: Corrupted SNOMED</button>
           <button class="chip danger" type="button" data-qr-preset="fail:fail_10_mixed_batch_and_closed_dcb0129.qrattle">Trap E014/E007: Mixed Batch</button>
+          <button class="chip danger" type="button" data-qr-preset="inline:e016_legacy_guppy">Trap E016: Legacy Guppy v0.x</button>
+          <button class="chip danger" type="button" data-qr-preset="inline:e017_qnexus_cost">Trap E017: qnexus max_cost</button>
         </div>
-        <label class="field-label" for="qr-editor" style="margin-top: 8px;">Editable Q-Rattle 2.0 Source (<code>*.qrattle</code>)</label>
+        <label class="field-label" for="qr-editor" style="margin-top: 8px;">Editable Q-Rattle 2.1 Source (<code>*.qrattle</code>)</label>
         <textarea id="qr-editor" rows="15" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;"></textarea>
         <div class="btn-row">
-          <button id="btn-qr-compile" class="btn btn-primary" type="button">Compile Q-Rattle 2.0 (E001–E015)</button>
+          <button id="btn-qr-compile" class="btn btn-primary" type="button">Compile Q-Rattle 2.1 (E001–E020)</button>
         </div>
         <div id="qr-verdict-box"></div>
-        <div id="qr-target-bar" class="chip-rail" style="margin-top: 10px; display: none;" aria-label="Compiled target output">
-          <button class="chip active" type="button" data-qr-target="openqasm3">OpenQASM 3.0</button>
-          <button class="chip" type="button" data-qr-target="guppy">Quantinuum Guppy</button>
+        <div id="qr-target-bar" class="chip-rail" style="margin-top: 10px; display: none;" aria-label="13-language compiled target output">
+          <button class="chip active" type="button" data-qr-target="guppy">Guppy 1.3 (HUGR)</button>
+          <button class="chip" type="button" data-qr-target="openqasm3">OpenQASM 3.1</button>
+          <button class="chip" type="button" data-qr-target="qiskit">IBM Qiskit 2.6</button>
+          <button class="chip" type="button" data-qr-target="pytket">PyTKET 2.18</button>
+          <button class="chip" type="button" data-qr-target="qrisp">Fraunhofer Qrisp</button>
+          <button class="chip" type="button" data-qr-target="qsharp">Microsoft Q# (QIR)</button>
+          <button class="chip" type="button" data-qr-target="silq">ETH Silq</button>
+          <button class="chip" type="button" data-qr-target="catalyst">Xanadu Catalyst</button>
+          <button class="chip" type="button" data-qr-target="qualtran">Google Qualtran</button>
+          <button class="chip" type="button" data-qr-target="cudaq">NVIDIA CUDA-Q</button>
+          <button class="chip" type="button" data-qr-target="pulser_bloqade">Pulser / Bloqade</button>
+          <button class="chip" type="button" data-qr-target="qref">PsiQuantum QREF</button>
           <button class="chip" type="button" data-qr-target="lean4">Lean 4 VC (0 sorry)</button>
-          <button class="chip" type="button" data-qr-target="qmir">Q-MIR &amp; FinOps JSON</button>
+          <button class="chip" type="button" data-qr-target="qmir">Q-MIR &amp; 10-D Radar</button>
         </div>
         <pre id="qr-target-out" class="code-out" style="display: none;"></pre>
       </div>
 
       <div class="card">
-        <h3>Qiskit → Q-Rattle 2.0 Safety-Contract Migrator (<code>arXiv:2610.12187</code>)</h3>
-        <p class="sub">Paste raw Qiskit Python code to automatically detect latent P09, FinOps (<code>sirius:mock</code>), and mid-circuit reset hazards and wrap it in verified Q-Rattle 2.0 contracts:</p>
-        <label class="field-label" for="qr-qiskit-in">Input Qiskit Snippet</label>
+        <h3>Autonomous Qiskit &amp; Legacy Guppy v0.x → Q-Rattle 2.1 Safety Migrator (<code>arXiv:2610.12187</code>)</h3>
+        <p class="sub">Neutralize latent <code>sirius:mock</code> traps, mid-circuit resets, legacy Guppy v0.x <code>result()</code> / <code>guppy.compile()</code>, and silent <code>qnexus 0.52</code> <code>max_cost=</code> config bugs into verified Q-Rattle 2.1 → Guppy 1.3:</p>
+        <label class="field-label" for="qr-qiskit-in">Input Qiskit or Legacy Guppy v0.x Snippet</label>
         <textarea id="qr-qiskit-in" rows="6" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">from qiskit import QuantumCircuit
 qc = QuantumCircuit(8)
 qc.h(0)
@@ -369,7 +383,8 @@ qc.cx(0, 1)  # ancilla entanglement
 qc.reset(0)
 # backend = 'sirius:mock'</textarea>
         <div class="btn-row">
-          <button id="btn-qr-migrate" class="btn btn-teal" type="button">Migrate Qiskit → Q-Rattle 2.0 &amp; Compile</button>
+          <button id="btn-qr-migrate" class="btn btn-teal" type="button">Migrate Qiskit → Q-Rattle 2.1 &amp; Compile</button>
+          <button id="btn-qr-migrate-guppy" class="btn btn-secondary" type="button">Load &amp; Upgrade Legacy Guppy v0.x → Guppy 1.3</button>
         </div>
         <div id="qr-migrate-msg"></div>
       </div>
@@ -377,6 +392,55 @@ qc.reset(0)
       <div class="card">
         <h3>Verified Public Corpus: 6 Flagship Valid Kernels &amp; 10 Compile-Fail Traps</h3>
         <div id="qr-corpus-wrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 9: QRB-100 & 13-LANGUAGE GUPPY 1.3 ARENA -->
+    <section id="tab-qrb100" class="panel">
+      <div class="card">
+        <h2><code>Q-RattleBench-100</code> (<code>QRB-100</code>) &amp; 13-Language Open-Source Quantum Arena</h2>
+        <p class="sub">
+          The first clinical &amp; safety-critical quantum compiler benchmark: <strong>50 valid NHS clinical, FTQC, sensing &amp; PQC kernels + 50 adversarial compile-fail traps</strong>
+          across <strong>20 error classes (<code>E001</code>–<code>E020</code>)</strong> and <strong>13 open-source quantum languages</strong>, backed by live <code>$0.00</code>
+          local execution on <strong>Quantinuum Guppy 1.3.0 → HUGR 0.18.8 → Selene 0.3.8 (<code>SoftRZRuntime</code>) + <code>guppyft 0.7.2</code> + IBM Qiskit 2.6.2 + PyTKET 2.18.1</strong>.
+        </p>
+        <div id="qrb-kpis" class="grid-4"></div>
+        <div class="btn-row" style="margin-top: 10px;">
+          <a class="btn btn-primary" href="./qrb100.jsonl" download="qrb100.jsonl" style="text-decoration:none;">Download QRB-100 JSONL (100 Tasks)</a>
+          <a class="btn btn-teal" href="./qrb100.sarif.json" download="qrb100.sarif.json" style="text-decoration:none;">Download SARIF 2.1 (20 Rules / 50 Traps)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>13-Language Open-Source Safety &amp; Capability Leaderboard (50 Adversarial Traps)</h3>
+        <p class="sub">
+          Why existing benchmarks (<code>Benchpress</code>, <code>MQT Bench</code>, <code>QASMBench</code>, <code>SupermarQ</code>) miss clinical failure modes:
+          every mainstream language catches <code>0%–18%</code> of clinical/FinOps/PHI/FTQC traps solo — and jumps to <strong>100.0%</strong> behind Q-Rattle 2.1 + OpenMedQ-MW.
+        </p>
+        <div id="qrb-leaderboard-wrap" class="table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <h3>Live Local <code>$0.00</code> Execution Receipt: Guppy 1.3 / HUGR / Selene <code>SoftRZRuntime</code> + Guppy FT + Qiskit 2.6 + PyTKET 2.18</h3>
+        <div id="qrb-live-banner"></div>
+        <div id="qrb-guppy-wrap" class="table-wrap" style="margin-top: 10px;"></div>
+        <h3 style="margin-top: 14px;">Cross-SDK Comparison on Identical Flagship Kernels (Guppy/Selene vs. Qiskit 2.6 opt=3 vs. PyTKET 2.18)</h3>
+        <div id="qrb-cross-sdk-wrap" class="table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <h3>Explore All 100 Canonical <code>QRB-100</code> Tasks (50 Valid + 50 Traps)</h3>
+        <div class="chip-rail" id="qrb-task-filters" aria-label="Filter QRB-100 tasks">
+          <button class="chip active" type="button" data-qrb-filter="ALL">All 100 Tasks</button>
+          <button class="chip" type="button" data-qrb-filter="VALID">50 Valid Kernels</button>
+          <button class="chip danger" type="button" data-qrb-filter="TRAPS">50 Adversarial Traps</button>
+          <button class="chip" type="button" data-qrb-filter="A_GP_PCN_Primary_Care_PGx">Track A: GP/PCN (10)</button>
+          <button class="chip" type="button" data-qrb-filter="B_Acute_Oncology_Cardiology_AMR">Track B: Oncology/NMR (10)</button>
+          <button class="chip" type="button" data-qrb-filter="C_FTQC_QEC_qLDPC_Frontier">Track C: FTQC/qLDPC (10)</button>
+          <button class="chip" type="button" data-qrb-filter="D_Day1_Zero_QPU_Quantum_Sensing">Track D: Day-1 Sensing (10)</button>
+          <button class="chip" type="button" data-qrb-filter="E_NHS_PQC_SDE_Pharmacy_Assurance">Track E: NHS PQC/SDE (10)</button>
+        </div>
+        <div id="qrb-tasks-wrap" class="table-wrap" style="margin-top: 10px;"></div>
       </div>
     </section>
 

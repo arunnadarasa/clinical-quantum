@@ -17,6 +17,7 @@ from clinical_quantum import (
     LEAN4_MIDDLEWARE_THEOREMS,
     PINNED_JEV_MODEL,
     QRATTLE_ERROR_CATALOG,
+    ROSETTE_TARGET_IDS,
     SNOMED_PRESETS,
     TOP_10_CLINICAL_QUANTUM_RECIPES,
     __version__,
@@ -30,6 +31,9 @@ from clinical_quantum import (
     evaluate_biotech_dispatch_with_jev,
     evaluate_pitch_with_jev,
     evaluate_proposal_triage,
+    export_qrb100_jsonl,
+    export_qrb100_sarif,
+    migrate_legacy_guppy_v0_to_qrattle,
     migrate_qiskit_to_qrattle,
     run_all_recipes_via_middleware,
     run_compositional_mutations,
@@ -39,6 +43,7 @@ from clinical_quantum import (
     run_local_qcec_verification_suite,
     run_middleware_adversarial_self_test,
     run_naive_kg_vs_typed_benchmark,
+    run_qrb100_benchmark,
     run_skqd_dual_regime_suite,
     simulate_virtual_error_cancellation,
     summarize_biotech_radar,
@@ -54,7 +59,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "0.6.0"
+    assert __version__ == "0.7.0"
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
     assert "Class 41" in tm
@@ -276,9 +281,9 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
     assert r1["suite_sha256"] == r2["suite_sha256"]
 
 
-def test_all_9_class41_katas_22_skills_and_docs_portal_exist() -> None:
+def test_all_10_class41_katas_22_skills_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
-    assert len(katas) == 9
+    assert len(katas) == 10
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     for k in katas:
         proc = subprocess.run([sys.executable, str(k)], capture_output=True, text=True, env=env, timeout=30)
@@ -351,6 +356,8 @@ def test_all_9_class41_katas_22_skills_and_docs_portal_exist() -> None:
         "docs/workbench/app.css",
         "docs/workbench/app.js",
         "docs/workbench/app_data.js",
+        "docs/workbench/qrb100.jsonl",
+        "docs/workbench/qrb100.sarif.json",
     ):
         assert (ROOT / rel).is_file(), f"Missing {rel}"
     assert not (ROOT / "node_modules").exists()
@@ -473,10 +480,11 @@ def test_frontier_dec23_vec_qldpc_entanglement_nmr_and_pqc_hygiene() -> None:
 
 
 def test_qrattle_v2_verified_compiler_corpus_and_migrator() -> None:
-    """Verify Q-Rattle 2.0 (q-rattlec): 15 error classes, 6 valid + 10 trap kernels, Lean 4 & Qiskit migrator."""
+    """Verify Q-Rattle 2.1 (q-rattlec): 20 error classes, 13-language rosette, 6 valid + 10 trap kernels, Lean 4 & migrators."""
     import re
 
-    assert len(QRATTLE_ERROR_CATALOG) == 15
+    assert len(QRATTLE_ERROR_CATALOG) == 20
+    assert len(ROSETTE_TARGET_IDS) == 13
 
     # Lean 4 QRattleV2.lean must have zero sorry and zero custom axioms
     lean_txt = (ROOT / "formal" / "QRattleV2.lean").read_text(encoding="utf-8")
@@ -491,6 +499,13 @@ def test_qrattle_v2_verified_compiler_corpus_and_migrator() -> None:
     assert c1["all_valid_compiled"] is True and len(c1["valid_kernels"]) == 6
     assert c1["all_traps_caught_at_compile_time"] is True and len(c1["illegal_compile_fail_kernels"]) == 10
 
+    # Every compiled kernel emits all 13 open-source languages + real Guppy 1.3 output(..., .read())
+    for vk in c1["valid_kernels"]:
+        assert set(vk["rosette_targets"].keys()) == set(ROSETTE_TARGET_IDS)
+        assert "from guppylang.std.builtins import output" in vk["guppy_python"]
+        assert "from guppylang.std.builtins import result" not in vk["guppy_python"]
+        assert len(vk["cq_radar_10d"]) == 10
+
     traps = {t["source_file"]: t["error_codes"] for t in c1["illegal_compile_fail_kernels"]}
     assert "QRATTLE_E001_LINEAR_NO_CLONING" in traps["fail_01_linear_no_cloning.qrattle"]
     assert "QRATTLE_E002_QUBIT_LEAK" in traps["fail_02_unconsumed_qubit_leak.qrattle"]
@@ -504,7 +519,7 @@ def test_qrattle_v2_verified_compiler_corpus_and_migrator() -> None:
     assert "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT" in traps["fail_10_mixed_batch_and_closed_dcb0129.qrattle"]
     assert "QRATTLE_E007_DCB0129_HAZARD_CLOSED" in traps["fail_10_mixed_batch_and_closed_dcb0129.qrattle"]
 
-    # Verify Qiskit -> Q-Rattle 2.0 migration produces a compilable $0.00 kernel
+    # Verify Qiskit -> Q-Rattle 2.1 migration produces a compilable $0.00 kernel
     mig = migrate_qiskit_to_qrattle(
         "from qiskit import QuantumCircuit\nqc = QuantumCircuit(8)\nqc.h(0)\nqc.cx(0, 1) # anc\nqc.reset(0)\n# sirius:mock\n",
         kernel_name="test_mig_kernel",
@@ -514,6 +529,48 @@ def test_qrattle_v2_verified_compiler_corpus_and_migrator() -> None:
     assert compiled_mig.effective_cost_usd == 0.0
     assert compiled_mig.eliminated_mid_circuit_resets >= 1
     assert compiled_mig.uses_mbundo_uncomputation is True
+
+    # Verify Legacy Guppy v0.x -> Q-Rattle 2.1 -> Guppy 1.3 migration
+    mig_g = migrate_legacy_guppy_v0_to_qrattle(
+        "from guppylang.std.builtins import result\n# HeliosConfig(max_cost=50)\ndiscard(anc)\nresult('x', measure(q))\nguppy.compile(main)\n",
+        kernel_name="test_mig_guppy13",
+    )
+    assert len(mig_g["detected_hazards"]) >= 4
+    cg = compile_qrattle_source(mig_g["qrattle_source"], run_qcec=False)
+    assert "output(" in cg.guppy_python and "result(" not in cg.guppy_python
+
+
+def test_qrb100_13_language_rosette_and_guppy13_benchmark() -> None:
+    """Verify canonical QRB-100 (50 valid + 50 exact traps, 20 classes, 13 languages, JSONL, SARIF 2.1, determinism)."""
+    b1 = run_qrb100_benchmark(live_sdk=False)
+    b2 = run_qrb100_benchmark(live_sdk=False)
+    assert b1["benchmark_sha256"] == b2["benchmark_sha256"]
+    assert b1["total_tasks"] == 100
+    assert b1["all_50_valid_compiled"] is True
+    assert b1["all_50_traps_exact_caught"] is True
+    assert b1["error_classes_count"] == 20
+    assert b1["rosette_languages_count"] == 13
+    assert b1["effective_cost_usd"] == 0.0
+
+    lb = {r["id"]: r for r in b1["rosette_leaderboard"]}
+    assert lb["qrattle"]["safety_catch_rate_pct"] == 100.0
+    assert lb["guppy"]["traps_caught_of_50"] > lb["qiskit"]["traps_caught_of_50"]
+    assert all(r["with_qrattle_frontend_catch_pct"] == 100.0 for r in b1["rosette_leaderboard"])
+
+    # Sealed live SDK snapshot receipt must verify Guppy 1.3 SoftRZ 100% elision
+    lt = b1["live_sdk_telemetry"]
+    assert lt["live_executed"] is True
+    assert len(lt["guppy_selene_runs"]) == 6
+    assert all(g["softrz_rz_count"] == 0 and g["effective_hqc"] == 0.0 for g in lt["guppy_selene_runs"])
+    assert lt["guppyft_verification"]["steane_7_1_3"]["verified"] is True
+    assert lt["guppyft_verification"]["iceberg_8_6_2"]["verified"] is True
+
+    jsonl = export_qrb100_jsonl(b1).strip().splitlines()
+    assert len(jsonl) == 100
+    sarif = export_qrb100_sarif(b1)
+    assert sarif["version"] == "2.1.0"
+    assert len(sarif["runs"][0]["tool"]["driver"]["rules"]) == 20
+    assert len(sarif["runs"][0]["results"]) == 50
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:
