@@ -1,6 +1,6 @@
 /* Auto-generated deterministically from clinical_quantum SDK ($0.00, zero PHI) */
 window.CQ_DATA = {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "brand": "Clinical Quantum\u00ae",
   "trademark": "UK IPO UK00004139363 (Class 41 \u2014 Education & Academy)",
   "author": "Arun Nadarasa \u2014 Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust \u00b7 NHS Clinical Entrepreneur (Cohort 8) \u00b7 QuESP (Quantum Entrepreneurial Skills Programme) Cohort 1 \u00b7 International Social Prescribing Pharmacy Association (ISPPA), London, UK",
@@ -14,7 +14,7 @@ window.CQ_DATA = {
   "middleware_self_test": {
     "middleware": "OpenMedQ-MW",
     "package": "clinical-quantum",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "all_8_adversarial_cases_passed": true,
     "rust_kernel_modes": [
       "rust_verified_parity"
@@ -111,7 +111,7 @@ window.CQ_DATA = {
         "homogeneous_batch_count": 2
       }
     ],
-    "self_test_sha256": "be4cde0bb66674feacebb5bf0dd171ebc8366ad1b67746a671fdf4a160db29fe"
+    "self_test_sha256": "35706840a4205e50e5238fdeee01c5ecae383a5cf9450f4062679597038b9f75"
   },
   "lean4_theorems": [
     "OpenMedQMW.zero_phi_blocks_dispatch",
@@ -130,7 +130,7 @@ window.CQ_DATA = {
   ],
   "qcec_suite": {
     "schema_version": "clinical_quantum.qcec_and_sdk_hygiene.v1",
-    "clinical_quantum_version": "0.4.0",
+    "clinical_quantum_version": "0.5.0",
     "all_4_equivalence_checks_passed": true,
     "valid_optimizations_verified": 3,
     "adversarial_compiler_bug_caught": true,
@@ -225,11 +225,11 @@ window.CQ_DATA = {
         "t_count_delta": 0
       }
     ],
-    "qcec_suite_sha256": "0968a5b88d7826c16ad6c8619e153c4132daaef5f016f1ea791cb726350dbfde"
+    "qcec_suite_sha256": "e0488bc0e351ae71c4cfb95d3dcf445580c07f22636235e8eeabc92a21fc6884"
   },
   "sdk_catalog": {
     "schema_version": "clinical_quantum.sdk_hygiene_catalog.v1",
-    "clinical_quantum_version": "0.4.0",
+    "clinical_quantum_version": "0.5.0",
     "source_reference": "Damir Cavar / IU QAILab 59-Page Quantum SDKs Overview (Dec 22, 2026)",
     "archived_sdk_count": 10,
     "renamed_package_count": 4,
@@ -433,7 +433,7 @@ window.CQ_DATA = {
     "self_test_quarantine_passed": true,
     "qcec_verification_suite": {
       "schema_version": "clinical_quantum.qcec_and_sdk_hygiene.v1",
-      "clinical_quantum_version": "0.4.0",
+      "clinical_quantum_version": "0.5.0",
       "all_4_equivalence_checks_passed": true,
       "valid_optimizations_verified": 3,
       "adversarial_compiler_bug_caught": true,
@@ -528,13 +528,13 @@ window.CQ_DATA = {
           "t_count_delta": 0
         }
       ],
-      "qcec_suite_sha256": "0968a5b88d7826c16ad6c8619e153c4132daaef5f016f1ea791cb726350dbfde"
+      "qcec_suite_sha256": "e0488bc0e351ae71c4cfb95d3dcf445580c07f22636235e8eeabc92a21fc6884"
     },
-    "catalog_sha256": "46c5b73095a05c3e075022e99b3df9214cd43d50e88862117eff84393214f748"
+    "catalog_sha256": "a840adf1403eeb2cfa573d8cf2f74569df9961ebd38adf60ba1aa3dff3807b1b"
   },
   "biotech_radar": {
     "schema_version": "clinical_quantum.biotech_radar.v1",
-    "clinical_quantum_version": "0.4.0",
+    "clinical_quantum_version": "0.5.0",
     "primary_source": "arXiv:2612.07508v1 (Awad et al., Dec 4 2026) + Qubie Report Audit (Dec 22 2026)",
     "total_biotechnologies": 27,
     "total_open_problems": 32,
@@ -911,6 +911,40 @@ window.CQ_DATA = {
         "nhs_anchor": "Protein spin coherence upper bounds & spin-to-classical transduction (R9)"
       }
     ],
+    "dec23_frontier_watchlist": [
+      {
+        "id": "DEC23-01",
+        "title": "Single-Spin 123Sb Qudit Spin Squeezing & 6.1 dB Magnetic Signal Amplification",
+        "citation": "Wilhelm, Kringh\u00f8j, Nurizzo, Su, Vaartjes et al. (2026), arXiv:2612.35974v1",
+        "wire": "WIRE_Q_SENSING_TARGET",
+        "quantum_resource": "Q1/Q2 (Single High-Spin Nucleus \u2014 No Many-Body Entanglement)",
+        "nhs_clinical_takeaway": "6.6(3) dB projection-noise reduction below SQL + 6.1(4) dB magnetic gain on a single silicon nucleus \u2014 ultra-compact solid-state magnetometry watch item (0 QPU)."
+      },
+      {
+        "id": "DEC23-02",
+        "title": "Normalized Persistence Quantum TDA (DQC1-Hard in BQP on Clique Complexes)",
+        "citation": "Lowe, M. S. Kim, Bondesan & Hayakawa (2026), arXiv:2607.03278v3 (Imperial)",
+        "wire": "WIRE_Q_FTQC_TARGET",
+        "quantum_resource": "Q2 (BQP / DQC1-Hard Clique-Complex Persistence)",
+        "nhs_clinical_takeaway": "First DQC1-hardness proof for clique-complex normalized persistence & O(1)-local spectral densities \u2014 strengthens theoretical grounding for oncology topological cavity analysis while keeping Gate G4 mandatory."
+      },
+      {
+        "id": "DEC23-03",
+        "title": "Chemically Grounded Agentic Molecular Structure Elucidation from Raw NMR (95%)",
+        "citation": "Tavassol & First, Google Research (23 Dec 2026), arXiv:2612.28288",
+        "wire": "WIRE_C_CLASSICAL_ONLY",
+        "quantum_resource": "Classical Rule-Based Chem + 3D ML (0 QPU)",
+        "nhs_clinical_takeaway": "Gate G4 classical winner for routine 1D/2D organic NMR elucidation (95% on hard 20-molecule benchmark) \u2014 narrows quantum NMR (R2) strictly to strongly-coupled 3D dipolar multi-spin clusters."
+      },
+      {
+        "id": "DEC23-04",
+        "title": "Quantum-Enhanced MCMC + Parallel Tempering on 117-Qubit MIS",
+        "citation": "Marshall, Egger, Garn, Schiavello, Brandhofer, Zoufal & Woerner, Phys. Rev. Research (10.1103/th44-jfjh)",
+        "wire": "WIRE_Q_FTQC_TARGET",
+        "quantum_resource": "Hybrid Quantum-Classical MCMC (117q IBM Hardware)",
+        "nhs_clinical_takeaway": "Key hybrid comparator for Recipe R7 (NDM-1 AMR MIS); under OpenMedQ zero-confounding rules, must still be benchmarked head-to-head against pure classical Parallel Tempering & SciPy HiGHS MILP."
+      }
+    ],
     "qubie_anti_hype_benchmark": {
       "total_dispatches": 6,
       "deterministic_tier_accuracy_pct": 100.0,
@@ -1034,7 +1068,7 @@ window.CQ_DATA = {
       "phi_present": false,
       "all_6_nhs_dcb0129_hazards_open": true
     },
-    "radar_sha256": "eb4a3de206451867dfe63858832425bab38f1df0739d6e8c38e800bca1728d6e"
+    "radar_sha256": "90b9f66a17ab061249137fceafa3f70cd22b9756a0f2b549187be9fd06fe72b2"
   },
   "recipes": [
     {
@@ -1070,7 +1104,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "c19c9a0bd21e912b847d374af4b679831ef676d27c197f49f9c21ff3faa9b149",
+      "mw_receipt_sha256": "32c039f922cf77a42f281b7e3ca438feaa6085b622a34c4d972da52c192b0e01",
       "gate_g4_verdict": "GATE_G4_EARLY_FTQC_CO_DESIGN_CLASSICAL_DMRG_SPOILER_ACTIVE",
       "headline_result": "CYP450 Compound I Doublet (<S^2>=0.7501, N_e=5) \u00b7 0.00 HQC hosted emulator (ref billable 141.4 HQC / 1k shots); classical 58o DMRG remains active spoiler.",
       "qpu_qubits_used": 6,
@@ -1116,7 +1150,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "730e54c4a50a384b7cb0a1845edfcdc2fe31542f9365f82da70f3199eb366a71",
+      "mw_receipt_sha256": "a247c29dda9fd56872ee0fff748d22904b4a56e615b6897af192a65fc8ba1d0c",
       "gate_g4_verdict": "PASS_DAY1_NO_QPU_CLINICAL_READY",
       "headline_result": "0 QPU \u00b7 Adaptive EMC cancellation recovered +95.9 dB (SNR -83.4 -> +12.5 dB); Wire.C VOC 5-fold AUC=0.877; SNOMED 3/3 valid.",
       "qpu_qubits_used": 0,
@@ -1162,13 +1196,13 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "789df5f062840cf8b9c230ac4a7a9d8967cfc41b0e7105d9b50980b8c01c1894",
+      "mw_receipt_sha256": "8808cdfcfedf708eab1e6a3f5dc5cc9aea29c2fad4013a0453b22fb8042e7adb",
       "gate_g4_verdict": "PASS_DAY1_SOVEREIGN_GOVERNANCE_READY",
       "headline_result": "0 QPU \u00b7 EHR QML quarantined to Wire.C; 64q IQP sampled classically (parity=+0.0360); QCEC 4/4 checks PASS (numpy_exact_unitary_fallback).",
       "qpu_qubits_used": 0,
       "metrics": {
         "ehr_qml_redirected_to_wire_c": true,
-        "iqp_64q_classical_ms": 0.91,
+        "iqp_64q_classical_ms": 0.9,
         "iqp_64q_parity_est": 0.036,
         "qcec_all_4_passed": true,
         "qcec_engine": "numpy_exact_unitary_fallback"
@@ -1208,7 +1242,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "6fd83b7305d463c75eecda4e0b812d0e80cd30c536e4f53df0fdb0bbfc6245f0",
+      "mw_receipt_sha256": "0ff601b90250ac6192be2a06d185975577ab96c9488ca361cc5b2627a29187ec",
       "gate_g4_verdict": "PASS_SAFETY_FOUNDRY_H_MEDQ_04_FLOOR_ENFORCED",
       "headline_result": "d=3 Clinical Abstention: raw LER 2.40% -> 1.10% (50% keep) -> 0.60% (25% H-MEDQ-04 floor); Reset-Free + freeze-lock verified.",
       "qpu_qubits_used": 17,
@@ -1253,7 +1287,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "cf0113b22bcc73ac911e0b55b201d56fd30b3ebac2b0d335cd0a405615c41346",
+      "mw_receipt_sha256": "c0289a6c0a1b46f9aa2f644351cada94cce80d32b4ea214114a87e8e4953fcc3",
       "gate_g4_verdict": "GATE_G4_HYBRID_BENCHMARK_CLASSICAL_COMPETITIVE_AT_SMALL_N",
       "headline_result": "8q exact dipolar drug shift: 2D Grid=-0.1052 vs 3D Ion=-0.0017; bulk>boundary PASS (0.0213>0.0179); classical non-Markovian TWA=-0.0748.",
       "qpu_qubits_used": 8,
@@ -1301,7 +1335,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "424c9b98ad613fca2f342eb1b18a00d4ed3f7a8a8a4b3d25709000d92340179e",
+      "mw_receipt_sha256": "24aa395713dd05843718fdcb6a895f0076ffeff2a95055c41cead6756556566e",
       "gate_g4_verdict": "GATE_G4_ZERO_CONFOUNDING_VERIFIED_CLASSICAL_SHCI_COMPETITIVE",
       "headline_result": "Zero-Confounding SKQD PASS: localized error 0.43784 vs Uniform 1.37526; delocalized control=NEGATIVE_CONTROL_SPARSITY_PRECONDITION_FAILED_NO_SKQD_ADVANTAGE.",
       "qpu_qubits_used": 10,
@@ -1346,7 +1380,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "dd2df5ccf2802a64828c229a8ac0c604d0e4b97c619341f63d01be8a94cf3be5",
+      "mw_receipt_sha256": "4249fc7bd59a21e8cf33e63815826be7cabd8e863e092cce55264ef0bf4c1cfa",
       "gate_g4_verdict": "GATE_G4_LONG_HORIZON_FTQC_QRE_SIMULATOR_ONLY",
       "headline_result": "88so FTQC QRE: naive d=11 fails (1000.0 logical errors/run) vs d=21 (0.01000); 0.82% cross-compiler spread; 100% simulator/QRE horizon (2030+).",
       "qpu_qubits_used": 88,
@@ -1392,7 +1426,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "acdcc63f550387e51b57e6716ab71d14af0f7031241f603c808c6d5cee677658",
+      "mw_receipt_sha256": "2db37c0c32fb305118d2d63b4b5b1cbd19c716fb8cbd97d5c31b0bbe2d15abfa",
       "gate_g4_verdict": "GATE_G4_BLUE_OCEAN_VIBRONIC_CLASSICAL_MCTDH_SPOILER_ACTIVE",
       "headline_result": "310 K PDT star-bath dipole spectrum: thermal-weighted NIR peak=763.8 nm (S1->T1 proxy=0.0068); classical MCTDH/TWA active spoiler.",
       "qpu_qubits_used": 5,
@@ -1436,7 +1470,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "301c7680e5f9e0b589752b6a419f48bb849ce676b6eeee3d6c9dc35d6e231be4",
+      "mw_receipt_sha256": "0e361b8b42953de7afa2b8d9cc49ad40991598d59bea72c533500abf3546f0a8",
       "gate_g4_verdict": "GATE_G4_CLASSICAL_MILP_WINS_AT_N10_EXACT_MATCH",
       "headline_result": "10-node 3D NDM-1 pocket (8 steric edges): Rydberg MWIS=10.384 == SciPy HiGHS MILP=10.384 -> Honest Gate G4: classical MILP wins at N=10.",
       "qpu_qubits_used": 10,
@@ -1445,7 +1479,7 @@ window.CQ_DATA = {
         "n_steric_blockade_edges": 8,
         "rydberg_exact_mwis_obj": 10.3839,
         "classical_milp_mwis_obj": 10.3839,
-        "classical_milp_ms": 7.0,
+        "classical_milp_ms": 5.35,
         "exact_match_within_1e6": true
       },
       "canonical_ir": "Pulser"
@@ -1482,7 +1516,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "ebe18a21cd003ba1b8640524afca5a446446f1a5d3e96523752b00bdec920b09",
+      "mw_receipt_sha256": "9137c88951eaa374407385a89c24fd95ac129957c29da2ffe53a39f8d4063a87",
       "gate_g4_verdict": "GATE_G4_BLUE_OCEAN_WORLD_MODEL_CLASSICAL_MLIP_BASELINE",
       "headline_result": "Multifidelity World Model: querying top 20/200 states captured 34.0% of epistemic uncertainty (3.40x over uniform).",
       "qpu_qubits_used": 12,
@@ -1495,7 +1529,7 @@ window.CQ_DATA = {
       "canonical_ir": "QREF 0.11"
     }
   ],
-  "recipes_suite_sha256": "22904f90bfeadce4abfdf525123e5d59bf93a3dc29207d207ed22b4c040a772c",
+  "recipes_suite_sha256": "109795c62f72460fddd7bd96768e719d4d7aa4aaf38c97247ea938d8e6b7295c",
   "skqd_summary": {
     "localized": {
       "regime_name": "Coherent_Interference_Sparse_64d",
@@ -1618,7 +1652,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "1338f3615cd2a29e387c1253bbc2b26e7d93632d530e656bc6ba19e613f3456e"
       },
-      "sql": "-- Clinical Quantum v0.4.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-smr-pgx)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<182836005 OR <<386952008 OR <<387584000 OR <<373444002 OR <<266257000\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('182836005', '386952008', '387584000', '373444002', '266257000')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-smr-pgx)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<182836005 OR <<386952008 OR <<387584000 OR <<373444002 OR <<266257000\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('182836005', '386952008', '387584000', '373444002', '266257000')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-gp-smr-pgx",
@@ -1628,7 +1662,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-gp-smr-pgx",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "name": "cq_nhs_gp_smr_pgx",
         "title": "Primary Care GP & PCN Structured Medication Review: Clopidogrel (CYP2C19) & Statin (SLCO1B1) PGx",
         "status": "draft",
@@ -1675,7 +1709,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "d8d421ec6269c075"
+        "id_sha256": "329be1ec74ff49fd"
       }
     },
     "gp_urgent_triage_amr_memory": {
@@ -1728,7 +1762,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "2c1a9a0ce8ac9f71125655ff18ad5652d7e66aba1ebd155c936cdbc44a2491ae"
       },
-      "sql": "-- Clinical Quantum v0.4.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-urgent-triage)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<91302008 OR <<409793007 OR <<52448006 OR <<38341003 OR <<44054006\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('91302008', '409793007', '52448006', '38341003', '44054006')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-urgent-triage)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<91302008 OR <<409793007 OR <<52448006 OR <<38341003 OR <<44054006\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('91302008', '409793007', '52448006', '38341003', '44054006')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-gp-urgent-triage",
@@ -1738,7 +1772,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-gp-urgent-triage",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "name": "cq_nhs_gp_urgent_triage",
         "title": "Primary Care GP & Community Pharmacy Triage: Point-of-Care Sepsis/AMR & Memory Clinic Sensing",
         "status": "draft",
@@ -1785,7 +1819,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "c9dca2ec7a0d93af"
+        "id_sha256": "c9155f762fceb420"
       }
     },
     "oncology_psychosis_pgx": {
@@ -1844,7 +1878,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "6909f9edc86f1e791f6d4558bed854b076745bb542230f9afb8b25df2f47c35c"
       },
-      "sql": "-- Clinical Quantum v0.4.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-oncology-psychosis-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): (<<363346000 OR <<58214004 OR <<69322001) AND (<<387172005 OR <<386906001 OR <<386840002)\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('363346000', '387172005', '386906001', '58214004', '69322001', '386840002')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-oncology-psychosis-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): (<<363346000 OR <<58214004 OR <<69322001) AND (<<387172005 OR <<386906001 OR <<386840002)\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('363346000', '387172005', '386906001', '58214004', '69322001', '386840002')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-oncology-psychosis-pgx",
@@ -1854,7 +1888,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-oncology-psychosis-pgx",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "name": "cq_nhs_oncology_psychosis_pgx",
         "title": "NHS Oncology Chemotherapy (DPYD/5-FU) & Mental Health Pharmacogenomics",
         "status": "draft",
@@ -1905,7 +1939,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "023f484b7b03da23"
+        "id_sha256": "c332cff6a3706efc"
       }
     },
     "cardiac_neuro_opm": {
@@ -1946,7 +1980,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "909b9c1059428753a4132a136db4e84625ccc0c7e2ba5a56843610f74d412ee5"
       },
-      "sql": "-- Clinical Quantum v0.4.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cardiac-neuro-opm)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<414545008 OR <<705643001 OR <<26929004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('414545008', '705643001', '26929004')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cardiac-neuro-opm)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<414545008 OR <<705643001 OR <<26929004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('414545008', '705643001', '26929004')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-cardiac-neuro-opm",
@@ -1956,7 +1990,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-cardiac-neuro-opm",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "name": "cq_nhs_cardiac_neuro_opm",
         "title": "NHS Cryo-Free Cardiac OPM-MCG & Memory-Clinic OPM-MEG Quantum Sensing",
         "status": "draft",
@@ -1995,7 +2029,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "a60002bfc1bf6d55"
+        "id_sha256": "df996cba7e051def"
       }
     },
     "amr_metalloenzyme": {
@@ -2036,7 +2070,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "3705c821f2214fbdc741fa0b55759ae4ec46f2fe8449c45ecc9401ac3c03292b"
       },
-      "sql": "-- Clinical Quantum v0.4.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-amr-metalloenzyme)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<707497007 OR <<712662001 OR <<91302008\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('707497007', '712662001', '91302008')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-amr-metalloenzyme)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<707497007 OR <<712662001 OR <<91302008\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('707497007', '712662001', '91302008')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-amr-metalloenzyme",
@@ -2046,7 +2080,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-amr-metalloenzyme",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "name": "cq_nhs_amr_metalloenzyme",
         "title": "NHS Antimicrobial Resistance: Carbapenemase Metalloenzyme (NDM-1 / Sepsis)",
         "status": "draft",
@@ -2085,7 +2119,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "16d73fdb81fcead2"
+        "id_sha256": "ac58be61a5f74c6b"
       }
     },
     "cyp2c9_warfarin_pgx": {
@@ -2144,7 +2178,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "0759e8cc24e4d965969aa907855a2e06cc5dde1942a7dd68a043fa9630d225f9"
       },
-      "sql": "-- Clinical Quantum v0.4.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cyp2c9-warfarin-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<372756006 OR <<47546008 OR <<182764009 OR <<49436004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('372756006', '47546008', '182764009', '165581004', '49436004', '424446007')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cyp2c9-warfarin-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<372756006 OR <<47546008 OR <<182764009 OR <<49436004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('372756006', '47546008', '182764009', '165581004', '49436004', '424446007')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-cyp2c9-warfarin-pgx",
@@ -2154,7 +2188,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-cyp2c9-warfarin-pgx",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "name": "cq_nhs_cyp2c9_warfarin_pgx",
         "title": "NHS Anticoagulation Pharmacogenomics: CYP2C9 Warfarin Metabolism & Bleeding Risk",
         "status": "draft",
@@ -2205,7 +2239,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "203c3217f34a814a"
+        "id_sha256": "7d85109aeebcaa03"
       }
     },
     "covalent_warhead_oncology": {
@@ -2246,7 +2280,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "542cb9c719558f371ccb833c2cee025fff95a36f84efd1062ba80e5f9124a6e6"
       },
-      "sql": "-- Clinical Quantum v0.4.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-covalent-warhead-oncology)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<55477000 OR <<254637007 OR <<426964009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('55477000', '254637007', '426964009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-covalent-warhead-oncology)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<55477000 OR <<254637007 OR <<426964009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('55477000', '254637007', '426964009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-covalent-warhead-oncology",
@@ -2256,7 +2290,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-covalent-warhead-oncology",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "name": "cq_nhs_covalent_warhead_oncology",
         "title": "NHS Precision Oncology: Covalent Inhibitor Warhead Glutathione Reactivity",
         "status": "draft",
@@ -2295,7 +2329,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "f287c13d9b2a8828"
+        "id_sha256": "070d79ae7984bd06"
       }
     },
     "glioma_external_ref": {
@@ -2332,7 +2366,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "5e9e56c59a5a328f43474499d974b056c1b04bb183547679abaa69ccc3d87f73"
       },
-      "sql": "-- Clinical Quantum v0.4.0 Five-Safes Aggregate Cohort Feasibility Query (cq-ref-idh1-glioma-external)\n-- WARNING: EXCLUDED FROM LOCAL HOST TRUST (GP Practice / PCN / NHS Foundation Trust / ICB (Template)): Example Trust Service Scope Gate: craniotomy (SCTID 25353009) is not commissioned at a district general hospital without neurosurgery; retained strictly as an external zero-PHI RCSB PDB benchmark.\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<115240006 OR <<25353009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('115240006', '25353009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v0.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-ref-idh1-glioma-external)\n-- WARNING: EXCLUDED FROM LOCAL HOST TRUST (GP Practice / PCN / NHS Foundation Trust / ICB (Template)): Example Trust Service Scope Gate: craniotomy (SCTID 25353009) is not commissioned at a district general hospital without neurosurgery; retained strictly as an external zero-PHI RCSB PDB benchmark.\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<115240006 OR <<25353009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('115240006', '25353009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-ref-idh1-glioma-external",
@@ -2342,7 +2376,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-ref-idh1-glioma-external",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "name": "cq_ref_idh1_glioma_external",
         "title": "External Zero-PHI Reference: IDH-Mutant Glioma (Trust Service Scope Gate Example)",
         "status": "draft",
@@ -2377,7 +2411,7 @@ window.CQ_DATA = {
             "valueBoolean": false
           }
         ],
-        "id_sha256": "c79b126b04768365"
+        "id_sha256": "ecde7ee983224807"
       }
     }
   },
@@ -2552,9 +2586,12 @@ window.CQ_DATA = {
       "FormalGenCQ.unverified_circuit_blocked_without_qcec",
       "FormalGenCQ.r4_end_to_end_certified",
       "FormalGenCQ.verification_path_commutes",
-      "FormalGenCQ.r1_sensing_end_to_end_certified"
+      "FormalGenCQ.r1_sensing_end_to_end_certified",
+      "FormalGenCQ.vec_postprocessing_preserves_safety",
+      "FormalGenCQ.routine_organic_nmr_distinct_from_qpu_hamiltonian",
+      "FormalGenCQ.agpl_copyleft_blocked_from_apache_inprocess"
     ],
-    "lean4_theorem_count": 12,
+    "lean4_theorem_count": 15,
     "mechanisms": [
       {
         "mech_id": "M01_SNOMED_VERHOEFF_GP",
@@ -3490,7 +3527,124 @@ window.CQ_DATA = {
         },
         "lean4_anchor": "FormalGenCQ.composed_chain_preserves_safety",
         "horizon": "Day-1 (0 QPU, 2026-2035)",
-        "notes": "Defends longitudinal GP & hospital records against Harvest-Now-Decrypt-Later threats."
+        "notes": "Defends longitudinal GP & hospital records against Harvest-Now-Decrypt-Later threats using NIST FIPS 203/204/205."
+      },
+      {
+        "mech_id": "M25_MQSC_IBM_QDMI_BRIDGE",
+        "name": "MQSC Open-Source ibm-qdmi-device C-ABI Bridge (Qiskit/PennyLane/CUDA-Q)",
+        "category": "emulator",
+        "platform": "MQSC QDMI / IBM Quantum Platform",
+        "input_spec": {
+          "quantity_label": "quantum_circuit",
+          "modality": "qcec_verified_circuit",
+          "mathematical_form": "gate_dag_ir",
+          "units_or_ir": "OpenQASM_3",
+          "topology": "any",
+          "encoding": "any",
+          "phi_present": false,
+          "dcb0129_hazards_open": true,
+          "payg_centi_rate": 0,
+          "retention_milli": 500,
+          "qcec_verified": true,
+          "gate_g4_benchmarked": false,
+          "unconditional_bqp_claim": false
+        },
+        "output_spec": {
+          "quantity_label": "measurement_samples",
+          "modality": "noisy_bitstrings",
+          "mathematical_form": "bitstring_distribution",
+          "units_or_ir": "Shot_Counts_JSON",
+          "topology": "heavy_hex",
+          "encoding": "raw_physical",
+          "phi_present": false,
+          "dcb0129_hazards_open": true,
+          "payg_centi_rate": 0,
+          "retention_milli": 550,
+          "qcec_verified": true,
+          "gate_g4_benchmarked": false,
+          "unconditional_bqp_claim": false
+        },
+        "lean4_anchor": "FormalGenCQ.composed_chain_preserves_safety",
+        "horizon": "Day-1 (Dec 23 2026 QDMI C-ABI)",
+        "notes": "Unifies Qiskit, PennyLane & CUDA-Q via vendor-neutral QDMI C-ABI aligned with Rust clinical-quantum-core."
+      },
+      {
+        "mech_id": "M26_GOOGLE_AGENTIC_NMR_WIRE_C",
+        "name": "Google Research Agentic 1D/2D Organic NMR Elucidation (Wire.C, 95% Bench)",
+        "category": "classical_wire",
+        "platform": "Classical Rule-Based Chem + 3D ML (arXiv:2612.28288)",
+        "input_spec": {
+          "quantity_label": "clinical_data",
+          "modality": "routine_organic_nmr_1d2d",
+          "mathematical_form": "raw_1d_2d_nmr_spectrum",
+          "units_or_ir": "JCAMP_DX_NMR",
+          "topology": "classical_cpu",
+          "encoding": "none_classical",
+          "phi_present": false,
+          "dcb0129_hazards_open": true,
+          "payg_centi_rate": 0,
+          "retention_milli": 500,
+          "qcec_verified": false,
+          "gate_g4_benchmarked": false,
+          "unconditional_bqp_claim": false
+        },
+        "output_spec": {
+          "quantity_label": "clinical_evidence",
+          "modality": "gate_g4_benchmarked_report",
+          "mathematical_form": "calibrated_evidence_dossier",
+          "units_or_ir": "NHS_DCB0129_JSON",
+          "topology": "classical_cpu",
+          "encoding": "none_classical",
+          "phi_present": false,
+          "dcb0129_hazards_open": true,
+          "payg_centi_rate": 0,
+          "retention_milli": 500,
+          "qcec_verified": false,
+          "gate_g4_benchmarked": true,
+          "unconditional_bqp_claim": false
+        },
+        "lean4_anchor": "FormalGenCQ.routine_organic_nmr_distinct_from_qpu_hamiltonian",
+        "horizon": "Day-1 (0 QPU Gate G4 Classical Winner)",
+        "notes": "Solves 95% of routine experimental organic NMR structures classically; reserves QPU strictly for 3D dipolar spin walls."
+      },
+      {
+        "mech_id": "M27_VEC_SYNDROME_POSTPROC",
+        "name": "IBM Virtual Error Cancellation (VEC) Classical Syndrome Debiasing (1/F)",
+        "category": "verification",
+        "platform": "Classical Syndrome Post-Processing (arXiv:2610.12400v2)",
+        "input_spec": {
+          "quantity_label": "measurement_samples",
+          "modality": "noisy_bitstrings",
+          "mathematical_form": "bitstring_distribution",
+          "units_or_ir": "Shot_Counts_JSON",
+          "topology": "any",
+          "encoding": "any",
+          "phi_present": false,
+          "dcb0129_hazards_open": true,
+          "payg_centi_rate": 0,
+          "retention_milli": 250,
+          "qcec_verified": true,
+          "gate_g4_benchmarked": false,
+          "unconditional_bqp_claim": false
+        },
+        "output_spec": {
+          "quantity_label": "measurement_samples",
+          "modality": "noisy_bitstrings",
+          "mathematical_form": "bitstring_distribution",
+          "units_or_ir": "Shot_Counts_JSON",
+          "topology": "any",
+          "encoding": "any",
+          "phi_present": false,
+          "dcb0129_hazards_open": true,
+          "payg_centi_rate": 0,
+          "retention_milli": 400,
+          "qcec_verified": true,
+          "gate_g4_benchmarked": false,
+          "unconditional_bqp_claim": false
+        },
+        "lean4_anchor": "FormalGenCQ.vec_postprocessing_preserves_safety",
+        "horizon": "2027-2029 (Early-FTQC, 0 Extra Qubits)",
+        "notes": "Cancels logical bias from syndrome records at 1/F overhead without mutating live QEC decoders (AI4QuantumFreezeLock safe)."
       }
     ],
     "adversarial_traps": [
@@ -3614,16 +3768,16 @@ window.CQ_DATA = {
     ],
     "benchmark": {
       "citation": "Marom, L. & Buehler, M. J. (2026). FormalGen: Agentic formalization and verification of physical mechanisms for compositional design. arXiv:2611.41809v1 (MIT).",
-      "mechanism_count": 24,
-      "total_directed_pairs": 552,
-      "naive_kg_candidates": 296,
-      "typed_interface_survivors": 37,
+      "mechanism_count": 27,
+      "total_directed_pairs": 702,
+      "naive_kg_candidates": 377,
+      "typed_interface_survivors": 47,
       "joint_domain_exclusions": 3,
-      "certified_direct_connections": 34,
-      "candidate_reduction_vs_all_pairs_pct": 93.84,
-      "candidate_reduction_vs_naive_kg_pct": 88.51,
-      "naive_kg_precision_pct": 11.49,
-      "typed_screen_precision_pct": 91.89,
+      "certified_direct_connections": 44,
+      "candidate_reduction_vs_all_pairs_pct": 93.73,
+      "candidate_reduction_vs_naive_kg_pct": 88.33,
+      "naive_kg_precision_pct": 11.67,
+      "typed_screen_precision_pct": 93.62,
       "proof_reuse_scaling_curve": [
         {
           "mechanisms_proved": 8,
@@ -3654,15 +3808,15 @@ window.CQ_DATA = {
           "total_certified_multihop_chains": 127
         },
         {
-          "mechanisms_proved": 24,
-          "certified_2mech_chains": 34,
-          "certified_3mech_chains": 48,
-          "certified_4mech_chains": 54,
-          "total_certified_multihop_chains": 136
+          "mechanisms_proved": 27,
+          "certified_2mech_chains": 44,
+          "certified_3mech_chains": 73,
+          "certified_4mech_chains": 108,
+          "total_certified_multihop_chains": 225
         }
       ],
-      "individual_law_growth_factor_x": 3.0,
-      "certified_chain_growth_factor_x": 9.07,
+      "individual_law_growth_factor_x": 3.38,
+      "certified_chain_growth_factor_x": 15.0,
       "certified_edges": [
         {
           "src": "M01_SNOMED_VERHOEFF_GP",
@@ -3761,6 +3915,10 @@ window.CQ_DATA = {
           "dst": "M18_IONQ_FORTE_NOISE_TWIN"
         },
         {
+          "src": "M13_MQT_QCEC_QASM3_GRID",
+          "dst": "M25_MQSC_IBM_QDMI_BRIDGE"
+        },
+        {
           "src": "M14_MQT_QCEC_QASM3_HH_ION",
           "dst": "M16_IQM_EMERALD_MOCK"
         },
@@ -3773,20 +3931,40 @@ window.CQ_DATA = {
           "dst": "M18_IONQ_FORTE_NOISE_TWIN"
         },
         {
+          "src": "M14_MQT_QCEC_QASM3_HH_ION",
+          "dst": "M25_MQSC_IBM_QDMI_BRIDGE"
+        },
+        {
           "src": "M15_QUANTINUUM_HELIOS_1E_LITE",
           "dst": "M21_GATE_G4_SPOILER_AUDIT"
+        },
+        {
+          "src": "M15_QUANTINUUM_HELIOS_1E_LITE",
+          "dst": "M27_VEC_SYNDROME_POSTPROC"
         },
         {
           "src": "M16_IQM_EMERALD_MOCK",
           "dst": "M21_GATE_G4_SPOILER_AUDIT"
         },
         {
+          "src": "M16_IQM_EMERALD_MOCK",
+          "dst": "M27_VEC_SYNDROME_POSTPROC"
+        },
+        {
           "src": "M17_IBM_AER_SKQD_SIM",
           "dst": "M21_GATE_G4_SPOILER_AUDIT"
         },
         {
+          "src": "M17_IBM_AER_SKQD_SIM",
+          "dst": "M27_VEC_SYNDROME_POSTPROC"
+        },
+        {
           "src": "M18_IONQ_FORTE_NOISE_TWIN",
           "dst": "M21_GATE_G4_SPOILER_AUDIT"
+        },
+        {
+          "src": "M18_IONQ_FORTE_NOISE_TWIN",
+          "dst": "M27_VEC_SYNDROME_POSTPROC"
         },
         {
           "src": "M19_PASQAL_PULSER_RYDBERG",
@@ -3797,11 +3975,27 @@ window.CQ_DATA = {
           "dst": "M21_GATE_G4_SPOILER_AUDIT"
         },
         {
+          "src": "M20_PASQAL_EMU_FREE_RUN",
+          "dst": "M27_VEC_SYNDROME_POSTPROC"
+        },
+        {
           "src": "M22_OPM_MCG_CRYO_FREE",
           "dst": "M23_SENSING_CLINICAL_BENCH"
+        },
+        {
+          "src": "M25_MQSC_IBM_QDMI_BRIDGE",
+          "dst": "M21_GATE_G4_SPOILER_AUDIT"
+        },
+        {
+          "src": "M25_MQSC_IBM_QDMI_BRIDGE",
+          "dst": "M27_VEC_SYNDROME_POSTPROC"
+        },
+        {
+          "src": "M27_VEC_SYNDROME_POSTPROC",
+          "dst": "M21_GATE_G4_SPOILER_AUDIT"
         }
       ],
-      "benchmark_sha256": "3420160646d68b2961a11822a20fbd18cc58b8e64c25a050f44ccfd0b1eaf885"
+      "benchmark_sha256": "4f1ee406597315303ace7f541f00008d5f8fc58bd93a684cc5bc91251322b172"
     },
     "mutations": {
       "total_mutations_evaluated": 5,
@@ -4230,6 +4424,209 @@ window.CQ_DATA = {
       "all_6_nhs_dcb0129_hazards_open": true,
       "cost_usd": 0.0
     },
-    "suite_sha256": "dafc12f9b53ab3001bfee4412d250f9986479204ff3605fb866623597c85f12e"
+    "suite_sha256": "77ab03bd98dff243def6d82751f24d24301df9d02b4848297514ad892ab18b24"
+  },
+  "frontier": {
+    "schema_version": "clinical_quantum.frontier_dec23.v1",
+    "clinical_quantum_version": "0.5.0",
+    "virtual_error_cancellation": {
+      "method": "Virtual Error Cancellation (VEC \u2014 Measure Now, Mitigate Later)",
+      "citation": "Shtanko, Roy, Kumar & Minev (2026), arXiv:2610.12400v2",
+      "extra_physical_qubits_required": 0,
+      "extra_calibration_circuits_required": 0,
+      "ai4quantum_freeze_lock_compatible": true,
+      "true_expectation": 0.72,
+      "logical_survival_F": 0.4,
+      "shots": 20000,
+      "seed": 42,
+      "raw_noisy_estimate": 0.2862,
+      "raw_logical_bias_abs": 0.4338,
+      "vec_postprocessed_estimate": 0.7155,
+      "vec_residual_error_abs": 0.0045,
+      "bias_suppression_factor_x": 96.4,
+      "sampling_overhead_comparison": [
+        {
+          "logical_survival_F": 0.75,
+          "standard_pec_overhead_1_over_F2": 1.78,
+          "dual_decoder_vec_limit_1_over_F": 1.33,
+          "sampling_advantage_factor_x": 1.34,
+          "clears_h_medq_04_25pct_floor": true
+        },
+        {
+          "logical_survival_F": 0.5,
+          "standard_pec_overhead_1_over_F2": 4.0,
+          "dual_decoder_vec_limit_1_over_F": 2.0,
+          "sampling_advantage_factor_x": 2.0,
+          "clears_h_medq_04_25pct_floor": true
+        },
+        {
+          "logical_survival_F": 0.25,
+          "standard_pec_overhead_1_over_F2": 16.0,
+          "dual_decoder_vec_limit_1_over_F": 4.0,
+          "sampling_advantage_factor_x": 4.0,
+          "clears_h_medq_04_25pct_floor": true
+        },
+        {
+          "logical_survival_F": 0.1,
+          "standard_pec_overhead_1_over_F2": 100.0,
+          "dual_decoder_vec_limit_1_over_F": 10.0,
+          "sampling_advantage_factor_x": 10.0,
+          "clears_h_medq_04_25pct_floor": false
+        }
+      ],
+      "clinical_note": "VEC cancels logical bias purely in classical post-processing without mutating live QEC decoders (compatible with AI4QuantumFreezeLock). Retain H-MEDQ-04 >= 25% clinical survival reporting and Gate G4 classical baselines.",
+      "unconditional_bqp_advantage": false,
+      "simulation_only": true,
+      "phi_present": false,
+      "vec_sha256": "3a851882f637db56534851071be3f71428598aa1df37dbd966d97d25242bffb6"
+    },
+    "ftqc_qec_architecture_sizer": {
+      "workload_logical_qubits": 54,
+      "workload_logical_gates": 1000000,
+      "reference_physical_error_rate": 0.001,
+      "correlated_noise_penalty_factor": 1.35,
+      "correlated_noise_disclosure": "Per arXiv:2612.36297 (Pantaleoni, Zen et al., 2026), independent-noise models fail to predict logical error rates uniformly under crosstalk, leakage, and shared-coupler faults. Always benchmark candidate QEC codes under hardware-specific correlated error models.",
+      "architectures": [
+        {
+          "architecture_id": "SURFACE_CODE_D19_OD",
+          "name": "Planar Surface Code (d=19, O(d) Lattice Surgery)",
+          "citation": "Fowler et al. / Standard Planar SC Baseline",
+          "physical_qubits_est": 58482,
+          "auxiliary_surgery_qubits": 19494,
+          "syndrome_rounds_per_surgery": 19,
+          "time_complexity": "O(d)",
+          "space_reduction_vs_surface_x": 1.0,
+          "time_reduction_vs_surface_x": 1.0,
+          "correlated_noise_adjusted_phys_est": 78951,
+          "connectivity_requirement": "2D nearest-neighbor planar grid"
+        },
+        {
+          "architecture_id": "BB_QLDPC_STANDARD_AUX",
+          "name": "Bivariate Bicycle [[144,12,12]] qLDPC (Standard Aux Surgery)",
+          "citation": "Bravyi et al. (2024) Gross Code Baseline",
+          "physical_qubits_est": 2088,
+          "auxiliary_surgery_qubits": 648,
+          "syndrome_rounds_per_surgery": 12,
+          "time_complexity": "O(d)",
+          "space_reduction_vs_surface_x": 28.01,
+          "time_reduction_vs_surface_x": 1.58,
+          "correlated_noise_adjusted_phys_est": 2819,
+          "connectivity_requirement": "Degree-6 biplanar / neutral-atom / modular coupler"
+        },
+        {
+          "architecture_id": "BB_QLDPC_ZERO_AUX_DISSECTION",
+          "name": "Zero-Aux BB Code Surgery via Dissection + Morphing",
+          "citation": "Blackwell, Bonderson, Cross, Het\u00e9nyi & Mishmash (2026), arXiv:2612.37397v1",
+          "physical_qubits_est": 1440,
+          "auxiliary_surgery_qubits": 0,
+          "syndrome_rounds_per_surgery": 12,
+          "time_complexity": "O(d) (zero aux space; defective-coupler morphing)",
+          "space_reduction_vs_surface_x": 40.61,
+          "time_reduction_vs_surface_x": 1.58,
+          "correlated_noise_adjusted_phys_est": 1944,
+          "connectivity_requirement": "Fixed-connectivity low-weight section checks"
+        },
+        {
+          "architecture_id": "UQ_SINGLE_SHOT_306_54_18",
+          "name": "Univariate Quadracycle [[306,54,18]] Single-Shot Path-Graph Surgery",
+          "citation": "Gill, Ma, Huang, Preskill & Cain (2026), arXiv:2612.37575v1",
+          "physical_qubits_est": 1092,
+          "auxiliary_surgery_qubits": 480,
+          "syndrome_rounds_per_surgery": 2,
+          "time_complexity": "O(1) single-shot (<= 2 syndrome rounds / surgery & CCZ injection)",
+          "space_reduction_vs_surface_x": 53.55,
+          "time_reduction_vs_surface_x": 9.5,
+          "correlated_noise_adjusted_phys_est": 1474,
+          "connectivity_requirement": "Non-local / reconfigurable neutral-atom or photonic interconnect (weight-12 checks)"
+        }
+      ],
+      "unconditional_bqp_advantage": false,
+      "simulation_only": true,
+      "phi_present": false,
+      "ftqc_sizer_sha256": "59f26fc1f444a7ea15aba4331381287a2effcc23539959c525106366abbd6b56"
+    },
+    "fast_entanglement_spectroscopy": {
+      "method": "Fast Entanglement Spectroscopy via U/U^dagger Echo Return Probability",
+      "citation": "Mafi, Moghaddam & Ojanen (2026), arXiv:2612.36851v1",
+      "n_qubits": 8,
+      "bipartition_cut_qubits": 4,
+      "max_possible_s2_nats": 2.7726,
+      "low_entanglement_regime": {
+        "label": "Quasi-1D / Weakly-Coupled Spin Chain",
+        "echo_return_purity_tr_rhoA2": 0.97091,
+        "renyi2_entropy_S2_nats": 0.02952,
+        "effective_mps_bond_dim_lower_bound": 1.03,
+        "shot_scaling_exp_S2": 1.03,
+        "gate_g4_routing": "CLASSICAL_1D_MPS_EASILY_CLEARS_BAR -> ROUTE_WIRE_C"
+      },
+      "high_entanglement_regime": {
+        "label": "Strongly-Coupled 3D Dipolar / Multireference Active Site",
+        "echo_return_purity_tr_rhoA2": 0.12872,
+        "renyi2_entropy_S2_nats": 2.05009,
+        "effective_mps_bond_dim_lower_bound": 7.77,
+        "shot_scaling_exp_S2": 7.77,
+        "gate_g4_routing": "HIGH_ENTANGLEMENT_WALL_TRACK_FOR_R2_R5 (still requires 2D/3D TN & NQS Gate G4 spoilers)"
+      },
+      "separation_verified": true,
+      "unconditional_bqp_advantage": false,
+      "simulation_only": true,
+      "phi_present": false,
+      "spectroscopy_sha256": "847608d68e17552fdfae33254e0f78215efdf00b0abdd154b84474a1745dde08"
+    },
+    "clinical_quantum_vs_orcheq": [
+      {
+        "dimension": "Verification Mechanism",
+        "orcheq_2612_35827": "Probabilistic 4-layer cross-LLM critique (0.70 F1 on 70-circuit benchmark; 39/40 dist preserved)",
+        "clinical_quantum_openmedq_mw": "Deterministic MQT QCEC / exact unitary equivalence + 28/28 Lean 4 theorems (0 sorry) + optional monotonic veto-only Jev"
+      },
+      {
+        "dimension": "Healthcare Data Governance & Zero-PHI",
+        "orcheq_2612_35827": "None (general-purpose quantum coding CrewAI system)",
+        "clinical_quantum_openmedq_mw": "Mod-11 NHS Number Rust+Python Zero-PHI Firewall (H-MEDQ-05), Verhoeff SNOMED CT, Five-Safes SDE SQL, 6/6 OPEN NHS DCB0129 packs + Curistica CSC-QT bridge"
+      },
+      {
+        "dimension": "FinOps & Fail-Closed Guardrails",
+        "orcheq_2612_35827": "10 MCP simulators; no fail-closed pre-flight cost hook or sirius:mock billing lock",
+        "clinical_quantum_openmedq_mw": "$0.00 default lock + failClosed=true Grok Build/Claude hook blocking paid QPUs & 0.67 cr/s sirius:mock + multi-vendor public FinOps estimator"
+      },
+      {
+        "dimension": "Hardware C-ABI & Sovereign Interop",
+        "orcheq_2612_35827": "9 frameworks via Python/MCP wrappers",
+        "clinical_quantum_openmedq_mw": "Rust std-only QDMI extern \"C\" gate aligned with MQSC ibm-qdmi-device (Dec 23 2026) + Apache-2.0 clean boundary for external NHS Sovereign FDP contracts"
+      }
+    ],
+    "sovereign_fdp_interop": {
+      "title": "Apache-2.0 <-> AGPL-3.0 Clean Sovereign NHS FDP Interoperability Boundary",
+      "reference_platform": "NashMarkAI/NHS-Sovereign-FDP (v0.1.0, AGPL-3.0-or-later) & NHS Regional Secure Data Environments (SDEs)",
+      "licence_firewall_rule": "ZERO AGPL-3.0 source code may be copied into Clinical Quantum\u00ae (Apache-2.0). Any integration MUST operate strictly across an external process/HTTP/file boundary exchanging Five-Safes aggregate, Zero-PHI JSON or SQL cohort manifests (n < 10 -> NULL, nearest-5 rounding).",
+      "lean4_anchor": "FormalGenCQ.agpl_copyleft_blocked_from_apache_inprocess",
+      "liquid_compute_inspiration": "Inherent Labs 'Liquid Scientific Compute' (Inherun, Dec 22 2026) motivates budgeted, traced agent-accessible GPU/CPU classical-spoiler pools behind OpenMedQ-MW's $0.00 FinOps gate."
+    },
+    "pqc_cryptographic_hygiene": {
+      "approved_nhs_standards": [
+        "NIST FIPS 203 (ML-KEM)",
+        "NIST FIPS 204 (ML-DSA)",
+        "NIST FIPS 205 (SLH-DSA)",
+        "UK NCSC 2028/2031/2035 PQC Migration Roadmap",
+        "Audited open implementations: OpenSSL 3.5+, BoringSSL, Open Quantum Safe (liboqs)"
+      ],
+      "quarantined_unverified_crypto_pqc": [
+        {
+          "name": "Dytallix (DytallixHQ/dytallix)",
+          "status": "QUARANTINED_DO_NOT_USE_FOR_NHS_PQC",
+          "reason": "0-star pre-mainnet L1 cryptocurrency project whose own README states 'Status: NO GO \u2014 Mainnet is not launched and no launch is authorized'. Never deploy unverified pre-mainnet blockchain PQC for GP practices, pharmacies, or NHS Trust clinical records.",
+          "approved_replacement": "NIST FIPS 203/204/205 (ML-KEM / ML-DSA) via NCSC-guided TLS 1.3 & OpenSSL 3.5+"
+        }
+      ]
+    },
+    "qdmi_ibm_bridge_note": "MQSC open-source ibm-qdmi-device (23 Dec 2026, https://mq.sc/news/2026-12-23_qdmi-connection-to-ibm-quantum-platform/) unifies Qiskit, PennyLane, and CUDA-Q over the open QDMI C-ABI \u2014 directly matching OpenMedQ-MW's zero-dependency Rust extern \"C\" QDMI safety kernel.",
+    "epistemic_locks": {
+      "unconditional_bqp_advantage": false,
+      "simulation_only": true,
+      "phi_present": false,
+      "all_6_nhs_dcb0129_hazards_open": true,
+      "cost_usd": 0.0
+    },
+    "frontier_suite_sha256": "7602500c0137a59cc8df8f25971b11e4321051c59139f8a73f0fce860a5068ff"
   }
 };

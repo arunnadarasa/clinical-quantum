@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Clinical Quantum® — Open-Source Middleware, Workbench &amp; Class-41 Academy</title>
-  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + Rust + Lean 4), FormalGen-CQ Compositional Verification, Zero-PHI NHS DCB0129 Governance, 7 Class-41 Katas, 21 Agent Skills, and Zero-Install Interactive Workbench." />
+  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + Rust + Lean 4), FormalGen-CQ, VEC 1/F, Single-Shot qLDPC, Zero-PHI NHS DCB0129 Governance, 8 Class-41 Katas, 21 Agent Skills, and Zero-Install Interactive Workbench." />
   <link rel="icon" type="image/svg+xml" href="./assets/clinical-quantum-mark.svg" />
   <link rel="stylesheet" href="./docs.css" />
 </head>
@@ -40,10 +40,10 @@
       <a class="nav-link" href="#lifecycle">8-Stage Care Lifecycle</a>
       <a class="nav-link" href="#governance">SNOMED CT, SDE &amp; DCB0129</a>
       <a class="nav-link" href="#hygiene">QCEC, Dead-SDKs &amp; Radar</a>
-      <a class="nav-link" href="#formalgen">FormalGen-CQ (Lean 4)</a>
+      <a class="nav-link" href="#formalgen">FormalGen-CQ &amp; Frontier QEC</a>
       <a class="nav-link" href="#jev">Optional Veto-Only Jev</a>
       <div class="nav-group-label">Class-41 Academy</div>
-      <a class="nav-link" href="#katas">7 Learning Katas (K1–K7)</a>
+      <a class="nav-link" href="#katas">8 Learning Katas (K1–K8)</a>
       <a class="nav-link" href="#skills">21 Agent Skills (SKILL.md)</a>
       <a class="nav-link" href="#fork">Fork, Credits &amp; Trademark</a>
       <div class="nav-group-label">Interactive Tool</div>
@@ -65,16 +65,16 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="./workbench/">Launch Interactive Workbench →</a>
-          <a class="btn btn-teal" href="#katas">Explore 7 Class-41 Katas</a>
+          <a class="btn btn-teal" href="#katas">Explore 8 Class-41 Katas</a>
           <a class="btn btn-outline-light" href="#skills">21 Agent Skills</a>
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
-          <span class="meta-pill">v0.4.0 FormalGen-CQ + Primary Care</span>
+          <span class="meta-pill">v0.5.0 Dec 23 Frontier + FormalGen-CQ</span>
           <span class="meta-pill">Zero PHI (H-MEDQ-05)</span>
           <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
-          <span class="meta-pill">25/25 Lean 4 Proofs (0 sorry)</span>
-          <span class="meta-pill">Rust QDMI Core + Fallback</span>
+          <span class="meta-pill">28/28 Lean 4 Proofs (0 sorry)</span>
+          <span class="meta-pill">Rust QDMI + MQSC IBM Bridge</span>
           <span class="meta-pill">Zero Node / Air-Gapped</span>
         </div>
       </div>
@@ -86,8 +86,8 @@
             <div class="kpi-lbl">OpenMedQ-MW pre-flight, compile, verify &amp; SHA-256 seal</div>
           </div>
           <div class="card accent-teal">
-            <div class="kpi-num">25 / 25</div>
-            <div class="kpi-lbl">Machine-checked Lean 4 theorems (13 MW + 12 FormalGen-CQ, <code>0 sorry</code>)</div>
+            <div class="kpi-num">28 / 28</div>
+            <div class="kpi-lbl">Machine-checked Lean 4 theorems (13 MW + 15 FormalGen-CQ, <code>0 sorry</code>)</div>
           </div>
           <div class="card accent-blue">
             <div class="kpi-num">27 + 10</div>
@@ -312,30 +312,34 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="formalgen" class="doc-section">
-        <h2>FormalGen-CQ: Typed Compositional Verification &amp; Proof Reuse</h2>
+        <h2>FormalGen-CQ, Frontier QEC &amp; Dec 23 Interoperability</h2>
         <p>
-          Adapting <a href="https://arxiv.org/abs/2611.41809v1" target="_blank" rel="noopener"><strong>FormalGen</strong> (<code>arXiv:2611.41809v1</code>, Marom &amp; Buehler, MIT)</a>
-          to clinical quantum architecture, <code>formal/FormalGenCQ.lean</code> (<code>12/12</code> pure Lean 4 theorems, <code>0 sorry</code>) and
-          <code>clinical_quantum.formalgen</code> encode clinical scoping, quantum compilers, <code>MQT QCEC</code> verifiers, free emulators,
-          and Gate G4 spoilers as typed category-theoretic morphisms <code>f : (X, D_X) → (Y, D_Y)</code> proving <code>f(D_X) ⊆ D_Y</code>.
+          Adapting <a href="https://arxiv.org/abs/2611.41809v1" target="_blank" rel="noopener"><strong>FormalGen</strong> (<code>arXiv:2611.41809v1</code>, Marom &amp; Buehler, MIT)</a>,
+          <code>formal/FormalGenCQ.lean</code> (<code>15/15</code> pure Lean 4 theorems, <code>0 sorry</code>; <code>28/28</code> total) and
+          <code>clinical_quantum.formalgen</code> verify <strong>27 typed mechanisms</strong> (including MQSC's Dec 23 open-source <code>ibm-qdmi-device</code>,
+          Google Research's 95% classical 1D/2D NMR boundary <code>arXiv:2612.28288</code>, and IBM Virtual Error Cancellation <code>arXiv:2610.12400v2</code>).
         </p>
         <div class="grid-3" style="margin-bottom: 12px;">
           <div class="card accent-blue">
-            <div class="kpi-num">88.51%</div>
-            <div class="kpi-lbl">Search reduction vs naive KG (296 → 34 certified edges; precision 11.49% → 91.89%)</div>
+            <div class="kpi-num">88.33%</div>
+            <div class="kpi-lbl">Search reduction vs naive KG (377 → 44 certified edges; precision 11.67% → 93.62%)</div>
           </div>
           <div class="card accent-teal">
-            <div class="kpi-num">9.07×</div>
-            <div class="kpi-lbl">Multi-hop chain growth (15 → 136 certified chains from 3.0× proved laws)</div>
+            <div class="kpi-num">15.0×</div>
+            <div class="kpi-lbl">Multi-hop chain growth (15 → 225 certified chains from 3.38× proved laws)</div>
           </div>
           <div class="card accent-crimson">
-            <div class="kpi-num">Proof ≠ BQP</div>
-            <div class="kpi-lbl">Lean 4 certifies interface &amp; safety soundness; Gate G4 classical spoilers stay mandatory</div>
+            <div class="kpi-num">53.55× / 9.5×</div>
+            <div class="kpi-lbl">Preskill UQ Single-Shot <code>[[306,54,18]]</code> space &amp; <code>O(1)</code> time cut vs Surface Code (+ VEC <code>1/F</code>)</div>
           </div>
         </div>
+        <ul>
+          <li><strong>Frontier Diagnostics (<code>clinical-quantum frontier</code>):</strong> Executable <code>$0.00</code> NumPy simulator for IBM VEC (<code>96.4×</code> bias suppression at <code>0</code> extra qubits), Zero-Aux BB Code Dissection (<code>2612.37397</code>), Correlated-Noise QEC disclosure (<code>2612.36297</code>), Fast <code>S_2</code> Entanglement Spectroscopy (<code>2612.36851</code>), and deterministic comparison against OrcheQ (<code>2612.35827</code>).</li>
+          <li><strong>Clean Sovereign NHS FDP Interoperability &amp; PQC Hygiene:</strong> Zero <code>AGPL-3.0</code> code copied into Apache-2.0 — interoperate with external sovereign FDP platforms (e.g. <code>NashMarkAI/NHS-Sovereign-FDP</code>) strictly via external Five-Safes JSON/SQL contracts (Lean 4 Thm 15). On <code>Wire.PQC</code>, enforce NIST FIPS 203/204/205 &amp; UK NCSC standards and quarantine unverified pre-mainnet crypto L1 PQC.</li>
+        </ul>
         <p>
-          Try wiring certified chains or adversarial traps (missing <code>MQT QCEC</code>, planar <code>DFS-3</code>, or GP EMIS tabular QML)
-          live in <a href="./workbench/"><strong>Workbench Tab 7 (FormalGen Composer) →</strong></a> or via <code>clinical-quantum formalgen</code>.
+          Inspect the live FTQC Sizer (Tab 4), VEC &amp; OrcheQ Comparison (Tab 5), <code>S_2</code> Probe (Tab 6), and Interactive Composer (Tab 7) in the
+          <a href="./workbench/"><strong>Zero-Install Workbench →</strong></a>
         </p>
       </section>
 
@@ -351,10 +355,10 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="katas" class="doc-section">
-        <h2>Class-41 Learning Academy: 7 Runnable Katas (<code>$0.00</code>)</h2>
+        <h2>Class-41 Learning Academy: 8 Runnable Katas (<code>$0.00</code>)</h2>
         <p>Every kata runs offline in seconds with zero cloud spend across GP practices, community pharmacies, hospitals, and quantum labs. Filter by role:</p>
         <div class="chip-rail" role="tablist" aria-label="Filter learning katas by role" style="margin-bottom: 12px;">
-          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 7 Katas</button>
+          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 8 Katas</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="clinician">GP, Pharmacy &amp; CCIO Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="quantum">Quantum Scientist Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="joint">Joint Interdisciplinary</button>
@@ -400,8 +404,14 @@ clinical-quantum serve --port 18780</pre>
           <div class="card accent-crimson kata-card" data-track="joint">
             <span class="tag crimson">K7 · Joint Clinical + Quantum</span>
             <h3>FormalGen-CQ Categorical Proof Reuse &amp; Compositional Mutations</h3>
-            <p>Measure the 88.51% naive-KG vs typed+joint-domain reduction, catch missing <code>MQT QCEC</code> and planar <code>DFS-3</code> traps pre-simulation, and test Lean-valid mutations against Gate G4 MILP.</p>
+            <p>Measure the 88.33% naive-KG vs typed+joint-domain reduction, catch missing <code>MQT QCEC</code> and planar <code>DFS-3</code> traps pre-simulation, and test Lean-valid mutations against Gate G4 MILP.</p>
             <code>python katas/K7_formalgen_compositional_design.py</code>
+          </div>
+          <div class="card accent-teal kata-card" data-track="quantum">
+            <span class="tag teal">K8 · Frontier QEC, Diagnostics &amp; QDMI</span>
+            <h3>VEC (1/F), Single-Shot UQ / BB Dissection, <code>S_2</code> Probe &amp; PQC Hygiene</h3>
+            <p>Run 0-extra-qubit VEC bias cancellation, size UQ Single-Shot &amp; Zero-Aux BB Dissection, probe <code>S_2</code> entanglement walls, certify MQSC <code>ibm-qdmi-device</code>, and quarantine unverified crypto PQC.</p>
+            <code>python katas/K8_vec_single_shot_qldpc_and_qdmi.py</code>
           </div>
         </div>
       </section>

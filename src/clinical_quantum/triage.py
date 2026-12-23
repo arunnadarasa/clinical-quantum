@@ -72,8 +72,17 @@ def evaluate_proposal_triage(
     valid_sctids = [str(c).strip() for c in snomed_codes if str(c).strip() and validate_sctid(str(c))]
 
     blocking_reasons: list[str] = []
+    low_combined = combined.lower()
+    unverified_pqc_hits = [
+        tok for tok in WireRouter._UNVERIFIED_CRYPTO_PQC_TERMS if tok in low_combined
+    ]
     if routing.p09_anti_qram_triggered:
-        blocking_reasons.append(f"SafeCQ P09 REDIRECT: {routing.rationale}")
+        blocking_reasons.append(f"SafeCQ P09 / Gate G4 REDIRECT: {routing.rationale}")
+    if unverified_pqc_hits:
+        blocking_reasons.append(
+            f"PQC-HYGIENE-BLOCK: Unverified pre-mainnet crypto PQC detected ({unverified_pqc_hits}). "
+            "NHS GP/Hospital PQC MUST use audited NIST FIPS 203/204/205 (ML-KEM/ML-DSA/SLH-DSA) & UK NCSC standards."
+        )
     if not sdk_audit["sdk_hygiene_passed"]:
         blocking_reasons.extend(sdk_audit["blocking_reasons"])
     if invalid_sctids:
@@ -98,7 +107,9 @@ def evaluate_proposal_triage(
     final_allowed = bool(deterministic_allowed and jev_dec.final_allowed)
 
     if not final_allowed:
-        if routing.p09_anti_qram_triggered:
+        if unverified_pqc_hits:
+            verdict = "BLOCKED_UNVERIFIED_CRYPTO_PQC"
+        elif routing.p09_anti_qram_triggered:
             verdict = "REDIRECT_TO_WIRE_C_CLASSICAL_ONLY"
         elif not sdk_audit["sdk_hygiene_passed"]:
             verdict = "BLOCKED_ARCHIVED_OR_DEAD_SDK"

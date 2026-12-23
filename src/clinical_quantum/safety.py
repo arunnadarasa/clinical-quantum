@@ -171,7 +171,12 @@ class WireRouter:
         "qllm", "iqp kernel", "iqp quantum kernel",
         "emis", "systmone", "gp appointment", "gp triage", "primary care ehr", "qof",
     )
+    _ROUTINE_1D2D_NMR_TERMS = (
+        "1d nmr", "1h nmr", "13c nmr", "small-molecule nmr elucidation",
+        "routine organic nmr", "raw nmr structure elucidation", "organic structure elucidation",
+    )
     _OTOC_NMR_TERMS = ("otoc", "nmr", "noesy", "dipolar", "spin echo", "idh1", "vorasidenib", "2-hg", "rdc")
+    _UNVERIFIED_CRYPTO_PQC_TERMS = ("dytallix", "pre-mainnet l1 pqc", "crypto l1 pqc", "unverified blockchain pqc")
     _CHEM_METALLO_TERMS = (
         "metalloenzyme", "cyp3a4", "cyp2d6", "cyp2c19", "dpyd", "ndm-1", "oxa-48", "cisd1",
         "fe-s", "heme", "compound i", "active space", "fcidump", "veloxchem",
@@ -223,7 +228,24 @@ class WireRouter:
                 repliqa_anchor="NONE (NHS cybersecurity & NCSC PQC migration)",
                 p09_anti_qram_triggered=False,
                 gate_g4_classical_benchmark_required=False,
-                rationale="Actionable NHS primary & secondary care defensive posture: migrate long-lived GP and hospital records to NIST/NCSC PQC.",
+                rationale="Actionable NHS primary & secondary care defensive posture: migrate long-lived GP and hospital records to NIST FIPS 203/204/205 & UK NCSC PQC (rejecting unverified pre-mainnet crypto L1 PQC).",
+            )
+
+        if any(tok in low for tok in cls._ROUTINE_1D2D_NMR_TERMS) and not any(
+            q_tok in low for q_tok in ("dipolar", "3d", "otoc", "idh1", "solid-state", "rdc")
+        ):
+            return WireRoutingDecision(
+                problem_summary=problem_description,
+                assigned_wire=WireType.WIRE_C_CLASSICAL,
+                compendium_anchor="Gate G4 Classical Winner: Google Research Agentic NMR (arXiv:2612.28288, 95% accuracy)",
+                repliqa_anchor="NONE (classical rule-based chemistry + 3D ML NMR elucidation / Wire.C)",
+                p09_anti_qram_triggered=True,
+                gate_g4_classical_benchmark_required=True,
+                rationale=(
+                    "Gate G4 boundary (arXiv:2612.28288): classical rule-based chemistry + 3D ML agentic NMR "
+                    "elucidation solves 95% of routine 1D/2D organic structures on Wire.C. Reserve quantum "
+                    "spin-dynamics strictly for strongly coupled 3D dipolar multi-spin pockets."
+                ),
             )
 
         if any(tok in low for tok in cls._OTOC_NMR_TERMS):

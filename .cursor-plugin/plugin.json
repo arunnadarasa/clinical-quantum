@@ -1,6 +1,6 @@
 {
   "name": "clinical-quantum",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Clinical Quantum® — Open-source NHS Clinical Quantum Middleware (OpenMedQ-MW), FormalGen-CQ compositional verification, 21 zero-PII simulator-first quantum skills, and fail-closed Zero-PHI + $0.00 FinOps safety hooks.",
   "author": {
     "name": "Arun Nadarasa"

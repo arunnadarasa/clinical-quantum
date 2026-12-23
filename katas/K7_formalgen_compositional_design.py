@@ -28,7 +28,7 @@ def main() -> int:
 
     # 1. Verify Naive-KG vs Typed Interface + Joint-Domain Screening Reduction
     bench = run_naive_kg_vs_typed_benchmark()
-    assert bench["mechanism_count"] == 24
+    assert bench["mechanism_count"] == 27
     assert bench["certified_direct_connections"] < bench["typed_interface_survivors"] < bench["naive_kg_candidates"]
     assert bench["joint_domain_exclusions"] >= 3
     assert bench["candidate_reduction_vs_naive_kg_pct"] > 80.0
@@ -82,9 +82,9 @@ def main() -> int:
     assert "CLASSICAL_SPOILER_WINS" in by_id["MUT_04_CROSSOVER_RYDBERG_GATE_G4_SPOILER"]["final_status"]
 
     suite = run_formalgen_cq_suite()
-    assert suite["lean4_theorem_count"] == 12
+    assert suite["lean4_theorem_count"] == 15
     print(
-        f"[PASS 5/5] All 5 compositional mutations & 12 Lean 4 theorems verified "
+        f"[PASS 5/5] All 5 compositional mutations & 15 Lean 4 theorems verified "
         f"(suite_sha256={suite['suite_sha256'][:16]})."
     )
     print("KATA_K7_PASS")

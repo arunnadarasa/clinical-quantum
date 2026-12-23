@@ -170,6 +170,43 @@ _LAB_SPIN_MARKERS: tuple[str, ...] = (
     "nv diamond",
     "zulf-nmr",
     "photodynamic therapy",
+    "spin squeezing",
+    "123sb",
+)
+
+DEC23_FRONTIER_WATCHLIST: tuple[dict[str, str], ...] = (
+    {
+        "id": "DEC23-01",
+        "title": "Single-Spin 123Sb Qudit Spin Squeezing & 6.1 dB Magnetic Signal Amplification",
+        "citation": "Wilhelm, Kringhøj, Nurizzo, Su, Vaartjes et al. (2026), arXiv:2612.35974v1",
+        "wire": "WIRE_Q_SENSING_TARGET",
+        "quantum_resource": "Q1/Q2 (Single High-Spin Nucleus — No Many-Body Entanglement)",
+        "nhs_clinical_takeaway": "6.6(3) dB projection-noise reduction below SQL + 6.1(4) dB magnetic gain on a single silicon nucleus — ultra-compact solid-state magnetometry watch item (0 QPU).",
+    },
+    {
+        "id": "DEC23-02",
+        "title": "Normalized Persistence Quantum TDA (DQC1-Hard in BQP on Clique Complexes)",
+        "citation": "Lowe, M. S. Kim, Bondesan & Hayakawa (2026), arXiv:2607.03278v3 (Imperial)",
+        "wire": "WIRE_Q_FTQC_TARGET",
+        "quantum_resource": "Q2 (BQP / DQC1-Hard Clique-Complex Persistence)",
+        "nhs_clinical_takeaway": "First DQC1-hardness proof for clique-complex normalized persistence & O(1)-local spectral densities — strengthens theoretical grounding for oncology topological cavity analysis while keeping Gate G4 mandatory.",
+    },
+    {
+        "id": "DEC23-03",
+        "title": "Chemically Grounded Agentic Molecular Structure Elucidation from Raw NMR (95%)",
+        "citation": "Tavassol & First, Google Research (23 Dec 2026), arXiv:2612.28288",
+        "wire": "WIRE_C_CLASSICAL_ONLY",
+        "quantum_resource": "Classical Rule-Based Chem + 3D ML (0 QPU)",
+        "nhs_clinical_takeaway": "Gate G4 classical winner for routine 1D/2D organic NMR elucidation (95% on hard 20-molecule benchmark) — narrows quantum NMR (R2) strictly to strongly-coupled 3D dipolar multi-spin clusters.",
+    },
+    {
+        "id": "DEC23-04",
+        "title": "Quantum-Enhanced MCMC + Parallel Tempering on 117-Qubit MIS",
+        "citation": "Marshall, Egger, Garn, Schiavello, Brandhofer, Zoufal & Woerner, Phys. Rev. Research (10.1103/th44-jfjh)",
+        "wire": "WIRE_Q_FTQC_TARGET",
+        "quantum_resource": "Hybrid Quantum-Classical MCMC (117q IBM Hardware)",
+        "nhs_clinical_takeaway": "Key hybrid comparator for Recipe R7 (NDM-1 AMR MIS); under OpenMedQ zero-confounding rules, must still be benchmarked head-to-head against pure classical Parallel Tempering & SciPy HiGHS MILP.",
+    },
 )
 
 
@@ -229,6 +266,7 @@ def summarize_biotech_radar() -> dict[str, Any]:
         "nhs_tier_breakdown": tier_counts,
         "biotechnologies": [b.to_dict() for b in ARXIV_2612_07508_27_BIOTECHS],
         "open_problem_domains": list(ARXIV_2612_07508_OPEN_PROBLEM_DOMAINS),
+        "dec23_frontier_watchlist": list(DEC23_FRONTIER_WATCHLIST),
         "qubie_anti_hype_benchmark": {
             "total_dispatches": len(screened_qubie),
             "deterministic_tier_accuracy_pct": round(100.0 * matches / max(1, len(screened_qubie)), 1),

@@ -20,6 +20,7 @@ from clinical_quantum.dcb0129 import (
     build_dcb0129_safety_pack,
 )
 from clinical_quantum.formalgen import run_formalgen_cq_suite
+from clinical_quantum.frontier_qec_and_diagnostics import run_frontier_dec23_suite
 from clinical_quantum.middleware import LEAN4_MIDDLEWARE_THEOREMS, run_middleware_adversarial_self_test
 from clinical_quantum.recipes import TOP_10_CLINICAL_QUANTUM_RECIPES, run_all_recipes_via_middleware
 from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
@@ -36,6 +37,7 @@ def main() -> int:
     skqd = run_skqd_dual_regime_suite(include_pyscf=False)
     dcb = build_dcb0129_safety_pack()
     formalgen = run_formalgen_cq_suite()
+    frontier = run_frontier_dec23_suite(seed=42)
 
     snomed_data = {}
     for key, fn in SNOMED_PRESETS.items():
@@ -96,6 +98,7 @@ def main() -> int:
         },
         "dcb0129_hazards": dcb.to_dict()["hazards"],
         "formalgen": formalgen,
+        "frontier": frontier,
     }
 
     out_path = ROOT / "docs" / "workbench" / "app_data.js"

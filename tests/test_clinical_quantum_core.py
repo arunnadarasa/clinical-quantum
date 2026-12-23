@@ -22,17 +22,21 @@ from clinical_quantum import (
     apply_monotonic_jev_veto,
     audit_sdk_hygiene,
     build_dcb0129_safety_pack,
+    compare_ftqc_qec_architectures,
     compose_and_verify_pipeline,
     evaluate_biotech_dispatch_with_jev,
     evaluate_pitch_with_jev,
     evaluate_proposal_triage,
     run_all_recipes_via_middleware,
     run_compositional_mutations,
+    run_fast_entanglement_spectroscopy_probe,
     run_formalgen_cq_suite,
+    run_frontier_dec23_suite,
     run_local_qcec_verification_suite,
     run_middleware_adversarial_self_test,
     run_naive_kg_vs_typed_benchmark,
     run_skqd_dual_regime_suite,
+    simulate_virtual_error_cancellation,
     summarize_biotech_radar,
     summarize_sdk_hygiene_catalog,
     validate_sctid,
@@ -46,7 +50,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "0.4.0"
+    assert __version__ == "0.5.0"
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
     assert "Class 41" in tm
@@ -268,9 +272,9 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
     assert r1["suite_sha256"] == r2["suite_sha256"]
 
 
-def test_all_7_class41_katas_21_skills_and_docs_portal_exist() -> None:
+def test_all_8_class41_katas_21_skills_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
-    assert len(katas) == 7
+    assert len(katas) == 8
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     for k in katas:
         proc = subprocess.run([sys.executable, str(k)], capture_output=True, text=True, env=env, timeout=30)
@@ -350,7 +354,7 @@ def test_formalgen_cq_compositional_verification_and_lean4_proofs() -> None:
     """Verify FormalGen-CQ (arXiv:2611.41809v1) typed composition, scaling curve, mutations & Lean 4."""
     import re
 
-    assert len(LEAN4_FORMALGEN_THEOREMS) == 12
+    assert len(LEAN4_FORMALGEN_THEOREMS) == 15
     lean_txt = (ROOT / "formal" / "FormalGenCQ.lean").read_text(encoding="utf-8")
     lean_no_comments = re.sub(r"/-.*?-/", "", lean_txt, flags=re.DOTALL)
     lean_no_comments = re.sub(r"--.*", "", lean_no_comments)
@@ -360,8 +364,8 @@ def test_formalgen_cq_compositional_verification_and_lean4_proofs() -> None:
     bench1 = run_naive_kg_vs_typed_benchmark()
     bench2 = run_naive_kg_vs_typed_benchmark()
     assert bench1["benchmark_sha256"] == bench2["benchmark_sha256"]
-    assert bench1["mechanism_count"] == 24
-    assert bench1["total_directed_pairs"] == 552
+    assert bench1["mechanism_count"] == 27
+    assert bench1["total_directed_pairs"] == 702
     assert bench1["certified_direct_connections"] < bench1["typed_interface_survivors"] < bench1["naive_kg_candidates"]
     assert bench1["joint_domain_exclusions"] >= 3
     assert bench1["candidate_reduction_vs_naive_kg_pct"] > 80.0
@@ -406,6 +410,60 @@ def test_formalgen_cq_compositional_verification_and_lean4_proofs() -> None:
     assert suite1["suite_sha256"] == suite2["suite_sha256"]
     assert suite1["epistemic_locks"]["unconditional_bqp_advantage"] is False
     assert suite1["epistemic_locks"]["cost_usd"] == 0.0
+
+
+def test_frontier_dec23_vec_qldpc_entanglement_nmr_and_pqc_hygiene() -> None:
+    """Verify Dec 23 frontier modules: VEC (1/F), UQ Single-Shot/BB Dissection, S_2 probe, NMR Wire.C & PQC quarantine."""
+    vec = simulate_virtual_error_cancellation(seed=42)
+    assert vec["extra_physical_qubits_required"] == 0
+    assert vec["ai4quantum_freeze_lock_compatible"] is True
+    assert vec["bias_suppression_factor_x"] > 10.0
+
+    ftqc = compare_ftqc_qec_architectures(logical_qubits_needed=54)
+    by_arch = {a["architecture_id"]: a for a in ftqc["architectures"]}
+    assert by_arch["BB_QLDPC_ZERO_AUX_DISSECTION"]["auxiliary_surgery_qubits"] == 0
+    assert by_arch["UQ_SINGLE_SHOT_306_54_18"]["syndrome_rounds_per_surgery"] == 2
+    assert by_arch["UQ_SINGLE_SHOT_306_54_18"]["space_reduction_vs_surface_x"] > 40.0
+    assert by_arch["UQ_SINGLE_SHOT_306_54_18"]["time_reduction_vs_surface_x"] >= 9.0
+
+    ent = run_fast_entanglement_spectroscopy_probe(seed=42)
+    assert ent["separation_verified"] is True
+
+    # MQSC ibm-qdmi-device + VEC chain certifies cleanly via FormalGen-CQ
+    qdmi_vec = compose_and_verify_pipeline(
+        (
+            "M02_PDB_PYSCF_ACTIVE_SITE",
+            "M06_IBM_QISKIT_SQD_COMPILE",
+            "M14_MQT_QCEC_QASM3_HH_ION",
+            "M25_MQSC_IBM_QDMI_BRIDGE",
+            "M27_VEC_SYNDROME_POSTPROC",
+            "M21_GATE_G4_SPOILER_AUDIT",
+        )
+    )
+    assert qdmi_vec["certified_formal_composition"] is True
+
+    # Google Research Raw NMR Gate G4 boundary -> Wire.C (routine 1D/2D organic NMR)
+    t_nmr = evaluate_proposal_triage(
+        proposal_title="Routine Organic 1D NMR Structure Elucidation",
+        pitch_text="Use quantum circuits for 1H NMR and 13C NMR organic structure elucidation.",
+    )
+    assert t_nmr["assigned_wire"] == "WIRE_C_CLASSICAL_ONLY"
+    assert t_nmr["allowed_to_proceed"] is False
+
+    # Pre-mainnet crypto L1 PQC (Dytallix) strictly quarantined on Wire.PQC
+    t_pqc = evaluate_proposal_triage(
+        proposal_title="GP Practice PQC Migration",
+        pitch_text="Deploy Dytallix pre-mainnet L1 PQC for primary care clinical records.",
+    )
+    assert t_pqc["verdict"] == "BLOCKED_UNVERIFIED_CRYPTO_PQC"
+    assert t_pqc["allowed_to_proceed"] is False
+
+    # Determinism of full frontier suite
+    f1 = run_frontier_dec23_suite(seed=42)
+    f2 = run_frontier_dec23_suite(seed=42)
+    assert f1["frontier_suite_sha256"] == f2["frontier_suite_sha256"]
+    assert len(f1["clinical_quantum_vs_orcheq"]) == 4
+    assert "AGPL-3.0" in f1["sovereign_fdp_interop"]["licence_firewall_rule"]
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:

@@ -39,6 +39,9 @@ LEAN4_FORMALGEN_THEOREMS: tuple[str, ...] = (
     "FormalGenCQ.r4_end_to_end_certified",
     "FormalGenCQ.verification_path_commutes",
     "FormalGenCQ.r1_sensing_end_to_end_certified",
+    "FormalGenCQ.vec_postprocessing_preserves_safety",
+    "FormalGenCQ.routine_organic_nmr_distinct_from_qpu_hamiltonian",
+    "FormalGenCQ.agpl_copyleft_blocked_from_apache_inprocess",
 )
 
 
@@ -377,7 +380,41 @@ CLINICAL_QUANTUM_MECHANISMS: tuple[ClinicalMechanism, ...] = (
         output_spec=InterfaceSpec("clinical_evidence", "gate_g4_benchmarked_report", "calibrated_evidence_dossier", "ML_KEM_ML_DSA_DCB0129", topology="classical_cpu", encoding="none_classical", gate_g4_benchmarked=True),
         lean4_anchor="FormalGenCQ.composed_chain_preserves_safety",
         horizon="Day-1 (0 QPU, 2026-2035)",
-        notes="Defends longitudinal GP & hospital records against Harvest-Now-Decrypt-Later threats.",
+        notes="Defends longitudinal GP & hospital records against Harvest-Now-Decrypt-Later threats using NIST FIPS 203/204/205.",
+    ),
+    # --- v0.5.0 Dec 23 Frontier Mechanisms (MQSC IBM QDMI, Google NMR Wire.C, IBM VEC) ---
+    ClinicalMechanism(
+        mech_id="M25_MQSC_IBM_QDMI_BRIDGE",
+        name="MQSC Open-Source ibm-qdmi-device C-ABI Bridge (Qiskit/PennyLane/CUDA-Q)",
+        category="emulator",
+        platform="MQSC QDMI / IBM Quantum Platform",
+        input_spec=InterfaceSpec("quantum_circuit", "qcec_verified_circuit", "gate_dag_ir", "OpenQASM_3", topology="any", encoding="any", qcec_verified=True),
+        output_spec=InterfaceSpec("measurement_samples", "noisy_bitstrings", "bitstring_distribution", "Shot_Counts_JSON", topology="heavy_hex", encoding="raw_physical", retention_milli=550, qcec_verified=True),
+        lean4_anchor="FormalGenCQ.composed_chain_preserves_safety",
+        horizon="Day-1 (Dec 23 2026 QDMI C-ABI)",
+        notes="Unifies Qiskit, PennyLane & CUDA-Q via vendor-neutral QDMI C-ABI aligned with Rust clinical-quantum-core.",
+    ),
+    ClinicalMechanism(
+        mech_id="M26_GOOGLE_AGENTIC_NMR_WIRE_C",
+        name="Google Research Agentic 1D/2D Organic NMR Elucidation (Wire.C, 95% Bench)",
+        category="classical_wire",
+        platform="Classical Rule-Based Chem + 3D ML (arXiv:2612.28288)",
+        input_spec=InterfaceSpec("clinical_data", "routine_organic_nmr_1d2d", "raw_1d_2d_nmr_spectrum", "JCAMP_DX_NMR", topology="classical_cpu", encoding="none_classical"),
+        output_spec=InterfaceSpec("clinical_evidence", "gate_g4_benchmarked_report", "calibrated_evidence_dossier", "NHS_DCB0129_JSON", topology="classical_cpu", encoding="none_classical", gate_g4_benchmarked=True),
+        lean4_anchor="FormalGenCQ.routine_organic_nmr_distinct_from_qpu_hamiltonian",
+        horizon="Day-1 (0 QPU Gate G4 Classical Winner)",
+        notes="Solves 95% of routine experimental organic NMR structures classically; reserves QPU strictly for 3D dipolar spin walls.",
+    ),
+    ClinicalMechanism(
+        mech_id="M27_VEC_SYNDROME_POSTPROC",
+        name="IBM Virtual Error Cancellation (VEC) Classical Syndrome Debiasing (1/F)",
+        category="verification",
+        platform="Classical Syndrome Post-Processing (arXiv:2610.12400v2)",
+        input_spec=InterfaceSpec("measurement_samples", "noisy_bitstrings", "bitstring_distribution", "Shot_Counts_JSON", topology="any", encoding="any", retention_milli=250, qcec_verified=True),
+        output_spec=InterfaceSpec("measurement_samples", "noisy_bitstrings", "bitstring_distribution", "Shot_Counts_JSON", topology="any", encoding="any", retention_milli=400, qcec_verified=True),
+        lean4_anchor="FormalGenCQ.vec_postprocessing_preserves_safety",
+        horizon="2027-2029 (Early-FTQC, 0 Extra Qubits)",
+        notes="Cancels logical bias from syndrome records at 1/F overhead without mutating live QEC decoders (AI4QuantumFreezeLock safe).",
     ),
 )
 
@@ -675,11 +712,15 @@ def run_naive_kg_vs_typed_benchmark() -> dict[str, Any]:
         "M20_PASQAL_EMU_FREE_RUN",
         "M03_GP_EMIS_TABULAR_FEED",
         "M04_SAFECQ_P09_WIRE_C",
+        # +3 -> 27 (Dec 23 Frontier)
+        "M25_MQSC_IBM_QDMI_BRIDGE",
+        "M26_GOOGLE_AGENTIC_NMR_WIRE_C",
+        "M27_VEC_SYNDROME_POSTPROC",
     )
     assert len(ordered_growth) == len(CLINICAL_QUANTUM_MECHANISMS)
 
     scaling_curve: list[dict[str, Any]] = []
-    for k in (8, 12, 16, 20, 24):
+    for k in (8, 12, 16, 20, 27):
         sub_ids = set(ordered_growth[:k])
         adj: dict[str, list[str]] = {mid: [] for mid in sub_ids}
         edge_cnt = 0

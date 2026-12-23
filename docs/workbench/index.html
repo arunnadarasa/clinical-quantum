@@ -40,6 +40,8 @@
           <button class="chip danger" type="button" data-preset="gp_qml">GP: EMIS/SystmOne QML</button>
           <button class="chip danger" type="button" data-preset="qml">Hospital: EHR/Bed QML</button>
           <button class="chip danger" type="button" data-preset="deadsdk">Dead SDK: Strawberry Fields</button>
+          <button class="chip danger" type="button" data-preset="crypto_pqc">Trap: Unverified Crypto PQC</button>
+          <button class="chip danger" type="button" data-preset="nmr_1d">Gate G4: 1D Organic NMR</button>
           <button class="chip" type="button" data-preset="gp_pqc">GP/Pharmacy: NCSC PQC</button>
           <button class="chip" type="button" data-preset="opm">Clean: Day-1 OPM-MCG Sensor</button>
           <button class="chip" type="button" data-preset="cyp450">Clean: Multi-Year CYP450 FTQC</button>
@@ -188,18 +190,35 @@
         </div>
         <div id="hqc-output"></div>
       </div>
+
+      <div class="card">
+        <h2>Next-Gen FTQC QEC Architecture Sizer (54 Logical Qubits · Correlated-Noise Aware)</h2>
+        <p class="sub">
+          Compares Planar Surface Code <code>O(d)</code> vs Standard BB qLDPC vs <strong>Zero-Aux BB Code Dissection</strong>
+          (<code>arXiv:2612.37397</code>) vs <strong>Preskill Univariate Quadracycle Single-Shot <code>[[306,54,18]]</code></strong>
+          (<code>arXiv:2612.37575</code>, <code>&le; 2</code> rounds <code>O(1)</code>), with correlated-noise penalty disclosure (<code>arXiv:2612.36297</code>).
+        </p>
+        <div id="ftqc-sizer-wrap" class="table-wrap"></div>
+      </div>
     </section>
 
     <!-- TAB 5: OPENMEDQ-MW, QCEC & DEAD SDKS -->
     <section id="tab-mw" class="panel">
       <div class="card">
-        <h2>OpenMedQ-MW Adversarial Audit (8/8), 13 Lean 4 Proofs &amp; Formal QCEC (4/4)</h2>
+        <h2>OpenMedQ-MW Adversarial Audit (8/8), 28 Lean 4 Proofs &amp; Formal QCEC (4/4)</h2>
         <p class="sub">Deterministic snapshot generated directly from the live <code>clinical_quantum</code> Python + Rust + Lean 4 toolchain.</p>
         <div id="mw-kpis" class="grid-4"></div>
         <h3>8/8 Adversarial Middleware Safety Checks</h3>
         <div id="mw-cases-wrap" class="table-wrap"></div>
         <h3>4/4 Formal Circuit Equivalence Verification (Silent Compiler Bug Catch)</h3>
         <div id="qcec-wrap" class="table-wrap"></div>
+        <h3>Virtual Error Cancellation (VEC · <code>arXiv:2610.12400v2</code> · 0 Extra Qubits · 1/F Scaling)</h3>
+        <div id="vec-summary-box"></div>
+        <div id="vec-wrap" class="table-wrap" style="margin-top: 8px;"></div>
+        <h3>Deterministic Verification vs. Multi-Agent LLM Orchestration (Clinical Quantum® vs. OrcheQ <code>2612.35827</code>)</h3>
+        <div id="orcheq-wrap" class="table-wrap"></div>
+        <h3>Apache-2.0 ↔ AGPL-3.0 Sovereign NHS FDP Interop &amp; NIST/NCSC PQC Quarantine</h3>
+        <div id="sovereign-pqc-box"></div>
         <h3>Dec 2026 Dead / Archived Quantum SDK Quarantine Registry</h3>
         <label class="field-label" for="sdk-search">Filter Quarantined SDKs</label>
         <input id="sdk-search" type="text" placeholder="Search SDK name (e.g. strawberry, projectq, pyquil)..." />
@@ -222,6 +241,13 @@
       </div>
 
       <div class="card">
+        <h2>Dec 23 Frontier Watchlist &amp; Fast <code>S_2</code> Entanglement Spectroscopy Probe (<code>arXiv:2612.36851</code>)</h2>
+        <p class="sub">Empirical Gate G4 entanglement-wall check separating low-entanglement quasi-1D states (<code>Wire.C</code>) from strongly-coupled 3D dipolar clusters, plus 4 high-signal Dec 23 research anchors.</p>
+        <div id="ent-spec-box"></div>
+        <div id="dec23-watch-wrap" class="table-wrap" style="margin-top: 10px;"></div>
+      </div>
+
+      <div class="card">
         <h2>Top 10 Vendor-Neutral Clinical Quantum Recipes (R1–R10, Live $0.00 Run)</h2>
         <p class="sub">Every recipe below was executed through all 6 stages of <code>OpenMedQ-MW</code> with honest Gate G4 classical spoiler disclosures.</p>
         <div id="recipes-wrap" class="table-wrap"></div>
@@ -235,7 +261,7 @@
         <p class="sub">
           Adapts <a href="https://arxiv.org/abs/2611.41809v1" target="_blank" rel="noopener"><strong>FormalGen</strong> (<code>arXiv:2611.41809v1</code>, Marom &amp; Buehler, MIT)</a>
           to clinical quantum engineering: mechanisms are typed morphisms <code>f : (X, D_X) → (Y, D_Y)</code> verified by Lean 4 proof reuse
-          (<code>formal/FormalGenCQ.lean</code>, 12/12 theorems, <code>0 sorry</code>). Lean certifies formal interface, Zero-PHI, FinOps, and topology soundness — never unconditional quantum advantage.
+          (<code>formal/FormalGenCQ.lean</code>, 15/15 theorems, <code>0 sorry</code>; 28/28 repo total). Lean certifies formal interface, Zero-PHI, FinOps, and topology soundness — never unconditional quantum advantage.
         </p>
         <div id="fg-kpis" class="grid-4"></div>
       </div>
@@ -245,6 +271,7 @@
         <p class="sub">Pick a one-click certified chain or adversarial trap, or wire any custom 3–4 step sequence to test strict interface typing, joint topology×encoding realizability, and mandatory <code>MQT QCEC</code> couplings:</p>
         <div class="chip-rail" id="fg-presets" aria-label="FormalGen-CQ pipeline presets">
           <button class="chip" type="button" data-fg-preset="r4_pass">Pass: R4 Quantinuum Iceberg</button>
+          <button class="chip" type="button" data-fg-preset="qdmi_vec_pass">Pass: MQSC IBM QDMI + VEC</button>
           <button class="chip" type="button" data-fg-preset="r2_pass">Pass: R2 IQM Emerald DFS-2</button>
           <button class="chip" type="button" data-fg-preset="r1_pass">Pass: R1 Day-1 OPM-MCG (0 QPU)</button>
           <button class="chip danger" type="button" data-fg-preset="trap_qcec">Trap: Missing MQT QCEC</button>
@@ -278,8 +305,8 @@
       </div>
 
       <div class="card">
-        <h3>Naive Knowledge Graph vs. Typed Interface &amp; Proof-Reuse Scaling (8 → 24 Mechanisms)</h3>
-        <p class="sub">Exact offline benchmark across 24 clinical-quantum mechanisms (552 directed pairs): typed + joint-domain screening eliminates invalid cross-platform wiring while proof reuse multiplies certified chains superlinearly.</p>
+        <h3>Naive Knowledge Graph vs. Typed Interface &amp; Proof-Reuse Scaling (8 → 27 Mechanisms)</h3>
+        <p class="sub">Exact offline benchmark across 27 clinical-quantum mechanisms (702 directed pairs): typed + joint-domain screening eliminates invalid cross-platform wiring while proof reuse multiplies certified chains superlinearly.</p>
         <div id="fg-scaling-wrap" class="table-wrap"></div>
         <h3>5 Genetic Compositional Mutations (Formal Verification + Mandatory Gate G4 Check)</h3>
         <p class="sub">Notice <code>MUT_04</code>: even when Lean 4 certifies a neutral-atom crossover, Gate G4 empirical simulation still reports openly when <code>SciPy HiGHS MILP</code> wins at current scale.</p>

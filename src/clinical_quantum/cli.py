@@ -14,6 +14,7 @@ from clinical_quantum.biotech_radar import summarize_biotech_radar
 from clinical_quantum.costing import CircuitOperationCounts, HQCCostEstimator, MultiVendorFinOpsEstimator
 from clinical_quantum.dcb0129 import CARE_SETTING_PROFILES, build_dcb0129_safety_pack
 from clinical_quantum.formalgen import compose_and_verify_pipeline, run_formalgen_cq_suite
+from clinical_quantum.frontier_qec_and_diagnostics import run_frontier_dec23_suite
 from clinical_quantum.middleware import run_middleware_adversarial_self_test
 from clinical_quantum.recipes import VALID_RECIPE_IDS, run_all_recipes_via_middleware, run_recipe_via_middleware
 from clinical_quantum.safety import WireRouter
@@ -85,6 +86,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_fg = sub.add_parser("formalgen", help="Run FormalGen-CQ typed compositional graph, proof-reuse scaling & mutations ($0.00)")
     p_fg.add_argument("--compose", nargs="+", help="Verify a custom sequence of mechanism IDs (e.g. M02_PDB_PYSCF_ACTIVE_SITE M05_QUANTINUUM_GUPPY_ICEBERG)")
+
+    p_fr = sub.add_parser("frontier", help="Run Dec 23 frontier VEC (1/F), UQ Single-Shot/BB Dissection QRE & S_2 Entanglement Spectroscopy ($0.00)")
+    p_fr.add_argument("--seed", type=int, default=42)
 
     p_srv = sub.add_parser("serve", help="Serve the offline zero-dependency Docs Portal & Interactive Workbench")
     p_srv.add_argument("--host", default="127.0.0.1")
@@ -208,6 +212,10 @@ def main(argv: list[str] | None = None) -> int:
             _print_json(res)
             return 0 if res["certified_formal_composition"] else 1
         _print_json(run_formalgen_cq_suite())
+        return 0
+
+    if args.command == "frontier":
+        _print_json(run_frontier_dec23_suite(seed=args.seed))
         return 0
 
     if args.command == "serve":

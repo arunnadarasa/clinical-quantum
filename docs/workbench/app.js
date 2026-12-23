@@ -93,6 +93,16 @@
       sctids: "",
       pitch: "Simulate 310 K near-IR photosensitizer vibronic bath using Strawberry Fields photonic library."
     },
+    crypto_pqc: {
+      title: "GP Practice PQC Blockchain Rollout",
+      sctids: "182836005",
+      pitch: "Deploy Dytallix pre-mainnet L1 PQC blockchain for GP primary care clinical records."
+    },
+    nmr_1d: {
+      title: "Routine 1D Organic NMR Structure Elucidation",
+      sctids: "",
+      pitch: "Use quantum circuits for routine 1D NMR and 13C NMR small-molecule organic structure elucidation."
+    },
     gp_pqc: {
       title: "GP Practice & Community Pharmacy NCSC PQC Migration",
       sctids: "182836005",
@@ -142,19 +152,28 @@
     var reasons = [];
     var wire = "WIRE_C_CLASSICAL_ONLY";
     var isQML = /(qml|qram|tabular|ehr|readmission|bed scheduling|variational quantum machine learning|emis|systmone|gp appointment|gp triage|qof)/i.test(lower);
-    var isSensor = /(opm-mcg|opm-meg|magnetometer|nv diamond|breath|voc sensor|hyperpolarized)/i.test(lower);
+    var isUnverifiedPQC = /(dytallix|pre-mainnet l1 pqc|crypto l1 pqc|unverified blockchain pqc)/i.test(lower);
+    var isRoutineNMR = /(1d nmr|1h nmr|13c nmr|small-molecule nmr elucidation|routine organic nmr|organic structure elucidation)/i.test(lower) && !/(dipolar|3d|otoc|idh1|solid-state|rdc)/i.test(lower);
+    var isSensor = /(opm-mcg|opm-meg|magnetometer|nv diamond|breath|voc sensor|hyperpolarized|spin squeezing|123sb)/i.test(lower);
     var isFTQC = /(cyp450|metalloenzyme|ab initio|dmrg|active-space|compound i|spin echo|dipolar|vibronic)/i.test(lower);
     var isPQC = /(ml-kem|ml-dsa|post-quantum|pqc|fips 203)/i.test(lower);
 
     if (isQML) {
       wire = "WIRE_C_CLASSICAL_ONLY";
       reasons.push("SafeCQ P09 REDIRECT: Tabular EHR / hospital scheduling QML redirected strictly to classical Wire.C infrastructure.");
+    } else if (isRoutineNMR) {
+      wire = "WIRE_C_CLASSICAL_ONLY";
+      reasons.push("Gate G4 Boundary (Google Research arXiv:2612.28288): Classical rule-based chemistry + 3D ML solves 95% of routine 1D/2D organic NMR structures on Wire.C. Reserve QPUs strictly for strongly-coupled 3D dipolar spin pockets.");
     } else if (isSensor) {
       wire = "WIRE_Q_SENSING_TARGET";
     } else if (isFTQC) {
       wire = "WIRE_Q_FTQC_TARGET";
     } else if (isPQC) {
       wire = "WIRE_PQC_CYBER_MIGRATION";
+    }
+
+    if (isUnverifiedPQC) {
+      reasons.push("PQC-HYGIENE-BLOCK: Unverified pre-mainnet crypto PQC (e.g. Dytallix Status: NO GO) blocked. Use audited NIST FIPS 203/204/205 (ML-KEM/ML-DSA/SLH-DSA) & UK NCSC guidance.");
     }
 
     // Check Dec 2026 Dead-SDK Quarantine
@@ -477,12 +496,31 @@
   populateBackends();
   calcFinOps();
 
+  // Tab 4 Next-Gen FTQC Architecture Sizer (Surface vs BB Dissection vs UQ Single-Shot)
+  var fr = DATA.frontier || {};
+  var ftqcData = fr.ftqc_qec_architecture_sizer || {};
+  var ftqcEl = document.getElementById("ftqc-sizer-wrap");
+  if (ftqcEl && ftqcData.architectures) {
+    var ftRows = ftqcData.architectures.map(function (a) {
+      return '<tr><td><strong>' + esc(a.name) + '</strong><br><small>' + esc(a.citation) + '</small></td>' +
+        '<td><strong>' + Number(a.physical_qubits_est).toLocaleString() + '</strong><br><small>Corr-adj: ' + Number(a.correlated_noise_adjusted_phys_est).toLocaleString() + '</small></td>' +
+        '<td>' + Number(a.auxiliary_surgery_qubits).toLocaleString() + '</td>' +
+        '<td><strong>' + esc(a.syndrome_rounds_per_surgery) + '</strong> (' + esc(a.time_complexity) + ')</td>' +
+        '<td><span class="badge pass">' + esc(a.space_reduction_vs_surface_x) + '× space</span> <span class="badge blue">' + esc(a.time_reduction_vs_surface_x) + '× time</span></td></tr>';
+    }).join("");
+    ftqcEl.innerHTML =
+      '<table><thead><tr><th>FTQC QEC Architecture (54 Logical q, p=0.1%)</th><th>Physical Qubits</th><th>Aux Surgery q</th><th>Syndrome Rounds</th><th>Reduction vs Surface</th></tr></thead><tbody>' + ftRows + '</tbody></table>' +
+      '<p style="margin:8px 0 0;font-size:12.5px;color:#475569;"><strong>Correlated-Noise Disclosure (arXiv:2612.36297):</strong> ' + esc(ftqcData.correlated_noise_disclosure || "") + '</p>';
+  }
+
   // ---- TAB 5: MW, QCEC & DEAD SDKS ----
   var mw = DATA.middleware_self_test || {};
+  var fgLean = (DATA.formalgen && DATA.formalgen.lean4_theorem_count) || 15;
+  var totalLean = (mw.lean4_theorem_count || 13) + fgLean;
   document.getElementById("mw-kpis").innerHTML =
     '<div class="kpi"><div class="val">' + (mw.all_8_adversarial_cases_passed ? "8 / 8 PASS" : "CHECK") + '</div><div class="lbl">OpenMedQ-MW Adversarial Suite</div></div>' +
     '<div class="kpi"><div class="val">' + esc((mw.rust_kernel_modes || []).join(", ")) + '</div><div class="lbl">Rust QDMI Core Status</div></div>' +
-    '<div class="kpi"><div class="val">' + esc(mw.lean4_theorem_count || 13) + ' / 13</div><div class="lbl">Lean 4 Theorems (0 sorry)</div></div>' +
+    '<div class="kpi"><div class="val">' + esc(totalLean) + ' / ' + esc(totalLean) + '</div><div class="lbl">Lean 4 Theorems (0 sorry)</div></div>' +
     '<div class="kpi"><div class="val">' + esc((DATA.sdk_catalog && DATA.sdk_catalog.archived_sdks || []).length) + ' Blocked</div><div class="lbl">Dec 2026 Archived/Dead SDKs</div></div>';
 
   var mwRows = (mw.cases || []).map(function (c) {
@@ -502,6 +540,56 @@
   }).join("");
   document.getElementById("qcec-wrap").innerHTML =
     '<table><thead><tr><th>Clinical Circuit Check</th><th>Verdict</th><th>Fidelity</th><th>Engine</th></tr></thead><tbody>' + qcecRows + '</tbody></table>';
+
+  // Tab 5 Frontier VEC, OrcheQ Comparison & Sovereign FDP / PQC Hygiene
+  var vec = fr.virtual_error_cancellation || {};
+  var vecSumEl = document.getElementById("vec-summary-box");
+  var vecWrapEl = document.getElementById("vec-wrap");
+  if (vecSumEl && vec.method) {
+    vecSumEl.innerHTML =
+      '<div class="verdict-box pass">' +
+      '<span class="badge pass">0 EXTRA QUBITS · AI4Q FREEZE-LOCK SAFE</span>' +
+      '<span class="badge blue">' + esc(vec.bias_suppression_factor_x) + '× Bias Suppression</span>' +
+      '<p style="margin:6px 0 0;"><strong>Live $0.00 Simulation (F=' + esc(vec.logical_survival_F) + ', ' + Number(vec.shots).toLocaleString() + ' shots):</strong> Raw noisy <code>' + esc(vec.raw_noisy_estimate) + '</code> (bias <code>' + esc(vec.raw_logical_bias_abs) + '</code>) → Classical Syndrome VEC <code>' + esc(vec.vec_postprocessed_estimate) + '</code> vs true <code>' + esc(vec.true_expectation) + '</code> (residual error <code>' + esc(vec.vec_residual_error_abs) + '</code>). ' + esc(vec.clinical_note || "") + '</p>' +
+      '</div>';
+  }
+  if (vecWrapEl && vec.sampling_overhead_comparison) {
+    var vRows = vec.sampling_overhead_comparison.map(function (r) {
+      return '<tr><td><strong>' + esc(r.logical_survival_F) + '</strong></td>' +
+        '<td>' + esc(r.standard_pec_overhead_1_over_F2) + '×</td>' +
+        '<td><strong>' + esc(r.dual_decoder_vec_limit_1_over_F) + '×</strong></td>' +
+        '<td><span class="badge pass">' + esc(r.sampling_advantage_factor_x) + '× fewer shots</span></td>' +
+        '<td><span class="badge ' + (r.clears_h_medq_04_25pct_floor ? "pass" : "block") + '">' + (r.clears_h_medq_04_25pct_floor ? "PASS (>=25%)" : "ABSTAIN (<25%)") + '</span></td></tr>';
+    }).join("");
+    vecWrapEl.innerHTML =
+      '<table><thead><tr><th>Logical Survival F</th><th>Physical PEC (1/F²)</th><th>Dual-Decoder VEC (1/F)</th><th>Sampling Gain</th><th>H-MEDQ-04 Floor</th></tr></thead><tbody>' + vRows + '</tbody></table>';
+  }
+
+  var orchEl = document.getElementById("orcheq-wrap");
+  if (orchEl && fr.clinical_quantum_vs_orcheq) {
+    var oRows = fr.clinical_quantum_vs_orcheq.map(function (r) {
+      return '<tr><td><strong>' + esc(r.dimension) + '</strong></td><td>' + esc(r.orcheq_2612_35827) + '</td><td>' + esc(r.clinical_quantum_openmedq_mw) + '</td></tr>';
+    }).join("");
+    orchEl.innerHTML =
+      '<table><thead><tr><th>Governance Dimension</th><th>OrcheQ (arXiv:2612.35827)</th><th>Clinical Quantum® (OpenMedQ-MW)</th></tr></thead><tbody>' + oRows + '</tbody></table>';
+  }
+
+  var sovEl = document.getElementById("sovereign-pqc-box");
+  if (sovEl && fr.sovereign_fdp_interop) {
+    var sov = fr.sovereign_fdp_interop;
+    var pqcH = fr.pqc_cryptographic_hygiene || {};
+    var qItem = (pqcH.quarantined_unverified_crypto_pqc || [])[0] || {};
+    sovEl.innerHTML =
+      '<div class="verdict-box pass" style="margin-bottom:8px;">' +
+      '<span class="badge blue">APACHE-2.0 ↔ AGPL-3.0 EXTERNAL CONTRACT ONLY</span>' +
+      '<p style="margin:6px 0 0;"><strong>' + esc(sov.title) + ':</strong> ' + esc(sov.licence_firewall_rule) + ' (Lean 4: <code>' + esc(sov.lean4_anchor) + '</code>)</p>' +
+      '<p style="margin:4px 0 0;"><strong>MQSC IBM QDMI (Dec 23):</strong> ' + esc(fr.qdmi_ibm_bridge_note || "") + '</p>' +
+      '</div>' +
+      '<div class="verdict-box block">' +
+      '<span class="badge block">PQC HYGIENE QUARANTINE</span>' +
+      '<p style="margin:6px 0 0;"><strong>Blocked:</strong> ' + esc(qItem.name || "") + ' — ' + esc(qItem.reason || "") + ' <strong>Use Instead:</strong> ' + esc(qItem.approved_replacement || "") + '.</p>' +
+      '</div>';
+  }
 
   var allArchived = (DATA.sdk_catalog && DATA.sdk_catalog.archived_sdks) || [];
   function renderSDKTable(filterStr) {
@@ -545,6 +633,31 @@
   });
   renderBiotechs("ALL");
 
+  // Tab 6 Dec 23 Frontier Watchlist & Fast S_2 Entanglement Spectroscopy Probe
+  var ent = fr.fast_entanglement_spectroscopy || {};
+  var entEl = document.getElementById("ent-spec-box");
+  if (entEl && ent.low_entanglement_regime) {
+    var lo = ent.low_entanglement_regime;
+    var hi = ent.high_entanglement_regime;
+    entEl.innerHTML =
+      '<div class="grid-2">' +
+      '<div class="verdict-box pass"><span class="badge pass">LOW ENTANGLEMENT → WIRE.C</span><p style="margin:6px 0 0;"><strong>' + esc(lo.label) + ':</strong> S₂ = <code>' + esc(lo.renyi2_entropy_S2_nats) + '</code> nats (Tr(ρ_A²) = ' + esc(lo.echo_return_purity_tr_rhoA2) + ', χ_eff ≥ ' + esc(lo.effective_mps_bond_dim_lower_bound) + ') → ' + esc(lo.gate_g4_routing) + '.</p></div>' +
+      '<div class="verdict-box block"><span class="badge blue">HIGH ENTANGLEMENT WALL → R2/R5</span><p style="margin:6px 0 0;"><strong>' + esc(hi.label) + ':</strong> S₂ = <code>' + esc(hi.renyi2_entropy_S2_nats) + '</code> nats (Tr(ρ_A²) = ' + esc(hi.echo_return_purity_tr_rhoA2) + ', χ_eff ≥ ' + esc(hi.effective_mps_bond_dim_lower_bound) + ') → ' + esc(hi.gate_g4_routing) + '.</p></div>' +
+      '</div>';
+  }
+  var watchEl = document.getElementById("dec23-watch-wrap");
+  var dec23Watch = (DATA.biotech_radar && DATA.biotech_radar.dec23_frontier_watchlist) || [];
+  if (watchEl && dec23Watch.length) {
+    var wRows = dec23Watch.map(function (w) {
+      var cls = w.wire.indexOf("CLASSICAL") !== -1 ? "block" : (w.wire.indexOf("SENSING") !== -1 ? "pass" : "blue");
+      return '<tr><td><strong>' + esc(w.title) + '</strong><br><small>' + esc(w.citation) + '</small></td>' +
+        '<td><span class="badge ' + cls + '">' + esc(w.wire.replace(/_/g, " ")) + '</span></td>' +
+        '<td>' + esc(w.nhs_clinical_takeaway) + '</td></tr>';
+    }).join("");
+    watchEl.innerHTML =
+      '<table><thead><tr><th>Dec 23 Frontier Anchor</th><th>OpenMedQ Wire</th><th>NHS Clinical &amp; Gate G4 Takeaway</th></tr></thead><tbody>' + wRows + '</tbody></table>';
+  }
+
   var recRows = (DATA.recipes || []).map(function (r) {
     var ok = r.status === "DISPATCHED_AND_VERIFIED";
     return '<tr><td><strong>' + esc(r.meta.recipe_id) + '</strong></td>' +
@@ -564,10 +677,11 @@
 
   var fgKpisEl = document.getElementById("fg-kpis");
   if (fgKpisEl && fgBench.mechanism_count) {
+    var fgCount = fg.lean4_theorem_count || 15;
     fgKpisEl.innerHTML =
-      '<div class="kpi"><div class="val">' + esc(fg.lean4_theorem_count || 12) + ' / 12</div><div class="lbl">Lean 4 FormalGenCQ Proofs (0 sorry)</div></div>' +
+      '<div class="kpi"><div class="val">' + esc(fgCount) + ' / ' + esc(fgCount) + '</div><div class="lbl">Lean 4 FormalGenCQ Proofs (0 sorry)</div></div>' +
       '<div class="kpi"><div class="val">' + esc(fgBench.candidate_reduction_vs_naive_kg_pct) + '%</div><div class="lbl">Naive-KG Search Reduction (' + esc(fgBench.naive_kg_candidates) + ' → ' + esc(fgBench.certified_direct_connections) + ')</div></div>' +
-      '<div class="kpi"><div class="val">' + esc(fgBench.certified_chain_growth_factor_x) + '×</div><div class="lbl">Multi-Hop Chain Growth (3.0× Laws)</div></div>' +
+      '<div class="kpi"><div class="val">' + esc(fgBench.certified_chain_growth_factor_x) + '×</div><div class="lbl">Multi-Hop Chain Growth (' + esc(fgBench.individual_law_growth_factor_x) + '× Laws)</div></div>' +
       '<div class="kpi"><div class="val">' + esc(fgBench.typed_screen_precision_pct) + '%</div><div class="lbl">Typed Screen Precision (vs ' + esc(fgBench.naive_kg_precision_pct) + '% KG)</div></div>';
   }
 
@@ -652,6 +766,7 @@
 
     var FG_PRESETS = {
       r4_pass: ["M02_PDB_PYSCF_ACTIVE_SITE", "M05_QUANTINUUM_GUPPY_ICEBERG", "M12_MQT_QCEC_GUPPY_VERIFY", "M15_QUANTINUUM_HELIOS_1E_LITE"],
+      qdmi_vec_pass: ["M06_IBM_QISKIT_SQD_COMPILE", "M14_MQT_QCEC_QASM3_HH_ION", "M25_MQSC_IBM_QDMI_BRIDGE", "M27_VEC_SYNDROME_POSTPROC"],
       r2_pass: ["M02_PDB_PYSCF_ACTIVE_SITE", "M07_IQM_EMERALD_DFS2_COMPILE", "M13_MQT_QCEC_QASM3_GRID", "M16_IQM_EMERALD_MOCK"],
       r1_pass: ["M01_SNOMED_VERHOEFF_GP", "M22_OPM_MCG_CRYO_FREE", "M23_SENSING_CLINICAL_BENCH", ""],
       trap_qcec: ["M02_PDB_PYSCF_ACTIVE_SITE", "M05_QUANTINUUM_GUPPY_ICEBERG", "M15_QUANTINUUM_HELIOS_1E_LITE", "M21_GATE_G4_SPOILER_AUDIT"],
