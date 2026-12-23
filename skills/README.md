@@ -1,6 +1,6 @@
 # Clinical Quantum® Open Agent Skills Pack (`skills/`)
 
-This directory provides **20 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) following the open [`agentskills.io`](https://agentskills.io/specification) & [`agent-plugins.org`](https://agent-plugins.org/) standards — compatible with **Google Antigravity**, **OpenClaw** (`https://docs.openclaw.ai/`), **Hermes Agent by Nous Research** (`https://hermes-agent.nousresearch.com/`), **OpenCode** (`https://opencode.ai/docs/skills/`), **Claude Code**, **OpenAI Codex**, and **Grok Build** ([`docs.grok.com/build`](https://docs.grok.com/build), *(formerly Cursor)*). Every skill enforces:
+This directory provides **21 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) following the open [`agentskills.io`](https://agentskills.io/specification) & [`agent-plugins.org`](https://agent-plugins.org/) standards — compatible with **Google Antigravity**, **OpenClaw** (`https://docs.openclaw.ai/`), **Hermes Agent by Nous Research** (`https://hermes-agent.nousresearch.com/`), **OpenCode** (`https://opencode.ai/docs/skills/`), **Claude Code**, **OpenAI Codex**, and **Grok Build** ([`docs.grok.com/build`](https://docs.grok.com/build), *(formerly Cursor)*). Every skill enforces:
 
 1. **Zero-PHI Firewall (`H-MEDQ-05`):** Never pass patient-identifiable data into external quantum APIs or agent prompts.
 2. **Default `$0.00` Simulator-First FinOps Lock:** Block paid QPUs and non-zero cloud simulators (`sirius:mock` 0.67 cr/s) unless explicitly authorized.
@@ -36,7 +36,7 @@ mkdir -p ~/.agents/skills && cp -R skills/* ~/.agents/skills/
 ## Grok Build Dual-Surface Discovery & Fail-Closed Safety Hooks
 
 - **Agents Window vs. Terminal UI (`grok`):** Per [`docs.grok.com/build/agents-window/skills`](https://docs.grok.com/build/agents-window/skills), Agents Window scans `.agents/skills/` & `.cursor/skills/` while Terminal UI scans `./.grok/skills/` & `~/.grok/skills/` — making **`~/.agents/skills/`** the single shared user-level path read by both surfaces. Both surfaces also read root [`AGENTS.md`](../AGENTS.md).
-- **1-Step Agent Plugin (`plugin.json` + `.cursor-plugin/plugin.json`):** Conforms to the open [`agent-plugins.org`](https://agent-plugins.org/) v1.1.0 schema at the repo root plus Grok Build's `.cursor-plugin/plugin.json` (packaging logo, all 20 skills, and fail-closed hooks).
+- **1-Step Agent Plugin (`plugin.json` + `.cursor-plugin/plugin.json`):** Conforms to the open [`agent-plugins.org`](https://agent-plugins.org/) v1.1.0 schema at the repo root plus Grok Build's `.cursor-plugin/plugin.json` (packaging logo, all 21 skills, and fail-closed hooks).
 - **Fail-Closed Zero-PHI & `$0.00` FinOps Hook (`scripts/clinical_quantum_hook.py`):** Configured in [`.cursor/hooks.json`](../.cursor/hooks.json) and [`hooks/hooks.json`](../hooks/hooks.json) with `"failClosed": true` (read by both Agents Window and Terminal UI with zero duplicate execution; grant project trust in Terminal UI via `/hooks-trust`). Deterministically blocks Mod-11 NHS numbers, UK postcodes, personal emails, explicit PHI fields (`H-MEDQ-05`), and paid QPU / billable mock commands (`sirius:mock`, paid IQM/Quantinuum/IBM/IonQ/Pasqal/Superstaq targets). To authorize an approved paid QPU run, explicitly export `CLINICAL_QUANTUM_ALLOW_PAID_QPU=1` (Zero-PHI can never be bypassed).
 - **Grok Bot Zero-PHI Warning (`H-MEDQ-05`):** [Grok Bot](https://docs.grok.com/grok-bot/overview) runs routines on shared cloud computers connected to Slack, Microsoft Teams, and X. **Never** send patient-identifiable data, NHS numbers, or raw clinical exports into Grok Bot or any external cloud bot — keep all external cloud routines strictly Zero-PHI.
 
@@ -46,11 +46,12 @@ mkdir -p ~/.agents/skills && cp -R skills/* ~/.agents/skills/
 - **[`../PERSONA.md`](../PERSONA.md):** Dual-mode operating persona switching cleanly between Primary/Secondary Care Clinical Safety Partner and Quantum Systems Architect.
 - **[`../AGENTS.md`](../AGENTS.md):** Deterministic repo verification, Privacy Firewall, and zero-dependency mobile-first engineering rules.
 
-## Included Skills (20)
+## Included Skills (21)
 
 | Skill | Category | Primary Stack & Clinical Safety Focus |
 | :--- | :--- | :--- |
 | [`clinical-quantum`](clinical-quantum/SKILL.md) | **Umbrella** | 8-Stage Primary-to-Tertiary Lifecycle (GP/PCN/Pharmacy/Hospital), `OpenMedQ-MW`, SNOMED Verhoeff, DCB0129 + Curistica CSC-QT |
+| [`cq-formalgen-composer`](cq-formalgen-composer/SKILL.md) | **Compositional Proofs** | **FormalGen-CQ** (`arXiv:2611.41809v1`): typed Lean 4 morphisms (`formal/FormalGenCQ.lean`), `g ∘ f` proof reuse, naive-KG vs typed screening & Gate G4 mutations |
 | [`cq-mqt-qcec-pyzx`](cq-mqt-qcec-pyzx/SKILL.md) | **Formal Verification** | `MQT QCEC` equivalence checking, `PyZX` `T`-count reduction & Rust `QDMI` C-ABI safety parity |
 | [`cq-haiqu`](cq-haiqu/SKILL.md) | **Optional Compression Pass** | Pluggable 2D state compression & OBP strictly behind `OpenMedQ-MW` NHS Zero-PHI & QCEC gates |
 | [`cq-jev-veto-advisor`](cq-jev-veto-advisor/SKILL.md) | **Opt-In Semantic Veto** | Strictly opt-in `jev-1.16.0 LTSafe` monotonic veto-only triage & citation audits (Lean 4 Thm 13) |

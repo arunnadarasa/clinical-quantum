@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "clinical-quantum",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "displayName": "Clinical Quantum®",
-  "description": "Open-source NHS Clinical Quantum Middleware (OpenMedQ-MW), Zero-PHI firewall, SNOMED CT Verhoeff validator, DCB0129/CSC-QT safety packs, $0.00 FinOps locks, and 20 simulator-first quantum agent skills across primary and secondary care.",
+  "description": "Open-source NHS Clinical Quantum Middleware (OpenMedQ-MW), FormalGen-CQ categorical Lean 4 verification, Zero-PHI firewall, SNOMED CT Verhoeff validator, DCB0129/CSC-QT safety packs, $0.00 FinOps locks, and 21 simulator-first quantum agent skills across primary and secondary care.",
   "author": {
     "name": "Arun Nadarasa",
     "url": "https://github.com/arunnadarasa"

@@ -25,6 +25,7 @@
       <button class="tab-btn" type="button" role="tab" data-tab="finops">4. FinOps &amp; HQC</button>
       <button class="tab-btn" type="button" role="tab" data-tab="mw">5. MW, QCEC &amp; SDKs</button>
       <button class="tab-btn" type="button" role="tab" data-tab="radar">6. 27 Biotechs &amp; R1–R10</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="formalgen">7. FormalGen Composer</button>
     </div>
   </nav>
 
@@ -224,6 +225,65 @@
         <h2>Top 10 Vendor-Neutral Clinical Quantum Recipes (R1–R10, Live $0.00 Run)</h2>
         <p class="sub">Every recipe below was executed through all 6 stages of <code>OpenMedQ-MW</code> with honest Gate G4 classical spoiler disclosures.</p>
         <div id="recipes-wrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: FORMALGEN-CQ COMPOSITIONAL VERIFICATION -->
+    <section id="tab-formalgen" class="panel">
+      <div class="card">
+        <h2>FormalGen-CQ: Typed Compositional Clinical-Quantum Pipeline Verifier</h2>
+        <p class="sub">
+          Adapts <a href="https://arxiv.org/abs/2611.41809v1" target="_blank" rel="noopener"><strong>FormalGen</strong> (<code>arXiv:2611.41809v1</code>, Marom &amp; Buehler, MIT)</a>
+          to clinical quantum engineering: mechanisms are typed morphisms <code>f : (X, D_X) → (Y, D_Y)</code> verified by Lean 4 proof reuse
+          (<code>formal/FormalGenCQ.lean</code>, 12/12 theorems, <code>0 sorry</code>). Lean certifies formal interface, Zero-PHI, FinOps, and topology soundness — never unconditional quantum advantage.
+        </p>
+        <div id="fg-kpis" class="grid-4"></div>
+      </div>
+
+      <div class="card">
+        <h3>Interactive Categorical Composer (100% Client-Side, Zero PHI)</h3>
+        <p class="sub">Pick a one-click certified chain or adversarial trap, or wire any custom 3–4 step sequence to test strict interface typing, joint topology×encoding realizability, and mandatory <code>MQT QCEC</code> couplings:</p>
+        <div class="chip-rail" id="fg-presets" aria-label="FormalGen-CQ pipeline presets">
+          <button class="chip" type="button" data-fg-preset="r4_pass">Pass: R4 Quantinuum Iceberg</button>
+          <button class="chip" type="button" data-fg-preset="r2_pass">Pass: R2 IQM Emerald DFS-2</button>
+          <button class="chip" type="button" data-fg-preset="r1_pass">Pass: R1 Day-1 OPM-MCG (0 QPU)</button>
+          <button class="chip danger" type="button" data-fg-preset="trap_qcec">Trap: Missing MQT QCEC</button>
+          <button class="chip danger" type="button" data-fg-preset="trap_dfs3">Trap: Planar Square-Grid DFS-3</button>
+          <button class="chip danger" type="button" data-fg-preset="trap_p09">Trap: GP EMIS Tabular QML</button>
+        </div>
+        <div class="grid-2" style="margin-top: 8px;">
+          <div>
+            <label class="field-label" for="fg-step-1">Step 1 · Source / Scoping Morphism</label>
+            <select id="fg-step-1"></select>
+          </div>
+          <div>
+            <label class="field-label" for="fg-step-2">Step 2 · Compiler / Sensor / Trap Morphism</label>
+            <select id="fg-step-2"></select>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top: 6px;">
+          <div>
+            <label class="field-label" for="fg-step-3">Step 3 · Coupling / Verification / Emulator</label>
+            <select id="fg-step-3"></select>
+          </div>
+          <div>
+            <label class="field-label" for="fg-step-4">Step 4 · Optional Emulator / Gate G4 Audit</label>
+            <select id="fg-step-4"></select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-fg-verify" class="btn btn-primary" type="button">Verify Categorical Composition</button>
+        </div>
+        <div id="fg-compose-output"></div>
+      </div>
+
+      <div class="card">
+        <h3>Naive Knowledge Graph vs. Typed Interface &amp; Proof-Reuse Scaling (8 → 24 Mechanisms)</h3>
+        <p class="sub">Exact offline benchmark across 24 clinical-quantum mechanisms (552 directed pairs): typed + joint-domain screening eliminates invalid cross-platform wiring while proof reuse multiplies certified chains superlinearly.</p>
+        <div id="fg-scaling-wrap" class="table-wrap"></div>
+        <h3>5 Genetic Compositional Mutations (Formal Verification + Mandatory Gate G4 Check)</h3>
+        <p class="sub">Notice <code>MUT_04</code>: even when Lean 4 certifies a neutral-atom crossover, Gate G4 empirical simulation still reports openly when <code>SciPy HiGHS MILP</code> wins at current scale.</p>
+        <div id="fg-mutations-wrap" class="table-wrap"></div>
       </div>
     </section>
 

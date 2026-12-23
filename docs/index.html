@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Clinical Quantum® — Open-Source Middleware, Workbench &amp; Class-41 Academy</title>
-  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + Rust + Lean 4), Zero-PHI NHS DCB0129 Governance, Class-41 Katas, 20 Agent Skills, and Zero-Install Interactive Workbench." />
+  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + Rust + Lean 4), FormalGen-CQ Compositional Verification, Zero-PHI NHS DCB0129 Governance, 7 Class-41 Katas, 21 Agent Skills, and Zero-Install Interactive Workbench." />
   <link rel="icon" type="image/svg+xml" href="./assets/clinical-quantum-mark.svg" />
   <link rel="stylesheet" href="./docs.css" />
 </head>
@@ -40,10 +40,11 @@
       <a class="nav-link" href="#lifecycle">8-Stage Care Lifecycle</a>
       <a class="nav-link" href="#governance">SNOMED CT, SDE &amp; DCB0129</a>
       <a class="nav-link" href="#hygiene">QCEC, Dead-SDKs &amp; Radar</a>
+      <a class="nav-link" href="#formalgen">FormalGen-CQ (Lean 4)</a>
       <a class="nav-link" href="#jev">Optional Veto-Only Jev</a>
       <div class="nav-group-label">Class-41 Academy</div>
-      <a class="nav-link" href="#katas">6 Learning Katas (K1–K6)</a>
-      <a class="nav-link" href="#skills">20 Agent Skills (SKILL.md)</a>
+      <a class="nav-link" href="#katas">7 Learning Katas (K1–K7)</a>
+      <a class="nav-link" href="#skills">21 Agent Skills (SKILL.md)</a>
       <a class="nav-link" href="#fork">Fork, Credits &amp; Trademark</a>
       <div class="nav-group-label">Interactive Tool</div>
       <a class="nav-link" href="./workbench/"><strong>Launch Live Workbench →</strong></a>
@@ -64,15 +65,15 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="./workbench/">Launch Interactive Workbench →</a>
-          <a class="btn btn-teal" href="#katas">Explore 6 Class-41 Katas</a>
-          <a class="btn btn-outline-light" href="#skills">20 Agent Skills</a>
+          <a class="btn btn-teal" href="#katas">Explore 7 Class-41 Katas</a>
+          <a class="btn btn-outline-light" href="#skills">21 Agent Skills</a>
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
-          <span class="meta-pill">v0.3.0 Primary-to-Tertiary Care</span>
+          <span class="meta-pill">v0.4.0 FormalGen-CQ + Primary Care</span>
           <span class="meta-pill">Zero PHI (H-MEDQ-05)</span>
           <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
-          <span class="meta-pill">13/13 Lean 4 Proofs (0 sorry)</span>
+          <span class="meta-pill">25/25 Lean 4 Proofs (0 sorry)</span>
           <span class="meta-pill">Rust QDMI Core + Fallback</span>
           <span class="meta-pill">Zero Node / Air-Gapped</span>
         </div>
@@ -85,8 +86,8 @@
             <div class="kpi-lbl">OpenMedQ-MW pre-flight, compile, verify &amp; SHA-256 seal</div>
           </div>
           <div class="card accent-teal">
-            <div class="kpi-num">13 / 13</div>
-            <div class="kpi-lbl">Machine-checked Lean 4 safety theorems (zero <code>sorry</code>)</div>
+            <div class="kpi-num">25 / 25</div>
+            <div class="kpi-lbl">Machine-checked Lean 4 theorems (13 MW + 12 FormalGen-CQ, <code>0 sorry</code>)</div>
           </div>
           <div class="card accent-blue">
             <div class="kpi-num">27 + 10</div>
@@ -310,6 +311,34 @@ clinical-quantum serve --port 18780</pre>
         </div>
       </section>
 
+      <section id="formalgen" class="doc-section">
+        <h2>FormalGen-CQ: Typed Compositional Verification &amp; Proof Reuse</h2>
+        <p>
+          Adapting <a href="https://arxiv.org/abs/2611.41809v1" target="_blank" rel="noopener"><strong>FormalGen</strong> (<code>arXiv:2611.41809v1</code>, Marom &amp; Buehler, MIT)</a>
+          to clinical quantum architecture, <code>formal/FormalGenCQ.lean</code> (<code>12/12</code> pure Lean 4 theorems, <code>0 sorry</code>) and
+          <code>clinical_quantum.formalgen</code> encode clinical scoping, quantum compilers, <code>MQT QCEC</code> verifiers, free emulators,
+          and Gate G4 spoilers as typed category-theoretic morphisms <code>f : (X, D_X) → (Y, D_Y)</code> proving <code>f(D_X) ⊆ D_Y</code>.
+        </p>
+        <div class="grid-3" style="margin-bottom: 12px;">
+          <div class="card accent-blue">
+            <div class="kpi-num">88.51%</div>
+            <div class="kpi-lbl">Search reduction vs naive KG (296 → 34 certified edges; precision 11.49% → 91.89%)</div>
+          </div>
+          <div class="card accent-teal">
+            <div class="kpi-num">9.07×</div>
+            <div class="kpi-lbl">Multi-hop chain growth (15 → 136 certified chains from 3.0× proved laws)</div>
+          </div>
+          <div class="card accent-crimson">
+            <div class="kpi-num">Proof ≠ BQP</div>
+            <div class="kpi-lbl">Lean 4 certifies interface &amp; safety soundness; Gate G4 classical spoilers stay mandatory</div>
+          </div>
+        </div>
+        <p>
+          Try wiring certified chains or adversarial traps (missing <code>MQT QCEC</code>, planar <code>DFS-3</code>, or GP EMIS tabular QML)
+          live in <a href="./workbench/"><strong>Workbench Tab 7 (FormalGen Composer) →</strong></a> or via <code>clinical-quantum formalgen</code>.
+        </p>
+      </section>
+
       <section id="jev" class="doc-section">
         <h2>Strictly Opt-In Veto-Only Semantic Advisor (<code>jev-1.16.0 LTSafe</code>)</h2>
         <div class="callout info">
@@ -322,10 +351,10 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="katas" class="doc-section">
-        <h2>Class-41 Learning Academy: 6 Runnable Katas (<code>$0.00</code>)</h2>
+        <h2>Class-41 Learning Academy: 7 Runnable Katas (<code>$0.00</code>)</h2>
         <p>Every kata runs offline in seconds with zero cloud spend across GP practices, community pharmacies, hospitals, and quantum labs. Filter by role:</p>
         <div class="chip-rail" role="tablist" aria-label="Filter learning katas by role" style="margin-bottom: 12px;">
-          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 6 Katas</button>
+          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 7 Katas</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="clinician">GP, Pharmacy &amp; CCIO Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="quantum">Quantum Scientist Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="joint">Joint Interdisciplinary</button>
@@ -368,6 +397,12 @@ clinical-quantum serve --port 18780</pre>
             <p>Block a GP EMIS/SystmOne QML pitch, approve GP/pharmacy NCSC PQC records migration, emit verified Clopidogrel/Statin SMR SQL, seal a GP DCB0129 pack, and verify public multi-vendor FinOps.</p>
             <code>python katas/K6_gp_primary_care_and_pharmacy.py</code>
           </div>
+          <div class="card accent-crimson kata-card" data-track="joint">
+            <span class="tag crimson">K7 · Joint Clinical + Quantum</span>
+            <h3>FormalGen-CQ Categorical Proof Reuse &amp; Compositional Mutations</h3>
+            <p>Measure the 88.51% naive-KG vs typed+joint-domain reduction, catch missing <code>MQT QCEC</code> and planar <code>DFS-3</code> traps pre-simulation, and test Lean-valid mutations against Gate G4 MILP.</p>
+            <code>python katas/K7_formalgen_compositional_design.py</code>
+          </div>
         </div>
       </section>
 
@@ -409,7 +444,7 @@ clinical-quantum serve --port 18780</pre>
         </div>
         <div class="code-wrap">
           <div class="code-head">
-            <span>bash · Install SOUL.md, Agent Plugin &amp; All 20 Skills (Antigravity · OpenClaw · Hermes · OpenCode · Claude Code · Codex · Grok Build)</span>
+            <span>bash · Install SOUL.md, Agent Plugin &amp; All 21 Skills (Antigravity · OpenClaw · Hermes · OpenCode · Claude Code · Codex · Grok Build)</span>
             <button class="copy-btn" type="button" data-copy-target="code-skills">Copy</button>
           </div>
           <pre id="code-skills"># Google Antigravity
@@ -433,8 +468,8 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
         </div>
 
         <div class="chip-rail" role="tablist" aria-label="Filter agent skills by category" style="margin: 12px 0;">
-          <button class="filter-chip skill-filter-chip active" type="button" data-cat="all">All 20 Skills</button>
-          <button class="filter-chip skill-filter-chip" type="button" data-cat="umbrella">Governance &amp; Verification (4)</button>
+          <button class="filter-chip skill-filter-chip active" type="button" data-cat="all">All 21 Skills</button>
+          <button class="filter-chip skill-filter-chip" type="button" data-cat="umbrella">Governance &amp; Verification (5)</button>
           <button class="filter-chip skill-filter-chip" type="button" data-cat="qpu">QPU, HPC &amp; Cloud Adapters (11)</button>
           <button class="filter-chip skill-filter-chip" type="button" data-cat="domain">Chemistry, Sensing &amp; QUBO (5)</button>
         </div>
@@ -444,6 +479,11 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
             <span class="tag">Umbrella</span>
             <h3><code>clinical-quantum</code></h3>
             <p>8-Stage Primary-to-Tertiary Lifecycle (GP/PCN/Pharmacy/Hospital), OpenMedQ-MW, SNOMED Verhoeff &amp; DCB0129/CSC-QT.</p>
+          </div>
+          <div class="card accent-blue skill-card" data-cat="umbrella">
+            <span class="tag">Compositional Proofs</span>
+            <h3><code>cq-formalgen-composer</code></h3>
+            <p>FormalGen-CQ (<code>arXiv:2611.41809v1</code>) typed Lean 4 morphisms, <code>g ∘ f</code> proof reuse &amp; Gate G4-screened mutations.</p>
           </div>
           <div class="card accent-blue skill-card" data-cat="umbrella">
             <span class="tag">Formal Verification</span>

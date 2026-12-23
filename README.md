@@ -31,7 +31,7 @@ Most quantum software stacks are locked to a single hardware vendor, ignore clas
 | Role | What You Get Out of the Box (`$0.00`, Air-Gapped Ready) | Start Here |
 | :--- | :--- | :--- |
 | **Clinicians, GPs, Pharmacists, CCIOs & CSOs** | Zero-PHI Firewall (`H-MEDQ-05`), SafeCQ P09 Anti-QRAM pitch triage (catching EMIS/SystmOne & hospital EHR QML), 8 live-verified SNOMED CT ValueSets + Five-Safes SDE SQL (`n < 10 -> NULL`, nearest-5 rounding), care-setting NHS DCB0129 CSV/JSON/LaTeX Safety Packs, and the `arXiv:2612.07508` 27-Biotech Readiness Radar. | [Kata K1](katas/K1_zero_phi_and_pitch_triage.py) · [Kata K2](katas/K2_snomed_verhoeff_and_sde_sql.py) · [Kata K6 (GP & Pharmacy)](katas/K6_gp_primary_care_and_pharmacy.py) · [Live Workbench](https://arunnadarasa.github.io/clinical-quantum/workbench/) |
-| **Quantum Scientists & Engineers** | 6-stage `OpenMedQ-MW` middleware (`Python` + zero-dependency `Rust QDMI` core + `13` machine-checked `Lean 4` theorems `0 sorry`), `MQT QCEC` / `PyZX` circuit equivalence + Dec 2026 Dead-SDK Quarantine, Zero-Confounding Identical-Recovery `SKQD`, `HAZ-IQM-BATCH-001` homogeneous batch splitting, Multi-Vendor Public FinOps costing (Quantinuum Nexus HQC, IQM Resonance `cr/s`, IBM Quantum `RUs`, IonQ per-shot), and 10 executable recipes (`R1`–`R10`). | [Kata K3](katas/K3_middleware_qcec_and_dead_sdk.py) · [Kata K4](katas/K4_zero_confounding_skqd_and_gate_g4.py) · [Kata K5](katas/K5_biotech_radar_and_optional_jev.py) |
+| **Quantum Scientists & Engineers** | 6-stage `OpenMedQ-MW` middleware (`Python` + zero-dependency `Rust QDMI` core + **`25` machine-checked `Lean 4` theorems `0 sorry`** across `OpenMedQ-MW` & **`FormalGen-CQ`** `arXiv:2611.41809v1`), `MQT QCEC` / `PyZX` circuit equivalence + Dec 2026 Dead-SDK Quarantine, Zero-Confounding Identical-Recovery `SKQD`, `HAZ-IQM-BATCH-001` homogeneous batch splitting, Multi-Vendor Public FinOps costing (Quantinuum Nexus HQC, IQM Resonance `cr/s`, IBM Quantum `RUs`, IonQ per-shot), and 10 executable recipes (`R1`–`R10`). | [Kata K3](katas/K3_middleware_qcec_and_dead_sdk.py) · [Kata K4](katas/K4_zero_confounding_skqd_and_gate_g4.py) · [Kata K5](katas/K5_biotech_radar_and_optional_jev.py) · [Kata K7 (FormalGen-CQ)](katas/K7_formalgen_compositional_design.py) |
 
 ---
 
@@ -40,10 +40,10 @@ Most quantum software stacks are locked to a single hardware vendor, ignore clas
 ```
 Zero-PHI Clinical Proposal / Circuit IR
   │
-  ├─► 1. Python SDK (`src/clinical_quantum/`)   — Public API, CLI, 10 Recipes, SNOMED, DCB0129, QCEC, Opt-in Jev
+  ├─► 1. Python SDK (`src/clinical_quantum/`)   — Public API, CLI, FormalGen-CQ, 10 Recipes, SNOMED, DCB0129, QCEC, Opt-in Jev
   ├─► 2. Rust Core (`rust/clinical-quantum-core/`) — Zero-dep std-only Zero-PHI, FinOps, Topology, Batch Splitter + QDMI C-ABI
   ├─► 3. Q-Rattle Contracts (`QRattleClinicalContract`) — Compile-time #[zero_phi], #[dcb0129_open], retention >= 25%
-  └─► 4. Lean 4 Proofs (`formal/ClinicalQuantumMiddleware.lean`) — 13 machine-checked safety theorems (0 sorry)
+  └─► 4. Lean 4 Proofs (`formal/ClinicalQuantumMiddleware.lean` + `formal/FormalGenCQ.lean`) — 25 machine-checked safety & categorical proof-reuse theorems (0 sorry)
 ```
 
 ---
@@ -70,8 +70,9 @@ clinical-quantum snomed --preset cyp2c9_warfarin_pgx --sql
 # 4. Run live formal circuit equivalence (MQT QCEC / exact unitary) & Dead-SDK audit
 clinical-quantum sdk-hygiene
 
-# 5. Execute all 10 vendor-neutral Clinical Quantum Recipes through OpenMedQ-MW ($0.00)
+# 5. Execute all 10 vendor-neutral Clinical Quantum Recipes & FormalGen-CQ compositional benchmark ($0.00)
 clinical-quantum run-recipe ALL
+clinical-quantum formalgen
 
 # 6. Launch the offline Docs Portal & Interactive Browser Workbench locally
 clinical-quantum serve --port 18780
@@ -83,7 +84,7 @@ clinical-quantum serve --port 18780
 
 ---
 
-## Six Runnable Class-41 Learning Katas (`katas/`)
+## Seven Runnable Class-41 Learning Katas (`katas/`)
 
 | Kata | Audience | Focus | Run Command |
 | :--- | :--- | :--- | :--- |
@@ -93,16 +94,17 @@ clinical-quantum serve --port 18780
 | **K4** | Quantum Scientists | Zero-Confounding Identical-Recovery `SKQD` (localized vs delocalized control) & Gate G4 MILP vs Rydberg | `python katas/K4_zero_confounding_skqd_and_gate_g4.py` |
 | **K5** | Joint Clinical + Quantum | `arXiv:2612.07508` 27-Biotech `Q0/Q1/Q2` taxonomy, anti-hype filtering & monotonic veto-only Jev guardrails | `python katas/K5_biotech_radar_and_optional_jev.py` |
 | **K6** | GP Practices, PCNs & Pharmacies | EMIS/SystmOne QML block, Primary Care NCSC PQC pass, live-verified `CYP2C19`/`SLCO1B1` GP SMR SNOMED SQL, GP DCB0129 Pack & Multi-Vendor Public FinOps | `python katas/K6_gp_primary_care_and_pharmacy.py` |
+| **K7** | Joint Clinical + Quantum | **FormalGen-CQ** (`arXiv:2611.41809v1`): typed categorical Lean 4 proof reuse (`88.51%` naive-KG search reduction, `9.07×` chain growth), missing `MQT QCEC` / planar `DFS-3` catches & Gate G4 mutation audit | `python katas/K7_formalgen_compositional_design.py` |
 
 ---
 
 ## Open Agent Skills Pack, Agent Plugin, Fail-Closed Hooks & `SOUL.md`
 
 Built on the open [`agentskills.io`](https://agentskills.io/specification) & [`agent-plugins.org`](https://agent-plugins.org/) standards and compatible with **Google Antigravity**, **OpenClaw** ([docs](https://docs.openclaw.ai/)), **Hermes Agent by Nous Research** ([docs](https://hermes-agent.nousresearch.com/)), **OpenCode** ([docs](https://opencode.ai/docs/)), **Claude Code**, **OpenAI Codex**, and **Grok Build** ([Agents Window & Terminal UI docs](https://docs.grok.com/build), *(formerly Cursor)*):
-- **1-Step Agent Plugin (`plugin.json` + `.cursor-plugin/plugin.json`):** Open `agent-plugins.org` v1.1.0 root manifest plus Grok Build plugin bundle (`logo`, `skills/`, `hooks/hooks.json`) — load all 20 skills directly via `grok --plugin-dir .` or Grok Build **Customize**.
+- **1-Step Agent Plugin (`plugin.json` + `.cursor-plugin/plugin.json`):** Open `agent-plugins.org` v1.1.0 root manifest plus Grok Build plugin bundle (`logo`, `skills/`, `hooks/hooks.json`) — load all 21 skills directly via `grok --plugin-dir .` or Grok Build **Customize**.
 - **Fail-Closed Zero-PHI & `$0.00` FinOps Hooks (`.cursor/hooks.json` & `scripts/clinical_quantum_hook.py`):** Zero-dependency Python stdlib hook (`"failClosed": true`) enforced across both Grok Build Agents Window and Terminal UI (`beforeSubmitPrompt` / `preToolUse` + PascalCase TUI events). Deterministically blocks valid 10-digit Mod-11 NHS numbers, UK postcodes, personal emails, explicit PHI fields (`H-MEDQ-05`), and billable QPU/mock shell commands (`sirius:mock` 0.67 cr/s, paid IQM/Quantinuum/IBM/IonQ/Pasqal/Superstaq backends unless `CLINICAL_QUANTUM_ALLOW_PAID_QPU=1` is explicitly set).
 - **Root Agent Bootstrap Trio:** [`SOUL.md`](SOUL.md) (clinical-scientist ethics & anti-hype identity — auto-loaded by OpenClaw; `cp SOUL.md ~/.hermes/SOUL.md` for Hermes Agent), [`PERSONA.md`](PERSONA.md) (dual-mode GP/Pharmacy/CCIO Safety Partner ↔ Quantum Systems Architect), and [`AGENTS.md`](AGENTS.md) (workspace engineering & verification rules — auto-loaded by Grok Build Agents Window & Terminal UI, OpenCode, OpenClaw, Hermes, Antigravity, Claude Code & Codex).
-- **20 Zero-PII `SKILL.md` Skills (`skills/`):** Flagship `clinical-quantum` umbrella skill plus **19 clean, `$0.00` simulator-first platform, HPC, formal-verification & sensing adapters** (`Quantinuum`, `IBM Qiskit`, `IQM`, `IonQ`, `Pasqal`, `Infleqtion`, `QuEra Bloqade`, `Google Quantum`, `Rigetti QCS`, `NVIDIA CUDA-Q`, `AWS Braket / Azure Quantum`, `Xanadu PennyLane`, `PsiQuantum`, `HQS`, `QuTiP / Dynamiqs`, `MQT QCEC / PyZX`, `Haiqu`, `Jij`, and opt-in monotonic `Jev`). See [skills/README.md](skills/README.md) for install instructions (`~/.agents/skills/` is the single shared path read by both Grok Build surfaces alongside `~/.gemini/config/skills/`, `~/.openclaw/skills/`, `~/.hermes/skills/`, `~/.config/opencode/skills/`, and `~/.grok/skills/`).
+- **21 Zero-PII `SKILL.md` Skills (`skills/`):** Flagship `clinical-quantum` umbrella skill plus **20 clean, `$0.00` simulator-first verification, platform, HPC & sensing adapters** (`FormalGen-CQ`, `MQT QCEC / PyZX`, `Quantinuum`, `IBM Qiskit`, `IQM`, `IonQ`, `Pasqal`, `Infleqtion`, `QuEra Bloqade`, `Google Quantum`, `Rigetti QCS`, `NVIDIA CUDA-Q`, `AWS Braket / Azure Quantum`, `Xanadu PennyLane`, `PsiQuantum`, `HQS`, `QuTiP / Dynamiqs`, `Haiqu`, `Jij`, and opt-in monotonic `Jev`). See [skills/README.md](skills/README.md) for install instructions (`~/.agents/skills/` is the single shared path read by both Grok Build surfaces alongside `~/.gemini/config/skills/`, `~/.openclaw/skills/`, `~/.hermes/skills/`, `~/.config/opencode/skills/`, and `~/.grok/skills/`).
 - **Cloud-Bot Zero-PHI Notice (`H-MEDQ-05`):** Never connect patient-identifiable data or live NHS EPR exports to cloud-hosted autonomous bot workspaces (including [Grok Bot](https://docs.grok.com/grok-bot/overview) cloud computers, Slack, or Microsoft Teams routines). Restrict all cloud agent channels to public structural biology, literature, governance templates, and synthetic datasets.
 
 ---

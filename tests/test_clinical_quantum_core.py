@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from clinical_quantum import (
+    LEAN4_FORMALGEN_THEOREMS,
     LEAN4_MIDDLEWARE_THEOREMS,
     PINNED_JEV_MODEL,
     SNOMED_PRESETS,
@@ -21,12 +22,16 @@ from clinical_quantum import (
     apply_monotonic_jev_veto,
     audit_sdk_hygiene,
     build_dcb0129_safety_pack,
+    compose_and_verify_pipeline,
     evaluate_biotech_dispatch_with_jev,
     evaluate_pitch_with_jev,
     evaluate_proposal_triage,
     run_all_recipes_via_middleware,
+    run_compositional_mutations,
+    run_formalgen_cq_suite,
     run_local_qcec_verification_suite,
     run_middleware_adversarial_self_test,
+    run_naive_kg_vs_typed_benchmark,
     run_skqd_dual_regime_suite,
     summarize_biotech_radar,
     summarize_sdk_hygiene_catalog,
@@ -41,7 +46,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "0.3.0"
+    assert __version__ == "0.4.0"
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
     assert "Class 41" in tm
@@ -263,16 +268,16 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
     assert r1["suite_sha256"] == r2["suite_sha256"]
 
 
-def test_all_6_class41_katas_20_skills_and_docs_portal_exist() -> None:
+def test_all_7_class41_katas_21_skills_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
-    assert len(katas) == 6
+    assert len(katas) == 7
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     for k in katas:
         proc = subprocess.run([sys.executable, str(k)], capture_output=True, text=True, env=env, timeout=30)
         assert proc.returncode == 0, proc.stderr
 
     skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-    assert len(skills) == 20, f"Expected 20 SKILL.md files, found {len(skills)}"
+    assert len(skills) == 21, f"Expected 21 SKILL.md files, found {len(skills)}"
     for sk in skills:
         txt = sk.read_text(encoding="utf-8")
         assert txt.startswith("---\n"), f"{sk} missing YAML frontmatter"
@@ -321,7 +326,10 @@ def test_all_6_class41_katas_20_skills_and_docs_portal_exist() -> None:
         ".cursor/hooks.json",
         "hooks/hooks.json",
         "scripts/clinical_quantum_hook.py",
+        "formal/ClinicalQuantumMiddleware.lean",
+        "formal/FormalGenCQ.lean",
         "skills/README.md",
+        "skills/cq-formalgen-composer/SKILL.md",
         "docs/.nojekyll",
         "docs/index.html",
         "docs/docs.css",
@@ -336,6 +344,68 @@ def test_all_6_class41_katas_20_skills_and_docs_portal_exist() -> None:
     ):
         assert (ROOT / rel).is_file(), f"Missing {rel}"
     assert not (ROOT / "node_modules").exists()
+
+
+def test_formalgen_cq_compositional_verification_and_lean4_proofs() -> None:
+    """Verify FormalGen-CQ (arXiv:2611.41809v1) typed composition, scaling curve, mutations & Lean 4."""
+    import re
+
+    assert len(LEAN4_FORMALGEN_THEOREMS) == 12
+    lean_txt = (ROOT / "formal" / "FormalGenCQ.lean").read_text(encoding="utf-8")
+    lean_no_comments = re.sub(r"/-.*?-/", "", lean_txt, flags=re.DOTALL)
+    lean_no_comments = re.sub(r"--.*", "", lean_no_comments)
+    assert not re.search(r"\bsorry\b", lean_no_comments), "Found sorry tactic in FormalGenCQ.lean"
+    assert not re.search(r"\baxiom\b", lean_no_comments), "Found custom axiom in FormalGenCQ.lean"
+
+    bench1 = run_naive_kg_vs_typed_benchmark()
+    bench2 = run_naive_kg_vs_typed_benchmark()
+    assert bench1["benchmark_sha256"] == bench2["benchmark_sha256"]
+    assert bench1["mechanism_count"] == 24
+    assert bench1["total_directed_pairs"] == 552
+    assert bench1["certified_direct_connections"] < bench1["typed_interface_survivors"] < bench1["naive_kg_candidates"]
+    assert bench1["joint_domain_exclusions"] >= 3
+    assert bench1["candidate_reduction_vs_naive_kg_pct"] > 80.0
+    assert bench1["certified_chain_growth_factor_x"] > bench1["individual_law_growth_factor_x"]
+
+    r4 = compose_and_verify_pipeline(
+        (
+            "M01_SNOMED_VERHOEFF_GP",
+            "M02_PDB_PYSCF_ACTIVE_SITE",
+            "M05_QUANTINUUM_GUPPY_ICEBERG",
+            "M12_MQT_QCEC_GUPPY_VERIFY",
+            "M15_QUANTINUUM_HELIOS_1E_LITE",
+            "M21_GATE_G4_SPOILER_AUDIT",
+        )
+    )
+    assert r4["certified_formal_composition"] is True
+    assert r4["ends_with_gate_g4_benchmark"] is True
+
+    bad_qcec = compose_and_verify_pipeline(
+        ("M02_PDB_PYSCF_ACTIVE_SITE", "M05_QUANTINUUM_GUPPY_ICEBERG", "M15_QUANTINUUM_HELIOS_1E_LITE")
+    )
+    assert bad_qcec["certified_formal_composition"] is False
+    assert any("M12_MQT_QCEC_GUPPY_VERIFY" in h for h in bad_qcec["coupling_hints"])
+
+    bad_dfs3 = compose_and_verify_pipeline(
+        ("M02_PDB_PYSCF_ACTIVE_SITE", "TRAP_PLANAR_DFS3_EMERALD", "M16_IQM_EMERALD_MOCK")
+    )
+    assert bad_dfs3["certified_formal_composition"] is False
+
+    bad_sirius = compose_and_verify_pipeline(
+        ("M02_PDB_PYSCF_ACTIVE_SITE", "M09_HQS_SPIN_NMR_COMPILE", "TRAP_SIRIUS_MOCK_BILLABLE")
+    )
+    assert bad_sirius["certified_formal_composition"] is False
+
+    bad_phi = compose_and_verify_pipeline(("TRAP_PHI_LEAK_COHORT", "M02_PDB_PYSCF_ACTIVE_SITE"))
+    assert bad_phi["certified_formal_composition"] is False
+
+    muts = run_compositional_mutations()
+    assert muts["total_mutations_evaluated"] == 5
+    suite1 = run_formalgen_cq_suite()
+    suite2 = run_formalgen_cq_suite()
+    assert suite1["suite_sha256"] == suite2["suite_sha256"]
+    assert suite1["epistemic_locks"]["unconditional_bqp_advantage"] is False
+    assert suite1["epistemic_locks"]["cost_usd"] == 0.0
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:
