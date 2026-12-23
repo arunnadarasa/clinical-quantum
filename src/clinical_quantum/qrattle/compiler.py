@@ -169,17 +169,17 @@ def _lower_qmir_to_openqasm3(
             ba, bd = reg_base[op["anc"]], reg_base[op["data"]]
             lines.append(f"h q[{ba}]; // MBUndo (arXiv:2611.02345): X-basis measurement-based uncomputation")
             lines.append(f"c[{ba}] = measure q[{ba}];")
-            lines.append(f"if (c[{ba}] == 1) {{ z q[{bd}]; }} // Sound phase-kickback correction")
+            lines.append(f"if (c[{ba}] == true) {{ z q[{bd}]; }} // Sound phase-kickback correction")
         elif k in ("ORACLE_U", "DYN_STEP", "EXCHANGE_XY", "PARITY_BUS", "CLIQ_PROJ", "TUNNEL_HOP"):
             b, w = reg_base[op["reg"]], reg_width[op["reg"]]
             lines.append(f"rz(0.392699) q[{b}]; cx q[{b}], q[{b + w - 1}]; // {k} {op['params']}")
-        elif k in ("OPM_ACQUIRE", "PQC_ATTEST"):
+        elif k in ("OPM_ACQUIRE", "PQC_ATTEST", "SENSOR_ACQUIRE", "SENSOR_CALIBRATE_CHECK", "SENSOR_ABSTAIN_GATE"):
             lines.append(f"// 0-QPU Day-1 Classical/Sensing Step: {k} {op['params']}")
         elif k == "SURE_MEASURE_FF":
             b, w = reg_base[op["reg"]], reg_width[op["reg"]]
             lines.append(f"c[{b}] = measure q[{b}];")
             if w >= 2:
-                lines.append(f"if (c[{b}] == 1) {{ x q[{b + w - 1}]; }} // Sure-Box p_keep=1.0")
+                lines.append(f"if (c[{b}] == true) {{ x q[{b + w - 1}]; }} // Sure-Box p_keep=1.0")
             for i in range(1, w):
                 lines.append(f"c[{b + i}] = measure q[{b + i}];")
         elif k in ("MEASURE_CONSUME", "MEASURE_KEY"):

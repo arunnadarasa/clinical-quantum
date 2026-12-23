@@ -1,0 +1,109 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Q-Rattle",
+  "scopeName": "source.qrattle",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#attributes" },
+    { "include": "#strings" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#illegal-ops" },
+    { "include": "#quantum-and-sensing-ops" },
+    { "include": "#numbers" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.qrattle",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "name": "meta.attribute.qrattle",
+          "begin": "#\\[",
+          "end": "\\]",
+          "beginCaptures": { "0": { "name": "punctuation.definition.attribute.qrattle" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.attribute.qrattle" } },
+          "patterns": [
+            { "include": "#strings" },
+            { "include": "#numbers" },
+            {
+              "name": "entity.name.tag.attribute.qrattle",
+              "match": "\\b(sure_box|exp_only|zero_phi|dcb0129_open|vec_postproc|sensor_contract|sensor_modality|quantum_tier|calibration_sha256|comparator|device_boundary|cso_signoff|pillar|care_setting|snomed|pdb|topology|code|backend|budget|freeze_lock|assert_gate_g4|guppy_api|qnexus_cfg|sdk_import|noise_p2q_ppm|rus_max_iter)\\b"
+            }
+          ]
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.qrattle",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.qrattle", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.qrattle",
+          "match": "\\b(pub|fn|let|return|const|requires|ensures|pipeline)\\b"
+        },
+        {
+          "name": "constant.language.boolean.qrattle",
+          "match": "\\b(true|false)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.qrattle",
+          "match": "\\b(usize|ClinicalMeasurement|QReg|Ancilla)\\b"
+        }
+      ]
+    },
+    "illegal-ops": {
+      "patterns": [
+        {
+          "name": "invalid.illegal.qrattle",
+          "match": "\\b(clone_qubit|maybe_postselect|load_secret_phi|load_classical_ehr_table|uncompute_naive_drop|legacy_guppy_result|qnexus_misplaced_max_cost|import_sunset_pytket|dagger_measure_illegal|unbounded_rus_loop|u1_postselect_high_noise|claim_q2_on_q1_sensor|export_raw_waveform_phi)\\b"
+        }
+      ]
+    },
+    "quantum-and-sensing-ops": {
+      "patterns": [
+        {
+          "name": "support.function.qrattle",
+          "match": "\\b(alloc_qreg|alloc_ancilla|entangle_ancilla|uncompute_mbundo|h|x_echo|rz|cx|cp_dyadic|swap_mirror|oracle_u|dyn_step|exchange_xy|parity_bus|cliq_proj|tunnel_hop|reset_qubit|pauli_frame_update|opm_acquire|pqc_attest|sensor_acquire|sensor_calibrate_check|sensor_abstain_gate|sure_measure_ff|measure_consume|measure_key|combine_classical)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.qrattle",
+          "match": "\\b-?[0-9]+\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.qrattle",
+          "match": "(\\|>|->|==|!=|>=|<=|::)"
+        }
+      ]
+    }
+  }
+}

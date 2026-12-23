@@ -1,9 +1,9 @@
 [package]
 name = "clinical-quantum-core"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 license = "Apache-2.0"
-description = "Zero-dependency Rust safety, Zero-PHI, FinOps, topology-guard, HAZ-IQM-BATCH-001, and Q-Rattle 2.2 qrattlec compiler kernel (std-only)"
+description = "Zero-dependency Rust safety, Zero-PHI, FinOps, topology-guard, HAZ-IQM-BATCH-001, and Q-Rattle 2.3 (E001-E025 + RLVR) qrattlec compiler kernel (std-only)"
 
 [lib]
 name = "clinical_quantum_core"

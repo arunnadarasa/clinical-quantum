@@ -21,6 +21,7 @@ from clinical_quantum.dcb0129 import (
 )
 from clinical_quantum.formalgen import run_formalgen_cq_suite
 from clinical_quantum.frontier_qec_and_diagnostics import run_frontier_dec23_suite
+from clinical_quantum.mcp_server import MCP_TOOLS_MANIFEST
 from clinical_quantum.middleware import LEAN4_MIDDLEWARE_THEOREMS, run_middleware_adversarial_self_test
 from clinical_quantum.qrattle import (
     QRATTLE_ERROR_CATALOG,
@@ -29,8 +30,11 @@ from clinical_quantum.qrattle import (
     export_qrb100_jsonl,
     export_qrb100_sarif,
     generate_reproducible_paper_tables,
+    run_50_kernel_ir_roundtrip_suite,
     run_proof_triad_suite,
     run_qrb100_benchmark,
+    run_qrb125_benchmark,
+    run_qrb125_rust_parity_and_rlvr_benchmark,
     run_rust_python_differential_parity,
 )
 from clinical_quantum.recipes import TOP_10_CLINICAL_QUANTUM_RECIPES, run_all_recipes_via_middleware
@@ -51,8 +55,11 @@ def main() -> int:
     frontier = run_frontier_dec23_suite(seed=42)
     qrattle_corpus = compile_qrattle_corpus()
     qrb100 = run_qrb100_benchmark(live_sdk=False)
+    qrb125 = run_qrb125_benchmark(live_sdk=False)
+    ir_roundtrip_50 = run_50_kernel_ir_roundtrip_suite(live_sdk=False)
     proof_triad = run_proof_triad_suite(live_sdk=False)
     rust_parity = run_rust_python_differential_parity(force_live=False)
+    rust_parity_125_rlvr = run_qrb125_rust_parity_and_rlvr_benchmark(force_live=False)
     # Write static zero-PHI Open-Bench JSONL, SARIF 2.1, and reproducible LaTeX/MD paper tables for Tab 9
     wb_dir = ROOT / "docs" / "workbench"
     wb_dir.mkdir(parents=True, exist_ok=True)
@@ -131,8 +138,12 @@ def main() -> int:
             for spec in ROSETTE_LANGUAGE_SPECS
         ],
         "qrb100": qrb100,
+        "qrb125": qrb125,
+        "ir_roundtrip_50": ir_roundtrip_50,
         "proof_triad": proof_triad,
         "rust_parity": rust_parity,
+        "rust_parity_125_rlvr": rust_parity_125_rlvr,
+        "mcp_tools": MCP_TOOLS_MANIFEST,
     }
 
     out_path = ROOT / "docs" / "workbench" / "app_data.js"

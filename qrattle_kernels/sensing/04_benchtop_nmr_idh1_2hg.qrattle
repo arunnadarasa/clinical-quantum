@@ -1,0 +1,47 @@
+// Clinical Quantum v1.0.0 — Day-1 NHS Sensing Flagship #4: Benchtop 43–80 MHz Clinical NMR Metabolomics (CDC / Pathology)
+#[sure_box]
+#[zero_phi]
+#[dcb0129_open]
+#[sensor_contract]
+#[pillar("E1")]
+#[care_setting("community_diagnostic_centre")]
+#[snomed("393563007")]
+#[sensor_modality("benchtop_clinical_nmr")]
+#[quantum_tier("Q1")]
+#[calibration_sha256("99887766554433221100ffed")]
+#[comparator("mrs_and_idh1_ihc_pathology")]
+#[device_boundary("research_only")]
+#[cso_signoff("OPEN")]
+#[topology("cryo_free_sensor")]
+#[code("raw_physical")]
+#[backend("cryo_free_sensor")]
+#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]
+#[freeze_lock("benchtopnmr2hg001")]
+#[assert_gate_g4("mrs_and_idh1_ihc_pathology")]
+pub fn flagship_benchtop_nmr_idh1_2hg<const N: usize = 8>() -> ClinicalMeasurement<N>
+requires {
+    phi_present == false;
+    autonomous_live_mutation == false;
+    drift_window_min == 120;
+    snr_db_milli == 29000;
+    motion_artifact_milli == 45;
+    pathway_sla_min == 45;
+    raw_waveform_phi == false;
+    claim_bqp_speedup == false;
+}
+ensures {
+    p_keep_milli == 1000;
+    cohmon_milli >= 992;
+    retention_milli >= 500;
+    sensor_abstain_on_artifact == true;
+    dcb0129_hazards_open == true;
+}
+{
+    let q = alloc_qreg::<N>();
+    sensor_calibrate_check(q, "benchtop_clinical_nmr");
+    sensor_acquire(q, "flagship_benchtop_nmr_idh1_2hg");
+    sensor_abstain_gate(q, "benchtop_clinical_nmr");
+    let c = sure_measure_ff(q);
+    let out = combine_classical("DAY1_NHS_Q1_SENSING_BENCHTOP_NMR", c);
+    return out;
+}

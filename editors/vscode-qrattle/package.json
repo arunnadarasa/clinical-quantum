@@ -1,0 +1,75 @@
+{
+  "name": "clinical-quantum-qrattle",
+  "displayName": "Q-Rattle 2.3 (Clinical Quantum® LSP & Syntax)",
+  "description": "Zero-dependency TextMate syntax highlighting, live E001–E025 clinical/quantum/sensing diagnostics (red squiggles), hover docs, quick-fixes, and canonical formatting via qrattle-lsp for VS Code & Google Antigravity.",
+  "version": "1.0.0",
+  "publisher": "clinical-quantum",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arunnadarasa/clinical-quantum.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Formatters"
+  ],
+  "keywords": [
+    "q-rattle",
+    "clinical-quantum",
+    "quantum-computing",
+    "nhs-dcb0129",
+    "snomed-ct",
+    "quantum-sensing",
+    "lsp"
+  ],
+  "activationEvents": [
+    "onLanguage:qrattle"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "qrattle",
+        "aliases": [
+          "Q-Rattle",
+          "qrattle"
+        ],
+        "extensions": [
+          ".qrattle"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "qrattle",
+        "scopeName": "source.qrattle",
+        "path": "./syntaxes/qrattle.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Q-Rattle (Clinical Quantum®)",
+      "properties": {
+        "qrattle.serverCommand": {
+          "type": "string",
+          "default": "clinical-quantum",
+          "description": "Executable to spawn Q-Rattle LSP 3.17 stdio server (default: `clinical-quantum`; falls back to `python3 -m clinical_quantum.cli`)."
+        },
+        "qrattle.serverArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "lsp"
+          ],
+          "description": "Arguments passed to `qrattle.serverCommand`."
+        }
+      }
+    }
+  }
+}

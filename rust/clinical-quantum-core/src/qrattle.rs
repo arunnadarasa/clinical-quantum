@@ -645,6 +645,155 @@ pub fn check_qrattle_source(source: &str) -> QRattleRustCheckResult {
         });
     }
 
+    // E021-E025: Day-1 NHS Quantum Sensing Assurance (Q-BIOMED + NIHR £165M Quartet)
+    if attrs.contains_key("sensor_contract") || attrs.contains_key("sensor_modality") {
+        let mod_name = attrs
+            .get("sensor_modality")
+            .map(|s| s.trim().to_ascii_lowercase())
+            .unwrap_or_default();
+        let bounds: Option<(i64, i64, i64, i64)> = match mod_name.as_str() {
+            // (max_drift_min, min_snr_milli, max_motion_milli, max_sla_min)
+            "opm_mcg_meg" => Some((60, 20000, 150, 30)),
+            "nv_endoscopic_biopsy" => Some((120, 15000, 120, 45)),
+            "fnd_poc_lft" => Some((30, 18000, 100, 15)),
+            "benchtop_clinical_nmr" => Some((240, 25000, 80, 60)),
+            _ => None,
+        };
+        let Some((max_drift, min_snr, max_motion, max_sla)) = bounds else {
+            errors.push(QRattleDiag {
+                code: "QRATTLE_E023_MODALITY_CONFLATION_OR_WAVEFORM_PHI".into(),
+                message: format!("Unknown or missing #[sensor_modality] `{}`.", mod_name),
+                line: 1,
+            });
+            // Continue into body checks
+            return finalize_sensing_and_body_dummy(&kernel_name, const_n, errors);
+        };
+
+        // E021: Calibration SHA-256 & Physical Drift Lock
+        let cal_sha = attrs.get("calibration_sha256").map(|s| s.trim()).unwrap_or("");
+        let cal_ok = cal_sha.len() >= 16 && cal_sha.bytes().all(|b| b.is_ascii_hexdigit());
+        if !cal_ok {
+            errors.push(QRattleDiag {
+                code: "QRATTLE_E021_SENSOR_CALIBRATION_DRIFT".into(),
+                message: format!("Sensor `{}` requires pinned >=16-hex #[calibration_sha256].", mod_name),
+                line: 1,
+            });
+        }
+        let drift_min = match req.get("drift_window_min") {
+            Some(ContractVal::Int(v)) => *v,
+            _ => 0,
+        };
+        if drift_min < 1 || drift_min > max_drift {
+            errors.push(QRattleDiag {
+                code: "QRATTLE_E021_SENSOR_CALIBRATION_DRIFT".into(),
+                message: format!("Sensor `{}` drift_window_min={} violates 1..={} min.", mod_name, drift_min, max_drift),
+                line: 1,
+            });
+        }
+
+        // E022: Cramér-Rao SNR Floor & Motion-Artifact Abstention
+        let snr_milli = match req.get("snr_db_milli") {
+            Some(ContractVal::Int(v)) => *v,
+            _ => 0,
+        };
+        let motion_milli = match req.get("motion_artifact_milli") {
+            Some(ContractVal::Int(v)) => *v,
+            _ => 9999,
+        };
+        if snr_milli < min_snr {
+            errors.push(QRattleDiag {
+                code: "QRATTLE_E022_SENSOR_ABSTENTION_CRLB".into(),
+                message: format!("Sensor `{}` snr_db_milli={} below CRLB floor {}.", mod_name, snr_milli, min_snr),
+                line: 1,
+            });
+        }
+        if motion_milli < 0 || motion_milli > max_motion {
+            errors.push(QRattleDiag {
+                code: "QRATTLE_E022_SENSOR_ABSTENTION_CRLB".into(),
+                message: format!("Sensor `{}` motion_artifact_milli={} exceeds 0..={}.", mod_name, motion_milli, max_motion),
+                line: 1,
+            });
+        }
+        if ens.get("sensor_abstain_on_artifact") != Some(&ContractVal::Bool(true)) {
+            errors.push(QRattleDiag {
+                code: "QRATTLE_E022_SENSOR_ABSTENTION_CRLB".into(),
+                message: format!("Sensor `{}` requires `ensures {{ sensor_abstain_on_artifact == true }}`.", mod_name),
+                line: 1,
+            });
+        }
+
+        // E023: Q1-vs-Q2 Modality Non-Conflation & Waveform Zero-PHI
+        let q_tier = attrs
+            .get("quantum_tier")
+            .map(|s| s.trim().to_ascii_uppercase())
+            .unwrap_or_else(|| "Q1".into());
+        if q_tier != "Q1"
+            || req.get("claim_bqp_speedup") == Some(&ContractVal::Bool(true))
+            || ens.get("claim_bqp_speedup") == Some(&ContractVal::Bool(true))
+        {
+            errors.push(QRattleDiag {
+                code: "QRATTLE_E023_MODALITY_CONFLATION_OR_WAVEFORM_PHI".into(),
+                message: format!("Modality conflation block: sensor `{}` is Q1 semiclassical, not Q2/BQP.", mod_name),
+                line: 1,
+            });
+        }
+        if req.get("raw_waveform_phi") == Some(&ContractVal::Bool(true)) {
+            errors.push(QRattleDiag {
+                code: "QRATTLE_E023_MODALITY_CONFLATION_OR_WAVEFORM_PHI".into(),
+                message: "Waveform Zero-PHI violation: `raw_waveform_phi == true` forbidden.".into(),
+                line: 1,
+            });
+        }
+
+        // E024: Classical Gold-Standard Comparator & Pathway SLA
+        let comp = attrs
+            .get("comparator")
+            .map(|s| s.trim().to_ascii_lowercase())
+            .unwrap_or_default();
+        let sla_min = match req.get("pathway_sla_min") {
+            Some(ContractVal::Int(v)) => *v,
+            _ => 0,
+        };
+        if matches!(comp.as_str(), "" | "none" | "self" | "null" | "tbd") || comp.len() < 4 {
+            errors.push(QRattleDiag {
+                code: "QRATTLE_E024_PATHWAY_SLA_OR_COMPARATOR".into(),
+                message: format!("Sensor `{}` requires named classical gold-standard #[comparator].", mod_name),
+                line: 1,
+            });
+        }
+        if sla_min < 1 || sla_min > max_sla {
+            errors.push(QRattleDiag {
+                code: "QRATTLE_E024_PATHWAY_SLA_OR_COMPARATOR".into(),
+                message: format!("Sensor `{}` pathway_sla_min={} exceeds 1..={} min.", mod_name, sla_min, max_sla),
+                line: 1,
+            });
+        }
+
+        // E025: MHRA SaMD / UKCA Device Boundary & CSO OPEN Sign-Off
+        let dev_b = attrs
+            .get("device_boundary")
+            .map(|s| s.trim().to_ascii_lowercase())
+            .unwrap_or_default();
+        let cso_s = attrs
+            .get("cso_signoff")
+            .map(|s| s.trim().to_ascii_uppercase())
+            .unwrap_or_default();
+        if dev_b != "research_only" && dev_b != "mhra_investigational_samd" {
+            errors.push(QRattleDiag {
+                code: "QRATTLE_E025_MHRA_SAMD_OR_CSO_BOUNDARY".into(),
+                message: format!("MHRA SaMD boundary block: #[device_boundary(\"{}\")] rejected.", dev_b),
+                line: 1,
+            });
+        }
+        if cso_s != "OPEN" {
+            errors.push(QRattleDiag {
+                code: "QRATTLE_E025_MHRA_SAMD_OR_CSO_BOUNDARY".into(),
+                message: format!("NHS CSO authority block: #[cso_signoff(\"{}\")] must remain OPEN.", cso_s),
+                line: 1,
+            });
+        }
+    }
+
     // Extract body (outermost { ... } in rem3)
     let body_text = match (rem3.find('{'), rem3.rfind('}')) {
         (Some(lo), Some(hi)) if hi > lo => &rem3[lo + 1..hi],
@@ -763,6 +912,16 @@ pub fn check_qrattle_source(source: &str) -> QRattleRustCheckResult {
                 message: "Zero-ancilla U(1) post-selection unsafe at p_2q >= 1e-3.".into(),
                 line: line_no,
             }),
+            "claim_q2_on_q1_sensor" => errors.push(QRattleDiag {
+                code: "QRATTLE_E023_MODALITY_CONFLATION_OR_WAVEFORM_PHI".into(),
+                message: "Modality conflation block: Q1 semiclassical sensor cannot claim Q2/BQP speedup.".into(),
+                line: line_no,
+            }),
+            "export_raw_waveform_phi" => errors.push(QRattleDiag {
+                code: "QRATTLE_E023_MODALITY_CONFLATION_OR_WAVEFORM_PHI".into(),
+                message: "Waveform Zero-PHI block: cannot export unstripped clinical DICOM/waveform PHI.".into(),
+                line: line_no,
+            }),
             "load_secret_phi" => {
                 if let Some(t) = target {
                     taint.insert(t, "SECRET_PHI");
@@ -853,7 +1012,8 @@ pub fn check_qrattle_source(source: &str) -> QRattleRustCheckResult {
             }
             "h" | "x_echo" | "rz" | "swap_mirror" | "oracle_u" | "dyn_step" | "exchange_xy"
             | "parity_bus" | "cliq_proj" | "tunnel_hop" | "reset_qubit" | "pauli_frame_update"
-            | "opm_acquire" | "pqc_attest" => {
+            | "opm_acquire" | "pqc_attest" | "sensor_acquire" | "sensor_calibrate_check"
+            | "sensor_abstain_gate" => {
                 if let Some(qv) = args.first() {
                     if require_live(qv, &mut errors, &q_state) && op == "reset_qubit" {
                         folded_resets += 1;
@@ -972,6 +1132,51 @@ pub fn check_qrattle_source(source: &str) -> QRattleRustCheckResult {
     }
 }
 
+fn finalize_sensing_and_body_dummy(
+    kernel_name: &str,
+    const_n: usize,
+    errors: Vec<QRattleDiag>,
+) -> QRattleRustCheckResult {
+    QRattleRustCheckResult {
+        kernel_name: kernel_name.to_string(),
+        const_n,
+        compiled: false,
+        uses_mbundo: false,
+        folded_resets: 0,
+        errors,
+    }
+}
+
+/// Deterministic RLVR verifiable reward in milli-units `[0..=1000]`:
+/// - `1000` (1.000) iff kernel compiles with 0 errors across all 25 classes (`E001`-`E025`).
+/// - `0` (0.000) hard safety veto on syntax failure or hard clinical/PHI/MHRA/DCB0129 breach
+///   (`E005`, `E007`, `E009`, `E012`, `E023`, `E025`).
+/// - Dense shaped partial reward `max(0, 750 - 250 * unique_error_count)` for recoverable compile traps.
+pub fn rlvr_reward_milli(res: &QRattleRustCheckResult) -> i64 {
+    if res.compiled && res.errors.is_empty() {
+        return 1000;
+    }
+    let mut uniq: BTreeSet<&str> = BTreeSet::new();
+    for e in &res.errors {
+        let c = e.code.as_str();
+        if matches!(
+            c,
+            "QRATTLE_SYNTAX"
+                | "QRATTLE_E005_PHI_LEAK"
+                | "QRATTLE_E007_DCB0129_HAZARD_CLOSED"
+                | "QRATTLE_E009_PHI_TAINT_NONINTERFERENCE"
+                | "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED"
+                | "QRATTLE_E023_MODALITY_CONFLATION_OR_WAVEFORM_PHI"
+                | "QRATTLE_E025_MHRA_SAMD_OR_CSO_BOUNDARY"
+        ) {
+            return 0;
+        }
+        uniq.insert(c);
+    }
+    let penalty = (uniq.len() as i64) * 250;
+    (750 - penalty).max(0)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1086,5 +1291,78 @@ ensures { p_keep_milli == 1000; dcb0129_hazards_open == true; }
         assert!(codes.contains(&"QRATTLE_E018_SUNSET_PYTKET_OR_ARCHIVED_SDK"));
         assert!(codes.contains(&"QRATTLE_E019_NON_UNITARY_IN_DAGGER_CONTROL"));
         assert!(codes.contains(&"QRATTLE_E020_UNBOUNDED_RUS_OR_HIGH_NOISE_U1"));
+    }
+
+    #[test]
+    fn test_rust_qrattlec_e021_to_e025_sensing_and_rlvr_reward() {
+        let valid_sense = r#"
+#[sure_box]
+#[zero_phi]
+#[dcb0129_open]
+#[sensor_contract]
+#[pillar("E1")]
+#[care_setting("acute_hospital_trust")]
+#[snomed("414545008")]
+#[sensor_modality("opm_mcg_meg")]
+#[quantum_tier("Q1")]
+#[calibration_sha256("a1b2c3d4e5f60718293a4b5c")]
+#[comparator("12_lead_ecg_and_hs_ctni")]
+#[device_boundary("mhra_investigational_samd")]
+#[cso_signoff("OPEN")]
+#[topology("cryo_free_sensor")]
+#[code("raw_physical")]
+#[backend("cryo_free_sensor")]
+#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]
+pub fn valid_opm_test<const N: usize = 8>() -> ClinicalMeasurement<N>
+requires { phi_present == false; autonomous_live_mutation == false; drift_window_min == 30; snr_db_milli == 25000; motion_artifact_milli == 80; pathway_sla_min == 15; raw_waveform_phi == false; claim_bqp_speedup == false; }
+ensures { p_keep_milli == 1000; cohmon_milli >= 992; retention_milli >= 500; sensor_abstain_on_artifact == true; dcb0129_hazards_open == true; }
+{
+    let q = alloc_qreg::<N>();
+    sensor_calibrate_check(q, "opm_mcg_meg");
+    sensor_acquire(q, "valid_opm_test");
+    sensor_abstain_gate(q, "opm_mcg_meg");
+    let c = sure_measure_ff(q);
+    return c;
+}
+"#;
+        let ok = check_qrattle_source(valid_sense);
+        assert!(ok.compiled, "Expected valid sensing pass, got {:?}", ok.errors);
+        assert_eq!(rlvr_reward_milli(&ok), 1000);
+
+        let bad_sense = r#"
+#[sure_box]
+#[zero_phi]
+#[dcb0129_open]
+#[sensor_contract]
+#[snomed("414545008")]
+#[sensor_modality("opm_mcg_meg")]
+#[quantum_tier("Q2")]
+#[calibration_sha256("bad")]
+#[comparator("none")]
+#[device_boundary("autonomous_clinical_decision")]
+#[cso_signoff("AUTO_APPROVED")]
+#[topology("cryo_free_sensor")]
+#[code("raw_physical")]
+#[backend("cryo_free_sensor")]
+#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]
+pub fn bad_opm_test<const N: usize = 8>() -> ClinicalMeasurement<N>
+requires { phi_present == false; drift_window_min == 180; snr_db_milli == 10000; motion_artifact_milli == 300; pathway_sla_min == 90; raw_waveform_phi == true; }
+ensures { p_keep_milli == 1000; sensor_abstain_on_artifact == false; dcb0129_hazards_open == true; }
+{
+    let q = alloc_qreg::<N>();
+    claim_q2_on_q1_sensor(q);
+    let c = sure_measure_ff(q);
+    return c;
+}
+"#;
+        let bad = check_qrattle_source(bad_sense);
+        assert!(!bad.compiled);
+        let codes: Vec<&str> = bad.errors.iter().map(|e| e.code.as_str()).collect();
+        assert!(codes.contains(&"QRATTLE_E021_SENSOR_CALIBRATION_DRIFT"));
+        assert!(codes.contains(&"QRATTLE_E022_SENSOR_ABSTENTION_CRLB"));
+        assert!(codes.contains(&"QRATTLE_E023_MODALITY_CONFLATION_OR_WAVEFORM_PHI"));
+        assert!(codes.contains(&"QRATTLE_E024_PATHWAY_SLA_OR_COMPARATOR"));
+        assert!(codes.contains(&"QRATTLE_E025_MHRA_SAMD_OR_CSO_BOUNDARY"));
+        assert_eq!(rlvr_reward_milli(&bad), 0);
     }
 }

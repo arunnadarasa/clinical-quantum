@@ -1,0 +1,47 @@
+// Clinical Quantum v1.0.0 — Day-1 NHS Sensing Flagship #3: GP / Community Pharmacy FND Lateral Flow (Q-BIOMED Flagship 2)
+#[sure_box]
+#[zero_phi]
+#[dcb0129_open]
+#[sensor_contract]
+#[pillar("E1")]
+#[care_setting("gp_practice_pcn")]
+#[snomed("91302008")]
+#[sensor_modality("fnd_poc_lft")]
+#[quantum_tier("Q1")]
+#[calibration_sha256("11223344556677889900aabb")]
+#[comparator("lab_crp_pct_blood_culture")]
+#[device_boundary("mhra_investigational_samd")]
+#[cso_signoff("OPEN")]
+#[topology("cryo_free_sensor")]
+#[code("raw_physical")]
+#[backend("cryo_free_sensor")]
+#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]
+#[freeze_lock("fndlftgpsepsis001")]
+#[assert_gate_g4("lab_crp_pct_blood_culture")]
+pub fn flagship_fnd_lft_gp_sepsis_triage<const N: usize = 8>() -> ClinicalMeasurement<N>
+requires {
+    phi_present == false;
+    autonomous_live_mutation == false;
+    drift_window_min == 15;
+    snr_db_milli == 22000;
+    motion_artifact_milli == 50;
+    pathway_sla_min == 10;
+    raw_waveform_phi == false;
+    claim_bqp_speedup == false;
+}
+ensures {
+    p_keep_milli == 1000;
+    cohmon_milli >= 992;
+    retention_milli >= 500;
+    sensor_abstain_on_artifact == true;
+    dcb0129_hazards_open == true;
+}
+{
+    let q = alloc_qreg::<N>();
+    sensor_calibrate_check(q, "fnd_poc_lft");
+    sensor_acquire(q, "flagship_fnd_lft_gp_sepsis_triage");
+    sensor_abstain_gate(q, "fnd_poc_lft");
+    let c = sure_measure_ff(q);
+    let out = combine_classical("DAY1_NHS_Q1_SENSING_FND_LFT", c);
+    return out;
+}

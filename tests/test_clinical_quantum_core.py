@@ -40,6 +40,7 @@ from clinical_quantum import (
     lint_qrattle_paths,
     migrate_legacy_guppy_v0_to_qrattle,
     migrate_qiskit_to_qrattle,
+    run_50_kernel_ir_roundtrip_suite,
     run_all_recipes_via_middleware,
     run_compositional_mutations,
     run_fast_entanglement_spectroscopy_probe,
@@ -48,10 +49,15 @@ from clinical_quantum import (
     run_local_qcec_verification_suite,
     run_middleware_adversarial_self_test,
     run_naive_kg_vs_typed_benchmark,
+    run_nhs_sde_gate,
     run_proof_triad_suite,
     run_qrb100_benchmark,
+    run_qrb125_benchmark,
+    run_qrb125_rust_parity_and_rlvr_benchmark,
     run_rust_python_differential_parity,
     run_skqd_dual_regime_suite,
+    run_stdio_mcp_server,
+    score_qrattle_rlvr_source,
     simulate_virtual_error_cancellation,
     summarize_biotech_radar,
     summarize_sdk_hygiene_catalog,
@@ -66,7 +72,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "0.9.0"
+    assert __version__ == "1.0.0"
     assert (ROOT / "CITATION.cff").is_file()
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
@@ -289,9 +295,9 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
     assert r1["suite_sha256"] == r2["suite_sha256"]
 
 
-def test_all_12_class41_katas_22_skills_and_docs_portal_exist() -> None:
+def test_all_13_class41_katas_22_skills_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
-    assert len(katas) == 12
+    assert len(katas) == 13
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     for k in katas:
         proc = subprocess.run([sys.executable, str(k)], capture_output=True, text=True, env=env, timeout=30)
@@ -351,6 +357,12 @@ def test_all_12_class41_katas_22_skills_and_docs_portal_exist() -> None:
         "formal/FormalGenCQ.lean",
         "formal/QRattleV2.lean",
         "formal/QRattleOperationalSemantics.lean",
+        "formal/QRattleQuantumSensing.lean",
+        "action.yml",
+        "editors/vscode-qrattle/package.json",
+        "editors/vscode-qrattle/extension.js",
+        "editors/vscode-qrattle/syntaxes/qrattle.tmLanguage.json",
+        "scripts/build_qrattle_vsix.py",
         "CITATION.cff",
         "skills/README.md",
         "skills/cq-formalgen-composer/SKILL.md",
@@ -494,7 +506,7 @@ def test_qrattle_v2_verified_compiler_corpus_and_migrator() -> None:
     """Verify Q-Rattle 2.1 (q-rattlec): 20 error classes, 13-language rosette, 6 valid + 10 trap kernels, Lean 4 & migrators."""
     import re
 
-    assert len(QRATTLE_ERROR_CATALOG) == 20
+    assert len(QRATTLE_ERROR_CATALOG) == 25
     assert len(ROSETTE_TARGET_IDS) == 13
 
     # Lean 4 QRattleV2.lean must have zero sorry and zero custom axioms
@@ -650,9 +662,9 @@ def test_v090_rust_qrattlec_100_parity_lsp_fmt_and_lint() -> None:
         assert f1 == f2, f"Formatter not idempotent on {p.name}"
         assert compile_qrattle_source(f1, run_qcec=False).effective_cost_usd == 0.0
 
-    # SARIF 2.1 linter across qrattle_kernels/
+    # SARIF 2.1 linter across qrattle_kernels/ (6 valid QPU + 4 valid Day-1 sensing + 10 traps = 20 files)
     lint = lint_qrattle_paths([ROOT / "qrattle_kernels"])
-    assert lint["files_checked"] == 16 and lint["passed"] == 6 and lint["failed"] == 10
+    assert lint["files_checked"] == 20 and lint["passed"] == 10 and lint["failed"] == 10
     assert lint["sarif"]["version"] == "2.1.0"
     assert len(lint["sarif"]["runs"][0]["results"]) >= 10
 
@@ -684,6 +696,94 @@ def test_v090_rust_qrattlec_100_parity_lsp_fmt_and_lint() -> None:
     assert frames[0]["result"]["serverInfo"]["name"] == "qrattle-lsp"
     assert any(d["code"] == "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED" for d in frames[1]["params"]["diagnostics"])
     assert any("emerald:mock" in a["title"] for a in frames[3]["result"])
+
+
+def test_v100_nhs_sensing_qrb125_ir50_rlvr_mcp_sde_gate_and_vsix() -> None:
+    """Verify v1.0.0 Blue-Ocean Stack: QRB-125, E021-E025, 10 Lean 4 sensing proofs, 50/50 IR round-trip, 125/125 Rust RLVR, MCP, SDE gate & .vsix."""
+    import io
+    import re
+    import tempfile
+    import zipfile
+
+    # 1. Lean 4 QRattleQuantumSensing.lean has 10 theorems, 0 sorry, 0 custom axioms
+    sense_lean = (ROOT / "formal" / "QRattleQuantumSensing.lean").read_text(encoding="utf-8")
+    sense_nc = re.sub(r"/-.*?-/", "", sense_lean, flags=re.DOTALL)
+    sense_nc = re.sub(r"--.*", "", sense_nc)
+    assert not re.search(r"\bsorry\b", sense_nc)
+    assert not re.search(r"\baxiom\b", sense_nc)
+    assert len(re.findall(r"^theorem\s+", sense_nc, flags=re.MULTILINE)) == 10
+
+    # 2. Composable QRB-125 = Frozen QRB-100 + QRB-Sense-25 (25 error classes)
+    b1 = run_qrb125_benchmark(live_sdk=False)
+    b2 = run_qrb125_benchmark(live_sdk=False)
+    assert b1["qrb125_sha256"] == b2["qrb125_sha256"]
+    assert b1["all_125_passed"] is True
+    assert b1["total_tasks"] == 125 and b1["valid_tasks_count"] == 60 and b1["trap_tasks_count"] == 65
+    assert b1["error_classes_count"] == 25 and len(QRATTLE_ERROR_CATALOG) == 25
+
+    # 3. 50-Kernel Cross-Compiler Native IR Round-Trip (OpenQASM 3.1 + HUGR 0.18 + QREF 0.11 + CPTP)
+    ir = run_50_kernel_ir_roundtrip_suite(live_sdk=False)
+    assert ir["all_50_roundtrip_verified"] is True
+    assert ir["openqasm3_passed"] == 50 and ir["hugr_passed"] == 50 and ir["qref_passed"] == 50
+    assert ir["cptp_passed"] == 50 and ir["qiskit_equiv_passed"] == 50
+    assert ir["mbundo_purity_1_vs_05_verified"] == 20
+
+    # 4. 125/125 Python-vs-Rust Dual-Implementation Parity & Rust RLVR Oracle
+    p125 = run_qrb125_rust_parity_and_rlvr_benchmark(force_live=False)
+    assert p125["all_125_parity_passed"] is True
+    assert p125["verdict_matches"] == 125 and p125["exact_trap_code_matches"] == 65
+    assert p125["rlvr_reward_matches"] == 125 and p125["mismatch_count"] == 0
+    assert p125["rust_external_crates"] == 0
+    assert p125["rlvr_oracle"]["rollouts_per_sec"] > 10000.0
+
+    # 5. Stdio MCP Server JSON-RPC (initialize, tools/list, tools/call qrattle_verify & validate_snomed_sde_sql)
+    opm_src = (ROOT / "qrattle_kernels" / "sensing" / "01_opm_mcg_acute_chest_pain.qrattle").read_text(encoding="utf-8")
+    req_lines = "\n".join(
+        json.dumps(m)
+        for m in (
+            {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+            {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
+            {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "qrattle_verify", "arguments": {"source": opm_src}}},
+            {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "validate_snomed_sde_sql", "arguments": {"sctid": "372756007"}}},
+        )
+    ) + "\n"
+    out_buf = io.BytesIO()
+    assert run_stdio_mcp_server(io.BytesIO(req_lines.encode("utf-8")), out_buf) == 0
+    replies = [json.loads(line) for line in out_buf.getvalue().decode("utf-8").splitlines() if line.strip()]
+    assert len(replies) == 4
+    assert replies[0]["result"]["serverInfo"]["name"] == "clinical-quantum-mcp"
+    assert len(replies[1]["result"]["tools"]) == 6
+    assert json.loads(replies[2]["result"]["content"][0]["text"])["compiled"] is True
+    assert json.loads(replies[3]["result"]["content"][0]["text"])["verhoeff_valid"] is False
+
+    # 6. NHS SDE SARIF Gate (PASS on clean valid + sensing; BLOCK on PHI/dead-SDK/sirius:mock Python)
+    sde_ok = run_nhs_sde_gate([ROOT / "qrattle_kernels" / "valid", ROOT / "qrattle_kernels" / "sensing"])
+    assert sde_ok["verdict"] == "PASS" and sde_ok["qrattle_passed"] == 10 and sde_ok["finding_count"] == 0
+
+    with tempfile.TemporaryDirectory() as td:
+        bad_py = Path(td) / "bad_sde.py"
+        bad_py.write_text('import strawberryfields\nbk = "sirius:mock"\nnhs = "943 476 5919"\n', encoding="utf-8")
+        sde_blk = run_nhs_sde_gate([bad_py])
+        assert sde_blk["verdict"] == "BLOCK" and sde_blk["finding_count"] >= 3
+        assert sde_blk["sarif"]["version"] == "2.1.0"
+
+        # 7. Zero-Dep .vsix OPC Archive Build & Structural Check
+        vsix_out = Path(td) / "clinical-quantum-qrattle-1.0.0.vsix"
+        proc = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "build_qrattle_vsix.py"), "--out", str(vsix_out)],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=True,
+        )
+        vsix_info = json.loads(proc.stdout)
+        assert vsix_info["node_modules_required"] is False and vsix_out.is_file()
+        with zipfile.ZipFile(vsix_out, "r") as zf:
+            names = set(zf.namelist())
+            assert "[Content_Types].xml" in names
+            assert "extension.vsixmanifest" in names
+            assert "extension/extension.js" in names
+            assert "extension/syntaxes/qrattle.tmLanguage.json" in names
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:

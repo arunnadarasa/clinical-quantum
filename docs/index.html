@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Clinical Quantum® — Open-Source Middleware, Workbench &amp; Class-41 Academy</title>
-  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + Rust + Q-Rattle 2.1 + Lean 4), Q-RattleBench-100 (13 Open-Source Languages + Live Guppy 1.3/Selene), FormalGen-CQ, Zero-PHI NHS DCB0129 Governance, 10 Class-41 Katas, 22 Agent Skills, and Zero-Install Interactive Workbench." />
+  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + 0-crate Rust + Q-Rattle 2.3 + Lean 4), QRB-125 (QPU + Day-1 NHS Quantum Sensing), 50/50 Native IR Round-Trip, FormalGen-CQ, Zero-PHI NHS DCB0129 Governance, 13 Class-41 Katas, 22 Agent Skills, MCP/LSP/VSIX, and Zero-Install Interactive Workbench." />
   <link rel="icon" type="image/svg+xml" href="./assets/clinical-quantum-mark.svg" />
   <link rel="stylesheet" href="./docs.css" />
 </head>
@@ -41,10 +41,10 @@
       <a class="nav-link" href="#governance">SNOMED CT, SDE &amp; DCB0129</a>
       <a class="nav-link" href="#hygiene">QCEC, Dead-SDKs &amp; Radar</a>
       <a class="nav-link" href="#formalgen">FormalGen-CQ &amp; Frontier QEC</a>
-      <a class="nav-link" href="#qrattle">Q-Rattle 2.2 &amp; Proof Triad</a>
+      <a class="nav-link" href="#qrattle">Q-Rattle 2.3 &amp; Proof Triad</a>
       <a class="nav-link" href="#jev">Optional Veto-Only Jev</a>
       <div class="nav-group-label">Class-41 Academy</div>
-      <a class="nav-link" href="#katas">12 Learning Katas (K1–K12)</a>
+      <a class="nav-link" href="#katas">13 Learning Katas (K1–K13)</a>
       <a class="nav-link" href="#skills">22 Agent Skills (SKILL.md)</a>
       <a class="nav-link" href="#fork">Fork, Credits &amp; Trademark</a>
       <div class="nav-group-label">Interactive Tool</div>
@@ -66,16 +66,16 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="./workbench/">Launch Interactive Workbench →</a>
-          <a class="btn btn-teal" href="#katas">Explore 12 Class-41 Katas</a>
+          <a class="btn btn-teal" href="#katas">Explore 13 Class-41 Katas</a>
           <a class="btn btn-outline-light" href="#skills">22 Agent Skills</a>
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
-          <span class="meta-pill">v0.9.0 Rust qrattlec 100/100 Parity + LSP</span>
+          <span class="meta-pill">v1.0.0 NHS Blue-Ocean Sensing + IR + RLVR</span>
           <span class="meta-pill">Zero PHI (H-MEDQ-05)</span>
           <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
-          <span class="meta-pill">56/56 Lean 4 Proofs (0 sorry)</span>
-          <span class="meta-pill">10–19 µs Native Rust Compiler (0 Crates)</span>
+          <span class="meta-pill">66/66 Lean 4 Proofs (0 sorry)</span>
+          <span class="meta-pill">77k/s Rust RLVR Oracle (0 Crates)</span>
           <span class="meta-pill">Zero Node / Air-Gapped</span>
         </div>
       </div>
@@ -83,20 +83,20 @@
       <section class="doc-section" aria-label="Key Architecture Metrics">
         <div class="grid-4">
           <div class="card accent-blue">
-            <div class="kpi-num">10–19 µs · 100/100</div>
-            <div class="kpi-lbl">0-crate Rust <code>qrattlec</code> dual-implementation parity vs Python (<code>10.8×–23.3×</code> faster) + <code>qrattle-lsp</code></div>
+            <div class="kpi-num">125 / 125 · 77k/s</div>
+            <div class="kpi-lbl">0-crate Rust <code>qrattlec</code> <code>E001</code>–<code>E025</code> parity (<code>QRB-125</code> = QPU + Day-1 NHS Sensing) &amp; RLVR oracle</div>
           </div>
           <div class="card accent-teal">
-            <div class="kpi-num">56 / 56</div>
-            <div class="kpi-lbl">Lean 4 theorems (13 MW + 15 FormalGen + 16 QRattle + <strong>12 AST OpSem</strong>, <code>0 sorry</code>)</div>
+            <div class="kpi-num">66 / 66</div>
+            <div class="kpi-lbl">Lean 4 theorems (13 MW + 15 FormalGen + 16 QRattle + 12 AST OpSem + <strong>10 Sensing</strong>, <code>0 sorry</code>)</div>
           </div>
           <div class="card accent-blue">
-            <div class="kpi-num">80 Live Runs</div>
-            <div class="kpi-lbl">Empirical <code>E001</code>–<code>E020</code> audit (Q-Rattle 20/20 vs Guppy 5/20, Qiskit 2/20) + CPTP <code>MBUndo</code> 1.0 vs 0.5</div>
+            <div class="kpi-num">50 / 50 IR</div>
+            <div class="kpi-lbl">Live <code>OpenQASM 3.1</code> + bit-exact <code>Guppy 1.3→HUGR 0.18</code> + <code>QREF 0.11</code> + CPTP round-trip verified</div>
           </div>
           <div class="card accent-crimson">
             <div class="kpi-num">$0.00</div>
-            <div class="kpi-lbl">Default offline FinOps lock; 100-task <code>QRB-100</code> + <code>CITATION.cff</code> + LaTeX tables</div>
+            <div class="kpi-lbl">Air-gapped MCP + LSP + <code>.vsix</code> + NHS SDE GitHub Action SARIF gate; all 6/6 DCB0129 OPEN</div>
           </div>
         </div>
       </section>
@@ -375,10 +375,10 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="katas" class="doc-section">
-        <h2>Class-41 Learning Academy: 12 Runnable Katas (<code>$0.00</code>)</h2>
+        <h2>Class-41 Learning Academy: 13 Runnable Katas (<code>$0.00</code>)</h2>
         <p>Every kata runs offline in seconds with zero cloud spend across GP practices, community pharmacies, hospitals, and quantum labs. Filter by role:</p>
         <div class="chip-rail" role="tablist" aria-label="Filter learning katas by role" style="margin-bottom: 12px;">
-          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 12 Katas</button>
+          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 13 Katas</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="clinician">GP, Pharmacy &amp; CCIO Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="quantum">Quantum Scientist Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="joint">Joint Interdisciplinary</button>
@@ -456,6 +456,12 @@ clinical-quantum serve --port 18780</pre>
             <h3>100/100 Dual-Implementation Rust Parity, 19 µs Compiler, LSP 3.17 &amp; SARIF</h3>
             <p>Verify 100/100 Python↔Rust <code>qrattlec</code> parity across <code>QRB-100</code> (0 crates, 10.8× faster), test JSON-RPC 2.0 <code>qrattle-lsp</code> quick-fixes, run canonical <code>fmt</code>, and export SARIF 2.1 lint reports.</p>
             <code>python katas/K12_rust_qrattlec_parity_lsp_and_sarif.py</code>
+          </div>
+          <div class="card accent-crimson kata-card" data-track="joint">
+            <span class="tag crimson">K13 · NHS Blue-Ocean Sensing, IR &amp; RLVR</span>
+            <h3>Day-1 Sensing (<code>E021</code>–<code>E025</code>), 50/50 IR Round-Trip, 77k/s RLVR, MCP &amp; <code>.vsix</code></h3>
+            <p>Run composable <code>QRB-125</code> (QPU + Day-1 Q-BIOMED/NIHR sensing), verify 50/50 live <code>OpenQASM 3.1</code>/<code>HUGR</code>/<code>QREF</code> round-trips, test 6-tool stdio MCP, run the NHS SDE SARIF gate &amp; build the zero-dep <code>.vsix</code>.</p>
+            <code>python katas/K13_nhs_sensing_ir_roundtrip_mcp_rlvr_vsix.py</code>
           </div>
         </div>
       </section>

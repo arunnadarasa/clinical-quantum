@@ -1,0 +1,41 @@
+name: "Clinical Quantum NHS SDE & AI-Agent Safety Gate"
+description: "Air-gapped $0.00 Zero-PHI, Verhoeff SNOMED, SafeCQ P09, FinOps, Day-1 Quantum Sensing (E021-E025) & Q-Rattle (E001-E025) SARIF 2.1 blocker for NHS Trusts, ICBs & SDEs."
+author: "Arun Nadarasa (Clinical Quantum®)"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  target_path:
+    description: "Directory or file path to scan (.qrattle and .py clinical-quantum / sensing scripts)"
+    required: false
+    default: "qrattle_kernels/valid"
+  sarif_output:
+    description: "Optional path to write GitHub Code Scanning SARIF 2.1.0 JSON"
+    required: false
+    default: "clinical-quantum-sde.sarif.json"
+  include_python:
+    description: "Whether to also scan Python files for Zero-PHI, dead SDKs, and billable cloud traps"
+    required: false
+    default: "true"
+outputs:
+  verdict:
+    description: "Gate verdict (PASS or BLOCK)"
+    value: ${{ steps.run-sde-gate.outputs.verdict }}
+  sarif_file:
+    description: "Path to generated SARIF 2.1.0 report"
+    value: ${{ inputs.sarif_output }}
+runs:
+  using: "composite"
+  steps:
+    - name: "Run Clinical Quantum NHS SDE Safety Gate ($0.00 Offline)"
+      id: run-sde-gate
+      shell: bash
+      run: |
+        set -euo pipefail
+        EXTRA=""
+        if [ "${{ inputs.include_python }}" = "false" ]; then
+          EXTRA="--no-python"
+        fi
+        PYTHONPATH="${{ github.action_path }}/src:${PYTHONPATH:-}" python3 -m clinical_quantum.cli \
+          sde-gate "${{ inputs.target_path }}" $EXTRA --sarif-out "${{ inputs.sarif_output }}"
+        echo "verdict=PASS" >> "$GITHUB_OUTPUT"

@@ -1,0 +1,47 @@
+// Clinical Quantum v1.0.0 — Day-1 NHS Sensing Flagship #2: NV-Diamond Endoscopic Oncology Biopsy (2ww -> 2wt, Q-BIOMED Flagship 3)
+#[sure_box]
+#[zero_phi]
+#[dcb0129_open]
+#[sensor_contract]
+#[pillar("E1")]
+#[care_setting("acute_hospital_trust")]
+#[snomed("254837009")]
+#[sensor_modality("nv_endoscopic_biopsy")]
+#[quantum_tier("Q1")]
+#[calibration_sha256("f0e1d2c3b4a5968778695a4b")]
+#[comparator("standard_histopathology")]
+#[device_boundary("mhra_investigational_samd")]
+#[cso_signoff("OPEN")]
+#[topology("cryo_free_sensor")]
+#[code("raw_physical")]
+#[backend("cryo_free_sensor")]
+#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]
+#[freeze_lock("nvbiopsy2wt000001")]
+#[assert_gate_g4("standard_histopathology")]
+pub fn flagship_nv_endoscopic_oncology_biopsy<const N: usize = 8>() -> ClinicalMeasurement<N>
+requires {
+    phi_present == false;
+    autonomous_live_mutation == false;
+    drift_window_min == 60;
+    snr_db_milli == 19500;
+    motion_artifact_milli == 85;
+    pathway_sla_min == 35;
+    raw_waveform_phi == false;
+    claim_bqp_speedup == false;
+}
+ensures {
+    p_keep_milli == 1000;
+    cohmon_milli >= 992;
+    retention_milli >= 500;
+    sensor_abstain_on_artifact == true;
+    dcb0129_hazards_open == true;
+}
+{
+    let q = alloc_qreg::<N>();
+    sensor_calibrate_check(q, "nv_endoscopic_biopsy");
+    sensor_acquire(q, "flagship_nv_endoscopic_oncology_biopsy");
+    sensor_abstain_gate(q, "nv_endoscopic_biopsy");
+    let c = sure_measure_ff(q);
+    let out = combine_classical("DAY1_NHS_Q1_SENSING_NV_BIOPSY", c);
+    return out;
+}

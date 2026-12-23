@@ -55,6 +55,18 @@ QRATTLE_ERROR_CATALOG: dict[str, str] = {
     "QRATTLE_E018_SUNSET_PYTKET_OR_ARCHIVED_SDK": "Sunset `pytket` extension (10 removed packages) or archived 2026 quantum SDK (`strawberryfields`, `torchquantum`, `qadence`, `projectq`) quarantined.",
     "QRATTLE_E019_NON_UNITARY_IN_DAGGER_CONTROL": "Reversible functor error: measurement, reset, or dynamic loop forbidden inside `dagger` / `control` (Guppy / Q# / Silq `qfree`).",
     "QRATTLE_E020_UNBOUNDED_RUS_OR_HIGH_NOISE_U1": "Unbounded repeat-until-success loop without `#[rus_max_iter]` cap, or zero-ancilla U(1) post-selection enabled at high noise `p_2q >= 1e-3`.",
+    "QRATTLE_E021_SENSOR_CALIBRATION_DRIFT": "Day-1 quantum sensor missing pinned >=16-hex `#[calibration_sha256]` or `drift_window_min` exceeds modality calibration lock window.",
+    "QRATTLE_E022_SENSOR_ABSTENTION_CRLB": "Quantum sensor below Cramér-Rao SNR floor, excessive motion-artifact ceiling, or missing `ensures { sensor_abstain_on_artifact == true }` gate.",
+    "QRATTLE_E023_MODALITY_CONFLATION_OR_WAVEFORM_PHI": "Conflating Q1 semiclassical quantum sensors with Q2/BQP entanglement speedup claims, or exporting unstripped clinical waveform/DICOM PHI.",
+    "QRATTLE_E024_PATHWAY_SLA_OR_COMPARATOR": "Day-1 NHS sensing kernel missing classical clinical gold-standard `#[comparator]` or exceeding care-pathway turnaround SLA (`pathway_sla_min`).",
+    "QRATTLE_E025_MHRA_SAMD_OR_CSO_BOUNDARY": "Unsealed MHRA SaMD/UKCA `#[device_boundary]` (only `research_only` or `mhra_investigational_samd` allowed) or `#[cso_signoff(\"OPEN\")]` bypassed.",
+}
+
+SENSOR_MODALITY_BOUNDS: dict[str, dict[str, int]] = {
+    "opm_mcg_meg": {"max_drift_min": 60, "min_snr_milli": 20000, "max_motion_milli": 150, "max_sla_min": 30},
+    "nv_endoscopic_biopsy": {"max_drift_min": 120, "min_snr_milli": 15000, "max_motion_milli": 120, "max_sla_min": 45},
+    "fnd_poc_lft": {"max_drift_min": 30, "min_snr_milli": 18000, "max_motion_milli": 100, "max_sla_min": 15},
+    "benchtop_clinical_nmr": {"max_drift_min": 240, "min_snr_milli": 25000, "max_motion_milli": 80, "max_sla_min": 60},
 }
 
 _SUNSET_OR_ARCHIVED_SDKS: frozenset[str] = frozenset(
@@ -350,6 +362,132 @@ def typecheck_qrattle_kernel(
                 1,
             )
         )
+
+    # E021–E025: Day-1 NHS Quantum Sensing Assurance (Q-BIOMED + NIHR £165M Quartet)
+    if "sensor_contract" in attrs or "sensor_modality" in attrs:
+        mod = str(attrs.get("sensor_modality", "")).strip().lower()
+        bounds = SENSOR_MODALITY_BOUNDS.get(mod)
+        if bounds is None:
+            errors.append(
+                QRattleTypeError(
+                    "QRATTLE_E023_MODALITY_CONFLATION_OR_WAVEFORM_PHI",
+                    f"Unknown or missing #[sensor_modality] `{mod}`; expected one of {sorted(SENSOR_MODALITY_BOUNDS)}.",
+                    1,
+                )
+            )
+        else:
+            # E021: Pinned Calibration SHA-256 & Physical Drift Lock
+            cal_sha = str(attrs.get("calibration_sha256", "")).strip()
+            cal_hex_ok = len(cal_sha) >= 16 and all(ch in "0123456789abcdefABCDEF" for ch in cal_sha)
+            drift_min = req_env.get("drift_window_min", 0)
+            if not cal_hex_ok:
+                errors.append(
+                    QRattleTypeError(
+                        "QRATTLE_E021_SENSOR_CALIBRATION_DRIFT",
+                        f"Sensor `{mod}` requires pinned >=16-hex #[calibration_sha256], got `{cal_sha}`.",
+                        1,
+                    )
+                )
+            if not isinstance(drift_min, int) or drift_min < 1 or drift_min > bounds["max_drift_min"]:
+                errors.append(
+                    QRattleTypeError(
+                        "QRATTLE_E021_SENSOR_CALIBRATION_DRIFT",
+                        f"Sensor `{mod}` drift_window_min={drift_min} violates calibration window 1..={bounds['max_drift_min']} min.",
+                        1,
+                    )
+                )
+
+            # E022: Cramér-Rao SNR Floor & Motion-Artifact Abstention Gate
+            snr_milli = req_env.get("snr_db_milli", 0)
+            motion_milli = req_env.get("motion_artifact_milli", 9999)
+            abstain_ok = ens_env.get("sensor_abstain_on_artifact", False) is True
+            if not isinstance(snr_milli, int) or snr_milli < bounds["min_snr_milli"]:
+                errors.append(
+                    QRattleTypeError(
+                        "QRATTLE_E022_SENSOR_ABSTENTION_CRLB",
+                        f"Sensor `{mod}` snr_db_milli={snr_milli} below Cramér-Rao sensitivity floor {bounds['min_snr_milli']}.",
+                        1,
+                    )
+                )
+            if not isinstance(motion_milli, int) or motion_milli < 0 or motion_milli > bounds["max_motion_milli"]:
+                errors.append(
+                    QRattleTypeError(
+                        "QRATTLE_E022_SENSOR_ABSTENTION_CRLB",
+                        f"Sensor `{mod}` motion_artifact_milli={motion_milli} exceeds ceiling 0..={bounds['max_motion_milli']}.",
+                        1,
+                    )
+                )
+            if not abstain_ok:
+                errors.append(
+                    QRattleTypeError(
+                        "QRATTLE_E022_SENSOR_ABSTENTION_CRLB",
+                        f"Sensor `{mod}` requires `ensures {{ sensor_abstain_on_artifact == true }}` (H-MEDQ-04 abstention lock).",
+                        1,
+                    )
+                )
+
+            # E023: Q1-vs-Q2 Modality Non-Conflation & Waveform Zero-PHI Firewall
+            q_tier = str(attrs.get("quantum_tier", "Q1")).strip().upper()
+            if (
+                q_tier != "Q1"
+                or req_env.get("claim_bqp_speedup", False) is True
+                or ens_env.get("claim_bqp_speedup", False) is True
+            ):
+                errors.append(
+                    QRattleTypeError(
+                        "QRATTLE_E023_MODALITY_CONFLATION_OR_WAVEFORM_PHI",
+                        f"Modality conflation block: Day-1 sensor `{mod}` is semiclassical Q1 (not Q2/BQP entanglement speedup).",
+                        1,
+                    )
+                )
+            if req_env.get("raw_waveform_phi", False) is True:
+                errors.append(
+                    QRattleTypeError(
+                        "QRATTLE_E023_MODALITY_CONFLATION_OR_WAVEFORM_PHI",
+                        "Waveform Zero-PHI violation: `raw_waveform_phi == true` forbidden; strip DICOM/waveform identifiers locally.",
+                        1,
+                    )
+                )
+
+            # E024: Classical Gold-Standard Comparator & Care-Pathway SLA
+            comp = str(attrs.get("comparator", "")).strip().lower()
+            sla_min = req_env.get("pathway_sla_min", 0)
+            if comp in {"", "none", "self", "null", "tbd"} or len(comp) < 4:
+                errors.append(
+                    QRattleTypeError(
+                        "QRATTLE_E024_PATHWAY_SLA_OR_COMPARATOR",
+                        f"Sensor `{mod}` requires a named NHS classical clinical gold-standard #[comparator], got `{comp}`.",
+                        1,
+                    )
+                )
+            if not isinstance(sla_min, int) or sla_min < 1 or sla_min > bounds["max_sla_min"]:
+                errors.append(
+                    QRattleTypeError(
+                        "QRATTLE_E024_PATHWAY_SLA_OR_COMPARATOR",
+                        f"Sensor `{mod}` pathway_sla_min={sla_min} exceeds care-pathway SLA 1..={bounds['max_sla_min']} min.",
+                        1,
+                    )
+                )
+
+            # E025: MHRA SaMD / UKCA Device Boundary & CSO OPEN Sign-Off
+            dev_b = str(attrs.get("device_boundary", "")).strip().lower()
+            cso_s = str(attrs.get("cso_signoff", "")).strip().upper()
+            if dev_b not in {"research_only", "mhra_investigational_samd"}:
+                errors.append(
+                    QRattleTypeError(
+                        "QRATTLE_E025_MHRA_SAMD_OR_CSO_BOUNDARY",
+                        f"MHRA SaMD boundary block: #[device_boundary(\"{dev_b}\")] rejected; require `research_only` or `mhra_investigational_samd`.",
+                        1,
+                    )
+                )
+            if cso_s != "OPEN":
+                errors.append(
+                    QRattleTypeError(
+                        "QRATTLE_E025_MHRA_SAMD_OR_CSO_BOUNDARY",
+                        f"NHS CSO authority block: #[cso_signoff(\"{cso_s}\")] rejected; must remain `OPEN` under human CSO governance.",
+                        1,
+                    )
+                )
     formalgen_verified: bool | None = None
     if ast.pipeline_chain:
         if len(ast.pipeline_chain) < 2:
@@ -408,6 +546,7 @@ def typecheck_qrattle_kernel(
         "h", "x_echo", "rz", "swap_mirror", "oracle_u", "dyn_step",
         "exchange_xy", "parity_bus", "cliq_proj", "tunnel_hop",
         "reset_qubit", "pauli_frame_update", "opm_acquire", "pqc_attest",
+        "sensor_acquire", "sensor_calibrate_check", "sensor_abstain_gate",
     }
     BORROW_2Q_OPS = {"cx", "cp_dyadic"}
 
@@ -500,6 +639,26 @@ def typecheck_qrattle_kernel(
                 QRattleTypeError(
                     "QRATTLE_E020_UNBOUNDED_RUS_OR_HIGH_NOISE_U1",
                     f"Zero-ancilla U(1) post-selection unsafe at p_2q >= 1e-3 (body line {st.line}); require Iceberg/Steane QEC.",
+                    st.line,
+                )
+            )
+            continue
+
+        if st.kind == "claim_q2_on_q1_sensor":
+            errors.append(
+                QRattleTypeError(
+                    "QRATTLE_E023_MODALITY_CONFLATION_OR_WAVEFORM_PHI",
+                    f"Modality conflation block at body line {st.line}: Q1 semiclassical sensor cannot claim Q2/BQP speedup.",
+                    st.line,
+                )
+            )
+            continue
+
+        if st.kind == "export_raw_waveform_phi":
+            errors.append(
+                QRattleTypeError(
+                    "QRATTLE_E023_MODALITY_CONFLATION_OR_WAVEFORM_PHI",
+                    f"Waveform Zero-PHI block at body line {st.line}: cannot export unstripped clinical DICOM/waveform PHI.",
                     st.line,
                 )
             )

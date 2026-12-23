@@ -37,12 +37,16 @@ jobs:
           done
 
   rust-core-kernel:
-    name: "Rust clinical-quantum-core QDMI + qrattlec 100/100 Parity"
+    name: "Rust clinical-quantum-core QDMI + qrattlec 125/125 Parity & RLVR"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: "Run cargo test & build release qrattlec (zero external crates)"
         working-directory: rust/clinical-quantum-core
         run: cargo test --verbose && cargo build --release --bin qrattlec
-      - name: "Verify 100/100 Python vs Native Rust qrattlec differential parity"
-        run: PYTHONPATH=src python3 -m clinical_quantum.cli rust-parity --live
+      - name: "Verify 100/100 QRB-100 and 125/125 QRB-125 Rust parity + RLVR oracle"
+        run: |
+          PYTHONPATH=src python3 -m clinical_quantum.cli rust-parity --live
+          PYTHONPATH=src python3 -m clinical_quantum.cli qrb125 --live-rust
+          PYTHONPATH=src python3 -m clinical_quantum.cli sde-gate qrattle_kernels/valid qrattle_kernels/sensing --sarif-out /tmp/sde.sarif.json
+          python3 scripts/build_qrattle_vsix.py --out /tmp/clinical-quantum-qrattle-1.0.0.vsix

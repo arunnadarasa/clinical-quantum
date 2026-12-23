@@ -25,8 +25,13 @@ from clinical_quantum.qrattle.compiler import (
     compile_qrattle_source,
     emit_lean4_vc_module,
 )
-from clinical_quantum.qrattle.differential import run_rust_python_differential_parity
+from clinical_quantum.qrattle.differential import (
+    run_qrb125_rust_parity_and_rlvr_benchmark,
+    run_rust_python_differential_parity,
+    score_qrattle_rlvr_source,
+)
 from clinical_quantum.qrattle.empirical_audit import LEAN4_OPSEM_THEOREMS, run_proof_triad_suite
+from clinical_quantum.qrattle.ir_roundtrip import run_50_kernel_ir_roundtrip_suite
 from clinical_quantum.qrattle.lsp import QRattleLanguageServer, run_stdio_lsp_server
 from clinical_quantum.qrattle.migrator import migrate_legacy_guppy_v0_to_qrattle, migrate_qiskit_to_qrattle
 from clinical_quantum.qrattle.paper_tables import generate_reproducible_paper_tables
@@ -42,9 +47,17 @@ from clinical_quantum.qrattle.semantics import (
     analytical_u1_depolarizing_crossover_curve,
     verify_kernel_cptp_semantics,
 )
+from clinical_quantum.qrattle.sensing_benchmark import (
+    build_qrb125_all_specs,
+    build_qrb_sense25_trap_specs,
+    build_qrb_sense25_valid_specs,
+    run_qrb125_benchmark,
+    run_qrb_sense25_benchmark,
+)
 from clinical_quantum.qrattle.tooling import format_qrattle_source, lint_qrattle_paths
 from clinical_quantum.qrattle.typecheck import (
     QRATTLE_ERROR_CATALOG,
+    SENSOR_MODALITY_BOUNDS,
     QRattleCheckedKernel,
     QRattleTypeError,
     typecheck_qrattle_kernel,
@@ -55,6 +68,7 @@ __all__ = [
     "QRATTLE_ERROR_CATALOG",
     "ROSETTE_LANGUAGE_SPECS",
     "ROSETTE_TARGET_IDS",
+    "SENSOR_MODALITY_BOUNDS",
     "ContractClause",
     "QRattleCheckedKernel",
     "QRattleCompileError",
@@ -66,6 +80,9 @@ __all__ = [
     "analytical_u1_depolarizing_crossover_curve",
     "build_qrb100_trap_specs",
     "build_qrb100_valid_specs",
+    "build_qrb125_all_specs",
+    "build_qrb_sense25_trap_specs",
+    "build_qrb_sense25_valid_specs",
     "compile_qrattle_corpus",
     "compile_qrattle_file",
     "compile_qrattle_source",
@@ -81,11 +98,16 @@ __all__ = [
     "migrate_legacy_guppy_v0_to_qrattle",
     "migrate_qiskit_to_qrattle",
     "parse_qrattle_source",
+    "run_50_kernel_ir_roundtrip_suite",
     "run_live_sdk_execution_benchmarks",
     "run_proof_triad_suite",
     "run_qrb100_benchmark",
+    "run_qrb125_benchmark",
+    "run_qrb125_rust_parity_and_rlvr_benchmark",
+    "run_qrb_sense25_benchmark",
     "run_rust_python_differential_parity",
     "run_stdio_lsp_server",
+    "score_qrattle_rlvr_source",
     "typecheck_qrattle_kernel",
     "verify_kernel_cptp_semantics",
 ]

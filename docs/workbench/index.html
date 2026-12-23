@@ -26,8 +26,9 @@
       <button class="tab-btn" type="button" role="tab" data-tab="mw">5. MW, QCEC &amp; SDKs</button>
       <button class="tab-btn" type="button" role="tab" data-tab="radar">6. 27 Biotechs &amp; R1–R10</button>
       <button class="tab-btn" type="button" role="tab" data-tab="formalgen">7. FormalGen Composer</button>
-      <button class="tab-btn" type="button" role="tab" data-tab="qrattle">8. Q-Rattle 2.2 Playground</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="qrattle">8. Q-Rattle 2.3 Playground</button>
       <button class="tab-btn" type="button" role="tab" data-tab="qrb100">9. QRB-100 &amp; Proof Triad</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="blueocean">10. NHS Sensing, IR &amp; RLVR</button>
     </div>
   </nav>
 
@@ -488,6 +489,81 @@ qc.reset(0)
           <button class="chip" type="button" data-qrb-filter="E_NHS_PQC_SDE_Pharmacy_Assurance">Track E: NHS PQC/SDE (10)</button>
         </div>
         <div id="qrb-tasks-wrap" class="table-wrap" style="margin-top: 10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 10: NHS BLUE-OCEAN SENSING (QRB-125), 50-KERNEL IR ROUND-TRIP, RLVR ORACLE, MCP & VSIX -->
+    <section id="tab-blueocean" class="panel">
+      <div class="card">
+        <h2>NHS Blue-Ocean Stack (<code>v1.0.0</code>): Day-1 Quantum Sensing (<code>E021</code>–<code>E025</code>), 50-Kernel Native IR Round-Trip &amp; 77k+/s Rust RLVR Oracle</h2>
+        <p class="sub">
+          Dual-Track NHS Assurance Architecture: unites <strong>Day-1 Q-BIOMED / NIHR £165M Quantum Sensing Contracts</strong>
+          (OPM-MCG/MEG, NV-Diamond Endoscopic Biopsy, FND GP/Pharmacy LFT &amp; Benchtop Clinical NMR) with
+          <strong>50/50 Cross-Compiler Native IR Round-Trip Verification</strong> (<code>qiskit.qasm3.loads</code> + bit-exact
+          <code>Guppy 1.3 -&gt; HUGR 0.18</code> + <code>QREF 0.11</code> + exact CPTP), <strong>125/125 0-Crate Rust Parity</strong>,
+          <strong>66/66 Lean 4 Theorems</strong> (<code>0 sorry</code>), zero-dep <strong>stdio MCP</strong>, <strong>NHS SDE GitHub Action SARIF Gate</strong>,
+          and a zero-<code>node_modules</code> <strong>VS Code / Antigravity <code>.vsix</code> Extension</strong>.
+        </p>
+        <div id="v100-summary-banner"></div>
+      </div>
+
+      <div class="card">
+        <h3>1. Day-1 NHS Quantum Sensing Assurance (<code>QRB-Sense-25</code> · 10 Valid + 15 Traps across <code>E021</code>–<code>E025</code>)</h3>
+        <p class="sub">
+          Composable <code>QRB-125 = QRB-100 (Frozen QPU Track) + QRB-Sense-25 (Day-1 NHS Sensing)</code>. Enforces
+          pinned hex <code>#[calibration_sha256]</code> &amp; drift windows (<code>E021</code>), Cramér-Rao SNR &amp; motion-artifact abstention (<code>E022</code>),
+          Q1-vs-Q2 non-conflation &amp; local waveform Zero-PHI stripping (<code>E023</code>), NHS clinical gold-standard comparators &amp; pathway SLAs (<code>E024</code>),
+          and MHRA SaMD / CSO <code>OPEN</code> sign-off boundaries (<code>E025</code>) — machine-checked in <code>formal/QRattleQuantumSensing.lean</code> (10 theorems, <code>0 sorry</code>).
+        </p>
+        <div id="v100-sensing-bounds-wrap" class="table-wrap"></div>
+        <div id="v100-sense25-wrap" class="table-wrap" style="margin-top: 10px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>2. Cross-Compiler Native IR Round-Trip Parity (<code>50 / 50</code> Valid <code>QRB-100</code> Kernels)</h3>
+        <p class="sub">
+          Every emitted IR artifact across all <strong>50 valid <code>QRB-100</code> kernels</strong> is machine-validated live at <code>$0.00</code>:
+          <code>qiskit.qasm3.loads</code> (strict OpenQASM 3.1), bit-exact <code>Guppy 1.3 -&gt; HUGR 0.18</code> binary serialization round-trip,
+          <code>QREF 0.11</code> Active-Volume schema, Qiskit 2.6 structural parity, and exact CPTP density-matrix trace &amp; <code>MBUndo</code> purity (<code>1.0000</code> vs <code>0.5000</code>).
+        </p>
+        <div id="v100-ir50-banner"></div>
+        <div id="v100-ir50-wrap" class="table-wrap" style="margin-top: 10px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>3. 0-Crate Rust <code>qrattlec v0.3.0</code> (<code>125 / 125</code> Parity) &amp; High-Throughput RLVR Verifiable Reward Oracle</h3>
+        <p class="sub">
+          Independent <code>std</code>-only Rust engine verifies all <strong>125/125 <code>QRB-125</code> tasks</strong> (<code>60</code> valid + <code>65</code> exact <code>E001</code>–<code>E025</code> traps)
+          with <strong>0 mismatches</strong> and scores <code>2,500</code> RLVR rollouts in tens of milliseconds — fast enough to run inside live GRPO/PPO post-training loops and AI coding-agent hooks with hard <code>0.000</code> safety vetoes on PHI, DCB0129, FinOps, Q2 hype, or MHRA breaches.
+        </p>
+        <div id="v100-rlvr-banner"></div>
+        <div id="v100-rlvr-wrap" class="table-wrap" style="margin-top: 10px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>4. Air-Gapped Drop-In Stack: Zero-Dep Stdio MCP Server, NHS SDE GitHub Action &amp; VS Code / Antigravity <code>.vsix</code></h3>
+        <p class="sub">
+          Drop directly into NHS England SDE CI/CD pipelines, Google Antigravity, Claude Code, Copilot, OpenCode, OpenClaw, Hermes Agent, or Grok Build with zero external npm or crate supply-chain risk.
+        </p>
+        <div id="v100-mcp-wrap" class="table-wrap"></div>
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="code-box">
+            <strong>NHS SDE / GitHub Action SARIF Gate (<code>action.yml</code>):</strong>
+            <pre style="margin:6px 0 0; white-space:pre-wrap; font-size:12px;">- uses: arunnadarasa/clinical-quantum@v1.0.0
+  with:
+    target_path: "qrattle_kernels/valid"
+    sarif_output: "clinical-quantum-sde.sarif.json"</pre>
+          </div>
+          <div class="code-box">
+            <strong>VS Code / Antigravity <code>.vsix</code> &amp; Stdio MCP Config:</strong>
+            <pre style="margin:6px 0 0; white-space:pre-wrap; font-size:12px;"># Build zero-dep .vsix (0 npm / 0 node_modules)
+python3 scripts/build_qrattle_vsix.py
+code --install-extension dist/clinical-quantum-qrattle-1.0.0.vsix
+
+# Stdio MCP Server (6 clinical-quantum tools)
+clinical-quantum mcp</pre>
+          </div>
+        </div>
       </div>
     </section>
 

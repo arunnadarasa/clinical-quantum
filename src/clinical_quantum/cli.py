@@ -15,6 +15,7 @@ from clinical_quantum.costing import CircuitOperationCounts, HQCCostEstimator, M
 from clinical_quantum.dcb0129 import CARE_SETTING_PROFILES, build_dcb0129_safety_pack
 from clinical_quantum.formalgen import compose_and_verify_pipeline, run_formalgen_cq_suite
 from clinical_quantum.frontier_qec_and_diagnostics import run_frontier_dec23_suite
+from clinical_quantum.mcp_server import run_stdio_mcp_server
 from clinical_quantum.middleware import run_middleware_adversarial_self_test
 from clinical_quantum.qrattle import (
     ROSETTE_TARGET_IDS,
@@ -28,13 +29,18 @@ from clinical_quantum.qrattle import (
     lint_qrattle_paths,
     migrate_legacy_guppy_v0_to_qrattle,
     migrate_qiskit_to_qrattle,
+    run_50_kernel_ir_roundtrip_suite,
     run_proof_triad_suite,
     run_qrb100_benchmark,
+    run_qrb125_benchmark,
+    run_qrb125_rust_parity_and_rlvr_benchmark,
     run_rust_python_differential_parity,
     run_stdio_lsp_server,
+    score_qrattle_rlvr_source,
 )
 from clinical_quantum.recipes import VALID_RECIPE_IDS, run_all_recipes_via_middleware, run_recipe_via_middleware
 from clinical_quantum.safety import WireRouter
+from clinical_quantum.sde_gate import run_nhs_sde_gate
 from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
 from clinical_quantum.skqd import run_skqd_dual_regime_suite
 from clinical_quantum.terminology import SNOMED_PRESETS, render_snomed_summary_markdown, validate_sctid
@@ -138,7 +144,26 @@ def build_parser() -> argparse.ArgumentParser:
     p_lint.add_argument("paths", nargs="+", help="One or more .qrattle files or directories")
     p_lint.add_argument("--sarif", action="store_true", help="Emit GitHub Code Scanning SARIF 2.1.0 JSON")
 
-    sub.add_parser("lsp", help="Start the zero-dependency Q-Rattle 2.2 LSP 3.17 JSON-RPC stdio server")
+    sub.add_parser("lsp", help="Start the zero-dependency Q-Rattle 2.3 LSP 3.17 JSON-RPC stdio server")
+
+    sub.add_parser("mcp", help="Start the zero-dependency Clinical Quantum stdio MCP server (6 clinical tools)")
+
+    p_q125 = sub.add_parser("qrb125", help="Run composable QRB-125 = Frozen QRB-100 + Day-1 NHS Sensing QRB-Sense-25 (E001-E025)")
+    p_q125.add_argument("--live-rust", action="store_true", help="Also execute live 125/125 Rust parity + RLVR throughput benchmark")
+
+    p_ir = sub.add_parser("ir-roundtrip", help="Run 50-kernel cross-compiler Native IR round-trip verifier (OpenQASM 3.1 + HUGR + QREF 0.11)")
+    p_ir.add_argument("--live", action="store_true", help="Run live qiskit.qasm3.loads & Guppy 1.3 -> HUGR 0.18 binary round-trips")
+    p_ir.add_argument("--save-snapshot", action="store_true", help="Seal v100_ir_roundtrip_50_receipt.json")
+
+    p_rlvr = sub.add_parser("rlvr-score", help="Score a .qrattle file with deterministic RLVR verifiable reward [0.0, 1.0] or benchmark 125x20 Rust rollouts")
+    p_rlvr.add_argument("file", nargs="?", help="Path to a .qrattle file (omit with --bench-rust)")
+    p_rlvr.add_argument("--bench-rust", action="store_true", help="Run live 2,500-rollout 0-crate Rust RLVR oracle benchmark")
+
+    p_sde = sub.add_parser("sde-gate", help="Run NHS SDE & CI safety gate (.qrattle + .py) emitting SARIF 2.1.0 + DCB0129 verdict")
+    p_sde.add_argument("paths", nargs="+", help="One or more files or directories to scan")
+    p_sde.add_argument("--no-python", action="store_true", help="Scan .qrattle files only")
+    p_sde.add_argument("--sarif-out", help="Write SARIF 2.1.0 JSON report to this path")
+    p_sde.add_argument("--sarif", action="store_true", help="Print SARIF 2.1.0 JSON directly to stdout")
 
     p_srv = sub.add_parser("serve", help="Serve the offline zero-dependency Docs Portal & Interactive Workbench")
     p_srv.add_argument("--host", default="127.0.0.1")
@@ -334,6 +359,40 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "lsp":
         return run_stdio_lsp_server()
+
+    if args.command == "mcp":
+        return run_stdio_mcp_server()
+
+    if args.command == "qrb125":
+        res = run_qrb125_benchmark(live_sdk=False)
+        if args.live_rust:
+            res["rust_125_parity_and_rlvr"] = run_qrb125_rust_parity_and_rlvr_benchmark(force_live=True)
+        _print_json(res)
+        return 0 if res["all_125_passed"] else 1
+
+    if args.command == "ir-roundtrip":
+        res = run_50_kernel_ir_roundtrip_suite(live_sdk=bool(args.live), save_snapshot=bool(args.save_snapshot))
+        _print_json(res)
+        return 0 if res["all_50_roundtrip_verified"] else 1
+
+    if args.command == "rlvr-score":
+        if args.bench_rust or not args.file:
+            res = run_qrb125_rust_parity_and_rlvr_benchmark(force_live=bool(args.bench_rust))
+            _print_json(res)
+            return 0 if res.get("all_125_parity_passed", False) else 1
+        sc = score_qrattle_rlvr_source(Path(args.file).read_text(encoding="utf-8"))
+        _print_json(sc)
+        return 0 if sc["compiled"] else 1
+
+    if args.command == "sde-gate":
+        res = run_nhs_sde_gate([Path(x) for x in args.paths], include_python=not args.no_python)
+        if args.sarif_out:
+            Path(args.sarif_out).write_text(json.dumps(res["sarif"], indent=2) + "\n", encoding="utf-8")
+        if args.sarif:
+            _print_json(res["sarif"])
+        else:
+            _print_json({k: v for k, v in res.items() if k != "sarif"})
+        return 0 if res["verdict"] == "PASS" else 1
 
     if args.command == "serve":
         docs_dir = Path(__file__).resolve().parents[2] / "docs"

@@ -847,13 +847,14 @@ def run_qrb100_benchmark(
     all_50_valid = len(valid_results) == 50
     all_50_traps_exact = len(trap_results) == 50 and all(t["exact_expected_code_fired"] for t in trap_results)
 
+    qrb100_error_classes = {k: v for k, v in QRATTLE_ERROR_CATALOG.items() if int(k.split("_")[1][1:]) <= 20}
     return {
         "benchmark": "Q-RattleBench-100 (QRB-100)",
         "version": "1.0.0",
         "total_tasks": len(valid_results) + len(trap_results),
         "valid_tasks_count": len(valid_results),
         "trap_tasks_count": len(trap_results),
-        "error_classes_count": len(QRATTLE_ERROR_CATALOG),
+        "error_classes_count": len(qrb100_error_classes),
         "rosette_languages_count": len(ROSETTE_TARGET_IDS),
         "all_50_valid_compiled": all_50_valid,
         "all_50_traps_exact_caught": all_50_traps_exact,
@@ -917,13 +918,14 @@ def export_qrb100_jsonl(bench_result: dict[str, Any]) -> str:
 
 def export_qrb100_sarif(bench_result: dict[str, Any]) -> dict[str, Any]:
     """Export all 50 adversarial trap diagnostics as standard GitHub Code Scanning SARIF 2.1.0."""
+    qrb100_catalog = {k: v for k, v in QRATTLE_ERROR_CATALOG.items() if int(k.split("_")[1][1:]) <= 20}
     rules = [
         {
             "id": code,
             "shortDescription": {"text": desc},
             "defaultConfiguration": {"level": "error"},
         }
-        for code, desc in sorted(QRATTLE_ERROR_CATALOG.items())
+        for code, desc in sorted(qrb100_catalog.items())
     ]
     results = [
         {
