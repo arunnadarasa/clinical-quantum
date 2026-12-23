@@ -372,15 +372,18 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="skills" class="doc-section">
-        <h2>Open Agent Skills Pack, <code>SOUL.md</code> &amp; <code>PERSONA.md</code></h2>
+        <h2>Open Agent Skills Pack, Agent Plugin, Fail-Closed Hooks &amp; <code>SOUL.md</code></h2>
         <p>
           Fork-ready <a href="https://agentskills.io/specification" target="_blank" rel="noopener"><code>agentskills.io</code></a>
-          skills plus root agent identity files (<code>SOUL.md</code>, dual-mode <code>PERSONA.md</code>, and <code>AGENTS.md</code>)
+          skills, open <a href="https://agent-plugins.org/" target="_blank" rel="noopener"><code>Agent Plugins</code></a> manifests
+          (<code>plugin.json</code> + <code>.cursor-plugin/plugin.json</code>), fail-closed Zero-PHI/FinOps hooks
+          (<code>.cursor/hooks.json</code>), and root agent identity files (<code>SOUL.md</code>, dual-mode <code>PERSONA.md</code>, and <code>AGENTS.md</code>)
           compatible with <strong>Google Antigravity</strong>,
           <strong><a href="https://docs.openclaw.ai/" target="_blank" rel="noopener">OpenClaw</a></strong>,
           <strong><a href="https://hermes-agent.nousresearch.com/" target="_blank" rel="noopener">Hermes Agent (Nous Research)</a></strong>,
           <strong><a href="https://opencode.ai/docs/" target="_blank" rel="noopener">OpenCode</a></strong>,
-          <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, and <strong>Grok Build</strong> <em>(formerly Cursor)</em> — freshly authored with zero personal paths,
+          <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, and
+          <strong><a href="https://docs.grok.com/build" target="_blank" rel="noopener">Grok Build</a></strong> <em>(formerly Cursor)</em> — freshly authored with zero personal paths,
           <code>$0.00</code> simulator-first FinOps locks, Gate G4 classical spoilers, and NHS DCB0129 guardrails.
         </p>
         <div class="grid-3" style="margin-bottom: 12px;">
@@ -400,9 +403,13 @@ clinical-quantum serve --port 18780</pre>
             <p>Mandatory dual-seed CI, Rust/Lean 4 verification, zero-leak privacy firewall, Verhoeff SNOMED checks, and zero-Node mobile-first web rules.</p>
           </div>
         </div>
+        <div class="callout" style="margin-bottom: 12px;">
+          <strong>Fail-Closed Hooks &amp; Cloud-Bot Zero-PHI Guardrail (<code>H-MEDQ-05</code>):</strong>
+          <code>.cursor/hooks.json</code> + <code>scripts/clinical_quantum_hook.py</code> (zero-dep stdlib, <code>failClosed: true</code>) protects both Grok Build Agents Window and Terminal UI (<code>/hooks-trust</code>) against Mod-11 NHS numbers, PHI fields, and paid QPU / <code>sirius:mock</code> execution (override paid QPUs only via <code>CLINICAL_QUANTUM_ALLOW_PAID_QPU=1</code>). Never send patient-identifiable data or raw NHS exports into cloud-hosted autonomous bot workspaces (including <a href="https://docs.grok.com/grok-bot/overview" target="_blank" rel="noopener">Grok Bot</a> cloud computers, Slack, or Microsoft Teams routines).
+        </div>
         <div class="code-wrap">
           <div class="code-head">
-            <span>bash · Install SOUL.md &amp; All 20 Skills (Antigravity · OpenClaw · Hermes · OpenCode · Claude Code · Codex · Grok Build)</span>
+            <span>bash · Install SOUL.md, Agent Plugin &amp; All 20 Skills (Antigravity · OpenClaw · Hermes · OpenCode · Claude Code · Codex · Grok Build)</span>
             <button class="copy-btn" type="button" data-copy-target="code-skills">Copy</button>
           </div>
           <pre id="code-skills"># Google Antigravity
@@ -417,8 +424,11 @@ mkdir -p ~/.hermes/skills &amp;&amp; cp SOUL.md ~/.hermes/SOUL.md &amp;&amp; cp 
 # OpenCode (also reads AGENTS.md at repo root &amp; ~/.agents/skills/ or .opencode/skills/)
 mkdir -p ~/.config/opencode/skills &amp;&amp; cp -R skills/* ~/.config/opencode/skills/
 
-# Universal ~/.agents/skills/ (Claude Code / OpenAI Codex / Grok Build (formerly Cursor) / OpenCode / OpenClaw shared)
-# Grok Build also scans ~/.grok/skills/ (and project .agents/skills/ or .grok/skills/) plus root AGENTS.md
+# Grok Build Terminal UI (1-step open plugin.json load; run /hooks-trust for fail-closed safety hooks)
+grok --plugin-dir .
+
+# Universal ~/.agents/skills/ (ONLY path read by BOTH Grok Build Agents Window &amp; Terminal UI;
+# shared with Claude Code / OpenAI Codex / OpenCode / OpenClaw; TUI also reads ~/.grok/skills/)
 mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
         </div>
 

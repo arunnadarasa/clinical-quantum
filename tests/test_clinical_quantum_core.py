@@ -316,6 +316,11 @@ def test_all_6_class41_katas_20_skills_and_docs_portal_exist() -> None:
         "SOUL.md",
         "PERSONA.md",
         "AGENTS.md",
+        "plugin.json",
+        ".cursor-plugin/plugin.json",
+        ".cursor/hooks.json",
+        "hooks/hooks.json",
+        "scripts/clinical_quantum_hook.py",
         "skills/README.md",
         "docs/.nojekyll",
         "docs/index.html",
@@ -331,6 +336,128 @@ def test_all_6_class41_katas_20_skills_and_docs_portal_exist() -> None:
     ):
         assert (ROOT / rel).is_file(), f"Missing {rel}"
     assert not (ROOT / "node_modules").exists()
+
+
+def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:
+    """Validate open Agent Plugins v1.1.0 manifest, Grok Build plugin manifest, and fail-closed hooks."""
+    import json
+
+    # 1. Open Agent Plugins v1.1.0 root manifest (closed top-level schema)
+    allowed_root_keys = {
+        "$schema",
+        "name",
+        "version",
+        "displayName",
+        "description",
+        "author",
+        "homepage",
+        "repository",
+        "license",
+        "privacyPolicyUrl",
+        "termsOfServiceUrl",
+        "keywords",
+        "extensions",
+    }
+    root_manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+    assert root_manifest["$schema"] == "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json"
+    assert root_manifest["name"] == "clinical-quantum"
+    assert set(root_manifest.keys()).issubset(allowed_root_keys)
+
+    # 2. Grok Build plugin manifest (.cursor-plugin/plugin.json)
+    gb_manifest = json.loads((ROOT / ".cursor-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    assert gb_manifest["name"] == "clinical-quantum"
+    assert (ROOT / gb_manifest["logo"]).is_file()
+    assert (ROOT / gb_manifest["skills"]).is_dir()
+    assert (ROOT / gb_manifest["hooks"]).is_file()
+
+    # 3. Project & plugin hooks configs enforce failClosed=True
+    proj_hooks = json.loads((ROOT / ".cursor" / "hooks.json").read_text(encoding="utf-8"))
+    assert proj_hooks["version"] == 1
+    plug_hooks = json.loads((ROOT / "hooks" / "hooks.json").read_text(encoding="utf-8"))
+    for cfg in (proj_hooks["hooks"], plug_hooks["hooks"]):
+        for ev in ("beforeSubmitPrompt", "preToolUse"):
+            assert ev in cfg and len(cfg[ev]) >= 1
+            assert cfg[ev][0]["failClosed"] is True
+
+    # 4. End-to-end subprocess checks of zero-dependency stdlib hook script
+    hook_script = str(ROOT / "scripts" / "clinical_quantum_hook.py")
+
+    def run_hook(stdin_str: str, extra_env: dict[str, str] | None = None) -> tuple[int, dict]:
+        env = {k: v for k, v in os.environ.items() if k != "CLINICAL_QUANTUM_ALLOW_PAID_QPU"}
+        if extra_env:
+            env.update(extra_env)
+        proc = subprocess.run(
+            [sys.executable, hook_script],
+            input=stdin_str,
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=10,
+        )
+        return proc.returncode, json.loads(proc.stdout)
+
+    # 4a. Fail-closed on empty / malformed stdin
+    rc, out = run_hook("")
+    assert rc == 2 and out["continue"] is False and out["permission"] == "deny"
+    rc, out = run_hook("{not-json")
+    assert rc == 2 and out["permission"] == "deny"
+
+    # 4b. Agents Window beforeSubmitPrompt: Zero-PHI block vs clean pass
+    rc, out = run_hook(json.dumps({"hookEventName": "beforeSubmitPrompt", "prompt": "Check patient 943 476 5919"}))
+    assert rc == 2 and out["continue"] is False and "H-MEDQ-05" in out["user_message"]
+
+    rc, out = run_hook(json.dumps({"hookEventName": "beforeSubmitPrompt", "prompt": "patient_name: Jane Doe"}))
+    assert rc == 2 and out["continue"] is False
+
+    rc, out = run_hook(json.dumps({"hookEventName": "beforeSubmitPrompt", "prompt": "Run SNOMED SCTID: 414545008 triage"}))
+    assert rc == 0 and out["continue"] is True
+
+    # 4c. Terminal UI UserPromptSubmit (PascalCase)
+    rc, out = run_hook(json.dumps({"hookEventName": "UserPromptSubmit", "prompt": "NHS 943-476-5919 export"}))
+    assert rc == 2 and out["decision"] == "block"
+
+    rc, out = run_hook(json.dumps({"hookEventName": "UserPromptSubmit", "prompt": "Quote 0.00 HQC on Helios-1E-lite"}))
+    assert rc == 0 and out["decision"] == "allow"
+
+    # 4d. FinOps $0.00 lock on billable mocks & paid QPUs (Agents Window & Terminal UI)
+    for bad_cmd in (
+        "python3 run.py --backend sirius:mock",
+        "python3 run.py --backend Helios-1",
+        "python3 run.py --backend ibm_fez",
+        "python3 run.py --backend qpu.forte-enterprise-1",
+        "python3 -c \"IQMProvider('https://resonance.meetiqm.com', quantum_computer='emerald')\"",
+    ):
+        rc, out = run_hook(json.dumps({"hookEventName": "preToolUse", "tool_name": "Shell", "tool_input": {"command": bad_cmd}}))
+        assert rc == 2 and out["permission"] == "deny", f"Expected block for {bad_cmd}"
+
+        rc2, out2 = run_hook(json.dumps({"hookEventName": "PreToolUse", "toolName": "Bash", "toolInput": {"command": bad_cmd}}))
+        assert rc2 == 2 and out2["decision"] == "deny", f"Expected TUI deny for {bad_cmd}"
+
+    # 4e. Free $0.00 emulators & read-only commands MUST pass cleanly
+    for ok_cmd in (
+        "python3 run.py --backend emerald:mock",
+        "python3 run.py --backend garnet:mock",
+        "python3 run.py --backend Helios-1E-lite",
+        "python3 run.py --backend H2-1E",
+        "python3 run.py --backend EMU_FREE",
+        "git grep sirius:mock",
+        "pytest -q",
+    ):
+        rc, out = run_hook(json.dumps({"hookEventName": "preToolUse", "tool_name": "Shell", "tool_input": {"command": ok_cmd}}))
+        assert rc == 0 and out["permission"] == "allow", f"False block for {ok_cmd}: {out}"
+
+    # 4f. Explicit CLINICAL_QUANTUM_ALLOW_PAID_QPU=1 unlocks FinOps, NEVER unlocks Zero-PHI
+    rc, out = run_hook(
+        json.dumps({"hookEventName": "preToolUse", "tool_name": "Shell", "tool_input": {"command": "python3 run.py --backend Helios-1"}}),
+        extra_env={"CLINICAL_QUANTUM_ALLOW_PAID_QPU": "1"},
+    )
+    assert rc == 0 and out["permission"] == "allow"
+
+    rc, out = run_hook(
+        json.dumps({"hookEventName": "preToolUse", "tool_name": "Shell", "tool_input": {"command": "python3 run.py --backend Helios-1 --id 9434765919"}}),
+        extra_env={"CLINICAL_QUANTUM_ALLOW_PAID_QPU": "1"},
+    )
+    assert rc == 2 and out["permission"] == "deny" and "H-MEDQ-05" in out["user_message"]
 
 
 def test_zero_leak_privacy_firewall_across_entire_public_repo() -> None:

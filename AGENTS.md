@@ -13,6 +13,7 @@
 | **Lean 4 Proofs** | `formal/ClinicalQuantumMiddleware.lean` | 13 machine-checked safety theorems (`0 sorry`, zero custom axioms) |
 | **Class-41 Katas** | `katas/K1..K6_*.py` | 6 runnable `$0.00` educational katas across GP, pharmacy, hospital & quantum tracks |
 | **Agent Skills Pack** | `skills/*/SKILL.md` | 20 `agentskills.io`-compliant zero-PII skills (4 governance/verification · 11 QPU/HPC/cloud · 5 chemistry/sensing/QUBO) |
+| **Agent Plugin & Fail-Closed Hooks** | `plugin.json`, `.cursor-plugin/plugin.json`, `.cursor/hooks.json`, `hooks/hooks.json`, `scripts/clinical_quantum_hook.py` | Open `agent-plugins.org` v1.1.0 + Grok Build plugin manifests and zero-dependency stdlib fail-closed Zero-PHI (`H-MEDQ-05`) & `$0.00` FinOps hooks |
 | **GitHub Pages Portal & Workbench** | `docs/` | Zero-dependency vanilla HTML/CSS/JS Docs Portal (`docs/index.html`) + Client-Side Workbench (`docs/workbench/`, deterministic `app_data.js` built by `scripts/build_docs_data.py`) |
 
 ---

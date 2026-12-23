@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "clinical-quantum",
+  "version": "0.3.1",
+  "displayName": "Clinical Quantum®",
+  "description": "Open-source NHS Clinical Quantum Middleware (OpenMedQ-MW), Zero-PHI firewall, SNOMED CT Verhoeff validator, DCB0129/CSC-QT safety packs, $0.00 FinOps locks, and 20 simulator-first quantum agent skills across primary and secondary care.",
+  "author": {
+    "name": "Arun Nadarasa",
+    "url": "https://github.com/arunnadarasa"
+  },
+  "homepage": "https://arunnadarasa.github.io/clinical-quantum/",
+  "repository": "https://github.com/arunnadarasa/clinical-quantum",
+  "license": "Apache-2.0",
+  "keywords": [
+    "clinical-quantum",
+    "nhs",
+    "dcb0129",
+    "zero-phi",
+    "quantum-computing",
+    "quantum-sensing",
+    "snomed-ct",
+    "primary-care",
+    "finops",
+    "formal-verification"
+  ]
+}

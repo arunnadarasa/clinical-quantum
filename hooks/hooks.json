@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": "python3 ./scripts/clinical_quantum_hook.py",
+        "timeout": 5,
+        "failClosed": true
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "python3 ./scripts/clinical_quantum_hook.py",
+        "matcher": "Shell|Bash|MCP",
+        "timeout": 5,
+        "failClosed": true
+      }
+    ]
+  }
+}
