@@ -26,6 +26,7 @@
       <button class="tab-btn" type="button" role="tab" data-tab="mw">5. MW, QCEC &amp; SDKs</button>
       <button class="tab-btn" type="button" role="tab" data-tab="radar">6. 27 Biotechs &amp; R1–R10</button>
       <button class="tab-btn" type="button" role="tab" data-tab="formalgen">7. FormalGen Composer</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="qrattle">8. Q-Rattle 2.0 Playground</button>
     </div>
   </nav>
 
@@ -311,6 +312,71 @@
         <h3>5 Genetic Compositional Mutations (Formal Verification + Mandatory Gate G4 Check)</h3>
         <p class="sub">Notice <code>MUT_04</code>: even when Lean 4 certifies a neutral-atom crossover, Gate G4 empirical simulation still reports openly when <code>SciPy HiGHS MILP</code> wins at current scale.</p>
         <div id="fg-mutations-wrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 8: Q-RATTLE 2.0 VERIFIED COMPILER PLAYGROUND -->
+    <section id="tab-qrattle" class="panel">
+      <div class="card">
+        <h2>Q-Rattle 2.0 (<code>q-rattlec</code>) — Safety-Critical Clinical Quantum Language Playground</h2>
+        <p class="sub">
+          Edit and compile real <code>.qrattle</code> kernels 100% client-side with zero PHI: enforces all <strong>15 compile-time error classes</strong>
+          (linear no-cloning, Ying <code>SecretPHI</code> taint noninterference <code>2611.14147</code>, Twist purity + <code>MBUndo</code> <code>2611.02345</code>,
+          FTQC topology/FreezeLock <code>2611.13301</code>, graded <code>$0.00</code> FinOps, Verhoeff SNOMED CT, and <code>HAZ-IQM-BATCH-001</code> disjointness <code>2611.04274</code>),
+          folds dynamic resets into Reset-Free Pauli Frames (<code>2605.28439</code>), and lowers to <code>OpenQASM 3.0</code>, <code>Guppy</code>, and <code>Lean 4 VC</code>.
+        </p>
+        <div id="qr-kpis" class="grid-4"></div>
+      </div>
+
+      <div class="card">
+        <h3>Live <code>.qrattle</code> Editor &amp; Multi-Target Compiler</h3>
+        <p class="sub">Load a flagship valid kernel or an adversarial compile-fail trap, or edit the code directly (try breaking a SNOMED digit, swapping <code>dfs2</code> → <code>dfs3</code>, or targeting <code>sirius:mock</code>):</p>
+        <div class="chip-rail" id="qr-presets" aria-label="Q-Rattle 2.0 kernel presets">
+          <button class="chip" type="button" data-qr-preset="valid:01_gp_smr_cyp2c19_pgx_iceberg.qrattle">Valid: GP SMR CYP2C19 + MBUndo</button>
+          <button class="chip" type="button" data-qr-preset="valid:02_oncology_cisd1_7p0o_ferroptosis_dfs2.qrattle">Valid: CISD1 DFS-2 + Folded Reset</button>
+          <button class="chip" type="button" data-qr-preset="valid:04_uq_single_shot_306_54_18_vec.qrattle">Valid: UQ Single-Shot + VEC</button>
+          <button class="chip" type="button" data-qr-preset="valid:05_day1_opm_mcg_cardiac_sensing.qrattle">Valid: Day-1 OPM-MCG (0 QPU)</button>
+          <button class="chip danger" type="button" data-qr-preset="fail:fail_05_secret_phi_taint_leak.qrattle">Trap E009: SecretPHI Taint</button>
+          <button class="chip danger" type="button" data-qr-preset="fail:fail_06_entangled_ancilla_drop.qrattle">Trap E010: Entangled Ancilla Drop</button>
+          <button class="chip danger" type="button" data-qr-preset="fail:fail_07_planar_square_grid_dfs3.qrattle">Trap E011: Planar DFS-3</button>
+          <button class="chip danger" type="button" data-qr-preset="fail:fail_08_sirius_mock_budget_exceeded.qrattle">Trap E012: sirius:mock Budget</button>
+          <button class="chip danger" type="button" data-qr-preset="fail:fail_09_corrupted_snomed_verhoeff.qrattle">Trap E013: Corrupted SNOMED</button>
+          <button class="chip danger" type="button" data-qr-preset="fail:fail_10_mixed_batch_and_closed_dcb0129.qrattle">Trap E014/E007: Mixed Batch</button>
+        </div>
+        <label class="field-label" for="qr-editor" style="margin-top: 8px;">Editable Q-Rattle 2.0 Source (<code>*.qrattle</code>)</label>
+        <textarea id="qr-editor" rows="15" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;"></textarea>
+        <div class="btn-row">
+          <button id="btn-qr-compile" class="btn btn-primary" type="button">Compile Q-Rattle 2.0 (E001–E015)</button>
+        </div>
+        <div id="qr-verdict-box"></div>
+        <div id="qr-target-bar" class="chip-rail" style="margin-top: 10px; display: none;" aria-label="Compiled target output">
+          <button class="chip active" type="button" data-qr-target="openqasm3">OpenQASM 3.0</button>
+          <button class="chip" type="button" data-qr-target="guppy">Quantinuum Guppy</button>
+          <button class="chip" type="button" data-qr-target="lean4">Lean 4 VC (0 sorry)</button>
+          <button class="chip" type="button" data-qr-target="qmir">Q-MIR &amp; FinOps JSON</button>
+        </div>
+        <pre id="qr-target-out" class="code-out" style="display: none;"></pre>
+      </div>
+
+      <div class="card">
+        <h3>Qiskit → Q-Rattle 2.0 Safety-Contract Migrator (<code>arXiv:2610.12187</code>)</h3>
+        <p class="sub">Paste raw Qiskit Python code to automatically detect latent P09, FinOps (<code>sirius:mock</code>), and mid-circuit reset hazards and wrap it in verified Q-Rattle 2.0 contracts:</p>
+        <label class="field-label" for="qr-qiskit-in">Input Qiskit Snippet</label>
+        <textarea id="qr-qiskit-in" rows="6" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">from qiskit import QuantumCircuit
+qc = QuantumCircuit(8)
+qc.h(0)
+qc.cx(0, 1)  # ancilla entanglement
+qc.reset(0)
+# backend = 'sirius:mock'</textarea>
+        <div class="btn-row">
+          <button id="btn-qr-migrate" class="btn btn-teal" type="button">Migrate Qiskit → Q-Rattle 2.0 &amp; Compile</button>
+        </div>
+        <div id="qr-migrate-msg"></div>
+      </div>
+
+      <div class="card">
+        <h3>Verified Public Corpus: 6 Flagship Valid Kernels &amp; 10 Compile-Fail Traps</h3>
+        <div id="qr-corpus-wrap" class="table-wrap"></div>
       </div>
     </section>
 

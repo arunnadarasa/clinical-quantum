@@ -16,6 +16,12 @@ from clinical_quantum.dcb0129 import CARE_SETTING_PROFILES, build_dcb0129_safety
 from clinical_quantum.formalgen import compose_and_verify_pipeline, run_formalgen_cq_suite
 from clinical_quantum.frontier_qec_and_diagnostics import run_frontier_dec23_suite
 from clinical_quantum.middleware import run_middleware_adversarial_self_test
+from clinical_quantum.qrattle import (
+    QRattleCompileError,
+    compile_qrattle_corpus,
+    compile_qrattle_file,
+    migrate_qiskit_to_qrattle,
+)
 from clinical_quantum.recipes import VALID_RECIPE_IDS, run_all_recipes_via_middleware, run_recipe_via_middleware
 from clinical_quantum.safety import WireRouter
 from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
@@ -89,6 +95,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_fr = sub.add_parser("frontier", help="Run Dec 23 frontier VEC (1/F), UQ Single-Shot/BB Dissection QRE & S_2 Entanglement Spectroscopy ($0.00)")
     p_fr.add_argument("--seed", type=int, default=42)
+
+    p_qr = sub.add_parser("compile", help="Compile Q-Rattle 2.0 (.qrattle) clinical kernels to OpenQASM 3, Guppy, FormalGen & Lean 4 ($0.00)")
+    p_qr.add_argument("file", nargs="?", help="Path to a .qrattle file to compile (omit with --check-all)")
+    p_qr.add_argument("--check-all", action="store_true", help="Compile all 6 valid + 10 illegal trap kernels in qrattle_kernels/")
+    p_qr.add_argument("--target", choices=("json", "openqasm3", "guppy", "lean4"), default="json")
+    p_qr.add_argument("--migrate-qiskit", help="Path to a Qiskit .py snippet to migrate into a Q-Rattle 2.0 safety kernel")
 
     p_srv = sub.add_parser("serve", help="Serve the offline zero-dependency Docs Portal & Interactive Workbench")
     p_srv.add_argument("--host", default="127.0.0.1")
@@ -216,6 +228,30 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "frontier":
         _print_json(run_frontier_dec23_suite(seed=args.seed))
+        return 0
+
+    if args.command == "compile":
+        if args.migrate_qiskit:
+            src_py = Path(args.migrate_qiskit).read_text(encoding="utf-8")
+            _print_json(migrate_qiskit_to_qrattle(src_py))
+            return 0
+        if args.check_all or not args.file:
+            res = compile_qrattle_corpus()
+            _print_json(res)
+            return 0 if (res["all_valid_compiled"] and res["all_traps_caught_at_compile_time"]) else 1
+        try:
+            compiled = compile_qrattle_file(Path(args.file))
+        except QRattleCompileError as exc:
+            _print_json({"compiled": False, "kernel_name": exc.kernel_name, "errors": [e.to_dict() for e in exc.errors]})
+            return 1
+        if args.target == "openqasm3":
+            print(compiled.openqasm3, end="")
+        elif args.target == "guppy":
+            print(compiled.guppy_python, end="")
+        elif args.target == "lean4":
+            print(compiled.lean4_vc_snippet, end="")
+        else:
+            _print_json(compiled.to_dict())
         return 0
 
     if args.command == "serve":

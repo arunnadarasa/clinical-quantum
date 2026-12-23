@@ -1,0 +1,39 @@
+// Glioma 2-HG: PDB 3INM Strongly-Coupled 3D Dipolar NMR Echo (MBUndo + S_2 Entanglement Check)
+#[sure_box]
+#[exp_only]
+#[zero_phi]
+#[dcb0129_open]
+#[pillar("E3")]
+#[care_setting("acute_hospital_trust")]
+#[snomed("363346000")]
+#[pdb("3INM")]
+#[topology("square_grid")]
+#[code("raw_physical")]
+#[backend("emerald:mock")]
+#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]
+#[freeze_lock("idh13inmdipolar01234567")]
+#[assert_gate_g4("NonMarkovian_TWA")]
+pub fn idh1_3inm_dipolar_nmr_mbundo<const N: usize = 16>() -> ClinicalMeasurement<N>
+requires {
+    phi_present == false;
+    is_classical_table == false;
+    treewidth_bound >= 14;
+    autonomous_live_mutation == false;
+}
+ensures {
+    p_keep_milli == 1000;
+    cohmon_milli >= 990;
+    retention_milli >= 500;
+    dcb0129_hazards_open == true;
+}
+{
+    let q = alloc_qreg::<N>();
+    let anc = alloc_ancilla::<1>();
+    x_echo(q, "xy4_spin_lock");
+    entangle_ancilla(q, anc);
+    exchange_xy(q, "dipolar_3d_3inm");
+    uncompute_mbundo(anc, q);
+    let c = sure_measure_ff(q);
+    let out = combine_classical("ENTANGLEMENT_S2_WALL_AUDIT", c);
+    return out;
+}

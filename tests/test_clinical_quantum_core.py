@@ -16,6 +16,7 @@ from clinical_quantum import (
     LEAN4_FORMALGEN_THEOREMS,
     LEAN4_MIDDLEWARE_THEOREMS,
     PINNED_JEV_MODEL,
+    QRATTLE_ERROR_CATALOG,
     SNOMED_PRESETS,
     TOP_10_CLINICAL_QUANTUM_RECIPES,
     __version__,
@@ -23,10 +24,13 @@ from clinical_quantum import (
     audit_sdk_hygiene,
     build_dcb0129_safety_pack,
     compare_ftqc_qec_architectures,
+    compile_qrattle_corpus,
+    compile_qrattle_source,
     compose_and_verify_pipeline,
     evaluate_biotech_dispatch_with_jev,
     evaluate_pitch_with_jev,
     evaluate_proposal_triage,
+    migrate_qiskit_to_qrattle,
     run_all_recipes_via_middleware,
     run_compositional_mutations,
     run_fast_entanglement_spectroscopy_probe,
@@ -50,7 +54,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "0.5.0"
+    assert __version__ == "0.6.0"
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
     assert "Class 41" in tm
@@ -272,16 +276,16 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
     assert r1["suite_sha256"] == r2["suite_sha256"]
 
 
-def test_all_8_class41_katas_21_skills_and_docs_portal_exist() -> None:
+def test_all_9_class41_katas_22_skills_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
-    assert len(katas) == 8
+    assert len(katas) == 9
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     for k in katas:
         proc = subprocess.run([sys.executable, str(k)], capture_output=True, text=True, env=env, timeout=30)
         assert proc.returncode == 0, proc.stderr
 
     skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-    assert len(skills) == 21, f"Expected 21 SKILL.md files, found {len(skills)}"
+    assert len(skills) == 22, f"Expected 22 SKILL.md files, found {len(skills)}"
     for sk in skills:
         txt = sk.read_text(encoding="utf-8")
         assert txt.startswith("---\n"), f"{sk} missing YAML frontmatter"
@@ -332,8 +336,10 @@ def test_all_8_class41_katas_21_skills_and_docs_portal_exist() -> None:
         "scripts/clinical_quantum_hook.py",
         "formal/ClinicalQuantumMiddleware.lean",
         "formal/FormalGenCQ.lean",
+        "formal/QRattleV2.lean",
         "skills/README.md",
         "skills/cq-formalgen-composer/SKILL.md",
+        "skills/cq-qrattle-lang/SKILL.md",
         "docs/.nojekyll",
         "docs/index.html",
         "docs/docs.css",
@@ -464,6 +470,50 @@ def test_frontier_dec23_vec_qldpc_entanglement_nmr_and_pqc_hygiene() -> None:
     assert f1["frontier_suite_sha256"] == f2["frontier_suite_sha256"]
     assert len(f1["clinical_quantum_vs_orcheq"]) == 4
     assert "AGPL-3.0" in f1["sovereign_fdp_interop"]["licence_firewall_rule"]
+
+
+def test_qrattle_v2_verified_compiler_corpus_and_migrator() -> None:
+    """Verify Q-Rattle 2.0 (q-rattlec): 15 error classes, 6 valid + 10 trap kernels, Lean 4 & Qiskit migrator."""
+    import re
+
+    assert len(QRATTLE_ERROR_CATALOG) == 15
+
+    # Lean 4 QRattleV2.lean must have zero sorry and zero custom axioms
+    lean_txt = (ROOT / "formal" / "QRattleV2.lean").read_text(encoding="utf-8")
+    lean_no_comments = re.sub(r"/-.*?-/", "", lean_txt, flags=re.DOTALL)
+    lean_no_comments = re.sub(r"--.*", "", lean_no_comments)
+    assert not re.search(r"\bsorry\b", lean_no_comments)
+    assert not re.search(r"\baxiom\b", lean_no_comments)
+
+    c1 = compile_qrattle_corpus()
+    c2 = compile_qrattle_corpus()
+    assert c1["corpus_sha256"] == c2["corpus_sha256"]
+    assert c1["all_valid_compiled"] is True and len(c1["valid_kernels"]) == 6
+    assert c1["all_traps_caught_at_compile_time"] is True and len(c1["illegal_compile_fail_kernels"]) == 10
+
+    traps = {t["source_file"]: t["error_codes"] for t in c1["illegal_compile_fail_kernels"]}
+    assert "QRATTLE_E001_LINEAR_NO_CLONING" in traps["fail_01_linear_no_cloning.qrattle"]
+    assert "QRATTLE_E002_QUBIT_LEAK" in traps["fail_02_unconsumed_qubit_leak.qrattle"]
+    assert "QRATTLE_E003_MAYBE_BOX_POSTSELECTION" in traps["fail_03_maybe_box_postselect.qrattle"]
+    assert "QRATTLE_E004_CLASSICAL_TABLE_OR_SPARSE_SDOH" in traps["fail_04_gp_emis_tabular_qml.qrattle"]
+    assert "QRATTLE_E009_PHI_TAINT_NONINTERFERENCE" in traps["fail_05_secret_phi_taint_leak.qrattle"]
+    assert "QRATTLE_E010_TWIST_ENTANGLED_ANCILLA_DROP" in traps["fail_06_entangled_ancilla_drop.qrattle"]
+    assert "QRATTLE_E011_FTQC_TOPOLOGY_OR_FREEZE_LOCK" in traps["fail_07_planar_square_grid_dfs3.qrattle"]
+    assert "QRATTLE_E012_FINOPS_BUDGET_EXCEEDED" in traps["fail_08_sirius_mock_budget_exceeded.qrattle"]
+    assert "QRATTLE_E013_INVALID_SNOMED_VERHOEFF" in traps["fail_09_corrupted_snomed_verhoeff.qrattle"]
+    assert "QRATTLE_E014_SHARED_QUBIT_OR_BATCH_CONFLICT" in traps["fail_10_mixed_batch_and_closed_dcb0129.qrattle"]
+    assert "QRATTLE_E007_DCB0129_HAZARD_CLOSED" in traps["fail_10_mixed_batch_and_closed_dcb0129.qrattle"]
+
+    # Verify Qiskit -> Q-Rattle 2.0 migration produces a compilable $0.00 kernel
+    mig = migrate_qiskit_to_qrattle(
+        "from qiskit import QuantumCircuit\nqc = QuantumCircuit(8)\nqc.h(0)\nqc.cx(0, 1) # anc\nqc.reset(0)\n# sirius:mock\n",
+        kernel_name="test_mig_kernel",
+    )
+    assert len(mig["detected_hazards"]) >= 2
+    compiled_mig = compile_qrattle_source(mig["qrattle_source"])
+    assert compiled_mig.effective_cost_usd == 0.0
+    assert compiled_mig.eliminated_mid_circuit_resets >= 1
+    assert compiled_mig.uses_mbundo_uncomputation is True
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:

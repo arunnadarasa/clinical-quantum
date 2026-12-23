@@ -1,0 +1,14 @@
+// ILLEGAL TRAP E004: SafeCQ P09 GP EMIS Tabular EHR QML Blocked at Compile Time
+#[sure_box]
+#[exp_only]
+#[zero_phi]
+#[dcb0129_open]
+pub fn fail_04_gp_emis_tabular_qml<const N: usize = 8>() -> ClinicalMeasurement<N>
+requires { phi_present == false; is_classical_table == true; treewidth_bound >= 2; }
+ensures { p_keep_milli == 1000; cohmon_milli >= 990; dcb0129_hazards_open == true; }
+{
+    let t = load_classical_ehr_table("gp_emis_qof_csv");
+    let q = alloc_qreg::<N>();
+    let c = sure_measure_ff(q);
+    return c;
+}

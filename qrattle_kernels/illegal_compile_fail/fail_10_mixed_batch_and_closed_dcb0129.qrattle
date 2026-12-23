@@ -1,0 +1,18 @@
+// ILLEGAL TRAP E014 + E007: Mixed HAZ-IQM-BATCH-001 Measurement Keys + Closed DCB0129 Hazards
+#[sure_box]
+#[zero_phi]
+#[dcb0129_open]
+#[topology("square_grid")]
+#[code("dfs2")]
+#[backend("emerald:mock")]
+pub fn fail_10_mixed_batch_and_closed_dcb0129<const N: usize = 8>() -> ClinicalMeasurement<N>
+requires { phi_present == false; is_classical_table == false; treewidth_bound >= 8; }
+ensures { p_keep_milli == 1000; cohmon_milli >= 990; dcb0129_hazards_open == false; }
+{
+    let q1 = alloc_qreg::<N>();
+    let q2 = alloc_qreg::<N>();
+    let c1 = measure_key(q1, "key_alpha");
+    let c2 = measure_key(q2, "key_beta");
+    let out = combine_classical("MIXED_BATCH", c1, c2);
+    return out;
+}

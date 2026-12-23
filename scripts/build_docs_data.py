@@ -22,6 +22,7 @@ from clinical_quantum.dcb0129 import (
 from clinical_quantum.formalgen import run_formalgen_cq_suite
 from clinical_quantum.frontier_qec_and_diagnostics import run_frontier_dec23_suite
 from clinical_quantum.middleware import LEAN4_MIDDLEWARE_THEOREMS, run_middleware_adversarial_self_test
+from clinical_quantum.qrattle import QRATTLE_ERROR_CATALOG, compile_qrattle_corpus
 from clinical_quantum.recipes import TOP_10_CLINICAL_QUANTUM_RECIPES, run_all_recipes_via_middleware
 from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
 from clinical_quantum.skqd import run_skqd_dual_regime_suite
@@ -38,6 +39,7 @@ def main() -> int:
     dcb = build_dcb0129_safety_pack()
     formalgen = run_formalgen_cq_suite()
     frontier = run_frontier_dec23_suite(seed=42)
+    qrattle_corpus = compile_qrattle_corpus()
 
     snomed_data = {}
     for key, fn in SNOMED_PRESETS.items():
@@ -99,6 +101,8 @@ def main() -> int:
         "dcb0129_hazards": dcb.to_dict()["hazards"],
         "formalgen": formalgen,
         "frontier": frontier,
+        "qrattle_corpus": qrattle_corpus,
+        "qrattle_error_catalog": QRATTLE_ERROR_CATALOG,
     }
 
     out_path = ROOT / "docs" / "workbench" / "app_data.js"

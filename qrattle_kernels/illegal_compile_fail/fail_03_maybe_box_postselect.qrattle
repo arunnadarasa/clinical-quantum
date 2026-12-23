@@ -1,0 +1,13 @@
+// ILLEGAL TRAP E003: Maybe-Box Post-Selection Violating Sure-Box (H-MEDQ-04)
+#[sure_box]
+#[zero_phi]
+#[dcb0129_open]
+pub fn fail_03_maybe_box_postselect<const N: usize = 8>() -> ClinicalMeasurement<N>
+requires { phi_present == false; is_classical_table == false; treewidth_bound >= 8; }
+ensures { p_keep_milli == 1000; cohmon_milli >= 990; dcb0129_hazards_open == true; }
+{
+    let q = alloc_qreg::<N>();
+    h(q);
+    let c = maybe_postselect(q);
+    return c;
+}

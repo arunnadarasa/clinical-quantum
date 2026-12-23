@@ -1,0 +1,41 @@
+// Early-FTQC Gigaquop Sizing: Preskill UQ [[306,54,18]] Single-Shot + VEC (1/F) + MQSC IBM QDMI
+#[sure_box]
+#[exp_only]
+#[zero_phi]
+#[dcb0129_open]
+#[vec_postproc]
+#[pillar("E2")]
+#[care_setting("acute_hospital_trust")]
+#[snomed("372756006")]
+#[pdb("1OG5")]
+#[topology("neutral_atom_array")]
+#[code("uq_306_54_18")]
+#[backend("local_selene_sim")]
+#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]
+#[freeze_lock("uq3065418vec01234567890")]
+#[assert_gate_g4("1D_MPS")]
+pub fn uq_single_shot_306_54_18_vec<const N: usize = 12>() -> ClinicalMeasurement<N>
+requires {
+    phi_present == false;
+    is_classical_table == false;
+    treewidth_bound >= 12;
+    autonomous_live_mutation == false;
+}
+ensures {
+    p_keep_milli == 1000;
+    cohmon_milli >= 995;
+    retention_milli >= 400;
+    dcb0129_hazards_open == true;
+}
+pipeline {
+    M02_PDB_PYSCF_ACTIVE_SITE |> M06_IBM_QISKIT_SQD_COMPILE |> M14_MQT_QCEC_QASM3_HH_ION |> M25_MQSC_IBM_QDMI_BRIDGE |> M27_VEC_SYNDROME_POSTPROC |> M21_GATE_G4_SPOILER_AUDIT
+}
+{
+    let q = alloc_qreg::<N>();
+    h(q);
+    dyn_step(q, "uq_path_graph_2round");
+    reset_qubit(q);
+    let c = sure_measure_ff(q);
+    let out = combine_classical("VEC_DUAL_DECODER_1_OVER_F", c);
+    return out;
+}

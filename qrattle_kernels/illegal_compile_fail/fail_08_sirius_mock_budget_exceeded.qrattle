@@ -1,0 +1,17 @@
+// ILLEGAL TRAP E012: Compile-Time Graded FinOps Budget Block (IQM sirius:mock = 0.67 cr/s!)
+#[sure_box]
+#[zero_phi]
+#[dcb0129_open]
+#[topology("star_resonator")]
+#[code("raw_physical")]
+#[backend("sirius:mock")]
+#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]
+pub fn fail_08_sirius_mock_budget_exceeded<const N: usize = 8>() -> ClinicalMeasurement<N>
+requires { phi_present == false; is_classical_table == false; treewidth_bound >= 8; }
+ensures { p_keep_milli == 1000; cohmon_milli >= 990; dcb0129_hazards_open == true; }
+{
+    let q = alloc_qreg::<N>();
+    h(q);
+    let c = sure_measure_ff(q);
+    return c;
+}

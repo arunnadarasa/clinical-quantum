@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Clinical Quantum® — Open-Source Middleware, Workbench &amp; Class-41 Academy</title>
-  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + Rust + Lean 4), FormalGen-CQ, VEC 1/F, Single-Shot qLDPC, Zero-PHI NHS DCB0129 Governance, 8 Class-41 Katas, 21 Agent Skills, and Zero-Install Interactive Workbench." />
+  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + Rust + Q-Rattle 2.0 + Lean 4), FormalGen-CQ, VEC 1/F, Single-Shot qLDPC, Zero-PHI NHS DCB0129 Governance, 9 Class-41 Katas, 22 Agent Skills, and Zero-Install Interactive Workbench." />
   <link rel="icon" type="image/svg+xml" href="./assets/clinical-quantum-mark.svg" />
   <link rel="stylesheet" href="./docs.css" />
 </head>
@@ -41,10 +41,11 @@
       <a class="nav-link" href="#governance">SNOMED CT, SDE &amp; DCB0129</a>
       <a class="nav-link" href="#hygiene">QCEC, Dead-SDKs &amp; Radar</a>
       <a class="nav-link" href="#formalgen">FormalGen-CQ &amp; Frontier QEC</a>
+      <a class="nav-link" href="#qrattle">Q-Rattle 2.0 Language</a>
       <a class="nav-link" href="#jev">Optional Veto-Only Jev</a>
       <div class="nav-group-label">Class-41 Academy</div>
-      <a class="nav-link" href="#katas">8 Learning Katas (K1–K8)</a>
-      <a class="nav-link" href="#skills">21 Agent Skills (SKILL.md)</a>
+      <a class="nav-link" href="#katas">9 Learning Katas (K1–K9)</a>
+      <a class="nav-link" href="#skills">22 Agent Skills (SKILL.md)</a>
       <a class="nav-link" href="#fork">Fork, Credits &amp; Trademark</a>
       <div class="nav-group-label">Interactive Tool</div>
       <a class="nav-link" href="./workbench/"><strong>Launch Live Workbench →</strong></a>
@@ -65,15 +66,15 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="./workbench/">Launch Interactive Workbench →</a>
-          <a class="btn btn-teal" href="#katas">Explore 8 Class-41 Katas</a>
-          <a class="btn btn-outline-light" href="#skills">21 Agent Skills</a>
+          <a class="btn btn-teal" href="#katas">Explore 9 Class-41 Katas</a>
+          <a class="btn btn-outline-light" href="#skills">22 Agent Skills</a>
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
-          <span class="meta-pill">v0.5.0 Dec 23 Frontier + FormalGen-CQ</span>
+          <span class="meta-pill">v0.6.0 Q-Rattle 2.0 + Frontier QEC</span>
           <span class="meta-pill">Zero PHI (H-MEDQ-05)</span>
           <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
-          <span class="meta-pill">28/28 Lean 4 Proofs (0 sorry)</span>
+          <span class="meta-pill">36/36 Lean 4 Proofs (0 sorry)</span>
           <span class="meta-pill">Rust QDMI + MQSC IBM Bridge</span>
           <span class="meta-pill">Zero Node / Air-Gapped</span>
         </div>
@@ -82,12 +83,12 @@
       <section class="doc-section" aria-label="Key Architecture Metrics">
         <div class="grid-4">
           <div class="card accent-blue">
-            <div class="kpi-num">6 Stages</div>
-            <div class="kpi-lbl">OpenMedQ-MW pre-flight, compile, verify &amp; SHA-256 seal</div>
+            <div class="kpi-num">15 Passes</div>
+            <div class="kpi-lbl">Q-Rattle 2.0 (<code>q-rattlec</code>) compile-time clinical &amp; linear safety checks</div>
           </div>
           <div class="card accent-teal">
-            <div class="kpi-num">28 / 28</div>
-            <div class="kpi-lbl">Machine-checked Lean 4 theorems (13 MW + 15 FormalGen-CQ, <code>0 sorry</code>)</div>
+            <div class="kpi-num">36 / 36</div>
+            <div class="kpi-lbl">Machine-checked Lean 4 theorems (13 MW + 15 FormalGen + 8 Q-Rattle, <code>0 sorry</code>)</div>
           </div>
           <div class="card accent-blue">
             <div class="kpi-num">27 + 10</div>
@@ -343,6 +344,26 @@ clinical-quantum serve --port 18780</pre>
         </p>
       </section>
 
+      <section id="qrattle" class="doc-section">
+        <h2>Q-Rattle 2.0 (<code>q-rattlec</code>): Safety-Critical Clinical Quantum Language</h2>
+        <p>
+          Open-sourced in <code>v0.6.0</code>, <strong>Q-Rattle 2.0</strong> (<code>clinical_quantum.qrattle</code>) is a Rust-inspired,
+          dependently and linearly typed programming language built specifically for clinical quantum engineering. It compiles
+          <code>.qrattle</code> kernels through <strong>15 compile-time safety error classes (<code>E001</code>–<code>E015</code>)</strong>
+          into <code>OpenQASM 3.0</code>, <code>Quantinuum Guppy</code>, <code>FormalGen-CQ</code> pipelines, and zero-<code>sorry</code>
+          <code>Lean 4</code> verification conditions (<code>formal/QRattleV2.lean</code>, <code>8/8</code> theorems):
+        </p>
+        <ul>
+          <li><strong>Quantum Information-Flow <code>SecretPHI</code> Taint (<code>E009</code>, <code>arXiv:2611.14147</code>):</strong> Proves patient secrets cannot leak into quantum rotation angles or entangled registers even when <code>#[zero_phi]</code> is declared.</li>
+          <li><strong>Twist Purity + <code>MBUndo</code> Uncomputation (<code>E010</code>, <code>arXiv:2611.02345</code>):</strong> Rejects naive drops of entangled ancillas and lowers <code>uncompute_mbundo(anc, data)</code> into sound <code>X</code>-basis measurement + Pauli-<code>Z</code> feedforward.</li>
+          <li><strong>Dynamic Circuit Reset Folding (<code>arXiv:2605.28439</code>) &amp; FTQC / FinOps / SNOMED Types (<code>E011</code>–<code>E015</code>):</strong> Symbolically folds mid-circuit resets into Reset-Free Pauli Frames, blocks planar <code>DFS-3</code>, <code>sirius:mock</code> (<code>0.67 cr/s</code>), corrupted Verhoeff SNOMED codes, and mixed <code>HAZ-IQM-BATCH-001</code> measurement keys (<code>arXiv:2611.04274</code>) <em>before execution</em>.</li>
+        </ul>
+        <p>
+          Edit, break, migrate raw Qiskit, and compile live <code>.qrattle</code> kernels in
+          <a href="./workbench/"><strong>Workbench Tab 8 (Q-Rattle 2.0 Playground) →</strong></a> or via <code>clinical-quantum compile --check-all</code>.
+        </p>
+      </section>
+
       <section id="jev" class="doc-section">
         <h2>Strictly Opt-In Veto-Only Semantic Advisor (<code>jev-1.16.0 LTSafe</code>)</h2>
         <div class="callout info">
@@ -355,10 +376,10 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="katas" class="doc-section">
-        <h2>Class-41 Learning Academy: 8 Runnable Katas (<code>$0.00</code>)</h2>
+        <h2>Class-41 Learning Academy: 9 Runnable Katas (<code>$0.00</code>)</h2>
         <p>Every kata runs offline in seconds with zero cloud spend across GP practices, community pharmacies, hospitals, and quantum labs. Filter by role:</p>
         <div class="chip-rail" role="tablist" aria-label="Filter learning katas by role" style="margin-bottom: 12px;">
-          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 8 Katas</button>
+          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 9 Katas</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="clinician">GP, Pharmacy &amp; CCIO Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="quantum">Quantum Scientist Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="joint">Joint Interdisciplinary</button>
@@ -413,6 +434,12 @@ clinical-quantum serve --port 18780</pre>
             <p>Run 0-extra-qubit VEC bias cancellation, size UQ Single-Shot &amp; Zero-Aux BB Dissection, probe <code>S_2</code> entanglement walls, certify MQSC <code>ibm-qdmi-device</code>, and quarantine unverified crypto PQC.</p>
             <code>python katas/K8_vec_single_shot_qldpc_and_qdmi.py</code>
           </div>
+          <div class="card accent-crimson kata-card" data-track="joint">
+            <span class="tag crimson">K9 · Safety-Critical Quantum PL</span>
+            <h3>Q-Rattle 2.0 (<code>q-rattlec</code>) Verified Compiler &amp; Qiskit Migrator</h3>
+            <p>Compile 6 flagship <code>.qrattle</code> kernels to OpenQASM 3, Guppy &amp; Lean 4, catch all 10 compile-fail traps (<code>SecretPHI</code> taint, <code>MBUndo</code>, planar <code>DFS-3</code>, <code>sirius:mock</code>, Verhoeff SNOMED), and migrate Qiskit code.</p>
+            <code>python katas/K9_qrattle_v2_verified_compiler.py</code>
+          </div>
         </div>
       </section>
 
@@ -454,7 +481,7 @@ clinical-quantum serve --port 18780</pre>
         </div>
         <div class="code-wrap">
           <div class="code-head">
-            <span>bash · Install SOUL.md, Agent Plugin &amp; All 21 Skills (Antigravity · OpenClaw · Hermes · OpenCode · Claude Code · Codex · Grok Build)</span>
+            <span>bash · Install SOUL.md, Agent Plugin &amp; All 22 Skills (Antigravity · OpenClaw · Hermes · OpenCode · Claude Code · Codex · Grok Build)</span>
             <button class="copy-btn" type="button" data-copy-target="code-skills">Copy</button>
           </div>
           <pre id="code-skills"># Google Antigravity
@@ -478,8 +505,8 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
         </div>
 
         <div class="chip-rail" role="tablist" aria-label="Filter agent skills by category" style="margin: 12px 0;">
-          <button class="filter-chip skill-filter-chip active" type="button" data-cat="all">All 21 Skills</button>
-          <button class="filter-chip skill-filter-chip" type="button" data-cat="umbrella">Governance &amp; Verification (5)</button>
+          <button class="filter-chip skill-filter-chip active" type="button" data-cat="all">All 22 Skills</button>
+          <button class="filter-chip skill-filter-chip" type="button" data-cat="umbrella">Governance &amp; Verification (6)</button>
           <button class="filter-chip skill-filter-chip" type="button" data-cat="qpu">QPU, HPC &amp; Cloud Adapters (11)</button>
           <button class="filter-chip skill-filter-chip" type="button" data-cat="domain">Chemistry, Sensing &amp; QUBO (5)</button>
         </div>
@@ -489,6 +516,11 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
             <span class="tag">Umbrella</span>
             <h3><code>clinical-quantum</code></h3>
             <p>8-Stage Primary-to-Tertiary Lifecycle (GP/PCN/Pharmacy/Hospital), OpenMedQ-MW, SNOMED Verhoeff &amp; DCB0129/CSC-QT.</p>
+          </div>
+          <div class="card accent-blue skill-card" data-cat="umbrella">
+            <span class="tag">Quantum Safety PL</span>
+            <h3><code>cq-qrattle-lang</code></h3>
+            <p>Q-Rattle 2.0 (<code>q-rattlec</code>) 15-pass compiler: <code>SecretPHI</code> taint, <code>MBUndo</code>, Pauli-frame folding, Qiskit migration &amp; Lean 4 VCs.</p>
           </div>
           <div class="card accent-blue skill-card" data-cat="umbrella">
             <span class="tag">Compositional Proofs</span>

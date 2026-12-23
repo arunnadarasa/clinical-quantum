@@ -1,0 +1,13 @@
+// ILLEGAL TRAP E002: Linear Qubit Leak (allocated ancilla never consumed/uncomputed)
+#[sure_box]
+#[zero_phi]
+#[dcb0129_open]
+pub fn fail_02_unconsumed_qubit_leak<const N: usize = 8>() -> ClinicalMeasurement<N>
+requires { phi_present == false; is_classical_table == false; treewidth_bound >= 8; }
+ensures { p_keep_milli == 1000; cohmon_milli >= 990; dcb0129_hazards_open == true; }
+{
+    let q = alloc_qreg::<N>();
+    let leaked_anc = alloc_ancilla::<1>();
+    let c = sure_measure_ff(q);
+    return c;
+}

@@ -1,0 +1,14 @@
+// ILLEGAL TRAP E013: Corrupted Warfarin SNOMED CT SCTID (372756007 fails Verhoeff D5 check digit!)
+#[sure_box]
+#[zero_phi]
+#[dcb0129_open]
+#[snomed("372756007")]
+pub fn fail_09_corrupted_snomed_verhoeff<const N: usize = 8>() -> ClinicalMeasurement<N>
+requires { phi_present == false; is_classical_table == false; treewidth_bound >= 8; }
+ensures { p_keep_milli == 1000; cohmon_milli >= 990; dcb0129_hazards_open == true; }
+{
+    let q = alloc_qreg::<N>();
+    h(q);
+    let c = sure_measure_ff(q);
+    return c;
+}

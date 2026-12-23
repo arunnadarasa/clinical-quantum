@@ -1,0 +1,41 @@
+// Oncology Ferroptosis: CISD1 [2Fe-2S] (PDB 7P0O) on IQM Emerald 2x3 0-SWAP DFS-2 + Folded Reset
+#[sure_box]
+#[exp_only]
+#[zero_phi]
+#[dcb0129_open]
+#[pillar("E2")]
+#[care_setting("acute_hospital_trust")]
+#[snomed("363346000")]
+#[pdb("7P0O")]
+#[topology("square_grid")]
+#[code("dfs2")]
+#[backend("emerald:mock")]
+#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]
+#[freeze_lock("cisd17p0odfs20123456789")]
+#[assert_gate_g4("1D_MPS")]
+pub fn oncology_cisd1_7p0o_ferroptosis_dfs2<const N: usize = 12>() -> ClinicalMeasurement<N>
+requires {
+    phi_present == false;
+    is_classical_table == false;
+    treewidth_bound >= 10;
+    autonomous_live_mutation == false;
+}
+ensures {
+    p_keep_milli == 1000;
+    cohmon_milli >= 993;
+    retention_milli >= 500;
+    dcb0129_hazards_open == true;
+}
+pipeline {
+    M01_SNOMED_VERHOEFF_GP |> M02_PDB_PYSCF_ACTIVE_SITE |> M07_IQM_EMERALD_DFS2_COMPILE |> M13_MQT_QCEC_QASM3_GRID |> M16_IQM_EMERALD_MOCK |> M21_GATE_G4_SPOILER_AUDIT
+}
+{
+    let q = alloc_qreg::<N>();
+    dyn_step(q, "fwd_half");
+    exchange_xy(q, "fe2s2_bridge");
+    reset_qubit(q);
+    rz(q, 1);
+    let c = sure_measure_ff(q);
+    let out = combine_classical("ZERO_CONFOUND_SKQD", c);
+    return out;
+}

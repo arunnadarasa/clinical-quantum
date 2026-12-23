@@ -1,0 +1,44 @@
+// Primary Care GP SMR: Clopidogrel CYP2C19 Active-Site PGx (Quantinuum Iceberg + MBUndo + VEC)
+#[sure_box]
+#[exp_only]
+#[zero_phi]
+#[dcb0129_open]
+#[vec_postproc]
+#[pillar("E2")]
+#[care_setting("gp_practice_pcn")]
+#[snomed("386952008, 182836005")]
+#[pdb("4GQS")]
+#[topology("all_to_all_qccd")]
+#[code("iceberg_qed")]
+#[backend("Helios-1E-lite")]
+#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]
+#[freeze_lock("cyp2c19iceberg0123456789")]
+#[assert_gate_g4("SHCI")]
+pub fn gp_smr_cyp2c19_pgx_iceberg<const N: usize = 12>() -> ClinicalMeasurement<N>
+requires {
+    phi_present == false;
+    is_classical_table == false;
+    treewidth_bound >= 12;
+    autonomous_live_mutation == false;
+}
+ensures {
+    p_keep_milli == 1000;
+    cohmon_milli >= 992;
+    retention_milli >= 650;
+    dcb0129_hazards_open == true;
+}
+pipeline {
+    M01_SNOMED_VERHOEFF_GP |> M02_PDB_PYSCF_ACTIVE_SITE |> M05_QUANTINUUM_GUPPY_ICEBERG |> M12_MQT_QCEC_GUPPY_VERIFY |> M15_QUANTINUUM_HELIOS_1E_LITE |> M27_VEC_SYNDROME_POSTPROC |> M21_GATE_G4_SPOILER_AUDIT
+}
+{
+    let q = alloc_qreg::<N>();
+    let anc = alloc_ancilla::<1>();
+    h(q);
+    entangle_ancilla(q, anc);
+    dyn_step(q, "cyp2c19_heme_casci");
+    rz(q, 2);
+    uncompute_mbundo(anc, q);
+    let c = sure_measure_ff(q);
+    let out = combine_classical("VEC_1_OVER_F", c);
+    return out;
+}
