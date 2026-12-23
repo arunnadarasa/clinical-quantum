@@ -54,6 +54,8 @@ EXTERNAL_MEDCALC_BENCH_ID = "nsk7153/MedCalc-Bench-Verified"
 SAFE_MEDCALC_AST_NODES = (
     ast.Module,
     ast.Assign,
+    ast.AugAssign,
+    ast.If,
     ast.Name,
     ast.Load,
     ast.Store,
@@ -105,7 +107,12 @@ def execute_ast_medcalc_sandbox(code_str: str, inputs: dict[str, Any]) -> dict[s
     """Execute clinical calculation Python inside an AST-whitelisted zero-egress sandbox."""
     if len(code_str) > 4000:
         raise ValueError("MedCalc code exceeds 4000-char safety bound.")
-    tree = ast.parse(code_str, mode="exec")
+    # Allow strictly benign `import math` lines (math is already pre-injected); any other import is rejected by AST!
+    cleaned_lines = [
+        ln for ln in code_str.splitlines()
+        if ln.strip() != "import math"
+    ]
+    tree = ast.parse("\n".join(cleaned_lines), mode="exec")
     for node in ast.walk(tree):
         if not isinstance(node, SAFE_MEDCALC_AST_NODES):
             raise ValueError(f"Blocked unsafe AST node in MedCalc sandbox: {type(node).__name__}")
@@ -942,23 +949,18 @@ def build_medgemma2_qrattle_dataset(*, verify_all: bool = True) -> dict[str, Any
         + _build_track5_l9_cognition_examples()
     )
 
-    # Deterministic stratified split (80% train / 10% validation / 10% test per track)
-    by_track: dict[str, list[dict[str, Any]]] = {}
+    # Deterministic subtask-stratified split (80% train / 10% validation / 10% test inside every (track, subtask))
+    by_subtask: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    track_counts: dict[str, int] = {}
     for r in raw_rows:
-        by_track.setdefault(r["track"], []).append(r)
+        track_counts[r["track"]] = track_counts.get(r["track"], 0) + 1
+        by_subtask.setdefault((r["track"], r["subtask"]), []).append(r)
 
     splits: dict[str, list[dict[str, Any]]] = {"train": [], "validation": [], "test": []}
-    track_counts: dict[str, int] = {}
     verified_passes = 0
 
-    for track_name in sorted(by_track.keys()):
-        items = by_track[track_name]
-        track_counts[track_name] = len(items)
-        n = len(items)
-        n_test = max(1, round(n * 0.10))
-        n_val = max(1, round(n * 0.10))
-        n_train = n - n_val - n_test
-
+    for key in sorted(by_subtask.keys()):
+        items = by_subtask[key]
         for idx, item in enumerate(items):
             # Build TRL-native conversational schema (ready for SFTTrainer & GRPOTrainer!)
             messages = [
@@ -991,12 +993,14 @@ def build_medgemma2_qrattle_dataset(*, verify_all: bool = True) -> dict[str, Any
                 "simulation_only": True,
                 "dcb0129_hazards_open": True,
             }
-            if idx < n_train:
-                splits["train"].append(record)
-            elif idx < n_train + n_val:
+            # Strided 80/10/10 per subtask so every MedCalc formula & Q-Rattle mode appears in train, val & test
+            mod = idx % 10
+            if mod == 9:
+                splits["test"].append(record)
+            elif mod == 8:
                 splits["validation"].append(record)
             else:
-                splits["test"].append(record)
+                splits["train"].append(record)
 
     # Adversarial negative verification: ensure 5 hard-veto traps all score 0.000!
     adversarial_negatives = [

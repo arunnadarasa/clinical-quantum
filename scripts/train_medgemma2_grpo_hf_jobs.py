@@ -2,10 +2,10 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
-#   "torch>=2.5.0",
-#   "transformers>=4.51.0",
+#   "torch>=2.6.0",
+#   "transformers>=5.15.0",
 #   "trl>=0.16.0",
-#   "peft>=0.14.0",
+#   "peft>=0.15.0",
 #   "datasets>=3.0.0",
 #   "accelerate>=1.0.0",
 #   "huggingface_hub>=0.28.0",
@@ -144,7 +144,8 @@ def main() -> int:
         "external_antiregression_dataset": EXTERNAL_MEDCALC_BENCH_ID,
         "hub_model_id": args.hub_model_id,
         "vision_layers_frozen": True,
-        "lora_target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
+        "audio_layers_frozen": True,
+        "lora_target_modules": r".*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|o_proj)$",
         "sft_epochs": args.sft_epochs,
         "grpo_steps": args.grpo_steps,
         "hai_def_gate_required": True,
@@ -157,7 +158,7 @@ def main() -> int:
     import torch
     from datasets import load_dataset
     from peft import LoraConfig, get_peft_model
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoModelForMultimodalLM, AutoProcessor
     from trl import GRPOConfig, GRPOTrainer, SFTConfig, SFTTrainer
 
     hf_token = os.environ.get("HF_TOKEN")
@@ -165,10 +166,11 @@ def main() -> int:
         raise RuntimeError("HF_TOKEN missing. Pass --secrets HF_TOKEN and accept the HAI-DEF gate first.")
 
     ds = load_dataset(args.dataset_id)
-    tokenizer = AutoTokenizer.from_pretrained(args.base_model, token=hf_token)
-    model = AutoModelForCausalLM.from_pretrained(
+    processor = AutoProcessor.from_pretrained(args.base_model, token=hf_token)
+    tokenizer = processor.tokenizer if hasattr(processor, "tokenizer") else processor
+    model = AutoModelForMultimodalLM.from_pretrained(
         args.base_model,
-        torch_dtype=torch.bfloat16,
+        dtype=torch.bfloat16,
         device_map="auto",
         token=hf_token,
     )
@@ -176,7 +178,7 @@ def main() -> int:
         r=16,
         lora_alpha=32,
         lora_dropout=0.05,
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+        target_modules=r".*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|o_proj)$",
         bias="none",
         task_type="CAUSAL_LM",
     )

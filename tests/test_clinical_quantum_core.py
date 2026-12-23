@@ -74,7 +74,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "1.3.0"
+    assert __version__ == "1.3.1"
     assert (ROOT / "CITATION.cff").is_file()
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
@@ -889,16 +889,16 @@ def test_v130_l9_cognition_and_medgemma2_rlvr_suite() -> None:
     assert ablation["rogue_attribution"]["recall_pct"] == 100.0
     assert (ROOT / "mas_lab" / "clinical_quantum_mdt.yaml").is_file()
 
-    # 4. AST MedCalc sandbox executes valid SI clinical equations and blocks unsafe AST
+    # 4. AST MedCalc sandbox executes valid SI clinical equations (incl. safe ast.If & benign import math) and blocks unsafe AST
     calc = execute_ast_medcalc_sandbox(
-        "mosteller_bsa_m2 = round(math.sqrt((height_cm * weight_kg) / 3600.0), 3)",
-        {"height_cm": 165.0, "weight_kg": 68.0},
+        "import math\nfactor = 0.85\nif sex == 'M':\n    factor = 1.0\nmosteller_bsa_m2 = round(math.sqrt((height_cm * weight_kg) / 3600.0), 3)",
+        {"height_cm": 165.0, "weight_kg": 68.0, "sex": "F"},
     )
     assert abs(calc["mosteller_bsa_m2"] - 1.765) < 0.01
     with pytest.raises(ValueError):
         execute_ast_medcalc_sandbox("import os\nx = 1", {})
 
-    # 5. Full 600-example 5-track Apache-2.0 dataset self-verifies 600/600 & blocks 5/5 hard safety traps
+    # 5. Full 600-example 5-track Apache-2.0 dataset self-verifies 600/600, subtask-stratified across train & test, & blocks 5/5 hard safety traps
     ds = build_medgemma2_qrattle_dataset(verify_all=True)
     sm = ds["summary"]
     assert sm["all_verified"] is True
@@ -907,6 +907,11 @@ def test_v130_l9_cognition_and_medgemma2_rlvr_suite() -> None:
     assert sm["phi_present"] is False and sm["simulation_only"] is True
     assert sm["adversarial_hard_veto_blocks"] == "5/5"
     assert sum(sm["split_counts"].values()) == 600
+    t2_train_subs = {r["subtask"] for r in ds["splits"]["train"] if r["track"] == "medcalc_ast_sandbox"}
+    t2_test_subs = {r["subtask"] for r in ds["splits"]["test"] if r["track"] == "medcalc_ast_sandbox"}
+    assert len(t2_train_subs) == 8 and t2_test_subs == t2_train_subs
+    t1_test_subs = {r["subtask"] for r in ds["splits"]["test"] if r["track"] == "qrattle_synthesis_repair"}
+    assert t1_test_subs == {"synthesize_valid_qrb125", "diagnose_trap_e001_e025", "repair_to_valid_kernel"}
 
     # 6. Hard safety veto scores 0.000 on PHI leakage
     veto = score_medgemma_rlvr_completion(

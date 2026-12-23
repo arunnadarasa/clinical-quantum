@@ -1,6 +1,6 @@
 {
   "name": "clinical-quantum",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Clinical Quantum® — Open-source NHS Clinical Quantum Middleware (OpenMedQ-MW), Q-Rattle 2.3 verified language (q-rattlec), Layer-9 Clinical ACCORD/CONCORD/RADAR governance, MedGemma 2 RLVR verifier, FormalGen-CQ compositional proofs, 23 zero-PII simulator-first quantum skills, and fail-closed Zero-PHI + $0.00 FinOps safety hooks.",
   "author": {
     "name": "Arun Nadarasa"
