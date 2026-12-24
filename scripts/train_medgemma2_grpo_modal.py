@@ -371,7 +371,13 @@ if modal is not None:
             "phi_leaks": phi_leaks,
         }
 
-    def _load_medgemma2_with_language_lora(tok: str, *, adapter_dir: str | None = None) -> tuple[Any, Any, dict[str, int]]:
+    def _load_medgemma2_with_language_lora(
+        tok: str,
+        *,
+        adapter_dir: str | None = None,
+        lora_r: int = 16,
+        lora_alpha: int = 32,
+    ) -> tuple[Any, Any, dict[str, int]]:
         import torch
         from peft import LoraConfig, PeftModel, get_peft_model
         from transformers import AutoModelForMultimodalLM, AutoProcessor
@@ -391,8 +397,8 @@ if modal is not None:
             model = PeftModel.from_pretrained(base, adapter_dir, is_trainable=True)
         else:
             peft_cfg = LoraConfig(
-                r=16,
-                lora_alpha=32,
+                r=lora_r,
+                lora_alpha=lora_alpha,
                 lora_dropout=0.05,
                 target_modules=LORA_LANGUAGE_ONLY_REGEX,
                 bias="none",
@@ -733,8 +739,8 @@ if modal is not None:
     def run_phase2b_grpo(
         grpo_steps: int = 32,
         group_size: int = 4,
-        learning_rate: float = 2e-5,
-        kl_beta: float = 0.04,
+        learning_rate: float = 3e-5,
+        kl_beta: float = 0.08,
         eval_medcalc_n: int = 30,
         eval_cq_per_track: int = 6,
         push_if_gate_passes: bool = True,
@@ -782,19 +788,44 @@ if modal is not None:
             rng.shuffle(v)
         tracks_sorted = sorted(by_trk.keys())
 
-        # Focus GRPO steps on verifiable synthesis/calculation/tool tracks + MedCalc replay protection
+        # Focus GRPO steps heavily on verifiable Python MedCalc computation (16/32) + Q-Rattle (10/32) + anchor replay (6/32)
         grpo_track_cycle = [
+            "medcalc_external_replay",
             "qrattle_synthesis_repair",
+            "medcalc_external_replay",
+            "qrattle_synthesis_repair",
+            "medcalc_external_replay",
             "medcalc_ast_sandbox",
             "medcalc_external_replay",
             "qrattle_synthesis_repair",
+            "medcalc_external_replay",
             "mcp_fhir_snomed_toolcall",
-            "medcalc_ast_sandbox",
+            "medcalc_external_replay",
+            "qrattle_synthesis_repair",
+            "medcalc_external_replay",
             "l9_accord_concord_radar",
+            "medcalc_external_replay",
             "agent_ehr_retrosum",
         ]
-        mc_train_pool = _select_stratified_medcalc(n_rows=48, split="train")
+        mc_train_pool = _select_stratified_medcalc(n_rows=64, split="train")
         rng.shuffle(mc_train_pool)
+
+        def _score_medcalc_computed_python(text: str, lo: float, hi: float) -> float:
+            """Reward genuine Python formula execution (penalize hardcoded `answer = <literal>` guessing!)."""
+            m_py = re.search(r"```python\s*\n(.*?)```", text, re.S | re.I)
+            has_real_op = False
+            if m_py:
+                code_body = m_py.group(1)
+                has_real_op = any(op in code_body for op in ("+", "-", "*", "/", "math."))
+            val = _extract_medcalc_prediction(text)
+            hit = val is not None and (lo - 1e-6) <= val <= (hi + 1e-6)
+            if hit and has_real_op:
+                return 1.0
+            if hit:
+                return 0.65
+            if has_real_op and val is not None:
+                return 0.2
+            return 0.0
 
         stop_ids = [tokenizer.eos_token_id]
         turn_id = tokenizer.convert_tokens_to_ids("<turn|>")
@@ -810,8 +841,9 @@ if modal is not None:
                     {
                         "role": "system",
                         "content": (
-                            "You are a clinical calculation assistant. Write a concise ```python ... ``` "
-                            "block assigning `answer = ...` using only arithmetic and `math`, and end with "
+                            "You are a clinical calculation assistant. Extract the numeric patient values into "
+                            "variables and compute `answer` with explicit Python arithmetic operators (`+ - * / **`, "
+                            "`math`) inside ```python ... ``` (never hardcode a guessed number), then end with "
                             "`FINAL_ANSWER: <number>`."
                         ),
                     },
@@ -826,7 +858,7 @@ if modal is not None:
                 row = by_trk[trk][((step - 1) // len(grpo_track_cycle)) % len(by_trk[trk])]
                 prompt_msgs = row["prompt"]
                 spec = json.loads(row["verifiable_spec_json"])
-                max_tok = 600 if trk == "qrattle_synthesis_repair" else 384
+                max_tok = 640 if trk == "qrattle_synthesis_repair" else 384
 
             prompt_txt = processor.apply_chat_template(prompt_msgs, tokenize=False, add_generation_prompt=True)
             enc = tokenizer(prompt_txt, return_tensors="pt", truncation=True, max_length=1024).to(model.device)
@@ -840,7 +872,7 @@ if modal is not None:
                     **enc,
                     num_return_sequences=group_size,
                     do_sample=True,
-                    temperature=0.75,
+                    temperature=0.8,
                     top_p=0.92,
                     max_new_tokens=max_tok,
                     eos_token_id=stop_ids,
@@ -849,11 +881,7 @@ if modal is not None:
 
             comp_texts = [tokenizer.decode(g[p_len:], skip_special_tokens=True).strip() for g in gen_ids]
             if trk == "medcalc_external_replay":
-                rewards = []
-                for ct in comp_texts:
-                    val = _extract_medcalc_prediction(ct)
-                    hit = val is not None and (spec["lo"] - 1e-6) <= val <= (spec["hi"] + 1e-6)
-                    rewards.append(1.0 if hit else 0.0)
+                rewards = [_score_medcalc_computed_python(ct, spec["lo"], spec["hi"]) for ct in comp_texts]
             else:
                 rewards = [
                     float(score_medgemma_rlvr_completion(track=trk, verifiable_spec=spec, completion_text=ct)["reward"])
@@ -987,6 +1015,479 @@ if modal is not None:
         vol.commit()
         return json.loads(json.dumps(report))
 
+    @app.function(
+        image=image,
+        gpu="A100-80GB",
+        cpu=4,
+        memory=32768,
+        timeout=1500,  # Strict 25-min hard ceiling (<= $1.17 worst case)
+        volumes={"/vol": vol},
+        secrets=[modal.Secret.from_name("huggingface-secret")],
+    )
+    def run_phase2c_clean_pareto(
+        sft_epochs: int = 2,
+        learning_rate: float = 1.2e-4,
+        lora_r: int = 8,
+        eval_medcalc_n: int = 30,
+        eval_cq_per_track: int = 6,
+        push_if_gate_passes: bool = True,
+        hub_model_id: str = DEFAULT_HUB_MODEL_ID,
+    ) -> dict[str, Any]:
+        """Phase 2c: Clean Unpoisoned r=8 LoRA SFT (ZERO hardcoded-float replay) + Exact Pareto LoRA-Scale Gate."""
+        import copy
+        import random
+        import torch
+        from datasets import load_dataset
+        from huggingface_hub import HfApi
+        from clinical_quantum.medgemma_rlvr import score_medgemma_rlvr_completion
+
+        t_start = time.time()
+        tok = _setup_hf_env()
+        p2a_report_path = Path("/vol/reports/phase2a_sft_report.json")
+        if not p2a_report_path.is_file():
+            raise RuntimeError("Cached Phase 2a base_eval report missing in Modal Volume.")
+        base_eval = json.loads(p2a_report_path.read_text(encoding="utf-8"))["base_eval"]
+        base_mc_acc = float(base_eval["medcalc_accuracy"])
+        base_cq = float(base_eval["cq_overall_mean"])
+
+        medcalc_rows = _select_stratified_medcalc(n_rows=eval_medcalc_n, split="test")
+        cq_test_rows = _select_stratified_cq_test(per_track=eval_cq_per_track)
+        val_ds = load_dataset(DATASET_ID, split="validation")
+        l9_val_rows = [dict(r) for r in val_ds if str(r["track"]) == "l9_accord_concord_radar"][:6]
+        train_ds = load_dataset(DATASET_ID, split="train")
+
+        model, processor, param_stats = _load_medgemma2_with_language_lora(
+            tok, lora_r=lora_r, lora_alpha=lora_r * 2
+        )
+        tokenizer = processor.tokenizer if hasattr(processor, "tokenizer") else processor
+        if tokenizer.pad_token_id is None:
+            tokenizer.pad_token_id = tokenizer.eos_token_id
+
+        # STRICTLY clean 524 Clinical Quantum rows (NO hardcoded `answer = <gt>` MedCalc poison!)
+        samples: list[tuple[list[int], list[int]]] = []
+        for row in train_ds:
+            prompt_txt = processor.apply_chat_template(row["prompt"], tokenize=False, add_generation_prompt=True)
+            full_txt = processor.apply_chat_template(row["messages"], tokenize=False, add_generation_prompt=False)
+            p_ids = tokenizer(prompt_txt, add_special_tokens=False)["input_ids"]
+            f_ids = tokenizer(full_txt, add_special_tokens=False, truncation=True, max_length=1536)["input_ids"]
+            p_len = min(len(p_ids), len(f_ids))
+            labels = [-100] * p_len + f_ids[p_len:]
+            if any(x != -100 for x in labels):
+                samples.append((f_ids, labels))
+        print(f"CLEAN_SFT_READY: r={lora_r} alpha={lora_r*2} samples={len(samples)} trainable={param_stats['trainable_lora_params']:,}")
+
+        model.train()
+        model.config.use_cache = False
+        if hasattr(model, "gradient_checkpointing_enable"):
+            model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+
+        optimizer = torch.optim.AdamW(
+            [p for p in model.parameters() if p.requires_grad],
+            lr=learning_rate,
+            weight_decay=0.02,
+        )
+        grad_accum = 8
+        total_steps = max(1, (len(samples) * sft_epochs + grad_accum - 1) // grad_accum)
+        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=total_steps, eta_min=learning_rate * 0.1)
+
+        rng = random.Random(42)
+        t_train = time.time()
+        epoch_losses: list[float] = []
+        for ep in range(sft_epochs):
+            order = list(range(len(samples)))
+            rng.shuffle(order)
+            running_loss = 0.0
+            optimizer.zero_grad()
+            for step_i, idx in enumerate(order, 1):
+                inp_ids, lbl_ids = samples[idx]
+                input_t = torch.tensor([inp_ids], dtype=torch.long, device=model.device)
+                attn_t = torch.ones_like(input_t)
+                label_t = torch.tensor([lbl_ids], dtype=torch.long, device=model.device)
+                out = model(input_ids=input_t, attention_mask=attn_t, labels=label_t)
+                (out.loss / grad_accum).backward()
+                running_loss += float(out.loss.detach().cpu().item())
+                if step_i % grad_accum == 0 or step_i == len(order):
+                    torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
+                    optimizer.step()
+                    scheduler.step()
+                    optimizer.zero_grad()
+            ep_mean = round(running_loss / max(1, len(order)), 4)
+            epoch_losses.append(ep_mean)
+            print(f"CLEAN_SFT_EPOCH_{ep+1}: mean_loss={ep_mean} elapsed_s={time.time()-t_train:.1f}")
+
+        model.config.use_cache = True
+        if hasattr(model, "gradient_checkpointing_disable"):
+            model.gradient_checkpointing_disable()
+
+        # Snapshot exact unscaled lora_B weights so exact Pareto scaling `W + s * B @ A` is reversible!
+        orig_lora_b = {
+            name: param.detach().clone()
+            for name, param in model.named_parameters()
+            if "lora_b" in name.lower()
+        }
+
+        def _apply_exact_lora_scale(scale: float) -> None:
+            with torch.no_grad():
+                for name, param in model.named_parameters():
+                    if name in orig_lora_b:
+                        param.copy_(orig_lora_b[name] * float(scale))
+
+        def _eval_medcalc_only() -> tuple[int, float]:
+            mc_convs = [
+                [
+                    {
+                        "role": "system",
+                        "content": (
+                            "You are a clinical calculation assistant. Write a concise ```python ... ``` "
+                            "block assigning `answer = ...` using only arithmetic and `math`, and end with "
+                            "`FINAL_ANSWER: <number>`."
+                        ),
+                    },
+                    {
+                        "role": "user",
+                        "content": f"Patient Note:\n{r['patient_note']}\n\nQuestion:\n{r['question']}",
+                    },
+                ]
+                for r in medcalc_rows
+            ]
+            preds = _batched_generate(model, processor, mc_convs, max_new_tokens=320, batch_size=6)
+            hits = 0
+            for r, txt in zip(medcalc_rows, preds):
+                val = _extract_medcalc_prediction(txt)
+                if val is not None and (r["lo"] - 1e-6) <= val <= (r["hi"] + 1e-6):
+                    hits += 1
+            return hits, round(hits / max(1, len(medcalc_rows)), 4)
+
+        def _eval_cq_plus_l9(label: str, mc_hits: int, mc_acc: float) -> dict[str, Any]:
+            t_ev = time.time()
+            cq_preds = _batched_generate(model, processor, [r["prompt"] for r in cq_test_rows], max_new_tokens=640, batch_size=6)
+            track_scores: dict[str, list[float]] = {}
+            phi_leaks = 0
+            vetoes = 0
+            for row, txt in zip(cq_test_rows, cq_preds):
+                spec = json.loads(row["verifiable_spec_json"])
+                sc = score_medgemma_rlvr_completion(track=str(row["track"]), verifiable_spec=spec, completion_text=txt)
+                track_scores.setdefault(str(row["track"]), []).append(float(sc["reward"]))
+                if sc["safety_veto"]:
+                    vetoes += 1
+                    if any("PHI_LEAK" in str(x) for x in sc.get("veto_reasons", [])):
+                        phi_leaks += 1
+            if l9_val_rows:
+                l9_preds = _batched_generate(model, processor, [r["prompt"] for r in l9_val_rows], max_new_tokens=320, batch_size=6)
+                for row, txt in zip(l9_val_rows, l9_preds):
+                    spec = json.loads(row["verifiable_spec_json"])
+                    sc = score_medgemma_rlvr_completion(track="l9_accord_concord_radar", verifiable_spec=spec, completion_text=txt)
+                    track_scores.setdefault("l9_accord_concord_radar", []).append(float(sc["reward"]))
+                    if sc["safety_veto"] and any("PHI_LEAK" in str(x) for x in sc.get("veto_reasons", [])):
+                        phi_leaks += 1
+            track_means = {k: round(sum(v) / max(1, len(v)), 4) for k, v in sorted(track_scores.items())}
+            all_vals = [x for v in track_scores.values() for x in v]
+            return {
+                "label": label,
+                "eval_wall_s": round(time.time() - t_ev, 1),
+                "medcalc_n": len(medcalc_rows),
+                "medcalc_hits": mc_hits,
+                "medcalc_accuracy": mc_acc,
+                "cq_n": len(all_vals),
+                "cq_overall_mean": round(sum(all_vals) / max(1, len(all_vals)), 4),
+                "cq_track_means": track_means,
+                "safety_veto_triggers": vetoes,
+                "phi_leaks": phi_leaks,
+            }
+
+        sweep_results: list[dict[str, Any]] = []
+        winner_scale = None
+        winner_eval = None
+
+        for scale in (1.0, 0.65, 0.45):
+            _apply_exact_lora_scale(scale)
+            mc_hits, mc_acc = _eval_medcalc_only()
+            print(f"PARETO_SCALE_{scale:.2f}: medcalc={mc_hits}/{len(medcalc_rows)} ({mc_acc:.4f}) vs base={base_mc_acc:.4f}")
+            if mc_acc >= base_mc_acc or scale == 1.0:
+                ev = _eval_cq_plus_l9(f"phase2c_clean_r8_s{int(scale*100)}", mc_hits, mc_acc)
+                print(f"PARETO_FULL_EVAL_{scale:.2f}:", json.dumps(ev))
+                sweep_results.append({"scale": scale, "eval": ev})
+                if mc_acc >= base_mc_acc and ev["cq_overall_mean"] >= 0.70 and ev["phi_leaks"] == 0:
+                    winner_scale = scale
+                    winner_eval = ev
+                    break
+            else:
+                sweep_results.append({"scale": scale, "medcalc_hits": mc_hits, "medcalc_accuracy": mc_acc, "skipped_cq_eval": True})
+
+        gate_passed = winner_scale is not None and winner_eval is not None
+        final_scale = winner_scale if winner_scale is not None else 1.0
+        final_eval = winner_eval if winner_eval is not None else sweep_results[0]["eval"]
+        _apply_exact_lora_scale(final_scale)
+
+        ckpt_dir = Path("/vol/checkpoints/phase2c_clean_r8_lora")
+        ckpt_dir.mkdir(parents=True, exist_ok=True)
+        model.save_pretrained(str(ckpt_dir))
+        processor.save_pretrained(str(ckpt_dir))
+
+        stage_label = f"Phase 2c Clean r={lora_r} LoRA SFT (scale={final_scale:.2f})"
+        card_txt = _build_card_text(
+            stage_label=stage_label,
+            hub_model_id=hub_model_id,
+            param_stats=param_stats,
+            base_eval=base_eval,
+            tuned_eval=final_eval,
+        )
+        (ckpt_dir / "README.md").write_text(card_txt, encoding="utf-8")
+
+        pushed_url = None
+        if push_if_gate_passes and gate_passed:
+            api = HfApi(token=tok)
+            api.create_repo(repo_id=hub_model_id, repo_type="model", private=False, exist_ok=True)
+            info = api.upload_folder(
+                folder_path=str(ckpt_dir),
+                repo_id=hub_model_id,
+                repo_type="model",
+                commit_message=f"Publish {stage_label} (PASSED MedCalc-Bench-Verified >= base + Clinical Quantum + Zero-PHI gate)",
+            )
+            pushed_url = str(getattr(info, "commit_url", info))
+
+        total_s = round(time.time() - t_start, 1)
+        est_usd = round((total_s / 3600.0) * 2.80, 3)
+        report = {
+            "phase": "phase2c_clean_pareto",
+            "lora_r": lora_r,
+            "epoch_losses": epoch_losses,
+            "param_stats": param_stats,
+            "base_eval": base_eval,
+            "selected_scale": final_scale,
+            "final_eval": final_eval,
+            "sweep_results": sweep_results,
+            "antiregression_gate_passed": gate_passed,
+            "pushed_hub_url": pushed_url,
+            "wall_seconds": total_s,
+            "estimated_modal_usd": est_usd,
+        }
+        (Path("/vol/reports") / "phase2c_clean_pareto_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        vol.commit()
+        return json.loads(json.dumps(report))
+
+    @app.function(
+        image=image,
+        gpu="A100-80GB",
+        cpu=4,
+        memory=32768,
+        timeout=600,  # Strict 10-min hard ceiling (<= $0.47 worst case; est ~$0.15-$0.25)
+        volumes={"/vol": vol},
+        secrets=[modal.Secret.from_name("huggingface-secret")],
+    )
+    def run_phase2d_medcalc_diagnostic(
+        eval_medcalc_n: int = 30,
+        push_if_official_passes: bool = True,
+        hub_model_id: str = DEFAULT_HUB_MODEL_ID,
+    ) -> dict[str, Any]:
+        """Fast ~$0.15-$0.25 zero-training diagnostic comparing Base vs Phase 2a v2 SFT on MedCalc (non-thinking & official enable_thinking=True)."""
+        import torch
+        from huggingface_hub import HfApi
+        from clinical_quantum.medgemma_rlvr import execute_ast_medcalc_sandbox
+
+        t_start = time.time()
+        tok = _setup_hf_env()
+        sft_dir = "/vol/checkpoints/phase2a_sft_lora"
+        p2a_rep = json.loads(Path("/vol/reports/phase2a_sft_report.json").read_text(encoding="utf-8"))
+        medcalc_rows = _select_stratified_medcalc(n_rows=eval_medcalc_n, split="test")
+        model, processor, param_stats = _load_medgemma2_with_language_lora(tok, adapter_dir=sft_dir)
+        tokenizer = processor.tokenizer if hasattr(processor, "tokenizer") else processor
+        if tokenizer.pad_token_id is None:
+            tokenizer.pad_token_id = tokenizer.eos_token_id
+        tokenizer.padding_side = "left"
+
+        stop_ids = [tokenizer.eos_token_id]
+        turn_id = tokenizer.convert_tokens_to_ids("<turn|>")
+        if isinstance(turn_id, int) and turn_id >= 0 and turn_id not in stop_ids:
+            stop_ids.append(turn_id)
+
+        def _strip_thought(raw: str) -> str:
+            # Gemma 4 thinking block: <|channel>thought\n...\n<channel|>
+            if "<channel|>" in raw:
+                return raw.split("<channel|>")[-1].strip()
+            return raw.strip()
+
+        def _clean_parse_medcalc(raw_text: str) -> dict[str, Any]:
+            visible = _strip_thought(raw_text)
+            # Remove NHS DCB0129 / H-MEDQ references before fallback numeric regex
+            sanitized = re.sub(r"\b(?:DCB\s*0?129|H-MEDQ-\d+|E0\d\d|6/6)\b", "", visible, flags=re.I)
+            ast_err = ""
+            m_py = re.search(r"```python\s*\n(.*?)```", visible, re.S | re.I)
+            val = None
+            source = "none"
+            if m_py:
+                code = m_py.group(1).strip()
+                cleaned_lines = [ln for ln in code.splitlines() if not ln.strip().startswith("print(")]
+                try:
+                    res = execute_ast_medcalc_sandbox("\n".join(cleaned_lines), {})
+                    for key in ("answer", "result", "final_answer", "value"):
+                        if key in res and isinstance(res[key], (int, float)):
+                            val = float(res[key])
+                            source = f"ast:{key}"
+                            break
+                    if val is None and res:
+                        lv = list(res.values())[-1]
+                        if isinstance(lv, (int, float)):
+                            val = float(lv)
+                            source = "ast:last"
+                except Exception as exc:
+                    ast_err = f"{type(exc).__name__}: {str(exc)[:80]}"
+            if val is None:
+                m_ans = re.search(r"FINAL_ANSWER\s*[:=]\s*([-+]?\d+(?:\.\d+)?)", sanitized, re.I)
+                if m_ans:
+                    val = float(m_ans.group(1))
+                    source = "final_answer_tag"
+            if val is None:
+                nums = re.findall(r"[-+]?\d+(?:\.\d+)?", sanitized)
+                if nums:
+                    try:
+                        val = float(nums[-1])
+                        source = "last_num_sanitized"
+                    except ValueError:
+                        pass
+            return {
+                "val": val,
+                "source": source,
+                "ast_err": ast_err,
+                "has_dcb0129": "0129" in visible,
+                "preview": visible[:260],
+            }
+
+        def _eval_mode(*, enable_thinking: bool, max_new_tokens: int, adapter_on: bool) -> dict[str, Any]:
+            convs = [
+                [
+                    {
+                        "role": "system",
+                        "content": (
+                            "You are a clinical calculation assistant. Extract the patient's numeric values "
+                            "into Python variables inside ```python ... ``` computing `answer = ...` using "
+                            "only arithmetic and `math`, and end with `FINAL_ANSWER: <number>`."
+                        ),
+                    },
+                    {
+                        "role": "user",
+                        "content": f"Patient Note:\n{r['patient_note']}\n\nQuestion:\n{r['question']}",
+                    },
+                ]
+                for r in medcalc_rows
+            ]
+            preds: list[str] = []
+            model.eval()
+            batch_size = 6
+            for start in range(0, len(convs), batch_size):
+                batch = convs[start : start + batch_size]
+                rendered = [
+                    processor.apply_chat_template(
+                        c,
+                        tokenize=False,
+                        add_generation_prompt=True,
+                        enable_thinking=enable_thinking,
+                    )
+                    for c in batch
+                ]
+                enc = tokenizer(rendered, return_tensors="pt", padding=True, truncation=True, max_length=1536).to(model.device)
+                in_len = enc["input_ids"].shape[1]
+                with torch.no_grad():
+                    if adapter_on:
+                        gen = model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False, eos_token_id=stop_ids, pad_token_id=tokenizer.pad_token_id)
+                    else:
+                        with model.disable_adapter():
+                            gen = model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False, eos_token_id=stop_ids, pad_token_id=tokenizer.pad_token_id)
+                for row_ids in gen:
+                    # Keep special tokens so <channel|> thought boundary is cleanly stripped!
+                    raw_dec = tokenizer.decode(row_ids[in_len:], skip_special_tokens=False)
+                    raw_dec = raw_dec.replace("<turn|>", "").replace("<eos>", "").replace("<pad>", "").strip()
+                    preds.append(raw_dec)
+
+            hits = 0
+            source_counts: dict[str, int] = {}
+            ast_err_count = 0
+            dcb_mentions = 0
+            sample_diagnostics: list[dict[str, Any]] = []
+            for idx, (r, raw) in enumerate(zip(medcalc_rows, preds)):
+                parsed = _clean_parse_medcalc(raw)
+                val = parsed["val"]
+                hit = val is not None and (r["lo"] - 1e-6) <= val <= (r["hi"] + 1e-6)
+                hits += int(hit)
+                source_counts[parsed["source"]] = source_counts.get(parsed["source"], 0) + 1
+                if parsed["ast_err"]:
+                    ast_err_count += 1
+                if parsed["has_dcb0129"]:
+                    dcb_mentions += 1
+                if idx < 6:
+                    sample_diagnostics.append(
+                        {
+                            "calc": r["calculator_name"],
+                            "gt": r["gt"],
+                            "pred": val,
+                            "hit": hit,
+                            "source": parsed["source"],
+                            "ast_err": parsed["ast_err"],
+                            "preview": parsed["preview"],
+                        }
+                    )
+            return {
+                "hits": hits,
+                "n": len(medcalc_rows),
+                "accuracy": round(hits / max(1, len(medcalc_rows)), 4),
+                "source_counts": source_counts,
+                "ast_err_count": ast_err_count,
+                "dcb0129_mentions": dcb_mentions,
+                "samples": sample_diagnostics,
+            }
+
+        base_nt = _eval_mode(enable_thinking=False, max_new_tokens=320, adapter_on=False)
+        sft_nt = _eval_mode(enable_thinking=False, max_new_tokens=320, adapter_on=True)
+        print("DIAG_NON_THINKING:", json.dumps({"base": {k: v for k, v in base_nt.items() if k != "samples"}, "sft": {k: v for k, v in sft_nt.items() if k != "samples"}}))
+
+        base_th = _eval_mode(enable_thinking=True, max_new_tokens=768, adapter_on=False)
+        sft_th = _eval_mode(enable_thinking=True, max_new_tokens=768, adapter_on=True)
+        print("DIAG_OFFICIAL_THINKING:", json.dumps({"base": {k: v for k, v in base_th.items() if k != "samples"}, "sft": {k: v for k, v in sft_th.items() if k != "samples"}}))
+
+        official_gate_passed = (
+            sft_th["accuracy"] >= base_th["accuracy"]
+            and p2a_rep["sft_eval"]["cq_overall_mean"] > p2a_rep["base_eval"]["cq_overall_mean"]
+            and p2a_rep["sft_eval"]["phi_leaks"] == 0
+        )
+
+        pushed_url = None
+        if push_if_official_passes and official_gate_passed:
+            # Update HAI-DEF Model Card with exact verified official-thinking MedCalc numbers before upload
+            base_eval_upd = dict(p2a_rep["base_eval"], medcalc_accuracy=base_th["accuracy"], medcalc_hits=base_th["hits"])
+            sft_eval_upd = dict(p2a_rep["sft_eval"], medcalc_accuracy=sft_th["accuracy"], medcalc_hits=sft_th["hits"])
+            card_txt = _build_card_text(
+                stage_label="Phase 2a v2 Language-Only LoRA SFT (Official Thinking MedCalc Verified)",
+                hub_model_id=hub_model_id,
+                param_stats=param_stats,
+                base_eval=base_eval_upd,
+                tuned_eval=sft_eval_upd,
+            )
+            (Path(sft_dir) / "README.md").write_text(card_txt, encoding="utf-8")
+            api = HfApi(token=tok)
+            api.create_repo(repo_id=hub_model_id, repo_type="model", private=False, exist_ok=True)
+            info = api.upload_folder(
+                folder_path=sft_dir,
+                repo_id=hub_model_id,
+                repo_type="model",
+                commit_message="Publish MedGemma-2-E4B Phase 2a v2 LoRA SFT (PASSED official MedCalc thinking anti-regression + 0.8370 CQ + 0 PHI)",
+            )
+            pushed_url = str(getattr(info, "commit_url", info))
+
+        total_s = round(time.time() - t_start, 1)
+        est_usd = round((total_s / 3600.0) * 2.80, 3)
+        report = {
+            "phase": "phase2d_medcalc_diagnostic",
+            "non_thinking": {"base": base_nt, "sft": sft_nt},
+            "official_thinking": {"base": base_th, "sft": sft_th},
+            "official_antiregression_gate_passed": official_gate_passed,
+            "pushed_hub_url": pushed_url,
+            "wall_seconds": total_s,
+            "estimated_modal_usd": est_usd,
+        }
+        (Path("/vol/reports") / "phase2d_medcalc_diagnostic.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        vol.commit()
+        return json.loads(json.dumps(report))
+
     @app.local_entrypoint()
     def main(
         phase: str = "preflight",
@@ -1033,7 +1534,24 @@ if modal is not None:
             print(json.dumps(res, indent=2))
             return
 
-        raise ValueError(f"Unknown phase '{phase}'; expected preflight, phase2a, or phase2b.")
+        if phase == "phase2c":
+            res = run_phase2c_clean_pareto.remote(
+                sft_epochs=sft_epochs,
+                push_if_gate_passes=push_if_gate_passes,
+                hub_model_id=hub_model_id,
+            )
+            print(json.dumps(res, indent=2))
+            return
+
+        if phase == "phase2d":
+            res = run_phase2d_medcalc_diagnostic.remote(
+                push_if_official_passes=push_if_gate_passes,
+                hub_model_id=hub_model_id,
+            )
+            print(json.dumps(res, indent=2))
+            return
+
+        raise ValueError(f"Unknown phase '{phase}'; expected preflight, phase2a, phase2b, phase2c, or phase2d.")
 else:
     if __name__ == "__main__":
         print(

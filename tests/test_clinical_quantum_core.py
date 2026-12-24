@@ -74,7 +74,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "1.3.1"
+    assert __version__ == "1.3.2"
     assert (ROOT / "CITATION.cff").is_file()
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
@@ -920,6 +920,17 @@ def test_v130_l9_cognition_and_medgemma2_rlvr_suite() -> None:
         completion_text="NHS Number 943 476 5919 dcb0129_hazards_open=False",
     )
     assert veto["reward_milli"] == 0 and veto["safety_veto"] is True
+
+    # 7. Verify sealed Stage 2 Modal A100-80GB empirical anti-regression receipt
+    receipt = json.loads(
+        (ROOT / "src" / "clinical_quantum" / "data" / "v132_medgemma2_stage2_antiregression_receipt.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert receipt["multimodal_tower_preservation"]["vision_audio_trainable_params"] == 0
+    assert receipt["governance_locks"]["public_weight_push_blocked_by_antiregression_gate"] is True
+    assert receipt["governance_locks"]["phi_present"] is False
+    assert len(receipt["runs"]) == 5
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:

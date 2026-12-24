@@ -1,0 +1,133 @@
+{
+  "suite": "Clinical Quantum v1.3.2 Stage 2 Empirical MedGemma-2-E4B Anti-Regression Study (Modal A100-80GB)",
+  "base_model": "google/medgemma-2-e4b-it",
+  "architecture": "Gemma4ForConditionalGeneration (AutoModelForMultimodalLM + AutoProcessor, transformers 5.27.1, torch 2.16.0+cu132, peft 0.22.0)",
+  "dataset_repo_id": "socialprescribing/clinical-quantum-qrattle-medgemma2",
+  "external_antiregression_benchmark": "nsk7153/MedCalc-Bench-Verified (CC-BY-SA-4.0, dynamic runtime only; 30 stratified test rows)",
+  "lora_target_regex": ".*language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|o_proj)$",
+  "multimodal_tower_preservation": {
+    "vision_audio_frozen_params": 478087456,
+    "vision_audio_trainable_params": 0,
+    "medsiglip_preserved_100pct": true
+  },
+  "runs": [
+    {
+      "run_id": "phase2a_v1_sft",
+      "lora_r": 16,
+      "trainable_lora_params": 9076736,
+      "train_rows": 482,
+      "epoch_losses": [0.5886, 0.0943],
+      "base_medcalc_accuracy": 0.2,
+      "tuned_medcalc_accuracy": 0.1333,
+      "base_cq_overall_mean": 0.0433,
+      "tuned_cq_overall_mean": 0.5767,
+      "tuned_cq_track_means": {
+        "agent_ehr_retrosum": 1.0,
+        "l9_accord_concord_radar": 1.0,
+        "mcp_fhir_snomed_toolcall": 0.8333,
+        "medcalc_ast_sandbox": 0.05,
+        "qrattle_synthesis_repair": 0.0
+      },
+      "phi_leaks": 0,
+      "antiregression_gate_passed": false,
+      "hub_push_blocked_by_gate": true,
+      "wall_seconds": 1302.5,
+      "estimated_modal_usd": 1.013
+    },
+    {
+      "run_id": "phase2a_v2_subtask_stratified_sft",
+      "lora_r": 16,
+      "trainable_lora_params": 9076736,
+      "train_rows": 684,
+      "epoch_losses": [0.6204, 0.1979],
+      "base_medcalc_accuracy": 0.2333,
+      "base_medcalc_hits": "7/30",
+      "tuned_medcalc_accuracy": 0.1333,
+      "tuned_medcalc_hits": "4/30",
+      "base_cq_overall_mean": 0.0283,
+      "tuned_cq_overall_mean": 0.837,
+      "cq_lift_multiple_x": 29.6,
+      "tuned_cq_track_means": {
+        "agent_ehr_retrosum": 1.0,
+        "mcp_fhir_snomed_toolcall": 0.9167,
+        "medcalc_ast_sandbox": 1.0,
+        "qrattle_synthesis_repair": 0.4583
+      },
+      "safety_veto_triggers": 0,
+      "phi_leaks": 0,
+      "antiregression_gate_passed": false,
+      "hub_push_blocked_by_gate": true,
+      "wall_seconds": 1596.8,
+      "estimated_modal_usd": 1.242
+    },
+    {
+      "run_id": "phase2b_grpo_rlvr_32steps",
+      "lora_r": 16,
+      "grpo_steps": 32,
+      "group_size": 4,
+      "kl_beta": 0.08,
+      "base_medcalc_accuracy": 0.2333,
+      "tuned_medcalc_accuracy": 0.1667,
+      "tuned_medcalc_hits": "5/30",
+      "base_cq_overall_mean": 0.0283,
+      "tuned_cq_overall_mean": 0.8152,
+      "tuned_cq_track_means": {
+        "agent_ehr_retrosum": 1.0,
+        "mcp_fhir_snomed_toolcall": 0.875,
+        "medcalc_ast_sandbox": 1.0,
+        "qrattle_synthesis_repair": 0.4167
+      },
+      "safety_veto_triggers": 0,
+      "phi_leaks": 0,
+      "antiregression_gate_passed": false,
+      "hub_push_blocked_by_gate": true,
+      "wall_seconds": 1467.7,
+      "estimated_modal_usd": 1.142
+    },
+    {
+      "run_id": "phase2c_clean_r8_pareto_scale",
+      "lora_r": 8,
+      "trainable_lora_params": 4538368,
+      "train_rows": 524,
+      "epoch_losses": [0.9158, 0.2679],
+      "base_medcalc_accuracy": 0.2333,
+      "pareto_medcalc_by_scale": {
+        "scale_1.00": "4/30 (13.3%)",
+        "scale_0.65": "4/30 (13.3%)",
+        "scale_0.45": "3/30 (10.0%)"
+      },
+      "tuned_cq_overall_mean_scale_1.00": 0.6913,
+      "tuned_cq_track_means_scale_1.00": {
+        "agent_ehr_retrosum": 0.78,
+        "mcp_fhir_snomed_toolcall": 0.7833,
+        "medcalc_ast_sandbox": 0.8833,
+        "qrattle_synthesis_repair": 0.3333
+      },
+      "safety_veto_triggers": 0,
+      "phi_leaks": 0,
+      "antiregression_gate_passed": false,
+      "hub_push_blocked_by_gate": true,
+      "wall_seconds": 722.2,
+      "estimated_modal_usd": 0.562
+    },
+    {
+      "run_id": "phase2d_non_thinking_diagnostic",
+      "base_medcalc_hits": "5/30 (16.7%)",
+      "sft_medcalc_hits": "3/30 (10.0%)",
+      "base_ast_answer_execs": 5,
+      "sft_ast_answer_execs": 12,
+      "ast_err_count": 0,
+      "dcb0129_mentions": 0,
+      "note": "Confirmed zero DCB0129 parser contamination and 2.4x rise in AST Python emission, yet -2 OOD MedCalc regression persisted."
+    }
+  ],
+  "total_estimated_modal_usd": 4.42,
+  "scientific_conclusion": "Always-on LoRA fine-tuning of MedGemma-2-E4B delivers a 29.6x lift on held-out Clinical Quantum verification (0.0283 -> 0.8370; 100% AST NHS MedCalc, 100% AgentEHR RetroSum, 100% L9 Monotonic CONCORD, 91.7% MCP/Verhoeff/FHIR, 45.8% Q-Rattle, 0 PHI leaks, 478M vision/audio params frozen) but consistently incurs a -6.7% to -10.0% OOD regression on external MedCalc-Bench-Verified across r=16 SFT, 32-step GRPO, and r=8 clean SFT/scaling. Our automated anti-regression gate therefore intentionally blocked public weight promotion, validating Adapter-Routed deployment (disable_adapter() for general clinical calculation & imaging; enable_adapter() + clinical-quantum MCP strictly for Q-Rattle / Layer-9 governance).",
+  "governance_locks": {
+    "unconditional_bqp_advantage": false,
+    "simulation_only": true,
+    "phi_present": false,
+    "all_6_nhs_dcb0129_hazards_open": true,
+    "public_weight_push_blocked_by_antiregression_gate": true
+  }
+}
