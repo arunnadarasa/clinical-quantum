@@ -19,6 +19,8 @@ from clinical_quantum.frontier_qec_and_diagnostics import run_frontier_dec23_sui
 from clinical_quantum.mcp_server import run_stdio_mcp_server
 from clinical_quantum.medgemma_rlvr import build_medgemma2_qrattle_dataset, export_medgemma2_dataset_jsonl
 from clinical_quantum.middleware import run_middleware_adversarial_self_test
+from clinical_quantum.proof_inventory import audit_lean4_proof_inventory
+from clinical_quantum.provenance import build_cost_and_data_disclosure
 from clinical_quantum.qrattle import (
     ROSETTE_TARGET_IDS,
     QRattleCompileError,
@@ -63,7 +65,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = p.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("info", help="Print package version, trademark notice, and safety invariants")
+    sub.add_parser("info", help="Print package version, Lean 4 proof inventory, cost/data disclosure, and safety invariants")
+    sub.add_parser("proofs", help="Recount Lean 4 theorem/lemma/def declarations directly from formal/*.lean with explicit scope boundaries")
 
     p_route = sub.add_parser("route", help="Route a zero-PHI clinical problem via SafeCQ P09 WireRouter")
     p_route.add_argument("text", help="Zero-PHI clinical problem description")
@@ -130,7 +133,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_bench.add_argument("--save-snapshot", action="store_true", help="Seal live SDK telemetry snapshot JSON")
     p_bench.add_argument("--format", choices=("json", "jsonl", "sarif"), default="json")
 
-    p_triad = sub.add_parser("proof-triad", help="Run v0.8.0 POPL + Quantum-Journal Proof Triad (80-run empirical audit, CPTP MBUndo, Selene E020, 56 Lean 4)")
+    p_triad = sub.add_parser("proof-triad", help="Run Proof Triad (80-run empirical audit receipt, CPTP MBUndo, Selene E020, 82 Lean 4 theorem declarations)")
     p_triad.add_argument("--live-sdk", action="store_true", help="Re-execute all 80 live SDK probes & Selene depolarizing sweep locally ($0.00)")
     p_triad.add_argument("--save-snapshot", action="store_true", help="Seal v080_proof_triad_receipt.json")
 
@@ -197,6 +200,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "info":
+        inv = audit_lean4_proof_inventory()
         _print_json(
             {
                 "package": "clinical-quantum",
@@ -204,16 +208,32 @@ def main(argv: list[str] | None = None) -> int:
                 "middleware": "OpenMedQ-MW",
                 "version": __version__,
                 "license": "Apache-2.0 (see TRADEMARK.md for trademark usage rules)",
+                "lean4_proof_summary": {
+                    "lean_files": inv["lean_files_count"],
+                    "theorem_declarations": inv["total_theorem_declarations"],
+                    "lemma_declarations": inv["total_lemma_declarations"],
+                    "sorry_count": inv["total_sorry_count"],
+                    "custom_axiom_count": inv["total_custom_axiom_count"],
+                    "execution_mode": inv["execution_mode"],
+                },
+                "cost_and_data_disclosure": build_cost_and_data_disclosure(),
                 "safety_invariants": {
                     "unconditional_bqp_advantage": False,
                     "simulation_only": True,
                     "phi_present": False,
+                    "live_nhs_patient_systems_accessed": False,
                     "all_6_nhs_dcb0129_hazards_open": True,
-                    "default_cost_lock_usd": 0.0,
+                    "local_offline_checks_cost_usd": 0.0,
+                    "separate_paid_modal_gpu_training_usd": 4.42,
                 },
             }
         )
         return 0
+
+    if args.command == "proofs":
+        inv = audit_lean4_proof_inventory()
+        _print_json(inv)
+        return 0 if (inv["total_sorry_count"] == 0 and inv["total_custom_axiom_count"] == 0) else 1
 
     if args.command == "route":
         _print_json(WireRouter.route(args.text).to_dict())

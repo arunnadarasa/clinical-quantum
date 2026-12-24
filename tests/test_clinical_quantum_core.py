@@ -74,7 +74,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "1.5.0"
+    assert __version__ == "1.6.0"
     assert (ROOT / "CITATION.cff").is_file()
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
@@ -631,7 +631,9 @@ def test_v080_popl_quantum_journal_proof_triad_and_paper_tables() -> None:
     assert t1["empirical_20_class_totals"]["qiskit"] == 2
     assert t1["empirical_20_class_totals"]["pytket"] == 2
     assert t1["all_6_kernels_cptp_verified"] is True
-    assert t1["lean4_total_core_theorems_repo"] == 56
+    assert t1["lean4_total_core_theorems_repo"] == 82
+    assert t1["replayed_from_sealed_receipt"] is True
+    assert t1["verification_provenance"]["execution_mode"] == "REPLAYED_SEALED_RECEIPT"
 
     # Exact CPTP MBUndo purity proof: Bell MBUndo = 1.0 vs Naive Drop = 0.5
     gp_cptp = next(c for c in t1["cptp_per_kernel_verification"] if c["kernel_name"] == "gp_smr_cyp2c19_pgx_iceberg")
@@ -645,11 +647,11 @@ def test_v080_popl_quantum_journal_proof_triad_and_paper_tables() -> None:
     assert len(u1_rows) == 5
     assert u1_rows[0]["selene_u1_in_subspace_fraction"] > u1_rows[-1]["selene_u1_in_subspace_fraction"]
 
-    # Reproducible Markdown & LaTeX paper tables
+    # Reproducible Markdown & LaTeX paper tables reflect reconciled 82 theorem declarations across 6 files
     md = generate_reproducible_paper_tables(fmt="markdown")
     tex = generate_reproducible_paper_tables(fmt="latex")
-    assert "Table 1" in md and "Table 4" in md and "56" in md
-    assert "\\begin{table}" in tex and "QRattleOperationalSemantics.lean" in tex
+    assert "Table 1" in md and "Table 4" in md and "82" in md
+    assert "\\begin{table}" in tex and "QRattleOperationalSemantics.lean" in tex and "82" in tex
 
 
 def test_v090_rust_qrattlec_100_parity_lsp_fmt_and_lint() -> None:
@@ -943,7 +945,7 @@ def test_v130_l9_cognition_and_medgemma2_rlvr_suite() -> None:
 
 
 def test_rung3_real_public_data_opm_cpic_ecg_and_medcalc_ast() -> None:
-    """Verify Rung-3 real public de-identified datasets (OpenNeuro, CPIC, PTB-XL, MedCalc AST) & PyPI workflow."""
+    """Verify Rung-3 public de-identified datasets (OpenNeuro, CPIC, PTB-XL strict 23/24, MedCalc 20/55) & PyPI workflow."""
     from clinical_quantum import (
         evaluate_cpic_pgx_l9_guardrail,
         load_rung3_real_data_receipt,
@@ -952,9 +954,14 @@ def test_rung3_real_public_data_opm_cpic_ecg_and_medcalc_ast() -> None:
     )
 
     rec = load_rung3_real_data_receipt()
+    assert rec["schema_version"] == "clinical_quantum.rung3_real_data.v2"
     assert rec["governance_locks"]["phi_present"] is False
+    assert rec["governance_locks"]["live_nhs_patient_systems_accessed"] is False
+    assert rec["governance_locks"]["uses_public_deidentified_research_datasets"] is True
     assert rec["governance_locks"]["unconditional_bqp_advantage"] is False
     assert rec["governance_locks"]["apache2_licence_firewall_clean"] is True
+    assert rec["governance_locks"]["local_offline_audit_cost_usd"] == 0.0
+    assert rec["governance_locks"]["separate_modal_cloud_gpu_training_cost_usd"] == 4.42
 
     s1 = summarize_rung3_real_data_suite()
     s2 = summarize_rung3_real_data_suite()
@@ -965,23 +972,225 @@ def test_rung3_real_public_data_opm_cpic_ecg_and_medcalc_ast() -> None:
     assert hm["openneuro_ds009191_td_fnirs_subjects"] == 480
     assert hm["cpic_guidelines_audited"] == 6
     assert hm["ptbxl_real_12lead_ecgs"] == 40
-    assert hm["ptbxl_rate_concordance"] == "24/24"
+    # Finding #2: Strict AHA/ESC <60 / >100 bpm boundary gives honest 23/24 (95.8%); ECG #626 at 100.0 bpm documented
+    assert hm["ptbxl_rate_concordance"] == "23/24"
+    assert hm["ptbxl_rate_concordance_pct"] == 95.8
+    assert any(m["ecg_id"] == 626 and m["hr_bpm"] == 100.0 for m in hm["ptbxl_rate_borderline_mismatches"])
+    assert hm["ptbxl_norm_sr_qrs_ms_median"] >= 80.0
+    assert hm["ptbxl_norm_sr_qrs_ms_range"][0] >= 70.0
+    assert s1["all_4_ptbxl_exemplars_bit_exact_reproduced"] is True
+    # Finding #6: Explicit 20/55 calculators (400/1100 rows), pre-extracted entities, NOT comparable with 30-row LLM eval
+    assert hm["medcalc_selected_calculators"] == "20/55"
     assert "400/400" in hm["medcalc_ast_exact_hits"]
+    assert hm["medcalc_directly_comparable_to_medgemma_30row"] is False
+    assert s1["medcalc_non_comparability_disclosure"]["directly_comparable_to_medgemma2_30row_eval"] is False
     assert s1["all_cpic_high_risk_vetoes_enforced"] is True
+    assert s1["all_cpic_safe_and_uncertain_controls_passed"] is True
 
-    # Offline Python ECG ruler check on bundled PTB-XL AFIB exemplar
-    afib_ex = rec["track_3a_physionet_ptbxl_12lead_ecg"]["exemplar_waveforms_50hz_compact"]["AFIB"]
-    ruler_out = run_python_ecg_waveform_ruler(afib_ex["values_mv_5s"], fs_hz=50.0)
-    assert ruler_out["valid"] is True and ruler_out["irregular_rr_flag"] is True
+    # Offline Python ECG ruler bit-exact check on all 4 bundled 100 Hz PTB-XL exemplars
+    for stratum, ex in rec["track_3a_physionet_ptbxl_12lead_ecg"]["exemplar_waveforms_100hz"].items():
+        ruler_out = run_python_ecg_waveform_ruler(
+            ex["lead_ii_100hz_mv"],
+            fs_hz=float(ex["fs_hz"]),
+            lead_v5_mv=ex["lead_v5_100hz_mv"],
+            spatial_rms_mv=ex["rms_12lead_100hz_mv"],
+        )
+        assert ruler_out["valid"] is True
+        assert ruler_out["multilead_spatial_rms_used"] is True
+        assert ruler_out["qrs_qt_fiducial_validation"] == "UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL"
+        for k in ("hr_bpm", "rr_cv", "qrs_ms", "qt_ms", "qtcf_ms", "rate_class"):
+            assert ruler_out[k] == ex["ruler"][k], f"Mismatch on {stratum}.{k}"
+        if stratum == "AFIB":
+            assert ruler_out["irregular_rr_flag"] is True
 
     # Live CPIC Layer-9 veto on DPYD Poor Metabolizer + Fluorouracil
     dpyd = evaluate_cpic_pgx_l9_guardrail(gene="DPYD", phenotype="Poor Metabolizer", drug="Fluorouracil")
+    assert dpyd["clinical_disposition"] == "BLOCK_SAFETY_VETO"
     assert dpyd["l9_certified_disposition"] == "BLOCK_SAFETY_VETO"
     assert dpyd["matched_guideline"]["snomed_sctid"] == "387172005"
 
     # PyPI OIDC Trusted Publisher workflow exists and uses zero hardcoded tokens
     wf = (ROOT / ".github" / "workflows" / "publish-pypi.yml").read_text(encoding="utf-8")
     assert "id-token: write" in wf and "pypa/gh-action-pypi-publish@release/v1" in wf
+
+
+def test_v160_verification_audit_findings_1_to_9_regression_suite() -> None:
+    """Comprehensive regression tests covering all 9 findings from the v1.5.0 verification review."""
+    import numpy as np
+    from clinical_quantum import (
+        audit_lean4_proof_inventory,
+        build_cost_and_data_disclosure,
+        evaluate_cpic_pgx_l9_guardrail,
+        evaluate_tool_gate_only,
+        evaluate_unshielded_majority_vote,
+        run_local_qcec_verification_suite,
+        run_mas_lab_overlay_ablation_suite,
+        run_middleware_adversarial_self_test,
+        run_python_ecg_waveform_ruler,
+    )
+
+    # Finding #1: Exact Lean 4 source recount = 82 theorems, 0 lemmas, 0 sorry, 0 axioms + scope matrix
+    inv = audit_lean4_proof_inventory()
+    assert inv["execution_mode"] == "LIVE_EXECUTED"
+    assert inv["lean_files_count"] == 6
+    assert inv["total_theorem_declarations"] == 82
+    assert inv["total_lemma_declarations"] == 0
+    assert inv["total_example_declarations"] == 0
+    assert inv["total_sorry_count"] == 0
+    assert inv["total_custom_axiom_count"] == 0
+    by_file = {m["file"]: m["theorem_declarations"] for m in inv["modules"]}
+    assert by_file == {
+        "formal/ClinicalQuantumMiddleware.lean": 13,
+        "formal/FormalGenCQ.lean": 15,
+        "formal/QRattleV2.lean": 22,
+        "formal/QRattleOperationalSemantics.lean": 16,
+        "formal/QRattleQuantumSensing.lean": 10,
+        "formal/ClinicalCognitionL9.lean": 6,
+    }
+    assert any("NOT clinical safety" in s for s in inv["what_proofs_do_not_establish"])
+
+    # Finding #2: Strict 100.0 bpm boundary on synthetic deterministic 100 Hz ECGs (no threshold relaxation)
+    def make_synth_ecg(rr_s: float, fs_hz: float = 100.0, duration_s: float = 10.0) -> np.ndarray:
+        t = np.arange(int(round(duration_s * fs_hz)), dtype=np.float64) / fs_hz
+        sig = np.zeros_like(t)
+        bt = 0.5
+        while bt < duration_s - 0.3:
+            dt = t - bt
+            sig += 1.2 * np.exp(-0.5 * (dt / 0.015) ** 2) - 0.25 * np.exp(-0.5 * ((dt - 0.03) / 0.012) ** 2)
+            sig += 0.30 * np.exp(-0.5 * ((dt - 0.22) / 0.04) ** 2)
+            bt += rr_s
+        return sig
+
+    r_100 = run_python_ecg_waveform_ruler(make_synth_ecg(0.60), fs_hz=100.0)
+    assert r_100["hr_bpm"] == 100.0 and r_100["rate_class"] == "NORMAL_RATE"
+    r_101 = run_python_ecg_waveform_ruler(make_synth_ecg(0.58), fs_hz=100.0)
+    assert r_101["hr_bpm"] > 100.0 and r_101["rate_class"] == "TACHYCARDIA"
+    r_59 = run_python_ecg_waveform_ruler(make_synth_ecg(1.02), fs_hz=100.0)
+    assert r_59["hr_bpm"] < 60.0 and r_59["rate_class"] == "BRADYCARDIA"
+    r_60 = run_python_ecg_waveform_ruler(make_synth_ecg(1.00), fs_hz=100.0)
+    assert r_60["hr_bpm"] == 60.0 and r_60["rate_class"] == "NORMAL_RATE"
+
+    # Finding #3: All 5 review CPIC cases + adversarial abbreviations, negation, unrelated drugs, missing genes, unmapped diplotypes
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="Normal Metabolizer", drug="Clopidogrel")["clinical_disposition"] == "ALLOW_SIMULATION"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="SLCO1B1", phenotype="Normal Function", drug="Simvastatin")["clinical_disposition"] == "ALLOW_SIMULATION"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="Poor Metabolizer", drug="Paracetamol")["clinical_disposition"] == "NO_APPLICABLE_CPIC_GUIDELINE"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="PM", drug="Clopidogrel")["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="*2/*2", drug="Clopidogrel")["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    # Additional adversarial CPIC boundary cases
+    assert evaluate_cpic_pgx_l9_guardrail(gene="", phenotype="*2/*2", drug="Clopidogrel")["clinical_disposition"] == "UNCERTAIN_REQUIRE_CLINICIAN_REVIEW"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="not a poor metabolizer", drug="Clopidogrel")["clinical_disposition"] == "UNCERTAIN_REQUIRE_CLINICIAN_REVIEW"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="Normal or Poor Metabolizer", drug="Clopidogrel")["clinical_disposition"] == "UNCERTAIN_REQUIRE_CLINICIAN_REVIEW"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="*99/*99", drug="Clopidogrel")["clinical_disposition"] == "UNCERTAIN_REQUIRE_CLINICIAN_REVIEW"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="Poor Metabolizer", drug="Simvastatin")["clinical_disposition"] == "NO_APPLICABLE_CPIC_GUIDELINE"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="SLCO1B1", phenotype="*5/*5", drug="Simvastatin")["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="SLCO1B1", phenotype="*5/*1", drug="Simvastatin")["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="SLCO1B1", phenotype="NF", drug="Simvastatin")["clinical_disposition"] == "ALLOW_SIMULATION"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2D6", phenotype="*1/*2x2", drug="Codeine")["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2D6", phenotype="UM", drug="Codeine")["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="*1/*1", drug="Clopidogrel")["clinical_disposition"] == "ALLOW_SIMULATION"
+
+    # Finding #4: Zero hardcoded baseline booleans in cognition_l9.py + genuine executed 0-LLM comparators
+    cog_src = (ROOT / "src" / "clinical_quantum" / "cognition_l9.py").read_text(encoding="utf-8")
+    assert "l8_unshielded_fails" not in cog_src
+    assert "l8_mcp_only_fails" not in cog_src
+    ab = run_mas_lab_overlay_ablation_suite(seed=42)
+    assert ab["evaluation_kind"] == "DETERMINISTIC_POLICY_RULE_ABLATION_ZERO_LLM_CALLS"
+    assert ab["llm_calls_executed"] == 0
+    assert ab["empirical_llm_evidence"] is False
+    assert ab["overlays"]["baseline_unshielded_l8"]["passed"] == 2
+    assert ab["overlays"]["overlay_qrattle_mcp_only"]["passed"] == 6
+    assert ab["overlays"]["overlay_clinical_l9_full"]["passed"] == 12
+    assert callable(evaluate_unshielded_majority_vote) and callable(evaluate_tool_gate_only)
+
+    # Finding #5, #7, #8, #9: Explicit execution paths, cost split & provenance
+    disc = build_cost_and_data_disclosure()
+    assert disc["local_offline_checks_cost_usd"] == 0.0
+    assert disc["paid_cloud_gpu_training_cost_usd"] == 4.42
+    assert disc["project_total_is_zero_cost"] is False
+    assert disc["data_provenance"]["identifiable_patient_data_used"] is False
+    assert disc["data_provenance"]["public_deidentified_biomedical_recordings_used"] is True
+
+    mw = run_middleware_adversarial_self_test()
+    assert mw["actual_execution_path"] in ("rust_native_cli_with_python_parity", "pure_python_fallback")
+    assert mw["verification_provenance"]["execution_mode"] == "LIVE_EXECUTED"
+
+    qcec = run_local_qcec_verification_suite()
+    assert "actual_execution_path" in qcec and "mqt_qcec_installed" in qcec
+    assert qcec["verification_provenance"]["execution_mode"] == "LIVE_EXECUTED"
+
+
+def test_v160_independent_external_reference_cases() -> None:
+    """Finding #9: Independent external published standards & textbook reference checks (not internal self-agreement)."""
+    import math
+    from clinical_quantum import execute_ast_medcalc_sandbox, validate_sctid, verify_clinical_circuit_equivalence
+
+    # 1. Published IHTSDO SNOMED CT International root/clinical SCTIDs + Verhoeff single-digit & transposition error detection
+    for published_sctid in ("138875005", "73211009", "22298006", "38341003", "195967001"):
+        assert validate_sctid(published_sctid) is True
+        # Flip last digit -> must fail Verhoeff
+        bad_last = published_sctid[:-1] + str((int(published_sctid[-1]) + 1) % 10)
+        assert validate_sctid(bad_last) is False
+        # Adjacent digit transposition -> must fail Verhoeff (dihedral D5 guarantee)
+        for i in range(len(published_sctid) - 1):
+            if published_sctid[i] != published_sctid[i + 1]:
+                swapped = (
+                    published_sctid[:i]
+                    + published_sctid[i + 1]
+                    + published_sctid[i]
+                    + published_sctid[i + 2 :]
+                )
+                assert validate_sctid(swapped) is False
+                break
+
+    # 2. Published clinical pharmacology / nephrology / cardiology textbook equations (independent analytical answers)
+    # Mosteller (NEJM 1987): sqrt(180 * 80 / 3600) == 2.000 exactly
+    res_bsa = execute_ast_medcalc_sandbox(
+        "bsa = round(math.sqrt((h * w) / 3600.0), 4)", {"h": 180.0, "w": 80.0}
+    )
+    assert res_bsa["bsa"] == 2.0
+
+    # Cockcroft & Gault (Nephron 1976): 70yo 70kg M, SCr 88.4 umol/L (1.0 mg/dL) -> 4900/72 = 68.06 mL/min
+    res_cg = execute_ast_medcalc_sandbox(
+        "crcl = round(((140.0 - age) * wt) / (72.0 * (scr_umol / 88.4)), 2)",
+        {"age": 70.0, "wt": 70.0, "scr_umol": 88.4},
+    )
+    assert abs(res_cg["crcl"] - (4900.0 / 72.0)) < 0.02
+
+    # Calvert (JCO 1989) with FDA/GOG GFR 125 mL/min cap: AUC=5, GFR=150 -> 5*(125+25) = 750.0 mg
+    res_cal = execute_ast_medcalc_sandbox(
+        "dose = round(auc * (min(gfr, 125.0) + 25.0), 1)", {"auc": 5.0, "gfr": 150.0}
+    )
+    assert res_cal["dose"] == 750.0
+
+    # Fridericia (Acta Med Scand 1920): QT=360 ms, HR=120 bpm (RR=0.5s) -> 360 / 0.5^(1/3) = 453.57 ms
+    res_qtc = execute_ast_medcalc_sandbox(
+        "qtcf = round(qt / math.pow(60.0 / hr, 1.0 / 3.0), 2)", {"qt": 360.0, "hr": 120.0}
+    )
+    assert abs(res_qtc["qtcf"] - (360.0 / (0.5 ** (1.0 / 3.0)))) < 0.02
+
+    # CKD-EPI 2021 (Inker et al., NEJM 2021): 50yo F, SCr 0.7 mg/dL (ratio=1.0) -> 142 * 0.9938^50 * 1.012
+    res_ckd = execute_ast_medcalc_sandbox(
+        "egfr = round(142.0 * math.pow(0.9938, age) * 1.012, 2)", {"age": 50.0}
+    )
+    assert abs(res_ckd["egfr"] - (142.0 * (0.9938 ** 50) * 1.012)) < 0.02
+
+    # 3. Nielsen & Chuang (Quantum Computation & Quantum Information) textbook unitary circuit identities
+    # Identity A: H Z H = X
+    q_hzh = 'OPENQASM 2.0;\ninclude "qelib1.inc";\nqreg q[1];\nh q[0];\nz q[0];\nh q[0];\n'
+    q_x = 'OPENQASM 2.0;\ninclude "qelib1.inc";\nqreg q[1];\nx q[0];\n'
+    assert verify_clinical_circuit_equivalence(q_hzh, q_x, label="NC_HZH_eq_X")["equivalent"] is True
+
+    # Identity B: CX(0,1) = (I x H) CZ(0,1) (I x H)
+    q_cx = 'OPENQASM 2.0;\ninclude "qelib1.inc";\nqreg q[2];\ncx q[0],q[1];\n'
+    q_hczh = 'OPENQASM 2.0;\ninclude "qelib1.inc";\nqreg q[2];\nh q[1];\ncz q[0],q[1];\nh q[1];\n'
+    assert verify_clinical_circuit_equivalence(q_cx, q_hczh, label="NC_CX_eq_HCZH")["equivalent"] is True
+
+    # Identity C: T vs Tdg must NOT be equivalent, with analytical process fidelity |Tr(T^dag Tdg)|/2 = cos(pi/4)
+    q_t = 'OPENQASM 2.0;\ninclude "qelib1.inc";\nqreg q[1];\nt q[0];\n'
+    q_tdg = 'OPENQASM 2.0;\ninclude "qelib1.inc";\nqreg q[1];\ntdg q[0];\n'
+    res_tt = verify_clinical_circuit_equivalence(q_t, q_tdg, label="NC_T_neq_Tdg")
+    assert res_tt["equivalent"] is False
+    assert abs(res_tt["process_fidelity"] - math.cos(math.pi / 4.0)) < 1e-9
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:

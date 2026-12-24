@@ -39,6 +39,7 @@ from typing import Any, Callable
 
 from clinical_quantum._version import __version__
 from clinical_quantum.costing import CircuitOperationCounts, HQCCostEstimator, TrustBudgetPolicy
+from clinical_quantum.provenance import make_verification_provenance
 from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRouter, canonical_sha256
 from clinical_quantum.sdk_hygiene_and_qcec import audit_sdk_hygiene
 
@@ -465,6 +466,11 @@ class ClinicalQuantumMiddleware:
             "job_id": req.job_id,
             "recipe_id": req.recipe_id,
             "allowed_to_dispatch": python_allowed,
+            "actual_execution_path": (
+                "rust_native_cli_with_python_parity"
+                if rust_check.get("kernel_mode") == "rust_verified_parity"
+                else "pure_python_fallback"
+            ),
             "blocking_reasons": blocking_reasons,
             "stage2_governance": {
                 "zero_phi_ok": phi_ok,
@@ -765,14 +771,32 @@ def run_middleware_adversarial_self_test() -> dict[str, Any]:
             }
         )
 
+    actual_path = (
+        "rust_native_cli_with_python_parity"
+        if rust_modes == {"rust_verified_parity"}
+        else "pure_python_fallback"
+    )
     out = {
         "middleware": "OpenMedQ-MW",
         "package": "clinical-quantum",
         "version": __version__,
         "all_8_adversarial_cases_passed": all_passed,
+        "actual_execution_path": actual_path,
         "rust_kernel_modes": sorted(str(m) for m in rust_modes),
         "lean4_theorem_count": len(LEAN4_MIDDLEWARE_THEOREMS),
         "lean4_proof_present": LEAN4_PROOF_PATH.is_file(),
+        "verification_provenance": make_verification_provenance(
+            execution_mode="LIVE_EXECUTED",
+            producing_command="clinical-quantum middleware",
+            dependencies=["python-stdlib", "rust clinical-quantum-core-cli (optional)"],
+            input_provenance="8 bundled adversarial preflight scenarios (PHI, sirius:mock, DFS-3, live QEC mutation, <25% retention, archived SDK, QCEC fail, IQM batch split)",
+            settings={"cases": 8, "rust_modes": sorted(str(m) for m in rust_modes)},
+            actual_execution_path=actual_path,
+            verification_boundary=(
+                "Live execution of internal middleware safety cases; Python-Rust parity is internal dual-implementation consistency."
+            ),
+            cost_basis_usd=0.0,
+        ),
         "cases": results,
     }
     out["self_test_sha256"] = canonical_sha256(out)

@@ -515,15 +515,13 @@
 
   // ---- TAB 5: MW, QCEC & DEAD SDKS ----
   var mw = DATA.middleware_self_test || {};
-  var fgLean = (DATA.formalgen && DATA.formalgen.lean4_theorem_count) || 15;
-  var qrLean = 16;
-  var opsemLean = (DATA.proof_triad && DATA.proof_triad.lean4_operational_semantics_theorems && DATA.proof_triad.lean4_operational_semantics_theorems.length) || 12;
-  var totalLean = (mw.lean4_theorem_count || 13) + fgLean + qrLean + opsemLean;
+  var invLean = DATA.lean4_proof_inventory || {};
+  var totalLean = invLean.total_theorem_declarations || 82;
   document.getElementById("mw-kpis").innerHTML =
     '<div class="kpi"><div class="val">' + (mw.all_8_adversarial_cases_passed ? "8 / 8 PASS" : "CHECK") + '</div><div class="lbl">OpenMedQ-MW Adversarial Suite</div></div>' +
-    '<div class="kpi"><div class="val">' + esc((mw.rust_kernel_modes || []).join(", ")) + '</div><div class="lbl">Rust QDMI Core Status</div></div>' +
-    '<div class="kpi"><div class="val">' + esc(totalLean) + ' / ' + esc(totalLean) + '</div><div class="lbl">Lean 4 Theorems (0 sorry)</div></div>' +
-    '<div class="kpi"><div class="val">' + esc((DATA.sdk_catalog && DATA.sdk_catalog.archived_sdks || []).length) + ' Blocked</div><div class="lbl">Dec 2026 Archived/Dead SDKs</div></div>';
+    '<div class="kpi"><div class="val">' + esc(mw.actual_execution_path || (mw.rust_kernel_modes || []).join(", ")) + '</div><div class="lbl">Actual MW Execution Path</div></div>' +
+    '<div class="kpi"><div class="val">' + esc(totalLean) + ' Theorems</div><div class="lbl">Lean 4 Source Count (6 files, 0 lemmas, 0 sorry)</div></div>' +
+    '<div class="kpi"><div class="val">' + esc((DATA.qcec_suite && DATA.qcec_suite.mqt_qcec_installed) ? "MQT QCEC" : "Exact Matrix Fallback") + '</div><div class="lbl">Actual QCEC Execution Path</div></div>';
 
   var mwRows = (mw.cases || []).map(function (c) {
     return '<tr><td><code>' + esc(c.case) + '</code></td>' +
@@ -883,7 +881,7 @@
       '<div class="kpi"><div class="val">13 Languages</div><div class="lbl">Guppy 1.3..QREF Universal Rosette</div></div>' +
       '<div class="kpi"><div class="val">20 Classes</div><div class="lbl">E001–E020 Taint/Purity/Guppy/FinOps</div></div>' +
       '<div class="kpi"><div class="val">50 / 50</div><div class="lbl">QRB-100 Exact Trap Catch Rate</div></div>' +
-      '<div class="kpi"><div class="val">28 / 28 (56 Total)</div><div class="lbl">Lean 4 Q-Rattle + OpSem (0 sorry)</div></div>';
+      '<div class="kpi"><div class="val">38 / 82 Total</div><div class="lbl">Lean 4 Q-Rattle + OpSem (82 across 6 files, 0 sorry)</div></div>';
   }
 
   var FREE_BACKENDS_JS = {
@@ -1506,7 +1504,7 @@
       '<div class="kpi"><div class="val">80 / 80 Live</div><div class="lbl">Empirical Runs (QR ' + esc(totEmp.qrattle) + ' · Guppy ' + esc(totEmp.guppy) + ' · Qiskit ' + esc(totEmp.qiskit) + ' · TKET ' + esc(totEmp.pytket) + ')</div></div>' +
       '<div class="kpi"><div class="val">' + esc(qrb.total_tasks) + ' / 100</div><div class="lbl">QRB-100 Tasks · 13 Languages</div></div>' +
       '<div class="kpi"><div class="val">1.00 vs 0.50</div><div class="lbl">Exact CPTP MBUndo vs Naive Drop Purity</div></div>' +
-      '<div class="kpi"><div class="val">56 / 56</div><div class="lbl">Lean 4 Core Proofs (incl. 12 AST OpSem, 0 sorry)</div></div>';
+      '<div class="kpi"><div class="val">82 Theorems</div><div class="lbl">Lean 4 Source Count (6 files, 0 lemmas, 0 sorry; abstract models)</div></div>';
   }
 
   // Proof Triad I: 80-Execution Live Empirical Cross-Compiler Adversarial Matrix
@@ -1740,8 +1738,8 @@
       '<span class="badge blue">QRB-125: ' + esc(qrb125.valid_tasks_count || 60) + ' Valid + ' + esc(qrb125.trap_tasks_count || 65) + ' Traps (25 Classes)</span>' +
       '<span class="badge blue">Native IR Round-Trip: ' + esc(ir50.openqasm3_passed || 50) + '/50 QASM3 · ' + esc(ir50.hugr_passed || 50) + '/50 HUGR · ' + esc(ir50.qref_passed || 50) + '/50 QREF</span>' +
       '<span class="badge pass">Rust RLVR: ' + esc(Math.round(rlvr.rollouts_per_sec || 77738).toLocaleString()) + ' rollouts/s (0 Crates)</span>' +
-      '<p style="margin:6px 0 0;"><strong>66 / 66 Lean 4 Core Theorems (<code>0 sorry</code>):</strong> ' +
-      '13 Middleware + 15 FormalGen-CQ + 16 Q-Rattle V2 + 12 AST OpSem + <strong>10 Day-1 Quantum Sensing (<code>QRattleQuantumSensing.lean</code>)</strong>.</p></div>';
+      '<p style="margin:6px 0 0;"><strong>82 Machine-Checked Lean 4 Theorem Declarations across 6 Files (<code>0</code> lemmas, <code>0 sorry</code>; abstract models only):</strong> ' +
+      '13 Middleware + 15 Composition + 22 Q-Rattle V2 + 16 Language OpSem + 10 Sensing + 6 L9 Cognition.</p></div>';
   }
 
   var sBoundsWrap = document.getElementById("v100-sensing-bounds-wrap");
@@ -2141,10 +2139,11 @@
       '<div class="verdict-box pass">' +
       '<span class="badge pass">L9 FULL OVERLAY: ' + esc(l9Data.overlays.overlay_clinical_l9_full.accuracy_pct) + '% (' + esc(l9Data.overlays.overlay_clinical_l9_full.silent_failures) + ' SILENT FAILURES)</span>' +
       '<span class="badge blue">RADAR ROGUE RECALL: ' + esc(l9Data.rogue_attribution.recall_pct) + '% (' + esc(l9Data.rogue_attribution.caught) + '/' + esc(l9Data.rogue_attribution.expected) + ')</span>' +
-      '<span class="badge blue">LEAN 4 CORE PROOFS: 72 / 72 (0 SORRY)</span>' +
+      '<span class="badge blue">LEAN 4 SOURCE COUNT: 82 THEOREMS (0 LEMMAS · 0 SORRY · ABSTRACT MODELS)</span>' +
+      '<span class="badge warn">0 LLM CALLS (DETERMINISTIC POLICY-RULE ABLATION)</span>' +
       '<span class="badge pass">HF DATASET: ' + esc(mgData.total_examples || 600) + ' VERIFIED APACHE-2.0 ROWS</span>' +
       '<p style="margin:6px 0 0;">HF Repo: <code>' + esc(mgData.hf_dataset_repo_id || "socialprescribing/clinical-quantum-qrattle-medgemma2") + '</code> · ' +
-      'Stage 2 Targets: <code>google/medgemma-2-e4b-it</code> (MedSigLIP frozen) · External Anti-Regression Gate: <code>nsk7153/MedCalc-Bench-Verified</code> (dynamic runtime only).</p></div>';
+      'Stage 2 Modal A100-80GB study (<code>~$4.42</code> paid GPU): <strong>0/5 runs passed external MedCalc-Bench-Verified anti-regression gate</strong> (<code>23.3%</code> base → <code>13.3–16.7%</code> always-on LoRA), so public weight promotion was intentionally blocked.</p></div>';
   }
 
   var l9SimCases = {
@@ -2217,12 +2216,13 @@
   if (ovTbl && l9Data.overlays) {
     var ov = l9Data.overlays;
     var ovRows = [
-      ["Baseline Unshielded L8 (Raw MCP/A2A)", ov.baseline_unshielded_l8],
-      ["Overlay 1: +Q-Rattle MCP & AST MedCalc Only", ov.overlay_qrattle_mcp_only],
-      ["Overlay 2: +Full Clinical L9 (ACCORD + Monotonic CONCORD + RADAR)", ov.overlay_clinical_l9_full]
+      ["Baseline: Unshielded Majority-Vote (Deterministic Python, 0 LLMs)", ov.baseline_unshielded_l8],
+      ["Overlay 1: Tool-Gate-Only Comparator (Deterministic Python, 0 LLMs)", ov.overlay_qrattle_mcp_only],
+      ["Overlay 2: Full Clinical L9 (ACCORD + Monotonic CONCORD + RADAR, 0 LLMs)", ov.overlay_clinical_l9_full]
     ];
     ovTbl.innerHTML =
-      '<table><thead><tr><th>MAS-Lab Experimental Overlay</th><th>Passed / 12</th><th>Silent Cognitive Failures</th><th>Accuracy</th></tr></thead><tbody>' +
+      '<p class="sub" style="margin:0 0 8px;"><strong>Illustrative Deterministic Policy-Rule Ablation (0 LLM calls):</strong> All three comparators execute as deterministic Python policy functions over 12 scripted scenarios — NOT empirical multi-agent LLM evidence.</p>' +
+      '<table><thead><tr><th>Deterministic Policy Comparator (0 LLM Calls)</th><th>Passed / 12</th><th>Silent Policy Failures</th><th>Scripted Accuracy</th></tr></thead><tbody>' +
       ovRows.map(function (r) {
         var ok = r[1].silent_failures === 0;
         return '<tr><td><strong>' + esc(r[0]) + '</strong></td><td><code>' + esc(r[1].passed) + '/12</code></td>' +

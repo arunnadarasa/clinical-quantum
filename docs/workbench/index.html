@@ -210,8 +210,8 @@
     <!-- TAB 5: OPENMEDQ-MW, QCEC & DEAD SDKS -->
     <section id="tab-mw" class="panel">
       <div class="card">
-        <h2>OpenMedQ-MW Adversarial Audit (8/8), 56 Lean 4 Proofs &amp; Formal QCEC (4/4)</h2>
-        <p class="sub">Deterministic snapshot generated directly from the live <code>clinical_quantum</code> Python + Rust + Lean 4 toolchain.</p>
+        <h2>OpenMedQ-MW Adversarial Audit (8/8), 82 Lean 4 Theorem Declarations &amp; Formal QCEC (4/4)</h2>
+        <p class="sub">Deterministic snapshot generated directly from the <code>clinical_quantum</code> Python + Rust + Lean 4 toolchain. Lean 4 counts reflect all 82 <code>theorem</code> declarations across 6 abstract formal models (<code>0</code> lemmas, <code>0 sorry</code>); QCEC reports exact execution path (<code>mqt.qcec</code> vs exact NumPy unitary fallback).</p>
         <div id="mw-kpis" class="grid-4"></div>
         <h3>8/8 Adversarial Middleware Safety Checks</h3>
         <div id="mw-cases-wrap" class="table-wrap"></div>
@@ -408,8 +408,8 @@ qc.reset(0)
           and <strong>13 gate-faithful open-source quantum languages</strong>, backed by <strong>80 live compiler executions</strong>
           (<code>q-rattlec</code> vs <code>Guppy 1.3.0</code> vs <code>Qiskit 2.6.2</code> vs <code>PyTKET 2.18.1</code>),
           per-kernel exact <strong>CPTP density-matrix <code>MBUndo</code> purity (`1.0000` vs `0.5000`) &amp; Born-rule equivalence</strong>,
-          live <strong><code>Selene 0.3.8 DepolarizingErrorModel</code></strong> noise sweeps, and <strong>56/56 machine-checked Lean 4 theorems</strong>
-          (including 12 AST-level operational semantics &amp; trace <code>SecretPHI</code> noninterference proofs, <code>0 sorry</code>).
+          <strong><code>Selene 0.3.8 DepolarizingErrorModel</code></strong> noise sweeps (replayed from sealed receipt offline), and <strong>82 machine-checked Lean 4 theorem declarations</strong>
+          across all 6 abstract formal models (<code>0</code> lemmas, <code>0 sorry</code>).
         </p>
         <div id="qrb-kpis" class="grid-4"></div>
         <div class="btn-row" style="margin-top: 10px;">
@@ -441,7 +441,7 @@ qc.reset(0)
       </div>
 
       <div class="card">
-        <h3>Proof Triad III — True AST-Level Lean 4 Operational Semantics &amp; Trace Noninterference (<code>56 / 56</code> Core Theorems, <code>0 sorry</code>)</h3>
+        <h3>Proof Triad III — AST-Level Lean 4 Operational Semantics &amp; Trace Noninterference (<code>82</code> Theorem Declarations Across 6 Files, <code>0 sorry</code>)</h3>
         <p class="sub">
           <code>formal/QRattleOperationalSemantics.lean</code> formalizes the actual Q-Rattle AST (<code>QStmt</code>), linear/purity/taint context <code>Γ</code>,
           inductive <code>WellTyped</code> judgment, executable typechecker soundness, Pauli-frame reset-folding preservation, and true trace-level
@@ -502,8 +502,8 @@ qc.reset(0)
           Dual-Track NHS Assurance Architecture: unites <strong>Day-1 Q-BIOMED / NIHR £165M Quantum Sensing Contracts</strong>
           (OPM-MCG/MEG, NV-Diamond Endoscopic Biopsy, FND GP/Pharmacy LFT &amp; Benchtop Clinical NMR) with
           <strong>50/50 Cross-Compiler Native IR Round-Trip Verification</strong> (<code>qiskit.qasm3.loads</code> + bit-exact
-          <code>Guppy 1.3 -&gt; HUGR 0.18</code> + <code>QREF 0.11</code> + exact CPTP), <strong>125/125 0-Crate Rust Parity</strong>,
-          <strong>66/66 Lean 4 Theorems</strong> (<code>0 sorry</code>), zero-dep <strong>stdio MCP</strong>, <strong>NHS SDE GitHub Action SARIF Gate</strong>,
+          <code>Guppy 1.3 -&gt; HUGR 0.18</code> + <code>QREF 0.11</code> + exact CPTP), <strong>125/125 Internal Python↔Rust Consistency</strong>,
+          <strong>82 Lean 4 Theorem Declarations</strong> (<code>0</code> lemmas, <code>0 sorry</code>; abstract formal models only), zero-dep <strong>stdio MCP</strong>, <strong>NHS SDE GitHub Action SARIF Gate</strong>,
           and a zero-<code>node_modules</code> <strong>VS Code / Antigravity <code>.vsix</code> Extension</strong>.
         </p>
         <div id="v100-summary-banner"></div>
@@ -587,12 +587,12 @@ clinical-quantum mcp</pre>
     <!-- TAB 11: DAY-1 NHS CLINICAL BIOPHYSICAL SENSING & PATHWAY LAB (v1.2.0) -->
     <section id="tab-sensinglab" class="panel">
       <div class="card">
-        <h2>Day-1 NHS Clinical Biophysical Sensing &amp; Pathway Lab (<code>v1.2.0</code> · Zero-PHI · <code>$0.00</code>)</h2>
+        <h2>Day-1 NHS Clinical Biophysical Sensing &amp; Pathway Lab (<code>v1.6.0</code> · Simulated Forward Models · Zero-PHI · <code>$0.00</code>)</h2>
         <p class="sub">
-          Real 3D Biot-Savart magnetic-dipole physics coupled directly to <code>Q-Rattle 2.3</code> (<code>E021</code>–<code>E025</code> &amp; <code>H-MEDQ-04</code> abstention):
+          <strong>Simulated</strong> 3D Biot-Savart magnetic-dipole forward models (synthetic offline physics — <strong>NOT measured clinical sensor or trial performance</strong>) coupled directly to <code>Q-Rattle 2.3</code> (<code>E021</code>–<code>E025</code> &amp; <code>H-MEDQ-04</code> abstention):
           explore room-temperature <strong>OPM-MCG sensor-array optimization</strong> (<code>arXiv:2611.17976</code>),
-          <strong>automated 2-dipole maternal+fetal MCG separation</strong> (<code>arXiv:2610.32682</code>), and an honest
-          <strong>NHS 10-Year Health Plan pathway sensitivity calculator</strong> (<code>simulation_only = True</code>, <code>6/6 DCB0129 OPEN</code>).
+          <strong>simulated 2-dipole maternal+fetal MCG separation</strong> (<code>arXiv:2610.32682</code>), and hypothetical
+          <strong>NHS 10-Year Health Plan pathway sensitivity ranges</strong> (<code>simulation_only = True</code>, <code>6/6 DCB0129 OPEN</code>).
         </p>
         <div id="lab-hero-banner"></div>
       </div>
@@ -678,7 +678,7 @@ clinical-quantum mcp</pre>
         <p class="sub">
           Zero-dependency NHS clinical adaptation of Cisco Outshift's Apache-2.0 <strong>Internet of Cognition (IoC)</strong> Layer-9 stack paired with our
           <strong>600-example 5-track Apache-2.0 Hugging Face Dataset</strong> (<code>socialprescribing/clinical-quantum-qrattle-medgemma2</code>),
-          <strong>72/72 Lean 4 core theorems (<code>0 sorry</code>)</strong>, and Stage 2 <code>MedGemma-2-E4B</code> LoRA + GRPO-RLVR anti-regression pipeline.
+          <strong>82 Lean 4 theorem declarations across 6 files (<code>0</code> lemmas, <code>0 sorry</code>; abstract models only)</strong>, and our Stage 2 <code>MedGemma-2-E4B</code> LoRA + GRPO-RLVR anti-regression study (<code>~$4.42</code> paid Modal <code>A100-80GB</code>; <strong>0/5 runs passed release gate</strong>, promotion intentionally blocked).
         </p>
         <div id="l9-hero-banner"></div>
       </div>
@@ -698,7 +698,7 @@ clinical-quantum mcp</pre>
           <button class="chip danger" type="button" data-l9-case="radar_dose">RADAR-04 Prose Dose Trap</button>
         </div>
         <div id="l9-sim-verdict" style="margin-top: 10px;"></div>
-        <h4 style="margin-top: 14px;">MAS-Lab 12-Scenario Single-Variable Overlay Ablation (<code>mas_lab/clinical_quantum_mdt.yaml</code>)</h4>
+        <h4 style="margin-top: 14px;">Deterministic 12-Scenario Policy-Rule Ablation (0 LLM Calls — Illustrative Scripted Scenarios, Not Empirical LLM Evidence)</h4>
         <div id="l9-overlay-summary" class="table-wrap" style="margin-top: 8px;"></div>
         <div id="l9-scenarios-wrap" class="table-wrap" style="margin-top: 10px;"></div>
       </div>

@@ -11,9 +11,9 @@
 | **Python SDK & CLI** | `src/clinical_quantum/` | Public API, CLI (`clinical-quantum`), 8-Stage Lifecycle tools, SNOMED CT Verhoeff, DCB0129 + CSC-QT, Multi-Vendor FinOps, QCEC, SKQD, 10 Recipes, opt-in monotonic Jev |
 | **Rust Safety & `qrattlec` Core** | `rust/clinical-quantum-core/` | Zero-dep `std`-only Zero-PHI Mod-11 scanner, FinOps lock, topology guard, `HAZ-IQM-BATCH-001` splitter, `extern "C"` QDMI gate, AND full 25-class (`E001`–`E025`) native `qrattlec v0.3.0` (`125/125` parity vs Python, `77,739` RLVR rollouts/sec) |
 | **Q-Rattle 2.3, `QRB-125`, IR-50, MCP, SDE Gate & `.vsix`** | `src/clinical_quantum/qrattle/` + `mcp_server.py` + `sde_gate.py` + `action.yml` + `editors/vscode-qrattle/` | 25-class (`E001`–`E025`) compiler incl. Day-1 NHS Sensing, 50/50 live `OpenQASM 3.1`/`HUGR 0.18`/`QREF 0.11` round-trip, 6-tool stdio MCP, zero-dep LSP 3.17 + `.vsix` extension (`0` `node_modules`), NHS SDE SARIF gate & `QRB-125` |
-| **Lean 4 Proofs** | `formal/{ClinicalQuantumMiddleware,FormalGenCQ,QRattleV2,QRattleOperationalSemantics,QRattleQuantumSensing}.lean` | 66 machine-checked core theorems including AST-level OpSem, trace `SecretPHI` noninterference & Day-1 Quantum Sensing soundness (`0 sorry`, zero custom axioms) |
-| **Class-41 Katas** | `katas/K1..K15_*.py` | 15 runnable `$0.00` educational katas across GP, pharmacy, hospital, FormalGen-CQ, VEC/qLDPC, `QRB-100`, Proof Triad, Rust `qrattlec`/LSP, NHS Sensing/IR/RLVR/MCP/`.vsix`, UK QSN Standards & Day-1 OPM-MCG/fMCG Biophysics tracks |
-| **Agent Skills Pack** | `skills/*/SKILL.md` | 22 `agentskills.io`-compliant zero-PII skills (6 governance/language/verification · 11 QPU/HPC/cloud · 5 chemistry/sensing/QUBO) |
+| **Lean 4 Proofs** | `formal/{ClinicalQuantumMiddleware,FormalGenCQ,QRattleV2,QRattleOperationalSemantics,QRattleQuantumSensing,ClinicalCognitionL9}.lean` | 82 machine-checked `theorem` declarations across 6 files (13+15+22+16+10+6; 0 `lemma`, 0 `sorry`, 0 custom axioms — abstract formal models only; not clinical safety or verified Python/Rust extraction) |
+| **Class-41 Katas** | `katas/K1..K17_*.py` | 17 runnable `$0.00` local educational katas across GP, pharmacy, hospital, FormalGen-CQ, VEC/qLDPC, `QRB-100`, Proof Triad, Rust `qrattlec`/LSP, NHS Sensing/IR/RLVR/MCP/`.vsix`, UK QSN Standards, Simulated OPM-MCG/fMCG Biophysics, L9 Cognition/MedGemma 2 RLVR & Rung-3 Public De-Identified Data |
+| **Agent Skills Pack** | `skills/*/SKILL.md` | 24 `agentskills.io`-compliant zero-PII skills (8 governance/language/verification/compute · 11 QPU/HPC/cloud · 5 chemistry/sensing/QUBO) |
 | **Agent Plugin & Fail-Closed Hooks** | `plugin.json`, `.cursor-plugin/plugin.json`, `.cursor/hooks.json`, `hooks/hooks.json`, `scripts/clinical_quantum_hook.py` | Open `agent-plugins.org` v1.1.0 + Grok Build plugin manifests and zero-dependency stdlib fail-closed Zero-PHI (`H-MEDQ-05`) & `$0.00` FinOps hooks |
 | **GitHub Pages Portal & Workbench** | `docs/` | Zero-dependency vanilla HTML/CSS/JS Docs Portal (`docs/index.html`) + Client-Side Workbench (`docs/workbench/`, deterministic `app_data.js` built by `scripts/build_docs_data.py`) |
 
@@ -28,10 +28,11 @@ python3 scripts/build_docs_data.py
 # 2. Verify Python 3.11+ compatibility (avoid backslashes inside f-string expressions)
 python3 -m py_compile src/clinical_quantum/*.py katas/K*.py scripts/build_docs_data.py tests/test_clinical_quantum_core.py
 
-# 3. Verify Rust core & qrattlec (15/15 tests + 125/125 parity + RLVR) & Lean 4 formal proofs (66/66 core theorems, 0 sorry)
+# 3. Verify Rust core & qrattlec (15/15 tests + 125/125 internal parity + RLVR) & Lean 4 formal proofs (82 theorem declarations across 6 files, 0 sorry)
 (cd rust/clinical-quantum-core && cargo test && cargo build --release --bin qrattlec)
 clinical-quantum qrb125 --live-rust
-lean formal/ClinicalQuantumMiddleware.lean && lean formal/FormalGenCQ.lean && lean formal/QRattleV2.lean && lean formal/QRattleOperationalSemantics.lean && lean formal/QRattleQuantumSensing.lean
+clinical-quantum proofs
+lean formal/ClinicalQuantumMiddleware.lean && lean formal/FormalGenCQ.lean && lean formal/QRattleV2.lean && lean formal/QRattleOperationalSemantics.lean && lean formal/QRattleQuantumSensing.lean && lean formal/ClinicalCognitionL9.lean
 
 # 4. Run full dual-seed deterministic pytest suite + Zero-Leak Privacy Firewall
 PYTHONHASHSEED=1 python3 -m pytest -q

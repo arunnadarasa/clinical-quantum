@@ -25,6 +25,8 @@ from clinical_quantum.frontier_qec_and_diagnostics import run_frontier_dec23_sui
 from clinical_quantum.mcp_server import MCP_TOOLS_MANIFEST
 from clinical_quantum.medgemma_rlvr import build_medgemma2_qrattle_dataset
 from clinical_quantum.middleware import LEAN4_MIDDLEWARE_THEOREMS, run_middleware_adversarial_self_test
+from clinical_quantum.proof_inventory import audit_lean4_proof_inventory
+from clinical_quantum.provenance import build_cost_and_data_disclosure
 from clinical_quantum.qrattle import (
     QRATTLE_ERROR_CATALOG,
     ROSETTE_LANGUAGE_SPECS,
@@ -70,6 +72,8 @@ def main() -> int:
     cognition_l9 = run_mas_lab_overlay_ablation_suite(seed=42)
     medgemma_rlvr = build_medgemma2_qrattle_dataset(verify_all=True)["summary"]
     rung3_real_data = summarize_rung3_real_data_suite()
+    lean4_proof_inventory = audit_lean4_proof_inventory()
+    cost_and_data_disclosure = build_cost_and_data_disclosure()
     # Write static zero-PHI Open-Bench JSONL, SARIF 2.1, and reproducible LaTeX/MD paper tables for Tab 9
     wb_dir = ROOT / "docs" / "workbench"
     wb_dir.mkdir(parents=True, exist_ok=True)
@@ -121,6 +125,8 @@ def main() -> int:
         },
         "middleware_self_test": mw_test,
         "lean4_theorems": list(LEAN4_MIDDLEWARE_THEOREMS),
+        "lean4_proof_inventory": lean4_proof_inventory,
+        "cost_and_data_disclosure": cost_and_data_disclosure,
         "qcec_suite": qcec,
         "sdk_catalog": sdk_cat,
         "biotech_radar": radar,

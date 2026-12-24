@@ -30,6 +30,7 @@ import tempfile
 import time
 from typing import Any
 
+from clinical_quantum.provenance import make_verification_provenance
 from clinical_quantum.qrattle.benchmark import build_qrb100_valid_specs
 from clinical_quantum.qrattle.compiler import compile_qrattle_source
 
@@ -113,7 +114,21 @@ def run_50_kernel_ir_roundtrip_suite(
     if not live_sdk:
         snap = _load_sealed_ir_roundtrip_receipt()
         if snap is not None:
-            return snap
+            out_snap = dict(snap)
+            out_snap["replayed_from_sealed_receipt"] = True
+            out_snap["verification_provenance"] = make_verification_provenance(
+                execution_mode="REPLAYED_SEALED_RECEIPT",
+                producing_command="clinical-quantum ir-roundtrip --live --save-snapshot",
+                dependencies=["qiskit.qasm3", "guppylang 1.3", "hugr 0.18"],
+                input_provenance="Sealed JSON receipt src/clinical_quantum/data/v100_ir_roundtrip_50_receipt.json",
+                settings={"live_sdk_flag": False, "kernels": 50},
+                actual_execution_path="replayed_v100_ir_roundtrip_50_receipt_json",
+                verification_boundary=(
+                    "Replays previously sealed 50-kernel IR round-trip receipt without invoking Qiskit or Guppy/HUGR."
+                ),
+                cost_basis_usd=0.0,
+            )
+            return out_snap
 
     has_qiskit_qasm3 = False
     qasm3_loads = None
@@ -297,8 +312,28 @@ def run_50_kernel_ir_roundtrip_suite(
     result = {
         **canon,
         "all_50_roundtrip_verified": all_50_ok,
+        "replayed_from_sealed_receipt": False,
         "live_qiskit_qasm3_used": has_qiskit_qasm3,
         "live_guppy_hugr_used": has_guppy_hugr,
+        "actual_execution_path": (
+            "live_qiskit_qasm3_and_guppy_hugr"
+            if (has_qiskit_qasm3 and has_guppy_hugr)
+            else "static_parser_fallback_optional_sdks_not_installed"
+        ),
+        "verification_provenance": make_verification_provenance(
+            execution_mode="LIVE_EXECUTED",
+            producing_command="clinical-quantum ir-roundtrip --live",
+            dependencies=["q-rattlec", f"qiskit.qasm3={has_qiskit_qasm3}", f"guppy_hugr={has_guppy_hugr}"],
+            input_provenance="50 valid QRB-100 kernels generated in-process",
+            settings={"live_sdk_flag": True},
+            actual_execution_path=(
+                "live_qiskit_qasm3_and_guppy_hugr"
+                if (has_qiskit_qasm3 and has_guppy_hugr)
+                else "static_parser_fallback_optional_sdks_not_installed"
+            ),
+            verification_boundary="Fresh execution over all 50 valid QRB-100 kernels using installed parsers.",
+            cost_basis_usd=0.0,
+        ),
         "elapsed_ms": elapsed_ms,
         "ir_roundtrip_sha256": sha,
         "kernels": rows,

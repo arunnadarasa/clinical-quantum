@@ -26,6 +26,8 @@ from pathlib import Path
 import tempfile
 from typing import Any
 
+from clinical_quantum.proof_inventory import audit_lean4_proof_inventory
+from clinical_quantum.provenance import make_verification_provenance
 from clinical_quantum.qrattle.benchmark import build_qrb100_trap_specs
 from clinical_quantum.qrattle.compiler import QRattleCompileError, compile_qrattle_corpus, compile_qrattle_source
 from clinical_quantum.qrattle.semantics import analytical_u1_depolarizing_crossover_curve
@@ -572,10 +574,26 @@ def run_proof_triad_suite(
     flagship = compile_qrattle_corpus()
     analytical_u1 = analytical_u1_depolarizing_crossover_curve()
 
+    inv = audit_lean4_proof_inventory()
     if not live_sdk:
         snap = _load_sealed_proof_triad_receipt()
         if snap is not None:
-            return snap
+            out_snap = dict(snap)
+            out_snap["lean4_total_core_theorems_repo"] = inv["total_theorem_declarations"]
+            out_snap["replayed_from_sealed_receipt"] = True
+            out_snap["verification_provenance"] = make_verification_provenance(
+                execution_mode="REPLAYED_SEALED_RECEIPT",
+                producing_command="clinical-quantum proof-triad --live-sdk --save-snapshot",
+                dependencies=["guppylang 1.3.0", "selene_sim 0.3.8", "qiskit 2.6.2", "pytket 2.18.1"],
+                input_provenance="Sealed JSON receipt src/clinical_quantum/data/v080_proof_triad_receipt.json",
+                settings={"live_sdk_flag": False, "recorded_compiler_runs": 80},
+                actual_execution_path="replayed_v080_proof_triad_receipt_json",
+                verification_boundary=(
+                    "Replays previously recorded 80-run cross-compiler receipt without invoking external Guppy/Qiskit/PyTKET/Selene SDKs."
+                ),
+                cost_basis_usd=0.0,
+            )
+            return out_snap
 
     # Detect installed live compilers
     have_guppy = importlib.util.find_spec("guppylang") is not None
@@ -673,8 +691,9 @@ def run_proof_triad_suite(
     ).hexdigest()
 
     result = {
-        "suite": "Clinical Quantum v0.8.0 POPL + Quantum-Journal Proof Triad",
+        "suite": "Clinical Quantum v1.6.0 Proof Triad (80-Run Empirical Audit + CPTP + Selene Crossover)",
         "live_executed": bool(have_guppy and have_qiskit and have_pytket),
+        "replayed_from_sealed_receipt": False,
         "total_live_compiler_executions": len(empirical_rows) * 4,
         "empirical_20_class_totals": totals,
         "empirical_20_class_matrix": empirical_rows,
@@ -682,7 +701,22 @@ def run_proof_triad_suite(
         "all_6_kernels_cptp_verified": all(r["per_kernel_cptp_verified"] for r in cptp_born_rows),
         "e020_u1_depolarizing_crossover": merged_u1_curve,
         "lean4_operational_semantics_theorems": list(LEAN4_OPSEM_THEOREMS),
-        "lean4_total_core_theorems_repo": 56,
+        "lean4_total_core_theorems_repo": inv["total_theorem_declarations"],
+        "verification_provenance": make_verification_provenance(
+            execution_mode="LIVE_EXECUTED",
+            producing_command="clinical-quantum proof-triad --live-sdk",
+            dependencies=["q-rattlec"]
+            + ([f"guppylang={have_guppy}", f"selene_sim={have_selene}", f"qiskit={have_qiskit}", f"pytket={have_pytket}"]),
+            input_provenance="20 adversarial probes (E001-E020) across installed compilers",
+            settings={"live_sdk_flag": True},
+            actual_execution_path=(
+                "live_all_4_compilers"
+                if (have_guppy and have_qiskit and have_pytket)
+                else "live_qrattle_only_external_sdks_missing"
+            ),
+            verification_boundary="Fresh execution against whichever compilers are installed in this Python environment.",
+            cost_basis_usd=0.0,
+        ),
         "proof_triad_sha256": triad_sha,
         "unconditional_bqp_advantage": False,
         "simulation_only": True,

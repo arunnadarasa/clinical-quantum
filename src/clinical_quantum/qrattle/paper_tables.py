@@ -1,39 +1,42 @@
 """Reproducible Peer-Reviewed Paper Table Generator (Markdown & LaTeX) from Sealed SHA-256 Receipts.
 
-Eliminates manual transcription drift in manuscripts targeting POPL, PLDI, Quantum, or Nature
-Computational Science by emitting Tables 1–4 directly from the deterministic `QRB-100` and
-`v0.8.0` Proof Triad receipts (`$0.00`, zero PHI).
+Eliminates manual transcription drift in manuscripts by emitting Tables 1–4 directly from the
+deterministic `QRB-100`, Proof Triad, and source-verified Lean 4 proof inventory (`82` `theorem`
+declarations across 6 files, `0` lemmas, `0` `sorry`, `0` custom axioms).
 """
 from __future__ import annotations
 
-from typing import Any
-
+from clinical_quantum.proof_inventory import audit_lean4_proof_inventory
 from clinical_quantum.qrattle.benchmark import run_qrb100_benchmark
 from clinical_quantum.qrattle.empirical_audit import run_proof_triad_suite
 
 
 def generate_reproducible_paper_tables(*, fmt: str = "markdown") -> str:
-    """Render Tables 1-4 in Markdown or LaTeX straight from sealed QRB-100 & Proof Triad receipts."""
+    """Render Tables 1-4 in Markdown or LaTeX straight from sealed QRB-100, Proof Triad & Lean 4 inventory."""
     bench = run_qrb100_benchmark(live_sdk=False)
     triad = run_proof_triad_suite(live_sdk=False)
+    inv = audit_lean4_proof_inventory()
     tot = triad["empirical_20_class_totals"]
+    n_thm = inv["total_theorem_declarations"]
+    n_lem = inv["total_lemma_declarations"]
 
     if fmt == "latex":
         lines = [
-            "% Auto-generated directly from Clinical Quantum v0.8.0 sealed receipts ($0.00, Zero PHI)",
+            "% Auto-generated directly from Clinical Quantum v1.6.0 sealed receipts & formal/*.lean ($0.00 local)",
             f"% QRB-100 SHA-256: {bench['benchmark_sha256']}",
             f"% Proof Triad SHA-256: {triad['proof_triad_sha256']}",
+            f"% Lean 4 Proof Inventory SHA-256: {inv['inventory_sha256']} ({n_thm} theorem declarations, {n_lem} lemmas)",
             "",
-            "% Table 1: 80-Execution Live Empirical Cross-Compiler Adversarial Audit (E001-E020)",
+            "% Table 1: 80-Execution Empirical Cross-Compiler Adversarial Audit (E001-E020; replayed from sealed receipt offline)",
             "\\begin{table}[t]",
             "\\centering",
-            "\\caption{Live empirical compile-time rejection across 20 clinical/safety error classes (80 live compiler executions at \\$0.00).}",
+            "\\caption{Compile-time rejection across 20 clinical/safety error classes (80 compiler executions recorded at \\$0.00 local; replayed from sealed receipt when external SDKs are absent).}",
             "\\label{tab:empirical_80_audit}",
             "\\begin{tabular}{lcccc}",
             "\\toprule",
             "Compiler / SDK & Caught / 20 & Catch Rate & Silent Hazards & + Q-Rattle Front-End \\\\",
             "\\midrule",
-            f"Q-Rattle 2.2 (\\texttt{{q-rattlec}}) & {tot['qrattle']}/20 & {100.0 * tot['qrattle'] / 20:.1f}\\% & {20 - tot['qrattle']} & 100.0\\% \\\\",
+            f"Q-Rattle 2.3 (\\texttt{{q-rattlec}}) & {tot['qrattle']}/20 & {100.0 * tot['qrattle'] / 20:.1f}\\% & {20 - tot['qrattle']} & 100.0\\% \\\\",
             f"Quantinuum Guppy 1.3 (HUGR) & {tot['guppy']}/20 & {100.0 * tot['guppy'] / 20:.1f}\\% & {20 - tot['guppy']} & 100.0\\% \\\\",
             f"IBM Qiskit 2.6 (\\texttt{{opt=3}}) & {tot['qiskit']}/20 & {100.0 * tot['qiskit'] / 20:.1f}\\% & {20 - tot['qiskit']} & 100.0\\% \\\\",
             f"Quantinuum PyTKET 2.18 & {tot['pytket']}/20 & {100.0 * tot['pytket'] / 20:.1f}\\% & {20 - tot['pytket']} & 100.0\\% \\\\",
@@ -41,10 +44,10 @@ def generate_reproducible_paper_tables(*, fmt: str = "markdown") -> str:
             "\\end{tabular}",
             "\\end{table}",
             "",
-            "% Table 2: Per-Kernel CPTP MBUndo Purity & Live Selene 0.3.8 SoftRZ / Born-Rule Verification",
+            "% Table 2: Per-Kernel CPTP MBUndo Purity & Selene 0.3.8 SoftRZ / Born-Rule Verification",
             "\\begin{table}[t]",
             "\\centering",
-            "\\caption{Per-kernel exact CPTP density-matrix verification and live Guppy 1.3 / Selene 0.3.8 SoftRZ telemetry (0.00 HQC).}",
+            "\\caption{Per-kernel exact CPTP density-matrix verification and Selene 0.3.8 SoftRZ telemetry (0.00 HQC).}",
             "\\label{tab:cptp_selene}",
             "\\begin{tabular}{lcccc}",
             "\\toprule",
@@ -70,21 +73,26 @@ def generate_reproducible_paper_tables(*, fmt: str = "markdown") -> str:
                 "\\end{tabular}",
                 "\\end{table}",
                 "",
-                "% Table 3: Machine-Checked Lean 4 Proof Inventory (56/56 Core Theorems, 0 sorry)",
+                f"% Table 3: Machine-Checked Lean 4 Proof Inventory ({n_thm} theorem declarations, {n_lem} lemmas, 0 sorry)",
                 "\\begin{table}[t]",
                 "\\centering",
-                "\\caption{Machine-checked Lean 4 verification modules (0 \\texttt{sorry}, 0 custom axioms).}",
+                f"\\caption{{Machine-checked Lean 4 abstract model declarations across all 6 files ({n_thm} \\texttt{{theorem}}, {n_lem} \\texttt{{lemma}}, 0 \\texttt{{sorry}}, 0 custom axioms). Proves properties of abstract formal models only; does not establish clinical safety or runtime implementation equivalence.}}",
                 "\\label{tab:lean4_inventory}",
-                "\\begin{tabular}{lcc}",
+                "\\begin{tabular}{lccc}",
                 "\\toprule",
-                "Lean 4 Module & Core Theorems & Formal Scope \\\\",
+                "Lean 4 Module & Category & Theorems & Lemmas \\\\",
                 "\\midrule",
-                "\\texttt{ClinicalQuantumMiddleware.lean} & 13 & Zero-PHI, P09, FinOps, Dead-SDK, Monotonic Jev \\\\",
-                "\\texttt{FormalGenCQ.lean} & 15 & Categorical Proof Reuse, Joint Topology, AGPL Boundary \\\\",
-                "\\texttt{QRattleV2.lean} & 16 & E001--E020 Soundness, SoftRZ Elision, QRB-100 \\\\",
-                "\\texttt{QRattleOperationalSemantics.lean} & 12 & AST Typing Soundness, Reset Folding, Trace Noninterference \\\\",
+            ]
+        )
+        for m in inv["modules"]:
+            fn = m["file"].replace("formal/", "").replace("_", "\\_")
+            lines.append(
+                f"\\texttt{{{fn}}} & {m['category']} & {m['theorem_declarations']} & {m['lemma_declarations']} \\\\"
+            )
+        lines.extend(
+            [
                 "\\midrule",
-                "\\textbf{Total} & \\textbf{56} & \\textbf{0 \\texttt{sorry}, 0 custom axioms} \\\\",
+                f"\\textbf{{Total (6 files)}} & \\textbf{{All abstract models}} & \\textbf{{{n_thm}}} & \\textbf{{{n_lem}}} \\\\",
                 "\\bottomrule",
                 "\\end{tabular}",
                 "\\end{table}",
@@ -95,21 +103,22 @@ def generate_reproducible_paper_tables(*, fmt: str = "markdown") -> str:
 
     # Markdown output
     md = [
-        "# Clinical Quantum® v0.8.0 — Reproducible Peer-Reviewed Benchmark Tables",
-        f"- **QRB-100 SHA-256:** `{bench['benchmark_sha256']}` (`100/100` tasks, `0.00` USD)",
-        f"- **Proof Triad SHA-256:** `{triad['proof_triad_sha256']}` (`80` live compiler runs, `56/56` Lean 4 core theorems)",
-        "- **Invariants:** `unconditional_bqp_advantage = False`, `simulation_only = True`, `phi_present = False`, `6/6 NHS DCB0129 OPEN`.",
+        "# Clinical Quantum® v1.6.0 — Reproducible Benchmark & Proof Inventory Tables",
+        f"- **QRB-100 SHA-256:** `{bench['benchmark_sha256']}` (`100/100` tasks, `$0.00` local)",
+        f"- **Proof Triad SHA-256:** `{triad['proof_triad_sha256']}` (`80` recorded compiler runs; offline mode replays sealed receipt)",
+        f"- **Lean 4 Source-Verified Inventory (`formal/*.lean`):** `{n_thm}` `theorem` declarations (`{n_lem}` `lemma`, `0` `example`, `0` `sorry`, `0` custom `axiom`) across all 6 files.",
+        "- **Scope & Invariants:** `unconditional_bqp_advantage = False`, `simulation_only = True`, `phi_present = False`, `6/6 NHS DCB0129 OPEN`. Lean 4 proofs establish properties of abstract formal models only—not clinical safety, efficacy, or verified Python/Rust runtime extraction.",
         "",
-        "## Table 1 — 80-Execution Live Empirical Cross-Compiler Adversarial Audit (`E001`–`E020`)",
+        "## Table 1 — 80-Execution Empirical Cross-Compiler Adversarial Audit (`E001`–`E020`)",
         "| Compiler / SDK | Caught / 20 | Catch Rate | Silent Hazards | + Q-Rattle Front-End |",
         "| :--- | :---: | :---: | :---: | :---: |",
-        f"| **Q-Rattle 2.2 (`q-rattlec`)** | **{tot['qrattle']}/20** | **{100.0 * tot['qrattle'] / 20:.1f}%** | {20 - tot['qrattle']} | **100.0%** |",
+        f"| **Q-Rattle 2.3 (`q-rattlec`)** | **{tot['qrattle']}/20** | **{100.0 * tot['qrattle'] / 20:.1f}%** | {20 - tot['qrattle']} | **100.0%** |",
         f"| Quantinuum Guppy 1.3 (HUGR) | {tot['guppy']}/20 | {100.0 * tot['guppy'] / 20:.1f}% | {20 - tot['guppy']} | **100.0%** |",
         f"| IBM Qiskit 2.6 (`opt=3`) | {tot['qiskit']}/20 | {100.0 * tot['qiskit'] / 20:.1f}% | {20 - tot['qiskit']} | **100.0%** |",
         f"| Quantinuum PyTKET 2.18 | {tot['pytket']}/20 | {100.0 * tot['pytket'] / 20:.1f}% | {20 - tot['pytket']} | **100.0%** |",
         "",
-        "## Table 2 — Per-Kernel Exact CPTP `MBUndo` Purity & Live Selene 0.3.8 Verification",
-        "| Flagship Kernel | `Tr(rho)` | MBUndo vs Naive Drop Purity | Live Selene `SoftRZ` | `TVD(QMIR, Selene 64-shot)` |",
+        "## Table 2 — Per-Kernel Exact CPTP `MBUndo` Purity & Selene 0.3.8 Verification",
+        "| Flagship Kernel | `Tr(rho)` | MBUndo vs Naive Drop Purity | Recorded Selene `SoftRZ` | `TVD(QMIR, Selene 64-shot)` |",
         "| :--- | :---: | :---: | :---: | :---: |",
     ]
     g_map = {g["kernel_name"]: g for g in bench["live_sdk_telemetry"].get("guppy_selene_runs", [])}
@@ -127,8 +136,8 @@ def generate_reproducible_paper_tables(*, fmt: str = "markdown") -> str:
     md.extend(
         [
             "",
-            "## Table 3 — `E020` `U(1)` Post-Selection vs `p_2q` Crossover (Exact CPTP Kraus + Live Selene 0.3.8)",
-            "| `p_2q` | `Raw F` | `U(1) F` | `CPTP Keep` | `Raw SNR` | `U(1) Eff SNR` | `Selene Live Keep (41 2Q)` | `E020 Policy` |",
+            "## Table 3 — `E020` `U(1)` Post-Selection vs `p_2q` Crossover (Exact CPTP Kraus + Recorded Selene 0.3.8)",
+            "| `p_2q` | `Raw F` | `U(1) F` | `CPTP Keep` | `Raw SNR` | `U(1) Eff SNR` | `Selene Keep (41 2Q)` | `E020 Policy` |",
             "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
         ]
     )
@@ -141,15 +150,17 @@ def generate_reproducible_paper_tables(*, fmt: str = "markdown") -> str:
     md.extend(
         [
             "",
-            "## Table 4 — Machine-Checked Lean 4 Formal Proof Inventory (`56/56` Core Theorems, `0 sorry`)",
-            "| Module | Core Theorems | Scope |",
-            "| :--- | :---: | :--- |",
-            "| `formal/ClinicalQuantumMiddleware.lean` | 13 | Zero-PHI, P09, FinOps, Dead-SDK, Monotonic Veto Jev |",
-            "| `formal/FormalGenCQ.lean` | 15 | Categorical Proof Reuse, Joint Topology×Code, AGPL Boundary |",
-            "| `formal/QRattleV2.lean` | 16 | E001–E020 Soundness, SoftRZ Elision, QRB-100 Conservation |",
-            "| `formal/QRattleOperationalSemantics.lean` | 12 | AST Typing Soundness, Reset Folding, Trace `SecretPHI` Noninterference |",
-            "| **Total** | **56** | **0 `sorry`, 0 custom axioms** |",
-            "",
+            f"## Table 4 — Source-Verified Lean 4 Proof Inventory (`{n_thm}` `theorem`, `{n_lem}` `lemma`, `0 sorry`)",
+            "| Module | Category | `theorem` | `lemma` | `def` | Scope (Abstract Model Only) |",
+            "| :--- | :--- | :---: | :---: | :---: | :--- |",
         ]
     )
+    for m in inv["modules"]:
+        md.append(
+            f"| `{m['file']}` | {m['category']} | {m['theorem_declarations']} | {m['lemma_declarations']} | {m['def_declarations']} | {m['formal_scope'][:120]} |"
+        )
+    md.append(
+        f"| **Total (6 files)** | **All modules** | **{n_thm}** | **{n_lem}** | **{inv['total_def_declarations']}** | **0 `sorry`, 0 custom axioms; abstract models only (not clinical safety or Python/Rust extraction)** |"
+    )
+    md.append("")
     return "\n".join(md)

@@ -21,6 +21,7 @@ import tempfile
 import time
 from typing import Any
 
+from clinical_quantum.provenance import make_verification_provenance
 from clinical_quantum.qrattle.benchmark import build_qrb100_trap_specs, build_qrb100_valid_specs
 from clinical_quantum.qrattle.compiler import QRattleCompileError, compile_qrattle_source
 
@@ -61,7 +62,19 @@ def run_rust_python_differential_parity(
     if bin_path is None and not force_live:
         snap = _load_sealed_rust_parity_receipt()
         if snap is not None:
-            return snap
+            out_snap = dict(snap)
+            out_snap["replayed_from_sealed_receipt"] = True
+            out_snap["verification_provenance"] = make_verification_provenance(
+                execution_mode="REPLAYED_SEALED_RECEIPT",
+                producing_command="clinical-quantum rust-parity --live --save-snapshot",
+                dependencies=["python-stdlib", "rust qrattlec (not found locally; replaying receipt)"],
+                input_provenance="Sealed receipt src/clinical_quantum/data/v090_rust_parity_receipt.json",
+                settings={"tasks": 100, "force_live": False},
+                actual_execution_path="replayed_v090_rust_parity_receipt_json",
+                verification_boundary="Replayed receipt; Python-vs-Rust agreement is internal dual-implementation consistency, NOT independent external validation.",
+                cost_basis_usd=0.0,
+            )
+            return out_snap
 
     valid_specs = build_qrb100_valid_specs()
     trap_specs = build_qrb100_trap_specs()
@@ -169,6 +182,17 @@ def run_rust_python_differential_parity(
     result = {
         **canon,
         "rust_live_executed": True,
+        "replayed_from_sealed_receipt": False,
+        "verification_provenance": make_verification_provenance(
+            execution_mode="LIVE_EXECUTED",
+            producing_command="clinical-quantum rust-parity --live",
+            dependencies=["python-stdlib", f"rust {rust_data['compiler']}"],
+            input_provenance="100 internal QRB-100 programs compiled by both project Python and Rust compilers",
+            settings={"tasks": 100, "python_iters": py_iters},
+            actual_execution_path="live_python_and_native_rust_qrattlec",
+            verification_boundary="Internal dual-implementation consistency (both compilers and all 100 test programs come from this repository — NOT independent external validation).",
+            cost_basis_usd=0.0,
+        ),
         "rust_compiler": rust_data["compiler"],
         "rust_crate_version": rust_data["version"],
         "rust_external_crates": 0,
@@ -263,7 +287,19 @@ def run_qrb125_rust_parity_and_rlvr_benchmark(
     if bin_path is None and not force_live:
         snap = _load_sealed_qrb125_parity_receipt()
         if snap is not None:
-            return snap
+            out_snap = dict(snap)
+            out_snap["replayed_from_sealed_receipt"] = True
+            out_snap["verification_provenance"] = make_verification_provenance(
+                execution_mode="REPLAYED_SEALED_RECEIPT",
+                producing_command="clinical-quantum qrb125 --live-rust",
+                dependencies=["python-stdlib", "rust qrattlec (not found locally; replaying receipt)"],
+                input_provenance="Sealed receipt src/clinical_quantum/data/v100_qrb125_rust_parity_and_rlvr_receipt.json",
+                settings={"tasks": 125, "force_live": False},
+                actual_execution_path="replayed_v100_qrb125_rust_parity_and_rlvr_receipt_json",
+                verification_boundary="Replayed receipt; Python-vs-Rust 125/125 agreement is internal dual-implementation consistency, NOT independent external validation.",
+                cost_basis_usd=0.0,
+            )
+            return out_snap
 
     valid_specs, trap_specs = build_qrb125_all_specs()
     all_items: list[tuple[str, str, bool, str | None]] = []
@@ -382,6 +418,17 @@ def run_qrb125_rust_parity_and_rlvr_benchmark(
     result = {
         **canon,
         "rust_live_executed": True,
+        "replayed_from_sealed_receipt": False,
+        "verification_provenance": make_verification_provenance(
+            execution_mode="LIVE_EXECUTED",
+            producing_command="clinical-quantum qrb125 --live-rust",
+            dependencies=["python-stdlib", f"rust {rust_data['compiler']}"],
+            input_provenance="125 internal QRB-125 programs compiled by both project Python and Rust compilers",
+            settings={"tasks": 125, "rlvr_repeats": rlvr_repeats},
+            actual_execution_path="live_python_and_native_rust_qrattlec",
+            verification_boundary="Internal dual-implementation consistency (both compilers and all 125 test programs come from this repository — NOT independent external validation).",
+            cost_basis_usd=0.0,
+        ),
         "rust_compiler": rust_data["compiler"],
         "rust_crate_version": rust_data["version"],
         "rust_external_crates": 0,

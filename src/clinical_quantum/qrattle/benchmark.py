@@ -30,6 +30,7 @@ import tempfile
 import time
 from typing import Any
 
+from clinical_quantum.provenance import make_verification_provenance
 from clinical_quantum.qrattle.compiler import QRattleCompileError, compile_qrattle_corpus, compile_qrattle_source
 from clinical_quantum.qrattle.rosette import ROSETTE_LANGUAGE_SPECS, ROSETTE_TARGET_IDS
 from clinical_quantum.qrattle.typecheck import QRATTLE_ERROR_CATALOG
@@ -819,6 +820,7 @@ def run_qrb100_benchmark(
     # Live SDK execution on the 6 flagship on-disk kernels (or sealed snapshot in air-gapped CI)
     flagship = compile_qrattle_corpus()
     live_telemetry: dict[str, Any]
+    telemetry_replayed = False
     if live_sdk:
         live_telemetry = run_live_sdk_execution_benchmarks(flagship["valid_kernels"])
         if save_live_snapshot and live_telemetry["live_executed"]:
@@ -827,7 +829,13 @@ def run_qrb100_benchmark(
             snap_path.write_text(json.dumps(live_telemetry, indent=2) + "\n", encoding="utf-8")
     else:
         snap = _load_sealed_live_sdk_snapshot()
-        live_telemetry = snap if snap is not None else run_live_sdk_execution_benchmarks(flagship["valid_kernels"])
+        if snap is not None:
+            live_telemetry = dict(snap)
+            telemetry_replayed = True
+        else:
+            live_telemetry = run_live_sdk_execution_benchmarks(flagship["valid_kernels"])
+    live_telemetry["replayed_from_sealed_receipt"] = telemetry_replayed
+    live_telemetry["execution_mode"] = "REPLAYED_SEALED_RECEIPT" if telemetry_replayed else "LIVE_EXECUTED"
 
     # Deterministic benchmark SHA-256 (excludes wall-clock compile_ms so PYTHONHASHSEED=1 == 42)
     canon_core = {
@@ -864,6 +872,36 @@ def run_qrb100_benchmark(
         "valid_tasks": valid_results,
         "trap_tasks": trap_results,
         "live_sdk_telemetry": live_telemetry,
+        "verification_provenance": {
+            "qrb100_qrattle_compilation": make_verification_provenance(
+                execution_mode="LIVE_EXECUTED",
+                producing_command="clinical-quantum bench",
+                dependencies=["python-stdlib"],
+                input_provenance="100 internal QRB-100 test programs (50 valid + 50 traps)",
+                settings={"live_sdk": bool(live_sdk)},
+                actual_execution_path="live_python_qrattlec",
+                verification_boundary="Fresh compilation of internal QRB-100 corpus; internal benchmark consistency.",
+                cost_basis_usd=0.0,
+            ),
+            "external_sdk_telemetry": make_verification_provenance(
+                execution_mode="REPLAYED_SEALED_RECEIPT" if telemetry_replayed else "LIVE_EXECUTED",
+                producing_command="clinical-quantum bench --live-sdk --save-snapshot",
+                dependencies=["guppylang", "selene_sim", "guppyft", "qiskit", "pytket"],
+                input_provenance="Sealed receipt src/clinical_quantum/data/qrb100_live_sdk_receipt.json"
+                if telemetry_replayed
+                else "Live installed SDKs",
+                settings={"live_sdk": bool(live_sdk)},
+                actual_execution_path="replayed_qrb100_live_sdk_receipt_json"
+                if telemetry_replayed
+                else "live_external_sdks",
+                verification_boundary=(
+                    "Replayed sealed external SDK telemetry when live_sdk=False."
+                    if telemetry_replayed
+                    else "Live execution across installed external SDKs."
+                ),
+                cost_basis_usd=0.0,
+            ),
+        },
         "unconditional_bqp_advantage": False,
         "simulation_only": True,
         "phi_present": False,

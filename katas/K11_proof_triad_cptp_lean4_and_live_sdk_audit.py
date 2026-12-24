@@ -8,7 +8,7 @@ Demonstrates at $0.00 / 0.00 HQC locally:
   2. Live 80-execution empirical cross-compiler adversarial audit (`20` classes `E001`-`E020` x
      4 real compilers: `q-rattlec`, `guppylang 1.3`, `qiskit 2.6`, `pytket 2.18`).
   3. Exact CPTP Kraus + live Selene 0.3.8 DepolarizingErrorModel `E020` U(1) crossover curve.
-  4. 56/56 Lean 4 machine-checked proofs including AST-level trace SecretPHI noninterference.
+  4. 82 Lean 4 machine-checked theorem declarations across 6 files (0 lemmas, 0 sorry, 0 custom axioms; abstract models only).
   5. Reproducible LaTeX & Markdown peer-reviewed paper table generation (`paper-tables`).
 """
 from __future__ import annotations
@@ -30,7 +30,7 @@ def main() -> int:
     assert triad["total_live_compiler_executions"] == 80
     assert triad["empirical_20_class_totals"]["qrattle"] == 20
     assert triad["all_6_kernels_cptp_verified"] is True
-    assert triad["lean4_total_core_theorems_repo"] == 56
+    assert triad["lean4_total_core_theorems_repo"] == 82
     assert len(LEAN4_OPSEM_THEOREMS) == 12
     assert triad["effective_cost_usd"] == 0.0
 
@@ -43,7 +43,8 @@ def main() -> int:
     print("=== Clinical Quantum® Class-41 Kata K11: POPL + Quantum-Journal Proof Triad ===")
     print(f"80-Run Empirical Audit : Q-Rattle {tot['qrattle']}/20 | Guppy 1.3 {tot['guppy']}/20 | Qiskit 2.6 {tot['qiskit']}/20 | PyTKET 2.18 {tot['pytket']}/20")
     print(f"CPTP Per-Kernel Proof  : {len(triad['cptp_per_kernel_verification'])}/6 verified (MBUndo purity 1.0000 vs naive drop 0.5000)")
-    print(f"Lean 4 Formal Proofs   : {triad['lean4_total_core_theorems_repo']}/56 core theorems (incl. 12 AST operational semantics, 0 sorry)")
+    print(f"Lean 4 Formal Proofs   : {triad['lean4_total_core_theorems_repo']} theorem declarations across 6 files (0 lemmas, 0 sorry; abstract formal models only)")
+    print(f"Execution Mode         : {triad['verification_provenance']['execution_mode']} ({triad['verification_provenance']['actual_execution_path']})")
     print(f"Paper Tables Emitted   : Markdown ({len(md_tables)} chars) & LaTeX ({len(tex_tables)} chars) | SHA-256: {triad['proof_triad_sha256'][:16]}...")
     print("Safety & FinOps        : $0.00 | 0.00 HQC | phi_present=False | all 6/6 NHS DCB0129 hazards OPEN.")
     return 0

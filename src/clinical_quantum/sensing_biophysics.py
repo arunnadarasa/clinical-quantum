@@ -32,6 +32,7 @@ from typing import Any
 import numpy as np
 from scipy.signal import butter, filtfilt
 
+from clinical_quantum.provenance import make_verification_provenance
 from clinical_quantum.qrattle.compiler import QRattleCompileError, compile_qrattle_source
 from clinical_quantum.qrattle.sensing_benchmark import _make_sensing_kernel_src
 
@@ -543,6 +544,21 @@ def run_day1_sensing_biophysics_suite(*, seed: int = 42) -> dict[str, Any]:
 
     return {
         **canon,
+        "data_regime": "SIMULATED_BIOPHYSICAL_FORWARD_MODEL",
+        "simulation_disclosure": (
+            "Synthetic Biot-Savart forward-model magnetocardiography simulations and hypothetical NHS pathway "
+            "sensitivity envelopes only — NOT measured clinical sensor performance or completed trial outcomes."
+        ),
+        "verification_provenance": make_verification_provenance(
+            execution_mode="LIVE_EXECUTED",
+            producing_command=f"clinical-quantum sensing-lab --seed {seed}",
+            dependencies=["numpy", "scipy", "q-rattlec"],
+            input_provenance="Synthetic Biot-Savart 3D magnetic-dipole models (zero patient recordings)",
+            settings={"seed": seed, "adult_grid": "6x6 240mm", "fetal_array": "16-ch 200Hz 2.0s"},
+            actual_execution_path="live_numpy_scipy_biot_savart_simulation",
+            verification_boundary="Offline biophysical simulation only; does not validate clinical diagnostic accuracy.",
+            cost_basis_usd=0.0,
+        ),
         "adult_opm_mcg": adult,
         "fetal_mcg": fetal,
         "nhs_pathway_sensitivity": pathways,

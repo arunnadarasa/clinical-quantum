@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clinical-quantum"
-version = "1.5.0"
+version = "1.6.0"
 description = "Clinical Quantum® — Open-Source Clinical Quantum Middleware (OpenMedQ-MW), Q-Rattle 2.3 Compiler, Rung-3 Real Biomedical Validation, Zero-PHI Governance & Class-41 Workbench"
 readme = "README.md"
 license = "Apache-2.0"

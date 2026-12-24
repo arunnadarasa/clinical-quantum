@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Clinical Quantum® — Open-Source Middleware, Workbench &amp; Class-41 Academy</title>
-  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + 0-crate Rust + Q-Rattle 2.3 + Lean 4 72/72), Rung-3 Real Public Data Validation (OpenNeuro OPM-MEG, CPIC PGx, PhysioNet PTB-XL ECG, MedCalc AST), Layer-9 ACCORD/Monotonic CONCORD/RADAR, MedGemma 2 RLVR Dataset, 17 Class-41 Katas, 24 Agent Skills, 9-Tool MCP/LSP/VSIX, and Zero-Install Interactive Workbench." />
+  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + 0-crate Rust + Q-Rattle 2.3 + 82 Lean 4 theorem declarations across 6 abstract models), Rung-3 Public De-Identified Biomedical Data Verification (OpenNeuro OPM-MEG, CPIC PGx, PhysioNet PTB-XL ECG, MedCalc AST), Layer-9 ACCORD/Monotonic CONCORD/RADAR, MedGemma 2 RLVR Dataset, 17 Class-41 Katas, 24 Agent Skills, 9-Tool MCP/LSP/VSIX, and Zero-Install Interactive Workbench." />
   <link rel="icon" type="image/svg+xml" href="./assets/clinical-quantum-mark.svg" />
   <link rel="stylesheet" href="./docs.css" />
 </head>
@@ -71,11 +71,11 @@
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
-          <span class="meta-pill">v1.5.0 Rung-3 Real Data (OpenNeuro · CPIC · PTB-XL · MedCalc AST)</span>
-          <span class="meta-pill">Zero PHI (H-MEDQ-05)</span>
+          <span class="meta-pill">v1.6.0 Verification Audit (Strict Provenance · CPIC 4-Way · PTB-XL 23/24)</span>
+          <span class="meta-pill">Zero Identifiable PHI (H-MEDQ-05)</span>
           <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
-          <span class="meta-pill">72/72 Lean 4 Proofs (0 sorry)</span>
-          <span class="meta-pill">77k/s Rust RLVR Oracle (0 Crates)</span>
+          <span class="meta-pill">82 Lean 4 Theorems (0 sorry · Abstract Models)</span>
+          <span class="meta-pill">$0.00 Local / ~$4.42 Paid GPU Training</span>
           <span class="meta-pill">Zero Node / Air-Gapped</span>
         </div>
       </div>
@@ -84,19 +84,19 @@
         <div class="grid-4">
           <div class="card accent-blue">
             <div class="kpi-num">125 / 125 · 77k/s</div>
-            <div class="kpi-lbl">0-crate Rust <code>qrattlec</code> <code>E001</code>–<code>E025</code> parity (<code>QRB-125</code> = QPU + Day-1 NHS Sensing) &amp; RLVR oracle</div>
+            <div class="kpi-lbl">0-crate Rust <code>qrattlec</code> internal Python↔Rust consistency (<code>QRB-125</code> = QPU + Day-1 Sensing) &amp; RLVR oracle</div>
           </div>
           <div class="card accent-teal">
-            <div class="kpi-num">72 / 72</div>
-            <div class="kpi-lbl">Lean 4 theorems (13 MW + 15 FormalGen + 16 QRattle + 12 AST OpSem + 10 Sensing + <strong>6 L9 Cognition</strong>, <code>0 sorry</code>)</div>
+            <div class="kpi-num">82 Theorems</div>
+            <div class="kpi-lbl">Lean 4 source count (13 MW + 15 Comp + 22 QRattle + 16 OpSem + 10 Sensing + <strong>6 L9</strong>, <code>0</code> lemmas, <code>0 sorry</code>; abstract models only)</div>
           </div>
           <div class="card accent-blue">
             <div class="kpi-num">50 / 50 IR</div>
-            <div class="kpi-lbl">Live <code>OpenQASM 3.1</code> + bit-exact <code>Guppy 1.3→HUGR 0.18</code> + <code>QREF 0.11</code> + CPTP round-trip verified</div>
+            <div class="kpi-lbl"><code>OpenQASM 3.1</code> + <code>Guppy 1.3→HUGR 0.18</code> + <code>QREF 0.11</code> + CPTP round-trip (replayed receipt offline)</div>
           </div>
           <div class="card accent-crimson">
-            <div class="kpi-num">$0.00</div>
-            <div class="kpi-lbl">Air-gapped MCP + LSP + <code>.vsix</code> + NHS SDE GitHub Action SARIF gate; all 6/6 DCB0129 OPEN</div>
+            <div class="kpi-num">$0.00 Local</div>
+            <div class="kpi-lbl">Offline CLI/workbench/MCP/LSP/<code>.vsix</code> ($0.00); separate paid Modal GPU training ~$4.42 (0/5 promoted); 6/6 DCB0129 OPEN</div>
           </div>
         </div>
       </section>
@@ -350,7 +350,7 @@ clinical-quantum serve --port 18780</pre>
         <p>
           Hardened in <code>v0.8.0</code> against hostile peer review, <strong>Q-Rattle 2.2</strong> combines <strong>20 compile-time error classes
           (<code>E001</code>–<code>E020</code>)</strong> and <strong>13 gate-faithful open-source quantum language emitters</strong> with a complete
-          three-pillar scientific proof suite (<strong>56/56 Lean 4 core theorems</strong>, <code>0 sorry</code>; <code>CITATION.cff</code> + reproducible
+          three-pillar scientific proof suite (reconciled to <strong>82 Lean 4 <code>theorem</code> declarations</strong> across all 6 files, <code>0</code> lemmas, <code>0 sorry</code> — proving abstract formal model properties only; <code>CITATION.cff</code> + reproducible
           <code>clinical-quantum paper-tables --format latex</code>):
         </p>
         <ul>
@@ -448,20 +448,20 @@ clinical-quantum serve --port 18780</pre>
           </div>
           <div class="card accent-crimson kata-card" data-track="joint">
             <span class="tag crimson">K11 · POPL + Quantum-Journal Proof Triad</span>
-            <h3>CPTP <code>MBUndo</code> Purity, 80-Run Empirical Audit &amp; Lean 4 Trace Noninterference</h3>
-            <p>Verify exact density-matrix <code>MBUndo</code> purity (<code>1.00</code> vs <code>0.50</code>), inspect all 80 live empirical SDK runs, run the <code>Selene</code> noise crossover, check <code>56/56</code> Lean 4 proofs &amp; emit LaTeX paper tables.</p>
+            <h3>CPTP <code>MBUndo</code> Purity, 80-Run Empirical Audit Receipt &amp; Lean 4 Trace Noninterference</h3>
+            <p>Verify exact density-matrix <code>MBUndo</code> purity (<code>1.00</code> vs <code>0.50</code>), inspect the recorded 80-run cross-compiler receipt, run the <code>Selene</code> noise crossover, audit <code>82</code> Lean 4 theorems &amp; emit LaTeX paper tables.</p>
             <code>python katas/K11_proof_triad_cptp_lean4_and_live_sdk_audit.py</code>
           </div>
           <div class="card accent-teal kata-card" data-track="quantum">
             <span class="tag teal">K12 · Native Rust qrattlec &amp; IDE LSP</span>
-            <h3>100/100 Dual-Implementation Rust Parity, 19 µs Compiler, LSP 3.17 &amp; SARIF</h3>
-            <p>Verify 100/100 Python↔Rust <code>qrattlec</code> parity across <code>QRB-100</code> (0 crates, 10.8× faster), test JSON-RPC 2.0 <code>qrattle-lsp</code> quick-fixes, run canonical <code>fmt</code>, and export SARIF 2.1 lint reports.</p>
+            <h3>100/100 Internal Python↔Rust Consistency, 19 µs Compiler, LSP 3.17 &amp; SARIF</h3>
+            <p>Verify 100/100 internal Python↔Rust <code>qrattlec</code> agreement across <code>QRB-100</code> (0 crates), test JSON-RPC 2.0 <code>qrattle-lsp</code> quick-fixes, run canonical <code>fmt</code>, and export SARIF 2.1 lint reports.</p>
             <code>python katas/K12_rust_qrattlec_parity_lsp_and_sarif.py</code>
           </div>
           <div class="card accent-crimson kata-card" data-track="joint">
             <span class="tag crimson">K13 · NHS Blue-Ocean Sensing, IR &amp; RLVR</span>
             <h3>Day-1 Sensing (<code>E021</code>–<code>E025</code>), 50/50 IR Round-Trip, 77k/s RLVR, MCP &amp; <code>.vsix</code></h3>
-            <p>Run composable <code>QRB-125</code> (QPU + Day-1 Q-BIOMED/NIHR sensing), verify 50/50 live <code>OpenQASM 3.1</code>/<code>HUGR</code>/<code>QREF</code> round-trips, test 6-tool stdio MCP, run the NHS SDE SARIF gate &amp; build the zero-dep <code>.vsix</code>.</p>
+            <p>Run composable <code>QRB-125</code> (QPU + Day-1 Q-BIOMED/NIHR sensing), inspect 50/50 <code>OpenQASM 3.1</code>/<code>HUGR</code>/<code>QREF</code> round-trips, test 9-tool stdio MCP, run the NHS SDE SARIF gate &amp; build the zero-dep <code>.vsix</code>.</p>
             <code>python katas/K13_nhs_sensing_ir_roundtrip_mcp_rlvr_vsix.py</code>
           </div>
           <div class="card accent-blue kata-card" data-track="joint">
@@ -471,21 +471,21 @@ clinical-quantum serve --port 18780</pre>
             <code>python katas/K14_uk_qsn_standards_and_multiscale_gate_g4.py</code>
           </div>
           <div class="card accent-teal kata-card" data-track="clinician">
-            <span class="tag teal">K15 · Day-1 Biophysical Sensing Lab</span>
-            <h3>Biot-Savart OPM-MCG (<code>2611.17976</code>), 2-Dipole Fetal fMCG (<code>2610.32682</code>) &amp; NHS Pathways</h3>
-            <p>Optimize 14/16-ch room-temperature OPM-MCG arrays, separate weak fetal cardiac dipoles (151.9 dB maternal rejection), trigger live <code>Q-Rattle E022</code> abstention on degraded scans, and run NHS 10-Year Plan pathway sensitivity bands.</p>
+            <span class="tag teal">K15 · Day-1 Biophysical Sensing Lab (Simulated)</span>
+            <h3>Simulated Biot-Savart OPM-MCG (<code>2611.17976</code>), 2-Dipole Fetal fMCG &amp; Hypothetical NHS Pathways</h3>
+            <p>Simulate 14/16-ch OPM-MCG arrays and weak fetal cardiac dipole separation (<code>simulation_only=True</code>, not measured clinical trial performance), trigger <code>Q-Rattle E022</code> abstention on degraded scans, and inspect hypothetical pathway bands.</p>
             <code>python katas/K15_day1_opm_mcg_fmcg_biophysics_and_nhs_pathways.py</code>
           </div>
           <div class="card accent-blue kata-card" data-track="joint">
             <span class="tag">K16 · L9 Cognition &amp; MedGemma 2 RLVR</span>
-            <h3>Clinical <code>ACCORD</code> / Monotonic <code>CONCORD</code>, <code>ClinicalRADAR</code> &amp; 600-Row MedGemma 2 RLVR</h3>
-            <p>Prove 3-to-1 majority cannot override a single CSO safety veto (Lean 4 <code>72/72</code>), run the 12-scenario <code>MAS-Lab</code> overlay ablation, verify AST <code>MedCalc</code> dosing, and inspect our <code>Apache-2.0</code> HF dataset.</p>
+            <h3>Clinical <code>ACCORD</code> / Monotonic <code>CONCORD</code> (0-LLM Policy Ablation) &amp; 600-Row MedGemma 2 RLVR</h3>
+            <p>Verify 3-to-1 majority cannot override a single CSO safety veto (<code>82</code> Lean 4 theorems across 6 abstract models), run the 12-scenario deterministic 0-LLM policy-rule ablation, test AST <code>MedCalc</code> dosing, and review the negative Stage 2 GPU training receipt (<code>~$4.42</code> Modal, <code>0/5</code> promoted).</p>
             <code>python katas/K16_medgemma2_rlvr_and_l9_cognition.py</code>
           </div>
           <div class="card accent-teal kata-card" data-track="clinician">
-            <span class="tag teal">K17 · Rung-3 Real Public Biomedical Data</span>
-            <h3>OpenNeuro <code>ds005107</code> OPM-MEG, Official CPIC PGx, PhysioNet <code>PTB-XL</code> ECG &amp; 400/400 AST MedCalc</h3>
-            <p>Verify 64-ch real human OPM-MEG (<code>21.03 fT/√Hz</code>, <code>+13.28 dB</code> alpha, <code>+35.88 dB</code> 50 Hz), 480-subject TD-fNIRS (<code>ds009191</code>), 393 official CPIC PGx rules, 40 real 12-lead ECGs (<code>24/24</code> rate, <code>8/8</code> AFIB), and <code>400/400</code> dynamic MedCalc AST parity.</p>
+            <span class="tag teal">K17 · Rung-3 Public De-Identified Biomedical Data</span>
+            <h3>OpenNeuro <code>ds005107</code> OPM-MEG, Official CPIC PGx, PhysioNet <code>PTB-XL</code> (23/24 Strict Rate) &amp; 20/55 AST MedCalc</h3>
+            <p>Inspect sealed Rung-3 public de-identified datasets (zero identifiable PHI / zero live NHS systems): single-subject 64-ch OPM-MEG (<code>ds005107</code>), 480-subj TD-fNIRS metadata (<code>ds009191</code>), explicit CPIC 4-way PGx + diplotype rules, 40 non-diagnostic ECGs (strict <code>&lt;60/&gt;100 bpm</code> <code>23/24</code> rate, <code>8/8</code> AFIB; unvalidated heuristic QRS/QT), and <code>400/400</code> AST formula execution on <code>20/55</code> calculators (<code>400/1,100</code> rows, pre-extracted entities; not comparable to 30-row free-text LLM eval).</p>
             <code>python katas/K17_rung3_real_public_data_opm_cpic_ecg.py</code>
           </div>
         </div>

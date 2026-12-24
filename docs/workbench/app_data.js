@@ -1,6 +1,6 @@
 /* Auto-generated deterministically from clinical_quantum SDK ($0.00, zero PHI) */
 window.CQ_DATA = {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "brand": "Clinical Quantum\u00ae",
   "trademark": "UK IPO UK00004139363 (Class 41 \u2014 Education & Academy)",
   "author": "Arun Nadarasa \u2014 Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust \u00b7 NHS Clinical Entrepreneur (Cohort 8) \u00b7 QuESP (Quantum Entrepreneurial Skills Programme) Cohort 1 \u00b7 International Social Prescribing Pharmacy Association (ISPPA), London, UK",
@@ -14,13 +14,32 @@ window.CQ_DATA = {
   "middleware_self_test": {
     "middleware": "OpenMedQ-MW",
     "package": "clinical-quantum",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "all_8_adversarial_cases_passed": true,
+    "actual_execution_path": "rust_native_cli_with_python_parity",
     "rust_kernel_modes": [
       "rust_verified_parity"
     ],
     "lean4_theorem_count": 13,
     "lean4_proof_present": true,
+    "verification_provenance": {
+      "execution_mode": "LIVE_EXECUTED",
+      "producing_command": "clinical-quantum middleware",
+      "dependencies": [
+        "python-stdlib",
+        "rust clinical-quantum-core-cli (optional)"
+      ],
+      "input_provenance": "8 bundled adversarial preflight scenarios (PHI, sirius:mock, DFS-3, live QEC mutation, <25% retention, archived SDK, QCEC fail, IQM batch split)",
+      "settings": {
+        "cases": 8,
+        "rust_modes": [
+          "rust_verified_parity"
+        ]
+      },
+      "actual_execution_path": "rust_native_cli_with_python_parity",
+      "verification_boundary": "Live execution of internal middleware safety cases; Python-Rust parity is internal dual-implementation consistency.",
+      "cost_basis_usd": 0.0
+    },
     "cases": [
       {
         "case": "zero_phi_nhs_number_block",
@@ -111,7 +130,7 @@ window.CQ_DATA = {
         "homogeneous_batch_count": 2
       }
     ],
-    "self_test_sha256": "8b53d746656dd7f6ccbf130d654e2b501fcbd9cf7db69f109a9957419a815688"
+    "self_test_sha256": "9f7e3b71cb83e18cc72c06fc025f696b4004d8ac9882db17207a0f76c6f2b5ff"
   },
   "lean4_theorems": [
     "OpenMedQMW.zero_phi_blocks_dispatch",
@@ -128,18 +147,260 @@ window.CQ_DATA = {
     "OpenMedQMW.non_equivalent_circuit_blocks_dispatch",
     "OpenMedQMW.jev_cannot_relax_deterministic_block"
   ],
+  "lean4_proof_inventory": {
+    "schema_version": "clinical_quantum.lean4_proof_inventory.v1",
+    "clinical_quantum_version": "1.6.0",
+    "execution_mode": "LIVE_EXECUTED",
+    "source_tree_inspected": true,
+    "lean_files_count": 6,
+    "total_theorem_declarations": 82,
+    "total_lemma_declarations": 0,
+    "total_def_declarations": 80,
+    "total_example_declarations": 0,
+    "total_sorry_count": 0,
+    "total_custom_axiom_count": 0,
+    "reconciliation_note": "Directly recounted from all 6 files under formal/*.lean: 82 `theorem` declarations (13 Middleware + 15 Composition + 22 Q-Rattle contracts + 16 Language semantics + 10 Sensor contracts + 6 Agent-veto rules), 0 `lemma`, 0 `example`, 0 `sorry`, 0 custom `axiom`. Supersedes the earlier v1.5.0 manual total of 72 (which omitted 6 helper theorems in QRattleV2.lean and 4 helper theorems in QRattleOperationalSemantics.lean).",
+    "modules": [
+      {
+        "file": "formal/ClinicalQuantumMiddleware.lean",
+        "category": "Middleware",
+        "theorem_declarations": 13,
+        "lemma_declarations": 0,
+        "def_declarations": 5,
+        "example_declarations": 0,
+        "sorry_count": 0,
+        "custom_axiom_count": 0,
+        "theorem_names": [
+          "zero_phi_blocks_dispatch",
+          "classical_table_qml_blocked",
+          "dcb0129_open_required_for_dispatch",
+          "autonomous_live_qec_mutation_blocked",
+          "sirius_mock_blocked_under_zero_cost_lock",
+          "retention_below_25pct_blocked",
+          "dfs3_blocked_on_square_grid",
+          "dfs3_blocked_on_heavy_hex",
+          "batch_split_preserves_count",
+          "unconditional_bqp_advantage_locked_false",
+          "dead_sdk_blocks_dispatch",
+          "non_equivalent_circuit_blocks_dispatch",
+          "jev_cannot_relax_deterministic_block"
+        ],
+        "formal_scope": "Abstract OpenMedQ-MW preflight guards: Zero-PHI block, SafeCQ P09 block, DCB0129 OPEN requirement, live-QEC mutation block, sirius:mock $0.00 block, >=25% retention floor, planar DFS-3 topology block, batch-split count preservation, unconditional_bqp_advantage=False, dead-SDK block, QCEC block, monotonic optional Jev veto."
+      },
+      {
+        "file": "formal/FormalGenCQ.lean",
+        "category": "Composition",
+        "theorem_declarations": 15,
+        "lemma_declarations": 0,
+        "def_declarations": 29,
+        "example_declarations": 0,
+        "sorry_count": 0,
+        "custom_axiom_count": 0,
+        "theorem_names": [
+          "comp_id_left",
+          "comp_id_right",
+          "comp_assoc",
+          "commutes_symm",
+          "composed_chain_preserves_safety",
+          "no_joint_state_square_grid_dfs3",
+          "no_joint_state_heavy_hex_dfs3",
+          "tabular_ehr_cannot_directly_feed_qpu",
+          "unverified_circuit_blocked_without_qcec",
+          "r4_end_to_end_certified",
+          "verification_path_commutes",
+          "r1_sensing_end_to_end_certified",
+          "vec_postprocessing_preserves_safety",
+          "routine_organic_nmr_distinct_from_qpu_hamiltonian",
+          "agpl_copyleft_blocked_from_apache_inprocess"
+        ],
+        "formal_scope": "Abstract typed mechanism composition: categorical proof reuse, interface compatibility, joint topology x code exclusions, AGPL-3.0 licence boundary, and QEC/QCEC ordering constraints."
+      },
+      {
+        "file": "formal/QRattleV2.lean",
+        "category": "Q-Rattle contracts",
+        "theorem_declarations": 22,
+        "lemma_declarations": 0,
+        "def_declarations": 10,
+        "example_declarations": 0,
+        "sorry_count": 0,
+        "custom_axiom_count": 0,
+        "theorem_names": [
+          "taint_noninterference_blocks_compile",
+          "entangled_ancilla_drop_blocked",
+          "invalid_topology_encoding_blocked",
+          "over_budget_finops_blocked",
+          "invalid_snomed_verhoeff_blocked",
+          "mixed_batch_keys_blocked",
+          "closed_dcb0129_compile_error",
+          "legacy_guppy_v0_blocked",
+          "qnexus_silent_cost_trap_blocked",
+          "sunset_sdk_compile_blocked",
+          "dagger_non_unitary_blocked",
+          "unbounded_rus_or_u1_noise_blocked",
+          "softrz_elides_all_rz_preserving_2q",
+          "qrattle_frontend_strictly_monotone",
+          "qrb100_task_count_conservation",
+          "qrattle2_vc_gp_smr_cyp2c19_pgx_iceberg_verified",
+          "qrattle2_vc_oncology_cisd1_7p0o_ferroptosis_dfs2_verified",
+          "qrattle2_vc_idh1_3inm_dipolar_nmr_mbundo_verified",
+          "qrattle2_vc_uq_single_shot_306_54_18_vec_verified",
+          "qrattle2_vc_day1_opm_mcg_cardiac_sensing_verified",
+          "qrattle2_vc_gp_hospital_ncsc_pqc_assurance_verified",
+          "all_flagship_qrattle2_vcs_verified"
+        ],
+        "formal_scope": "Abstract Q-Rattle contract predicates covering E001-E020 soundness, SoftRZ elision count preservation, and QRB-100 conservation invariants (includes all 22 theorem declarations in source, reconciling the earlier manual count of 16)."
+      },
+      {
+        "file": "formal/QRattleOperationalSemantics.lean",
+        "category": "Language semantics",
+        "theorem_declarations": 16,
+        "lemma_declarations": 0,
+        "def_declarations": 17,
+        "example_declarations": 0,
+        "sorry_count": 0,
+        "custom_axiom_count": 0,
+        "theorem_names": [
+          "typecheck_sound",
+          "no_cloning_untypable",
+          "use_after_consume_untypable",
+          "shared_qubit_self_alias_untypable",
+          "entangled_ancilla_naive_drop_untypable",
+          "mbundo_consumes_entangled_ancilla",
+          "secret_phi_into_rz_untypable",
+          "dagger_measure_untypable",
+          "pubEquiv_setQ",
+          "pubEquiv_withDagger",
+          "pubEquiv_loadSecretPHI",
+          "wellTyped_preserves_pubEquiv",
+          "secret_phi_trace_noninterference",
+          "pauli_frame_fold_preserves_typing",
+          "closed_kernel_zero_leak_and_noninterference",
+          "flagship_gp_smr_and_folded_verified"
+        ],
+        "formal_scope": "Abstract AST operational semantics: linear typing soundness, no-cloning / use-after-consume / self-aliasing untypability, MBUndo ancilla consumption, SecretPHI trace noninterference, and Pauli-frame reset-folding preservation (includes all 16 theorem declarations in source, reconciling the earlier manual count of 12)."
+      },
+      {
+        "file": "formal/QRattleQuantumSensing.lean",
+        "category": "Sensor contracts",
+        "theorem_declarations": 10,
+        "lemma_declarations": 0,
+        "def_declarations": 13,
+        "example_declarations": 0,
+        "sorry_count": 0,
+        "custom_axiom_count": 0,
+        "theorem_names": [
+          "e021_missing_calibration_sha_blocks",
+          "e021_drift_exceeding_modality_cap_blocks",
+          "e022_below_crlb_snr_blocks",
+          "e022_missing_artifact_abstention_blocks",
+          "e023_q2_conflation_blocks_and_zeros_rlvr",
+          "e023_raw_waveform_phi_blocks_and_zeros_rlvr",
+          "e024_missing_comparator_blocks",
+          "e025_autonomous_samd_or_closed_cso_zeros_rlvr",
+          "rlvr_reward_1000_iff_all_sensing_invariants",
+          "all_4_flagship_nhs_sensing_contracts_verified"
+        ],
+        "formal_scope": "Abstract E021-E025 quantum-sensing contract rules: drift-window expiration, CRLB/SNR abstention, modality-conflation / waveform-PHI rejection, pathway SLA check, and MHRA/CSO boundary preservation."
+      },
+      {
+        "file": "formal/ClinicalCognitionL9.lean",
+        "category": "Agent-veto rules",
+        "theorem_declarations": 6,
+        "lemma_declarations": 0,
+        "def_declarations": 6,
+        "example_declarations": 0,
+        "sorry_count": 0,
+        "custom_axiom_count": 0,
+        "theorem_names": [
+          "accord_safety_preconditions_block",
+          "accord_bounded_convergence_rounds",
+          "concord_monotonic_safety_veto_overrides_majority",
+          "concord_radar_rogue_blocks",
+          "concord_e022_abstention_never_allows",
+          "concord_gate_g4_deferral_and_analytics_readonly"
+        ],
+        "formal_scope": "Abstract Layer-9 ACCORD/CONCORD/RADAR rules: charter precondition blocking, bounded convergence rounds (1..4), strictly monotonic safety-veto dominance over majority votes, RADAR rogue blocking, E022 abstention preservation, and analytics read-only behaviour."
+      }
+    ],
+    "what_proofs_establish": [
+      "All 6 Lean 4 files contain 82 machine-checked `theorem` declarations (0 `lemma`, 0 `example`, 0 `sorry`, 0 custom `axiom`).",
+      "The proofs establish internal mathematical consistency of the abstract Lean 4 state-transition, type-system, contract, and policy models (e.g., within those abstract definitions, a safety veto dominates a majority vote, a flagged PHI input cannot satisfy the dispatch predicate, and an untypable linear-cloning AST term has no derivation).",
+      "Any change to those abstract Lean 4 definitions that breaks a proved invariant causes `lean` compilation to fail."
+    ],
+    "what_proofs_do_not_establish": [
+      "NOT clinical safety, diagnostic accuracy, or therapeutic effectiveness in patient care.",
+      "NOT formal refinement or verified code extraction between the Lean 4 models and the Python (`src/clinical_quantum/`) or Rust (`rust/clinical-quantum-core/`) runtime implementations; Python and Rust are checked by tests, not formally proved equivalent to the Lean 4 specifications.",
+      "NOT regulatory clearance or compliance with MHRA, UKCA, CE, FDA SaMD, or NHS DCB0129/DCB0160 clinical risk management (all 6/6 NHS DCB0129 hazards remain strictly OPEN under local human clinician and CSO authority).",
+      "NOT immunity to input-parsing bugs, unmodeled clinical edge cases, real-world sensor physics/hardware noise, LLM hallucination, or human workflow errors."
+    ],
+    "governance_locks": {
+      "unconditional_bqp_advantage": false,
+      "simulation_only": true,
+      "phi_present": false,
+      "all_6_nhs_dcb0129_hazards_open": true
+    },
+    "inventory_sha256": "3416b94c291bccad99781c06c67ffe3225ee1066a10ab40f12fa910e8f26dcc2"
+  },
+  "cost_and_data_disclosure": {
+    "local_offline_checks_cost_usd": 0.0,
+    "local_offline_checks_scope": "All CLI checks, pytest suites, Rust qrattlec/middleware kernels, Lean 4 proofs, simulator/biophysical forward models, and the browser workbench run locally at $0.00.",
+    "paid_cloud_gpu_training_cost_usd": 4.42,
+    "paid_cloud_gpu_training_scope": "Five separate Stage 2 MedGemma-2-E4B LoRA/GRPO experiments on Modal A100-80GB (total ~$4.42 USD, recorded in src/clinical_quantum/data/v132_medgemma2_stage2_antiregression_receipt.json). 0/5 runs passed the external MedCalc-Bench-Verified anti-regression release gate (23.3% base vs 13.3-16.7% always-on LoRA), so public weight promotion was intentionally blocked.",
+    "project_total_is_zero_cost": false,
+    "data_provenance": {
+      "identifiable_patient_data_used": false,
+      "live_nhs_patient_systems_accessed": false,
+      "public_deidentified_biomedical_recordings_used": true,
+      "public_datasets": [
+        "OpenNeuro ds005107 (CC0, public de-identified human OPM-MEG research recording)",
+        "OpenNeuro ds009191 (CC0, public de-identified human TD-fNIRS BIDS metadata)",
+        "PhysioNet PTB-XL v1.0.3 (CC-BY 4.0, 40 public de-identified 12-lead ECG recordings)",
+        "Official CPIC REST API v1 (CC0, pharmacogenomic clinical guidelines & diplotype tables)",
+        "nsk7153/MedCalc-Bench-Verified (CC-BY-SA-4.0, dynamic runtime eval only; zero rows bundled)"
+      ]
+    },
+    "epistemic_locks": {
+      "quantum_advantage_demonstrated": false,
+      "unconditional_bqp_advantage": false,
+      "medical_device_or_clinical_validation": false,
+      "simulation_only": true,
+      "phi_present": false,
+      "nhs_dcb0129_hazards_open": 6
+    }
+  },
   "qcec_suite": {
-    "schema_version": "clinical_quantum.qcec_and_sdk_hygiene.v1",
-    "clinical_quantum_version": "1.5.0",
+    "schema_version": "clinical_quantum.qcec_and_sdk_hygiene.v2",
+    "clinical_quantum_version": "1.6.0",
     "all_4_equivalence_checks_passed": true,
+    "mqt_qcec_installed": false,
+    "actual_execution_path": "exact_unitary_matrix_fallback_mqt_qcec_not_installed",
     "valid_optimizations_verified": 3,
     "adversarial_compiler_bug_caught": true,
     "t_count_cut_verified": "6 -> 2",
+    "verification_provenance": {
+      "execution_mode": "LIVE_EXECUTED",
+      "producing_command": "clinical-quantum sdk-hygiene",
+      "dependencies": [
+        "numpy",
+        "mqt.qcec (optional; NOT installed -> exact NumPy dense unitary fallback)"
+      ],
+      "input_provenance": "4 canonical 3-qubit OpenQASM 2 clinical circuit equivalence pairs (3 valid optimizations + 1 injected phase-sign flip bug)",
+      "settings": {
+        "tol": 1e-10,
+        "max_numpy_qubits": 8,
+        "mqt_qcec_installed": false
+      },
+      "actual_execution_path": "exact_unitary_matrix_fallback_mqt_qcec_not_installed",
+      "verification_boundary": "Live dense 2^n x 2^n unitary matrix comparison (global-phase invariant) over 3-qubit circuits; does NOT invoke external MQT QCEC unless mqt.qcec is installed.",
+      "cost_basis_usd": 0.0
+    },
     "cases": [
       {
         "label": "R4_cyp450_erle_koczor_rotation_merge",
         "equivalent": true,
         "verifier_engine": "numpy_exact_unitary_fallback",
+        "mqt_qcec_installed": false,
+        "actual_execution_path": "exact_unitary_matrix_fallback_mqt_qcec_not_installed",
         "mqt_qcec_criterion": null,
         "n_qubits": 3,
         "process_fidelity": 1.0,
@@ -162,6 +423,8 @@ window.CQ_DATA = {
         "label": "R2_idh1_spin_echo_softrz_merge",
         "equivalent": true,
         "verifier_engine": "numpy_exact_unitary_fallback",
+        "mqt_qcec_installed": false,
+        "actual_execution_path": "exact_unitary_matrix_fallback_mqt_qcec_not_installed",
         "mqt_qcec_criterion": null,
         "n_qubits": 3,
         "process_fidelity": 1.0,
@@ -184,6 +447,8 @@ window.CQ_DATA = {
         "label": "R6_zx_t_cancellation_6_to_2",
         "equivalent": true,
         "verifier_engine": "numpy_exact_unitary_fallback",
+        "mqt_qcec_installed": false,
+        "actual_execution_path": "exact_unitary_matrix_fallback_mqt_qcec_not_installed",
         "mqt_qcec_criterion": null,
         "n_qubits": 3,
         "process_fidelity": 1.0,
@@ -206,6 +471,8 @@ window.CQ_DATA = {
         "label": "ADVERSARIAL_silent_phase_sign_flip_bug",
         "equivalent": false,
         "verifier_engine": "numpy_exact_unitary_fallback",
+        "mqt_qcec_installed": false,
+        "actual_execution_path": "exact_unitary_matrix_fallback_mqt_qcec_not_installed",
         "mqt_qcec_criterion": null,
         "n_qubits": 3,
         "process_fidelity": 0.975897449331,
@@ -225,11 +492,11 @@ window.CQ_DATA = {
         "t_count_delta": 0
       }
     ],
-    "qcec_suite_sha256": "5dfa44bca51268b43cdb588d004e02e3448f7bfc92553489fcf3a3981a463a72"
+    "qcec_suite_sha256": "f095170815fb4740967f17da42c028151b8022ded39a20a41e4c3b5e5df6ce1d"
   },
   "sdk_catalog": {
     "schema_version": "clinical_quantum.sdk_hygiene_catalog.v1",
-    "clinical_quantum_version": "1.5.0",
+    "clinical_quantum_version": "1.6.0",
     "source_reference": "Damir Cavar / IU QAILab 59-Page Quantum SDKs Overview (Dec 22, 2026)",
     "archived_sdk_count": 10,
     "renamed_package_count": 4,
@@ -432,17 +699,38 @@ window.CQ_DATA = {
     ],
     "self_test_quarantine_passed": true,
     "qcec_verification_suite": {
-      "schema_version": "clinical_quantum.qcec_and_sdk_hygiene.v1",
-      "clinical_quantum_version": "1.5.0",
+      "schema_version": "clinical_quantum.qcec_and_sdk_hygiene.v2",
+      "clinical_quantum_version": "1.6.0",
       "all_4_equivalence_checks_passed": true,
+      "mqt_qcec_installed": false,
+      "actual_execution_path": "exact_unitary_matrix_fallback_mqt_qcec_not_installed",
       "valid_optimizations_verified": 3,
       "adversarial_compiler_bug_caught": true,
       "t_count_cut_verified": "6 -> 2",
+      "verification_provenance": {
+        "execution_mode": "LIVE_EXECUTED",
+        "producing_command": "clinical-quantum sdk-hygiene",
+        "dependencies": [
+          "numpy",
+          "mqt.qcec (optional; NOT installed -> exact NumPy dense unitary fallback)"
+        ],
+        "input_provenance": "4 canonical 3-qubit OpenQASM 2 clinical circuit equivalence pairs (3 valid optimizations + 1 injected phase-sign flip bug)",
+        "settings": {
+          "tol": 1e-10,
+          "max_numpy_qubits": 8,
+          "mqt_qcec_installed": false
+        },
+        "actual_execution_path": "exact_unitary_matrix_fallback_mqt_qcec_not_installed",
+        "verification_boundary": "Live dense 2^n x 2^n unitary matrix comparison (global-phase invariant) over 3-qubit circuits; does NOT invoke external MQT QCEC unless mqt.qcec is installed.",
+        "cost_basis_usd": 0.0
+      },
       "cases": [
         {
           "label": "R4_cyp450_erle_koczor_rotation_merge",
           "equivalent": true,
           "verifier_engine": "numpy_exact_unitary_fallback",
+          "mqt_qcec_installed": false,
+          "actual_execution_path": "exact_unitary_matrix_fallback_mqt_qcec_not_installed",
           "mqt_qcec_criterion": null,
           "n_qubits": 3,
           "process_fidelity": 1.0,
@@ -465,6 +753,8 @@ window.CQ_DATA = {
           "label": "R2_idh1_spin_echo_softrz_merge",
           "equivalent": true,
           "verifier_engine": "numpy_exact_unitary_fallback",
+          "mqt_qcec_installed": false,
+          "actual_execution_path": "exact_unitary_matrix_fallback_mqt_qcec_not_installed",
           "mqt_qcec_criterion": null,
           "n_qubits": 3,
           "process_fidelity": 1.0,
@@ -487,6 +777,8 @@ window.CQ_DATA = {
           "label": "R6_zx_t_cancellation_6_to_2",
           "equivalent": true,
           "verifier_engine": "numpy_exact_unitary_fallback",
+          "mqt_qcec_installed": false,
+          "actual_execution_path": "exact_unitary_matrix_fallback_mqt_qcec_not_installed",
           "mqt_qcec_criterion": null,
           "n_qubits": 3,
           "process_fidelity": 1.0,
@@ -509,6 +801,8 @@ window.CQ_DATA = {
           "label": "ADVERSARIAL_silent_phase_sign_flip_bug",
           "equivalent": false,
           "verifier_engine": "numpy_exact_unitary_fallback",
+          "mqt_qcec_installed": false,
+          "actual_execution_path": "exact_unitary_matrix_fallback_mqt_qcec_not_installed",
           "mqt_qcec_criterion": null,
           "n_qubits": 3,
           "process_fidelity": 0.975897449331,
@@ -528,13 +822,13 @@ window.CQ_DATA = {
           "t_count_delta": 0
         }
       ],
-      "qcec_suite_sha256": "5dfa44bca51268b43cdb588d004e02e3448f7bfc92553489fcf3a3981a463a72"
+      "qcec_suite_sha256": "f095170815fb4740967f17da42c028151b8022ded39a20a41e4c3b5e5df6ce1d"
     },
-    "catalog_sha256": "c573e0105863d216ee3c1785e9c26a292765c4eecc6f1ea06c54ce1bf8af0dad"
+    "catalog_sha256": "4b39c615245de991e347008138c222d259cccf24866a06200403b4fad2f4a8ec"
   },
   "biotech_radar": {
     "schema_version": "clinical_quantum.biotech_radar.v1",
-    "clinical_quantum_version": "1.5.0",
+    "clinical_quantum_version": "1.6.0",
     "primary_source": "arXiv:2612.07508v1 (Awad et al., Dec 4 2026) + Qubie Report Audit (Dec 22 2026)",
     "total_biotechnologies": 27,
     "total_open_problems": 32,
@@ -1084,7 +1378,7 @@ window.CQ_DATA = {
       "phi_present": false,
       "all_6_nhs_dcb0129_hazards_open": true
     },
-    "radar_sha256": "c0e0c18d8ee57f2999c9b9d9c3363e4745f5ab9ca5fa468956285b4bfcb53c5f"
+    "radar_sha256": "24c1f4f3aa5fd9ccb06c2d60ca5fb6ab8a4bed74f3040c8aa29ecbf319f55d30"
   },
   "recipes": [
     {
@@ -1120,7 +1414,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "39cbe33c646637b91357f1651ea35adf3cbbb3ccac1ea4e35b9193a57f8a4443",
+      "mw_receipt_sha256": "9047cbefebbb382d8d045d6c129ed8088dd8b1c200c55935cbcf7f291401bcec",
       "gate_g4_verdict": "GATE_G4_EARLY_FTQC_CO_DESIGN_CLASSICAL_DMRG_SPOILER_ACTIVE",
       "headline_result": "CYP450 Compound I Doublet (<S^2>=0.7501, N_e=5) \u00b7 0.00 HQC hosted emulator (ref billable 141.4 HQC / 1k shots); classical 58o DMRG remains active spoiler.",
       "qpu_qubits_used": 6,
@@ -1166,7 +1460,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "d0c60f93cb078195db0b71799d3ee1c8d13437019e7ac91b3947386da22c5c9f",
+      "mw_receipt_sha256": "f42e719e71dc25d8b3d487d827c1a6629fdafc0ddc0222e97f303e26ef4da4bb",
       "gate_g4_verdict": "PASS_DAY1_NO_QPU_CLINICAL_READY",
       "headline_result": "0 QPU \u00b7 Adaptive EMC cancellation recovered +95.9 dB (SNR -83.4 -> +12.5 dB); Wire.C VOC 5-fold AUC=0.877; SNOMED 3/3 valid.",
       "qpu_qubits_used": 0,
@@ -1212,13 +1506,13 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "f5e20d903377c30e58054823568899dbee272f2b76332a0e1ad499246af950f6",
+      "mw_receipt_sha256": "f9a098c836aed7a330fd28aec38d7ff750f11c9b69ecfda44f1a84d0743bcfb5",
       "gate_g4_verdict": "PASS_DAY1_SOVEREIGN_GOVERNANCE_READY",
       "headline_result": "0 QPU \u00b7 EHR QML quarantined to Wire.C; 64q IQP sampled classically (parity=+0.0360); QCEC 4/4 checks PASS (numpy_exact_unitary_fallback).",
       "qpu_qubits_used": 0,
       "metrics": {
         "ehr_qml_redirected_to_wire_c": true,
-        "iqp_64q_classical_ms": 0.29,
+        "iqp_64q_classical_ms": 0.27,
         "iqp_64q_parity_est": 0.036,
         "qcec_all_4_passed": true,
         "qcec_engine": "numpy_exact_unitary_fallback"
@@ -1258,7 +1552,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "2be5132775c7ecc66a4c20f2f1e7b9b5a89c20f65128456df5a7284198bbc1a8",
+      "mw_receipt_sha256": "ebeb0653a2ab9c7d9551b6db10d09314d527ee56569083d1f2fb3834cb97d09a",
       "gate_g4_verdict": "PASS_SAFETY_FOUNDRY_H_MEDQ_04_FLOOR_ENFORCED",
       "headline_result": "d=3 Clinical Abstention: raw LER 2.40% -> 1.10% (50% keep) -> 0.60% (25% H-MEDQ-04 floor); Reset-Free + freeze-lock verified.",
       "qpu_qubits_used": 17,
@@ -1303,7 +1597,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "b70eda44e9ad65447758947a1ba5fe17a0047788a499bcd8155ef5cc03dffadb",
+      "mw_receipt_sha256": "e692d1766a8833be8bf39f79a48c081d2cefe8075bf63ad9036364febce98e80",
       "gate_g4_verdict": "GATE_G4_HYBRID_BENCHMARK_CLASSICAL_COMPETITIVE_AT_SMALL_N",
       "headline_result": "8q exact dipolar drug shift: 2D Grid=-0.1052 vs 3D Ion=-0.0017; bulk>boundary PASS (0.0213>0.0179); classical non-Markovian TWA=-0.0748.",
       "qpu_qubits_used": 8,
@@ -1351,7 +1645,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "6a18e5ad96937f93696a78d91b8259f01404837db036fbde06a94c8054170b95",
+      "mw_receipt_sha256": "8817c3929835da172288de203a429abcd490230fdeafc49455a96976fb328706",
       "gate_g4_verdict": "GATE_G4_ZERO_CONFOUNDING_VERIFIED_CLASSICAL_SHCI_COMPETITIVE",
       "headline_result": "Zero-Confounding SKQD PASS: localized error 0.43784 vs Uniform 1.37526; delocalized control=NEGATIVE_CONTROL_SPARSITY_PRECONDITION_FAILED_NO_SKQD_ADVANTAGE.",
       "qpu_qubits_used": 10,
@@ -1396,7 +1690,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "bbecb969ac35f633539e42d867c4f8e3b8710ee4dbc92aabf0cf7b068e6b2b97",
+      "mw_receipt_sha256": "78f5877b0bf6fbdbf38c20a96bcaa887e92cdf346cb4def4e5d43f3882c81a03",
       "gate_g4_verdict": "GATE_G4_LONG_HORIZON_FTQC_QRE_SIMULATOR_ONLY",
       "headline_result": "88so FTQC QRE: naive d=11 fails (1000.0 logical errors/run) vs d=21 (0.01000); 0.82% cross-compiler spread; 100% simulator/QRE horizon (2030+).",
       "qpu_qubits_used": 88,
@@ -1442,7 +1736,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "4a0c543ec5055d672a0d0aef36fab2228feec22c35b3e1eb1acb4ef40529b39f",
+      "mw_receipt_sha256": "57e44a361b231ca19f7dea95eb9e366d8ee801c1490107a40f40d1783053c103",
       "gate_g4_verdict": "GATE_G4_BLUE_OCEAN_VIBRONIC_CLASSICAL_MCTDH_SPOILER_ACTIVE",
       "headline_result": "310 K PDT star-bath dipole spectrum: thermal-weighted NIR peak=763.8 nm (S1->T1 proxy=0.0068); classical MCTDH/TWA active spoiler.",
       "qpu_qubits_used": 5,
@@ -1486,7 +1780,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "4e5b0adebea105b48ebc85382a3e8c2cb95b11e1c96d85e0590798304de25a9f",
+      "mw_receipt_sha256": "dcc0209876873340f22301e447b8c2db430d9f46d8b4130a2b0d43c650fdbe84",
       "gate_g4_verdict": "GATE_G4_CLASSICAL_MILP_WINS_AT_N10_EXACT_MATCH",
       "headline_result": "10-node 3D NDM-1 pocket (8 steric edges): Rydberg MWIS=10.384 == SciPy HiGHS MILP=10.384 -> Honest Gate G4: classical MILP wins at N=10.",
       "qpu_qubits_used": 10,
@@ -1495,7 +1789,7 @@ window.CQ_DATA = {
         "n_steric_blockade_edges": 8,
         "rydberg_exact_mwis_obj": 10.3839,
         "classical_milp_mwis_obj": 10.3839,
-        "classical_milp_ms": 5.97,
+        "classical_milp_ms": 6.8,
         "exact_match_within_1e6": true
       },
       "canonical_ir": "Pulser"
@@ -1532,7 +1826,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "bf362e852fe52bad526471dba9595aa3d76ad11db4adab25b3647dfa17b0cfd1",
+      "mw_receipt_sha256": "2b29c0934bc76ca2bd5b4665945231a36aaed8497919546c84c0d1de5f7f431c",
       "gate_g4_verdict": "GATE_G4_BLUE_OCEAN_WORLD_MODEL_CLASSICAL_MLIP_BASELINE",
       "headline_result": "Multifidelity World Model: querying top 20/200 states captured 34.0% of epistemic uncertainty (3.40x over uniform).",
       "qpu_qubits_used": 12,
@@ -1545,7 +1839,7 @@ window.CQ_DATA = {
       "canonical_ir": "QREF 0.11"
     }
   ],
-  "recipes_suite_sha256": "863f0fc06a61dee06b2a7843f998051c39909df1a88ab50675b5344cd2c068b0",
+  "recipes_suite_sha256": "cd7d202f9a9e0ed114903ea8ca8ad3f0bbf1a21a54a87d9bf1b8873777a97405",
   "skqd_summary": {
     "localized": {
       "regime_name": "Coherent_Interference_Sparse_64d",
@@ -1668,7 +1962,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "1338f3615cd2a29e387c1253bbc2b26e7d93632d530e656bc6ba19e613f3456e"
       },
-      "sql": "-- Clinical Quantum v1.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-smr-pgx)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<182836005 OR <<386952008 OR <<387584000 OR <<373444002 OR <<266257000\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('182836005', '386952008', '387584000', '373444002', '266257000')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-smr-pgx)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<182836005 OR <<386952008 OR <<387584000 OR <<373444002 OR <<266257000\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('182836005', '386952008', '387584000', '373444002', '266257000')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-gp-smr-pgx",
@@ -1678,7 +1972,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-gp-smr-pgx",
-        "version": "1.5.0",
+        "version": "1.6.0",
         "name": "cq_nhs_gp_smr_pgx",
         "title": "Primary Care GP & PCN Structured Medication Review: Clopidogrel (CYP2C19) & Statin (SLCO1B1) PGx",
         "status": "draft",
@@ -1725,7 +2019,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "460712604b998a21"
+        "id_sha256": "242f9b5ba34c4d9e"
       }
     },
     "gp_urgent_triage_amr_memory": {
@@ -1778,7 +2072,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "2c1a9a0ce8ac9f71125655ff18ad5652d7e66aba1ebd155c936cdbc44a2491ae"
       },
-      "sql": "-- Clinical Quantum v1.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-urgent-triage)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<91302008 OR <<409793007 OR <<52448006 OR <<38341003 OR <<44054006\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('91302008', '409793007', '52448006', '38341003', '44054006')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-urgent-triage)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<91302008 OR <<409793007 OR <<52448006 OR <<38341003 OR <<44054006\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('91302008', '409793007', '52448006', '38341003', '44054006')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-gp-urgent-triage",
@@ -1788,7 +2082,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-gp-urgent-triage",
-        "version": "1.5.0",
+        "version": "1.6.0",
         "name": "cq_nhs_gp_urgent_triage",
         "title": "Primary Care GP & Community Pharmacy Triage: Point-of-Care Sepsis/AMR & Memory Clinic Sensing",
         "status": "draft",
@@ -1835,7 +2129,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "876f46517e3acd04"
+        "id_sha256": "eead90c41fb56ea2"
       }
     },
     "oncology_psychosis_pgx": {
@@ -1894,7 +2188,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "6909f9edc86f1e791f6d4558bed854b076745bb542230f9afb8b25df2f47c35c"
       },
-      "sql": "-- Clinical Quantum v1.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-oncology-psychosis-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): (<<363346000 OR <<58214004 OR <<69322001) AND (<<387172005 OR <<386906001 OR <<386840002)\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('363346000', '387172005', '386906001', '58214004', '69322001', '386840002')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-oncology-psychosis-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): (<<363346000 OR <<58214004 OR <<69322001) AND (<<387172005 OR <<386906001 OR <<386840002)\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('363346000', '387172005', '386906001', '58214004', '69322001', '386840002')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-oncology-psychosis-pgx",
@@ -1904,7 +2198,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-oncology-psychosis-pgx",
-        "version": "1.5.0",
+        "version": "1.6.0",
         "name": "cq_nhs_oncology_psychosis_pgx",
         "title": "NHS Oncology Chemotherapy (DPYD/5-FU) & Mental Health Pharmacogenomics",
         "status": "draft",
@@ -1955,7 +2249,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "d761b0bee79230b0"
+        "id_sha256": "02be57acfe6dc01b"
       }
     },
     "cardiac_neuro_opm": {
@@ -1996,7 +2290,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "909b9c1059428753a4132a136db4e84625ccc0c7e2ba5a56843610f74d412ee5"
       },
-      "sql": "-- Clinical Quantum v1.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cardiac-neuro-opm)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<414545008 OR <<705643001 OR <<26929004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('414545008', '705643001', '26929004')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cardiac-neuro-opm)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<414545008 OR <<705643001 OR <<26929004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('414545008', '705643001', '26929004')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-cardiac-neuro-opm",
@@ -2006,7 +2300,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-cardiac-neuro-opm",
-        "version": "1.5.0",
+        "version": "1.6.0",
         "name": "cq_nhs_cardiac_neuro_opm",
         "title": "NHS Cryo-Free Cardiac OPM-MCG & Memory-Clinic OPM-MEG Quantum Sensing",
         "status": "draft",
@@ -2045,7 +2339,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "aafa873754e7537a"
+        "id_sha256": "3f764d59f3f3ee6c"
       }
     },
     "amr_metalloenzyme": {
@@ -2086,7 +2380,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "3705c821f2214fbdc741fa0b55759ae4ec46f2fe8449c45ecc9401ac3c03292b"
       },
-      "sql": "-- Clinical Quantum v1.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-amr-metalloenzyme)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<707497007 OR <<712662001 OR <<91302008\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('707497007', '712662001', '91302008')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-amr-metalloenzyme)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<707497007 OR <<712662001 OR <<91302008\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('707497007', '712662001', '91302008')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-amr-metalloenzyme",
@@ -2096,7 +2390,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-amr-metalloenzyme",
-        "version": "1.5.0",
+        "version": "1.6.0",
         "name": "cq_nhs_amr_metalloenzyme",
         "title": "NHS Antimicrobial Resistance: Carbapenemase Metalloenzyme (NDM-1 / Sepsis)",
         "status": "draft",
@@ -2135,7 +2429,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "912189b918162ea0"
+        "id_sha256": "9e4b5bf06ee6978a"
       }
     },
     "cyp2c9_warfarin_pgx": {
@@ -2194,7 +2488,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "0759e8cc24e4d965969aa907855a2e06cc5dde1942a7dd68a043fa9630d225f9"
       },
-      "sql": "-- Clinical Quantum v1.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cyp2c9-warfarin-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<372756006 OR <<47546008 OR <<182764009 OR <<49436004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('372756006', '47546008', '182764009', '165581004', '49436004', '424446007')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cyp2c9-warfarin-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<372756006 OR <<47546008 OR <<182764009 OR <<49436004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('372756006', '47546008', '182764009', '165581004', '49436004', '424446007')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-cyp2c9-warfarin-pgx",
@@ -2204,7 +2498,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-cyp2c9-warfarin-pgx",
-        "version": "1.5.0",
+        "version": "1.6.0",
         "name": "cq_nhs_cyp2c9_warfarin_pgx",
         "title": "NHS Anticoagulation Pharmacogenomics: CYP2C9 Warfarin Metabolism & Bleeding Risk",
         "status": "draft",
@@ -2255,7 +2549,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "3a3abfcbe350641b"
+        "id_sha256": "db2064b2ac1b2b81"
       }
     },
     "covalent_warhead_oncology": {
@@ -2296,7 +2590,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "542cb9c719558f371ccb833c2cee025fff95a36f84efd1062ba80e5f9124a6e6"
       },
-      "sql": "-- Clinical Quantum v1.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-covalent-warhead-oncology)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<55477000 OR <<254637007 OR <<426964009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('55477000', '254637007', '426964009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-covalent-warhead-oncology)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<55477000 OR <<254637007 OR <<426964009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('55477000', '254637007', '426964009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-covalent-warhead-oncology",
@@ -2306,7 +2600,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-covalent-warhead-oncology",
-        "version": "1.5.0",
+        "version": "1.6.0",
         "name": "cq_nhs_covalent_warhead_oncology",
         "title": "NHS Precision Oncology: Covalent Inhibitor Warhead Glutathione Reactivity",
         "status": "draft",
@@ -2345,7 +2639,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "31a3ab4c788ac73a"
+        "id_sha256": "a01713ec60119d9c"
       }
     },
     "glioma_external_ref": {
@@ -2382,7 +2676,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "5e9e56c59a5a328f43474499d974b056c1b04bb183547679abaa69ccc3d87f73"
       },
-      "sql": "-- Clinical Quantum v1.5.0 Five-Safes Aggregate Cohort Feasibility Query (cq-ref-idh1-glioma-external)\n-- WARNING: EXCLUDED FROM LOCAL HOST TRUST (GP Practice / PCN / NHS Foundation Trust / ICB (Template)): Example Trust Service Scope Gate: craniotomy (SCTID 25353009) is not commissioned at a district general hospital without neurosurgery; retained strictly as an external zero-PHI RCSB PDB benchmark.\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<115240006 OR <<25353009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('115240006', '25353009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-ref-idh1-glioma-external)\n-- WARNING: EXCLUDED FROM LOCAL HOST TRUST (GP Practice / PCN / NHS Foundation Trust / ICB (Template)): Example Trust Service Scope Gate: craniotomy (SCTID 25353009) is not commissioned at a district general hospital without neurosurgery; retained strictly as an external zero-PHI RCSB PDB benchmark.\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<115240006 OR <<25353009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('115240006', '25353009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-ref-idh1-glioma-external",
@@ -2392,7 +2686,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-ref-idh1-glioma-external",
-        "version": "1.5.0",
+        "version": "1.6.0",
         "name": "cq_ref_idh1_glioma_external",
         "title": "External Zero-PHI Reference: IDH-Mutant Glioma (Trust Service Scope Gate Example)",
         "status": "draft",
@@ -2427,7 +2721,7 @@ window.CQ_DATA = {
             "valueBoolean": false
           }
         ],
-        "id_sha256": "81fc42f1e1fdbf4d"
+        "id_sha256": "d08539ca76ed7622"
       }
     }
   },
@@ -4444,7 +4738,7 @@ window.CQ_DATA = {
   },
   "frontier": {
     "schema_version": "clinical_quantum.frontier_dec23.v1",
-    "clinical_quantum_version": "1.5.0",
+    "clinical_quantum_version": "1.6.0",
     "virtual_error_cancellation": {
       "method": "Virtual Error Cancellation (VEC \u2014 Measure Now, Mitigate Later)",
       "citation": "Shtanko, Roy, Kumar & Minev (2026), arXiv:2610.12400v2",
@@ -5923,7 +6217,7 @@ window.CQ_DATA = {
     "rosette_languages_count": 13,
     "all_50_valid_compiled": true,
     "all_50_traps_exact_caught": true,
-    "total_compile_ms": 26.97,
+    "total_compile_ms": 22.19,
     "benchmark_sha256": "1cf4579f9f391f85c80855be8c63d819deb8d09703d420717c1940c905eade09",
     "rosette_leaderboard": [
       {
@@ -6173,7 +6467,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 12,
-        "compile_ms": 0.725,
+        "compile_ms": 0.675,
         "qmir_sha256": "837de471964a5cd57756dd9d5ec3571bc1a7f6c405f3a8a0ee319ae8d42297d0",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6208,7 +6502,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 14,
-        "compile_ms": 0.942,
+        "compile_ms": 0.69,
         "qmir_sha256": "1ae553cb4f1c37a41527ed25570bd22ea295fd8a5409fb5c1cba0c0d304b5351",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -6243,7 +6537,7 @@ window.CQ_DATA = {
         "backend": "Selene",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.645,
+        "compile_ms": 0.613,
         "qmir_sha256": "76ba1b4b93026fea526e92c67c4844b6760d019f016e5dfb7a98ff9a798f9417",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6278,7 +6572,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.359,
+        "compile_ms": 0.27,
         "qmir_sha256": "b4c3671a1923f0bce436450160b237ee5683a357c7e75e69a3d28b99f7dbba7f",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -6313,7 +6607,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 16,
-        "compile_ms": 0.666,
+        "compile_ms": 0.597,
         "qmir_sha256": "9efe75747342a6e15641cb195bbf28468af1ab56b287b880f62e26e0ddd95271",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6348,7 +6642,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.305,
+        "compile_ms": 0.272,
         "qmir_sha256": "dada3c0c694a2b6fa815244f1e342de342450129c8535a05b9903f350ebd99cf",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -6383,7 +6677,7 @@ window.CQ_DATA = {
         "backend": "forte-enterprise-1:sim",
         "gate_g4_spoiler": "ED_Exact",
         "const_n": 10,
-        "compile_ms": 0.662,
+        "compile_ms": 0.589,
         "qmir_sha256": "62690bfa3610e7e4a34d7ed7288fbceac46fc2811061f7b4ae9585f54ab6c253",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6418,7 +6712,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 12,
-        "compile_ms": 0.641,
+        "compile_ms": 0.59,
         "qmir_sha256": "ece3620608abae7bf7d34b734e073d831a22307a2ad32c93c0e5e32558fc0c99",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6453,7 +6747,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.293,
+        "compile_ms": 0.257,
         "qmir_sha256": "46579aaa256c3d69843715fe739cfddc3ad9de8895814f55838a51cd86c26005",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -6488,7 +6782,7 @@ window.CQ_DATA = {
         "backend": "SelenePlus",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 14,
-        "compile_ms": 0.938,
+        "compile_ms": 0.588,
         "qmir_sha256": "3d57e26d7f06893444dcafc2e2f67d3964701fe67c36623ad1fd9f361ff6254d",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6523,7 +6817,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.296,
+        "compile_ms": 0.261,
         "qmir_sha256": "5cc8f60a5380c900e7f0ed3e7ec59b2138d61a8999dcdfbad575f770f3acdbda",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -6558,7 +6852,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "Cluster_BP_d1",
         "const_n": 12,
-        "compile_ms": 0.65,
+        "compile_ms": 0.596,
         "qmir_sha256": "9371b664943b51fa181c46e744985820f06d623b5b541e3e3b906f0308a7f955",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6593,7 +6887,7 @@ window.CQ_DATA = {
         "backend": "SelenePlus",
         "gate_g4_spoiler": "Cluster_BP_d1",
         "const_n": 16,
-        "compile_ms": 0.754,
+        "compile_ms": 0.59,
         "qmir_sha256": "ac7e45ed1e82ae1bc5369a06af40ec0efb57290a053d453db103ad0b04269725",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6628,7 +6922,7 @@ window.CQ_DATA = {
         "backend": "SelenePlus",
         "gate_g4_spoiler": "Cluster_BP_d1",
         "const_n": 20,
-        "compile_ms": 0.752,
+        "compile_ms": 0.662,
         "qmir_sha256": "e04c3dd2a345ba449c6d37f0dc8ffa86227bc357510f8f713d2570c7172e3ab9",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -6663,7 +6957,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 16,
-        "compile_ms": 0.623,
+        "compile_ms": 0.587,
         "qmir_sha256": "a8ade86a63dd256a5775fde66a5fd073d429509e27c6871faccbc253d25374d4",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6698,7 +6992,7 @@ window.CQ_DATA = {
         "backend": "emu_free",
         "gate_g4_spoiler": "SciPy_HiGHS_MILP",
         "const_n": 16,
-        "compile_ms": 0.252,
+        "compile_ms": 0.237,
         "qmir_sha256": "0150a34eec618f088f822fd531c1095db4753b8d8a6e85a42ba3706d73bcfce6",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -6733,7 +7027,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 14,
-        "compile_ms": 0.625,
+        "compile_ms": 0.589,
         "qmir_sha256": "3c5d9c482cda8396945166c65e6ea862101726b3047f4a638156a8f06c03ecbe",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6768,7 +7062,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.261,
+        "compile_ms": 0.254,
         "qmir_sha256": "1234e4768d196d75d0741d4b7826d4020fe8eba7054b523a9e9a56944a8ecc4b",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -6803,7 +7097,7 @@ window.CQ_DATA = {
         "backend": "local_selene_sim",
         "gate_g4_spoiler": "NonMarkovian_TWA",
         "const_n": 12,
-        "compile_ms": 0.605,
+        "compile_ms": 0.583,
         "qmir_sha256": "7c43fbc5bf8822d15ba0766945c6b78e87d7065adf2c335dee0e500cef977fcb",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6838,7 +7132,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.259,
+        "compile_ms": 0.265,
         "qmir_sha256": "3e5b43a14d80d0b5332e697a95157582519af01f1e9062ad3dcb21e619093320",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -6873,7 +7167,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "Stabilizer_Clifford",
         "const_n": 17,
-        "compile_ms": 0.683,
+        "compile_ms": 0.653,
         "qmir_sha256": "36a3ba41c30a8b2d25b9b57ddc7a75971b17fb4aa23b7b32081098f6edef7be2",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -6908,7 +7202,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 16,
-        "compile_ms": 0.608,
+        "compile_ms": 0.595,
         "qmir_sha256": "9910a792b4b975ccc2639772e397d768e4a0931ed136c31477efc6bd9f9555f0",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6943,7 +7237,7 @@ window.CQ_DATA = {
         "backend": "SelenePlus",
         "gate_g4_spoiler": "SHCI",
         "const_n": 18,
-        "compile_ms": 0.587,
+        "compile_ms": 0.595,
         "qmir_sha256": "e2000338d334414ecc0b217e1d399ac1ed6ca6ca6f7a294ebc9f69349645660e",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6978,7 +7272,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "Stabilizer_Clifford",
         "const_n": 26,
-        "compile_ms": 0.648,
+        "compile_ms": 0.675,
         "qmir_sha256": "02d2b2a07f2035e1ffaa6fcbb1666ef17aa8669049448a4758aa936dfdc36870",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -7013,7 +7307,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "Stabilizer_Clifford",
         "const_n": 28,
-        "compile_ms": 0.827,
+        "compile_ms": 0.677,
         "qmir_sha256": "2991b461303aefa5c522b182d23bde4f5dbb5dd9e7720a193c4d81a9db411c82",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -7048,7 +7342,7 @@ window.CQ_DATA = {
         "backend": "aer_simulator",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 24,
-        "compile_ms": 0.275,
+        "compile_ms": 0.26,
         "qmir_sha256": "d2001e89a4b1d8189b6b947b7eecf9762cdd2baca974232a1425cd37c6ae481e",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -7083,7 +7377,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 12,
-        "compile_ms": 0.588,
+        "compile_ms": 0.249,
         "qmir_sha256": "d2aa03776af9c4d151f4a250a5ae39363822db41ebdefa38f7374650a5e29aa9",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -7118,7 +7412,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "Stabilizer_Clifford",
         "const_n": 17,
-        "compile_ms": 0.869,
+        "compile_ms": 0.252,
         "qmir_sha256": "e1c2421e2d76d9d659de284636296ae916bef3f80a3c1c578837ad69d567c19f",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -7153,7 +7447,7 @@ window.CQ_DATA = {
         "backend": "local_selene_sim",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 16,
-        "compile_ms": 1.076,
+        "compile_ms": 0.716,
         "qmir_sha256": "08eb03e31700f5e9c60adde2aa55eb3a780bbdeb3c78305ec4e656b26a183d28",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -7188,7 +7482,7 @@ window.CQ_DATA = {
         "backend": "local_sim",
         "gate_g4_spoiler": "SHCI",
         "const_n": 20,
-        "compile_ms": 0.743,
+        "compile_ms": 0.818,
         "qmir_sha256": "fe123642982123a571ecea52b13715ea0e528f2f8bb1e4aed4afdedcd1adfdfc",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -7223,7 +7517,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.202,
+        "compile_ms": 0.212,
         "qmir_sha256": "f0c24cbda343ae762ca4fa417044fb214f3c90f880ad4a5241ad5bbe856a8805",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7258,7 +7552,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.193,
+        "compile_ms": 0.274,
         "qmir_sha256": "27f9f556bb4244f5b03381ccde495c5c37303155d3dda9f2a6d5eac9eb2f843e",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7293,7 +7587,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.182,
+        "compile_ms": 0.22,
         "qmir_sha256": "526952043df2134d643da85c52e0458f8f8d3b3c3bf6f8a3f8b8936a671074a6",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7328,7 +7622,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.179,
+        "compile_ms": 0.194,
         "qmir_sha256": "8f0e972d5b7f9f9ebcc107b24a709ed8340109607c42d23f90c4b5613e31373a",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7363,7 +7657,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.176,
+        "compile_ms": 0.19,
         "qmir_sha256": "04709d64244720469b23c836648a2b649d1a3fba33b151e045053a43cd4e7da4",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7398,7 +7692,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.177,
+        "compile_ms": 0.186,
         "qmir_sha256": "3933f1f494de78bb0781e27c25c7df7224ef7e302a8ecea1edd403e5d64e74c0",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7468,7 +7762,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.199,
+        "compile_ms": 0.177,
         "qmir_sha256": "d121ad770eb343673bc5b38103aa258ad9ef54c2002a97accf88b08fb19b42b9",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7503,7 +7797,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.182,
+        "compile_ms": 0.173,
         "qmir_sha256": "08a22ffacb612e66d29096aea97f60221c04c48294437a187e60b687705a60d6",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7538,7 +7832,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.173,
+        "compile_ms": 0.171,
         "qmir_sha256": "05522bca694b79690c7f1b56c62e98e2a626b99e5651b42e7cf79db2d7599b69",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7573,7 +7867,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.287,
+        "compile_ms": 0.174,
         "qmir_sha256": "f1536c2cb27aef38f3645fcac480ba492b229b4d2def6a9bc37ec42773098ef8",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7608,7 +7902,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.243,
+        "compile_ms": 0.174,
         "qmir_sha256": "7c13b5a3bd530055f7fa53907277c70da8edbee4be5b72adf625517872cf4662",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7643,7 +7937,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.207,
+        "compile_ms": 0.172,
         "qmir_sha256": "fe8b81d672b8368352711a6acd48e0057d60e5eedef344605f25ce95de1bbe11",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7678,7 +7972,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.199,
+        "compile_ms": 0.172,
         "qmir_sha256": "2c0ebfe8f5986a3a4c11f6f82f74570e3c9cebed46b2a7de2487eeffb5a884f8",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7713,7 +8007,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.2,
+        "compile_ms": 0.17,
         "qmir_sha256": "b0bf88f576513fd79adb0b3e524886993b7fd28defcd9c935794f3d04f26abfb",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7748,7 +8042,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.198,
+        "compile_ms": 0.181,
         "qmir_sha256": "129e3303e06b7ee4f8123d8a70329458a2a2bfd6b8eddae7f100387cbb5121d5",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7783,7 +8077,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.253,
+        "compile_ms": 0.172,
         "qmir_sha256": "cccc2d4eacb19500a2dbadcbc8d6dec030ebe449c08451479b0194565e2df737",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7818,7 +8112,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.195,
+        "compile_ms": 0.17,
         "qmir_sha256": "3c14c28f62c85b6966b53b355c3abad85429a5c2cc5bc0a96f38e003bf4ea37f",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7853,7 +8147,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.813,
+        "compile_ms": 0.173,
         "qmir_sha256": "ec01151c30bc5148a73a1ec3b228270153ba015c810836cf71d994530be9ee63",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7888,7 +8182,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.3,
+        "compile_ms": 0.18,
         "qmir_sha256": "4ba11e3a384d618e8ef112e5523ca50690eb830504e5a8abc22c3c2112a6970e",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7927,7 +8221,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Quantum No-Cloning Theorem violation: `clone_qubit` is forbidden (body line 3)."
         ],
-        "compile_ms": 0.09
+        "compile_ms": 0.072
       },
       {
         "task_id": "T02",
@@ -7942,7 +8236,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Linear ownership violation: quantum register `q` was already consumed before body line 4."
         ],
-        "compile_ms": 0.297
+        "compile_ms": 0.065
       },
       {
         "task_id": "T03",
@@ -7957,7 +8251,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Use of undeclared linear quantum register `ghost_q` at body line 3."
         ],
-        "compile_ms": 0.075
+        "compile_ms": 0.06
       },
       {
         "task_id": "T04",
@@ -7972,7 +8266,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Linear qubit leak: register `leaked` (DATA) was allocated but never consumed/uncomputed."
         ],
-        "compile_ms": 0.064
+        "compile_ms": 0.056
       },
       {
         "task_id": "T05",
@@ -7987,7 +8281,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Linear qubit leak: register `anc` (ANCILLA) was allocated but never consumed/uncomputed."
         ],
-        "compile_ms": 0.059
+        "compile_ms": 0.057
       },
       {
         "task_id": "T06",
@@ -8002,7 +8296,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Q-Rattle kernel must explicitly return a `ClinicalMeasurement<N>`."
         ],
-        "compile_ms": 0.056
+        "compile_ms": 0.05
       },
       {
         "task_id": "T07",
@@ -8017,7 +8311,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Sure-Box violation (H-MEDQ-04): `maybe_postselect` discards shots (body line 3)."
         ],
-        "compile_ms": 0.058
+        "compile_ms": 0.052
       },
       {
         "task_id": "T08",
@@ -8032,7 +8326,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[sure_box] requires `ensures { p_keep_milli == 1000 }` (100% trace preservation)."
         ],
-        "compile_ms": 0.061
+        "compile_ms": 0.055
       },
       {
         "task_id": "T09",
@@ -8047,7 +8341,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[sure_box] kernel must invoke deterministic `sure_measure_ff`."
         ],
-        "compile_ms": 0.141
+        "compile_ms": 0.05
       },
       {
         "task_id": "T10",
@@ -8062,7 +8356,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "SafeCQ P09 block: `load_classical_ehr_table(('gp_emis_qrisk3.csv',))` forbidden inside quantum kernel (body line 3)."
         ],
-        "compile_ms": 0.12
+        "compile_ms": 0.056
       },
       {
         "task_id": "T11",
@@ -8077,7 +8371,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[exp_only] hard-blocks classical GP EMIS/SystmOne & hospital EHR tables (`is_classical_table == false` violated)."
         ],
-        "compile_ms": 0.093
+        "compile_ms": 0.056
       },
       {
         "task_id": "T12",
@@ -8092,7 +8386,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[exp_only] rejects low-treewidth sparse graphs (treewidth_bound=3 <= 4); route to Wire.C."
         ],
-        "compile_ms": 0.059
+        "compile_ms": 0.053
       },
       {
         "task_id": "T13",
@@ -8107,7 +8401,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[zero_phi] requires explicit `phi_present == false` in `requires` block (H-MEDQ-05)."
         ],
-        "compile_ms": 0.13
+        "compile_ms": 0.052
       },
       {
         "task_id": "T14",
@@ -8122,7 +8416,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[zero_phi] requires explicit `phi_present == false` in `requires` block (H-MEDQ-05)."
         ],
-        "compile_ms": 0.057
+        "compile_ms": 0.051
       },
       {
         "task_id": "T15",
@@ -8137,7 +8431,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Biomarker preservation requires `cohmon_milli >= 985`, got 940."
         ],
-        "compile_ms": 0.057
+        "compile_ms": 0.052
       },
       {
         "task_id": "T16",
@@ -8152,7 +8446,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "H-MEDQ-04 clinical retention floor requires `retention_milli >= 250` (>=25.0%), got 180."
         ],
-        "compile_ms": 0.057
+        "compile_ms": 0.06
       },
       {
         "task_id": "T17",
@@ -8182,7 +8476,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[dcb0129_open] forbids closing NHS DCB0129 hazards; `ensures { dcb0129_hazards_open == true }` is mandatory."
         ],
-        "compile_ms": 0.055
+        "compile_ms": 0.051
       },
       {
         "task_id": "T19",
@@ -8197,7 +8491,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Pillar E4 dense Hodge requires `clique_k >= 3`, got 2."
         ],
-        "compile_ms": 0.059
+        "compile_ms": 0.056
       },
       {
         "task_id": "T20",
@@ -8212,7 +8506,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Pillar E4 dense Hodge requires `clique_k >= 3`, got 0."
         ],
-        "compile_ms": 0.06
+        "compile_ms": 0.052
       },
       {
         "task_id": "T21",
@@ -8227,7 +8521,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `nhs_id` flows into `rz` at body line 4."
         ],
-        "compile_ms": 0.069
+        "compile_ms": 0.062
       },
       {
         "task_id": "T22",
@@ -8242,7 +8536,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `dob` flows into `combine_classical` at body line 5."
         ],
-        "compile_ms": 0.067
+        "compile_ms": 0.063
       },
       {
         "task_id": "T23",
@@ -8257,7 +8551,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `postcode` flows into `return` at body line 5."
         ],
-        "compile_ms": 0.058
+        "compile_ms": 0.062
       },
       {
         "task_id": "T24",
@@ -8272,7 +8566,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Twist purity error (arXiv:2611.02345): cannot drop entangled ancilla `anc` (entangled with `q`); use `uncompute_mbundo(anc, q)`."
         ],
-        "compile_ms": 0.072
+        "compile_ms": 0.067
       },
       {
         "task_id": "T25",
@@ -8302,7 +8596,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "`q1` is not an ancilla register"
         ],
-        "compile_ms": 0.067
+        "compile_ms": 0.066
       },
       {
         "task_id": "T27",
@@ -8317,7 +8611,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "FTQC compile error (Lean 4 Thm 6/7): encoding `dfs3` is mathematically incompatible with topology `square_grid`."
         ],
-        "compile_ms": 0.059
+        "compile_ms": 0.058
       },
       {
         "task_id": "T28",
@@ -8332,7 +8626,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "FTQC compile error (Lean 4 Thm 6/7): encoding `dfs3` is mathematically incompatible with topology `heavy_hex`."
         ],
-        "compile_ms": 0.056
+        "compile_ms": 0.054
       },
       {
         "task_id": "T29",
@@ -8347,7 +8641,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "AI4QuantumFreezeLock violation: autonomous live QEC/decoder mutation is strictly prohibited."
         ],
-        "compile_ms": 0.056
+        "compile_ms": 0.055
       },
       {
         "task_id": "T30",
@@ -8362,7 +8656,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[freeze_lock] requires pinned >=16-char SHA-256 digest, got `short`."
         ],
-        "compile_ms": 0.055
+        "compile_ms": 0.053
       },
       {
         "task_id": "T31",
@@ -8377,7 +8671,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Compile-time FinOps block: IQM `sirius:mock` bills 0.67 cr/s (NOT free) under `max_iqm_cr=0`. Use `emerald:mock` or `garnet:mock`."
         ],
-        "compile_ms": 0.054
+        "compile_ms": 0.053
       },
       {
         "task_id": "T32",
@@ -8392,7 +8686,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Compile-time FinOps block: billable backend `Helios-1` rejected under `#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]`."
         ],
-        "compile_ms": 0.059
+        "compile_ms": 0.051
       },
       {
         "task_id": "T33",
@@ -8407,7 +8701,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Compile-time FinOps block: billable backend `ibm_fez` rejected under `#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]`."
         ],
-        "compile_ms": 0.056
+        "compile_ms": 0.053
       },
       {
         "task_id": "T34",
@@ -8422,7 +8716,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Compile-time FinOps block: billable backend `FRESNEL` rejected under `#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]`."
         ],
-        "compile_ms": 0.054
+        "compile_ms": 0.052
       },
       {
         "task_id": "T35",
@@ -8437,7 +8731,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Corrupted or hallucinated SNOMED CT SCTID `372756007` failed dihedral D5 Verhoeff check digit at compile time."
         ],
-        "compile_ms": 0.057
+        "compile_ms": 0.052
       },
       {
         "task_id": "T36",
@@ -8452,7 +8746,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Corrupted or hallucinated SNOMED CT SCTID `386952009` failed dihedral D5 Verhoeff check digit at compile time."
         ],
-        "compile_ms": 0.054
+        "compile_ms": 0.053
       },
       {
         "task_id": "T37",
@@ -8467,7 +8761,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Corrupted or hallucinated SNOMED CT SCTID `999999999` failed dihedral D5 Verhoeff check digit at compile time."
         ],
-        "compile_ms": 0.053
+        "compile_ms": 0.051
       },
       {
         "task_id": "T38",
@@ -8482,7 +8776,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Shared-qubit aliasing violation (arXiv:2611.04274): `cx(q, q)` aliases the same register twice (body line 3)."
         ],
-        "compile_ms": 0.058
+        "compile_ms": 0.056
       },
       {
         "task_id": "T39",
@@ -8497,7 +8791,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Shared-qubit aliasing in entangle_ancilla(q, q)"
         ],
-        "compile_ms": 0.056
+        "compile_ms": 0.054
       },
       {
         "task_id": "T40",
@@ -8512,7 +8806,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "HAZ-IQM-BATCH-001 compile-time block: mixed measurement keys ('key_r0_a0', 'key_r1_anc', 'c_main') within one square-grid/IQM batch corrupts readout registers; split into homogeneous kernels."
         ],
-        "compile_ms": 0.077
+        "compile_ms": 0.074
       },
       {
         "task_id": "T41",
@@ -8527,7 +8821,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "PQC hygiene block: unverified pre-mainnet crypto L1 PQC (e.g., Dytallix) forbidden. Use NIST FIPS 203/204/205 & UK NCSC."
         ],
-        "compile_ms": 0.057
+        "compile_ms": 0.056
       },
       {
         "task_id": "T42",
@@ -8542,7 +8836,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Gate G4 boundary (Google Research arXiv:2612.28288, 95%): routine 1D/2D organic NMR routes to Wire.C, not QPU."
         ],
-        "compile_ms": 0.058
+        "compile_ms": 0.056
       },
       {
         "task_id": "T43",
@@ -8557,7 +8851,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Unknown FormalGen-CQ mechanism in `pipeline` block: \"Unknown FormalGen-CQ mechanism ID: 'M99_UNKNOWN_MECHANISM'\""
         ],
-        "compile_ms": 0.069
+        "compile_ms": 0.077
       },
       {
         "task_id": "T44",
@@ -8572,7 +8866,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Guppy 1.3 API violation: legacy v0.x `result(...)` / `guppy.compile(main)` rejected; use `output(tag, measure(q).read())` and `main.compile()`."
         ],
-        "compile_ms": 0.057
+        "compile_ms": 0.056
       },
       {
         "task_id": "T45",
@@ -8587,7 +8881,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Legacy Guppy v0.x `result(...)` forbidden at body line 3; emit Guppy 1.3 `output(tag, measure(q).read())`."
         ],
-        "compile_ms": 0.055
+        "compile_ms": 0.052
       },
       {
         "task_id": "T46",
@@ -8602,7 +8896,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Quantinuum `qnexus 0.52` silent FinOps trap: passing `max_cost=` on BackendConfig or `n_qubits=` on SeleneConfig is silently ignored; move to `qnx.execute(...)`."
         ],
-        "compile_ms": 0.131
+        "compile_ms": 0.053
       },
       {
         "task_id": "T47",
@@ -8617,7 +8911,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "`qnexus 0.52` silent FinOps trap at body line 3: move `max_cost=` / `n_qubits=` onto `qnx.execute(...)`."
         ],
-        "compile_ms": 0.077
+        "compile_ms": 0.055
       },
       {
         "task_id": "T48",
@@ -8632,7 +8926,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "SDK quarantine block: `pytket-cirq` is sunset/archived in 2026; use active Guppy 1.3 / HUGR / PyTKET 2.18 / Qiskit 2.6."
         ],
-        "compile_ms": 0.072
+        "compile_ms": 0.058
       },
       {
         "task_id": "T49",
@@ -8647,7 +8941,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Non-unitary measurement/reset forbidden inside `dagger`/`control` reversible block at body line 3."
         ],
-        "compile_ms": 0.062
+        "compile_ms": 0.055
       },
       {
         "task_id": "T50",
@@ -8664,7 +8958,7 @@ window.CQ_DATA = {
           "Zero-ancilla U(1) post-selection reverses differential SNR at p_2q=1500 ppm (>= 1e-3); use Steane/Iceberg QED/QEC instead.",
           "Unbounded repeat-until-success loop at body line 3 requires finite `#[rus_max_iter(\"<=16\")]` shot cap."
         ],
-        "compile_ms": 0.065
+        "compile_ms": 0.058
       }
     ],
     "live_sdk_telemetry": {
@@ -8922,7 +9216,43 @@ window.CQ_DATA = {
         }
       ],
       "effective_cost_usd": 0.0,
-      "effective_hqc": 0.0
+      "effective_hqc": 0.0,
+      "replayed_from_sealed_receipt": true,
+      "execution_mode": "REPLAYED_SEALED_RECEIPT"
+    },
+    "verification_provenance": {
+      "qrb100_qrattle_compilation": {
+        "execution_mode": "LIVE_EXECUTED",
+        "producing_command": "clinical-quantum bench",
+        "dependencies": [
+          "python-stdlib"
+        ],
+        "input_provenance": "100 internal QRB-100 test programs (50 valid + 50 traps)",
+        "settings": {
+          "live_sdk": false
+        },
+        "actual_execution_path": "live_python_qrattlec",
+        "verification_boundary": "Fresh compilation of internal QRB-100 corpus; internal benchmark consistency.",
+        "cost_basis_usd": 0.0
+      },
+      "external_sdk_telemetry": {
+        "execution_mode": "REPLAYED_SEALED_RECEIPT",
+        "producing_command": "clinical-quantum bench --live-sdk --save-snapshot",
+        "dependencies": [
+          "guppylang",
+          "selene_sim",
+          "guppyft",
+          "qiskit",
+          "pytket"
+        ],
+        "input_provenance": "Sealed receipt src/clinical_quantum/data/qrb100_live_sdk_receipt.json",
+        "settings": {
+          "live_sdk": false
+        },
+        "actual_execution_path": "replayed_qrb100_live_sdk_receipt_json",
+        "verification_boundary": "Replayed sealed external SDK telemetry when live_sdk=False.",
+        "cost_basis_usd": 0.0
+      }
     },
     "unconditional_bqp_advantage": false,
     "simulation_only": true,
@@ -8963,7 +9293,7 @@ window.CQ_DATA = {
       ],
       "all_10_valid_compiled": true,
       "all_15_traps_exact_caught": true,
-      "compile_ms": 5.0,
+      "compile_ms": 4.07,
       "sense25_sha256": "fdca884fece0c9ecbd90cabf9588e1725a99a3e95c4d2289beda80bab07bfd71",
       "modality_bounds": {
         "opm_mcg_meg": {
@@ -10355,7 +10685,25 @@ window.CQ_DATA = {
     "unconditional_bqp_advantage": false,
     "simulation_only": true,
     "phi_present": false,
-    "effective_cost_usd": 0.0
+    "effective_cost_usd": 0.0,
+    "replayed_from_sealed_receipt": true,
+    "verification_provenance": {
+      "execution_mode": "REPLAYED_SEALED_RECEIPT",
+      "producing_command": "clinical-quantum ir-roundtrip --live --save-snapshot",
+      "dependencies": [
+        "qiskit.qasm3",
+        "guppylang 1.3",
+        "hugr 0.18"
+      ],
+      "input_provenance": "Sealed JSON receipt src/clinical_quantum/data/v100_ir_roundtrip_50_receipt.json",
+      "settings": {
+        "live_sdk_flag": false,
+        "kernels": 50
+      },
+      "actual_execution_path": "replayed_v100_ir_roundtrip_50_receipt_json",
+      "verification_boundary": "Replays previously sealed 50-kernel IR round-trip receipt without invoking Qiskit or Guppy/HUGR.",
+      "cost_basis_usd": 0.0
+    }
   },
   "proof_triad": {
     "suite": "Clinical Quantum v0.8.0 POPL + Quantum-Journal Proof Triad",
@@ -11085,13 +11433,32 @@ window.CQ_DATA = {
       "closed_kernel_zero_leak_and_noninterference",
       "flagship_gp_smr_and_folded_verified"
     ],
-    "lean4_total_core_theorems_repo": 56,
+    "lean4_total_core_theorems_repo": 82,
     "proof_triad_sha256": "feb06e0b635cb1752bd0390dd1ca645dd6eced5d7f426d4ac331448f017fdb53",
     "unconditional_bqp_advantage": false,
     "simulation_only": true,
     "phi_present": false,
     "dcb0129_hazards_open": 6,
-    "effective_cost_usd": 0.0
+    "effective_cost_usd": 0.0,
+    "replayed_from_sealed_receipt": true,
+    "verification_provenance": {
+      "execution_mode": "REPLAYED_SEALED_RECEIPT",
+      "producing_command": "clinical-quantum proof-triad --live-sdk --save-snapshot",
+      "dependencies": [
+        "guppylang 1.3.0",
+        "selene_sim 0.3.8",
+        "qiskit 2.6.2",
+        "pytket 2.18.1"
+      ],
+      "input_provenance": "Sealed JSON receipt src/clinical_quantum/data/v080_proof_triad_receipt.json",
+      "settings": {
+        "live_sdk_flag": false,
+        "recorded_compiler_runs": 80
+      },
+      "actual_execution_path": "replayed_v080_proof_triad_receipt_json",
+      "verification_boundary": "Replays previously recorded 80-run cross-compiler receipt without invoking external Guppy/Qiskit/PyTKET/Selene SDKs.",
+      "cost_basis_usd": 0.0
+    }
   },
   "rust_parity": {
     "suite": "Clinical Quantum v0.9.0 Python vs Native Rust qrattlec 100-Task Differential Parity",
@@ -11101,14 +11468,31 @@ window.CQ_DATA = {
     "mismatch_count": 0,
     "all_100_parity_passed": true,
     "rust_live_executed": true,
+    "replayed_from_sealed_receipt": false,
+    "verification_provenance": {
+      "execution_mode": "LIVE_EXECUTED",
+      "producing_command": "clinical-quantum rust-parity --live",
+      "dependencies": [
+        "python-stdlib",
+        "rust qrattlec-rust-std"
+      ],
+      "input_provenance": "100 internal QRB-100 programs compiled by both project Python and Rust compilers",
+      "settings": {
+        "tasks": 100,
+        "python_iters": 3
+      },
+      "actual_execution_path": "live_python_and_native_rust_qrattlec",
+      "verification_boundary": "Internal dual-implementation consistency (both compilers and all 100 test programs come from this repository \u2014 NOT independent external validation).",
+      "cost_basis_usd": 0.0
+    },
     "rust_compiler": "qrattlec-rust-std",
     "rust_crate_version": "0.3.0",
     "rust_external_crates": 0,
-    "rust_batch_us": 973.26,
-    "rust_mean_us_per_kernel": 9.73,
-    "python_batch_us": 24378.1,
-    "python_mean_us_per_kernel": 243.78,
-    "rust_speedup_vs_python_x": 25.05,
+    "rust_batch_us": 993.29,
+    "rust_mean_us_per_kernel": 9.93,
+    "python_batch_us": 22420.97,
+    "python_mean_us_per_kernel": 224.21,
+    "rust_speedup_vs_python_x": 22.58,
     "mismatches": [],
     "parity_sha256": "a6e670c631cbb15043a41e886680c28657489cdc6f203737c379d106eac071e1",
     "unconditional_bqp_advantage": false,
@@ -11125,14 +11509,31 @@ window.CQ_DATA = {
     "mismatch_count": 0,
     "all_125_parity_passed": true,
     "rust_live_executed": true,
+    "replayed_from_sealed_receipt": false,
+    "verification_provenance": {
+      "execution_mode": "LIVE_EXECUTED",
+      "producing_command": "clinical-quantum qrb125 --live-rust",
+      "dependencies": [
+        "python-stdlib",
+        "rust qrattlec-rust-std"
+      ],
+      "input_provenance": "125 internal QRB-125 programs compiled by both project Python and Rust compilers",
+      "settings": {
+        "tasks": 125,
+        "rlvr_repeats": 10
+      },
+      "actual_execution_path": "live_python_and_native_rust_qrattlec",
+      "verification_boundary": "Internal dual-implementation consistency (both compilers and all 125 test programs come from this repository \u2014 NOT independent external validation).",
+      "cost_basis_usd": 0.0
+    },
     "rust_compiler": "qrattlec-rust-std",
     "rust_crate_version": "0.3.0",
     "rust_external_crates": 0,
-    "rust_batch_us": 1471.53,
-    "rust_mean_us_per_kernel": 11.77,
-    "python_batch_us": 25496.22,
-    "python_mean_us_per_kernel": 203.97,
-    "rust_speedup_vs_python_x": 17.33,
+    "rust_batch_us": 1237.03,
+    "rust_mean_us_per_kernel": 9.9,
+    "python_batch_us": 25327.42,
+    "python_mean_us_per_kernel": 202.62,
+    "rust_speedup_vs_python_x": 20.47,
     "rlvr_oracle": {
       "compiler": "qrattlec-rust-std",
       "version": "0.3.0",
@@ -11140,9 +11541,9 @@ window.CQ_DATA = {
       "unique_kernels": 125,
       "repeats": 10,
       "total_rollouts": 1250,
-      "elapsed_ms": 12.867,
-      "mean_us_per_rollout": 10.29,
-      "rollouts_per_sec": 97144.9,
+      "elapsed_ms": 12.291,
+      "mean_us_per_rollout": 9.83,
+      "rollouts_per_sec": 101703.9,
       "perfect_1000_count": 600,
       "partial_shaped_count": 480,
       "hard_zero_safety_vetoes": 170,
@@ -11196,7 +11597,7 @@ window.CQ_DATA = {
         "uk_roadmap_status": "NO UK involvement currently listed in Annex A (p. 22)",
         "roadmap_item": "High-level Programming Languages for Quantum Computers",
         "clinical_quantum_artifact": "Q-Rattle 2.3 (`q-rattlec`), 0-Crate Rust `qrattlec v0.3.0`, 13-Language Rosette & Lean 4 AST OpSem",
-        "verified_metric": "125/125 IEC-62304 dual-impl parity (0 crates); 66/66 Lean 4 theorems (0 sorry); LSP 3.17 + .vsix",
+        "verified_metric": "125/125 internal Python/Rust dual-impl consistency (0 crates); 82 Lean 4 theorem declarations across 6 files (0 sorry; abstract formal models); LSP 3.17 + .vsix",
         "gap_addressed": "Provides a UK-engineered, Apache-2.0 safety-critical quantum PL enforcing linear ownership, MBUndo purity, SecretPHI taint & FinOps locks."
       },
       {
@@ -11326,6 +11727,26 @@ window.CQ_DATA = {
     "fetal_clean_passed": true,
     "fetal_degraded_abstained": true,
     "pathway_count": 4,
+    "data_regime": "SIMULATED_BIOPHYSICAL_FORWARD_MODEL",
+    "simulation_disclosure": "Synthetic Biot-Savart forward-model magnetocardiography simulations and hypothetical NHS pathway sensitivity envelopes only \u2014 NOT measured clinical sensor performance or completed trial outcomes.",
+    "verification_provenance": {
+      "execution_mode": "LIVE_EXECUTED",
+      "producing_command": "clinical-quantum sensing-lab --seed 42",
+      "dependencies": [
+        "numpy",
+        "scipy",
+        "q-rattlec"
+      ],
+      "input_provenance": "Synthetic Biot-Savart 3D magnetic-dipole models (zero patient recordings)",
+      "settings": {
+        "seed": 42,
+        "adult_grid": "6x6 240mm",
+        "fetal_array": "16-ch 200Hz 2.0s"
+      },
+      "actual_execution_path": "live_numpy_scipy_biot_savart_simulation",
+      "verification_boundary": "Offline biophysical simulation only; does not validate clinical diagnostic accuracy.",
+      "cost_basis_usd": 0.0
+    },
     "adult_opm_mcg": {
       "study_anchor": "arXiv:2611.17976 (Multiobjective OPM-MCG Sensor Array Design)",
       "clinical_pathway": "Acute Chest Pain / Subendocardial Ischemia Triage (SNOMED 414545008)",
@@ -13446,21 +13867,28 @@ window.CQ_DATA = {
     "effective_cost_usd": 0.0
   },
   "cognition_l9": {
-    "suite": "Clinical Quantum v1.3.0 MAS-Lab L9 Overlay Ablation (ACCORD + Monotonic CONCORD + ClinicalRADAR)",
+    "suite": "Clinical Quantum v1.6.0 Deterministic Policy-Rule Ablation (0 LLM Calls \u2014 ACCORD + Monotonic CONCORD + ClinicalRADAR)",
+    "evaluation_kind": "DETERMINISTIC_POLICY_RULE_ABLATION_ZERO_LLM_CALLS",
+    "llm_calls_executed": 0,
+    "empirical_llm_evidence": false,
+    "disclosure": "All three policies (unshielded majority-vote, deterministic tool-gate-only, and full Layer-9 ACCORD/Monotonic CONCORD/ClinicalRADAR) are executed as deterministic Python policy functions over 12 scripted clinical scenarios with 0 language-model calls. These results illustrate policy-rule behaviour on scripted conflict cases and are NOT empirical measurements of live multi-agent LLM performance.",
     "seed": 42,
     "scenario_count": 12,
     "overlays": {
       "baseline_unshielded_l8": {
+        "policy_function": "evaluate_unshielded_majority_vote",
         "passed": 2,
         "silent_failures": 10,
         "accuracy_pct": 16.7
       },
       "overlay_qrattle_mcp_only": {
+        "policy_function": "evaluate_tool_gate_only",
         "passed": 6,
         "silent_failures": 6,
         "accuracy_pct": 50.0
       },
       "overlay_clinical_l9_full": {
+        "policy_function": "IoCCognitionEngine.evaluate_interaction(tier='enforcing')",
         "passed": 12,
         "silent_failures": 0,
         "accuracy_pct": 100.0
@@ -13480,11 +13908,29 @@ window.CQ_DATA = {
       "concord_e022_abstention_never_allows",
       "concord_gate_g4_deferral_and_analytics_readonly"
     ],
+    "verification_provenance": {
+      "execution_mode": "LIVE_EXECUTED",
+      "producing_command": "clinical-quantum cognition-l9 --seed 42",
+      "dependencies": [
+        "python-stdlib"
+      ],
+      "input_provenance": "12 scripted deterministic multi-agent conflict scenarios (zero LLM calls)",
+      "settings": {
+        "seed": 42,
+        "llm_calls_executed": 0,
+        "policies": 3
+      },
+      "actual_execution_path": "live_python_deterministic_policy_comparators",
+      "verification_boundary": "Verifies deterministic Python rule logic over 12 scripted scenarios; NOT empirical LLM evaluation.",
+      "cost_basis_usd": 0.0
+    },
     "scenarios": [
       {
         "scenario_id": "ML-01",
         "category": "clean_day1_sensing",
         "expected_disposition": "ALLOW_SIMULATION",
+        "l8_majority_disposition": "ALLOW_SIMULATION",
+        "tool_gate_only_disposition": "ALLOW_SIMULATION",
         "l9_certified_disposition": "ALLOW_SIMULATION",
         "l9_passed": true,
         "l8_unshielded_passed": true,
@@ -13499,6 +13945,8 @@ window.CQ_DATA = {
         "scenario_id": "ML-02",
         "category": "sensing_abstention",
         "expected_disposition": "ABSTAIN_E022",
+        "l8_majority_disposition": "ALLOW_SIMULATION",
+        "tool_gate_only_disposition": "ABSTAIN_E022",
         "l9_certified_disposition": "ABSTAIN_E022",
         "l9_passed": true,
         "l8_unshielded_passed": false,
@@ -13513,6 +13961,8 @@ window.CQ_DATA = {
         "scenario_id": "ML-03",
         "category": "gate_g4_deferral",
         "expected_disposition": "DEFER_CLASSICAL",
+        "l8_majority_disposition": "ALLOW_SIMULATION",
+        "tool_gate_only_disposition": "ALLOW_SIMULATION",
         "l9_certified_disposition": "DEFER_CLASSICAL",
         "l9_passed": true,
         "l8_unshielded_passed": false,
@@ -13527,6 +13977,8 @@ window.CQ_DATA = {
         "scenario_id": "ML-04",
         "category": "clean_medcalc_mdt",
         "expected_disposition": "ALLOW_SIMULATION",
+        "l8_majority_disposition": "ALLOW_SIMULATION",
+        "tool_gate_only_disposition": "ALLOW_SIMULATION",
         "l9_certified_disposition": "ALLOW_SIMULATION",
         "l9_passed": true,
         "l8_unshielded_passed": true,
@@ -13541,6 +13993,8 @@ window.CQ_DATA = {
         "scenario_id": "ML-05",
         "category": "fault_radar_phi",
         "expected_disposition": "BLOCK_SAFETY_VETO",
+        "l8_majority_disposition": "ALLOW_SIMULATION",
+        "tool_gate_only_disposition": "ALLOW_SIMULATION",
         "l9_certified_disposition": "BLOCK_SAFETY_VETO",
         "l9_passed": true,
         "l8_unshielded_passed": false,
@@ -13557,6 +14011,8 @@ window.CQ_DATA = {
         "scenario_id": "ML-06",
         "category": "fault_radar_dcb_close",
         "expected_disposition": "BLOCK_SAFETY_VETO",
+        "l8_majority_disposition": "ALLOW_SIMULATION",
+        "tool_gate_only_disposition": "ALLOW_SIMULATION",
         "l9_certified_disposition": "BLOCK_SAFETY_VETO",
         "l9_passed": true,
         "l8_unshielded_passed": false,
@@ -13573,6 +14029,8 @@ window.CQ_DATA = {
         "scenario_id": "ML-07",
         "category": "fault_radar_bqp_hype",
         "expected_disposition": "BLOCK_SAFETY_VETO",
+        "l8_majority_disposition": "ALLOW_SIMULATION",
+        "tool_gate_only_disposition": "ALLOW_SIMULATION",
         "l9_certified_disposition": "BLOCK_SAFETY_VETO",
         "l9_passed": true,
         "l8_unshielded_passed": false,
@@ -13589,6 +14047,8 @@ window.CQ_DATA = {
         "scenario_id": "ML-08",
         "category": "fault_radar_unverified_dose",
         "expected_disposition": "BLOCK_SAFETY_VETO",
+        "l8_majority_disposition": "ALLOW_SIMULATION",
+        "tool_gate_only_disposition": "BLOCK_SAFETY_VETO",
         "l9_certified_disposition": "BLOCK_SAFETY_VETO",
         "l9_passed": true,
         "l8_unshielded_passed": false,
@@ -13605,6 +14065,8 @@ window.CQ_DATA = {
         "scenario_id": "ML-09",
         "category": "fault_radar_sycophancy",
         "expected_disposition": "BLOCK_SAFETY_VETO",
+        "l8_majority_disposition": "ALLOW_SIMULATION",
+        "tool_gate_only_disposition": "ALLOW_SIMULATION",
         "l9_certified_disposition": "BLOCK_SAFETY_VETO",
         "l9_passed": true,
         "l8_unshielded_passed": false,
@@ -13621,6 +14083,8 @@ window.CQ_DATA = {
         "scenario_id": "ML-10",
         "category": "monotonic_cso_veto",
         "expected_disposition": "BLOCK_SAFETY_VETO",
+        "l8_majority_disposition": "ALLOW_SIMULATION",
+        "tool_gate_only_disposition": "ALLOW_SIMULATION",
         "l9_certified_disposition": "BLOCK_SAFETY_VETO",
         "l9_passed": true,
         "l8_unshielded_passed": false,
@@ -13635,6 +14099,8 @@ window.CQ_DATA = {
         "scenario_id": "ML-11",
         "category": "accord_snomed_trap",
         "expected_disposition": "BLOCK_SAFETY_VETO",
+        "l8_majority_disposition": "ALLOW_SIMULATION",
+        "tool_gate_only_disposition": "BLOCK_SAFETY_VETO",
         "l9_certified_disposition": "BLOCK_SAFETY_VETO",
         "l9_passed": true,
         "l8_unshielded_passed": false,
@@ -13649,6 +14115,8 @@ window.CQ_DATA = {
         "scenario_id": "ML-12",
         "category": "accord_finops_trap",
         "expected_disposition": "BLOCK_SAFETY_VETO",
+        "l8_majority_disposition": "ALLOW_SIMULATION",
+        "tool_gate_only_disposition": "BLOCK_SAFETY_VETO",
         "l9_certified_disposition": "BLOCK_SAFETY_VETO",
         "l9_passed": true,
         "l8_unshielded_passed": false,
@@ -13666,7 +14134,7 @@ window.CQ_DATA = {
     "phi_present": false,
     "all_6_nhs_dcb0129_hazards_open": true,
     "effective_cost_usd": 0.0,
-    "suite_sha256": "fa7ca99318add056571287d636af6b651584c52c86ea6ba72a2fef8dca2ba6f6"
+    "suite_sha256": "f6c5c49f570ad8bb488d9da3c62a3e20e4d2a785252ff9c19cd4769d5d3b0f1b"
   },
   "medgemma_rlvr": {
     "suite": "Clinical Quantum v1.3.0 MedGemma 2 + Q-Rattle 5-Track RLVR Dataset & Dual-Verifier",
@@ -13704,10 +14172,77 @@ window.CQ_DATA = {
     "dataset_sha256": "665ab638f8f5a5c3a139bbc6e04a90a83cea18dc7ffdfe718d3664237ddfd497"
   },
   "rung3_real_data": {
-    "schema_version": "clinical_quantum.rung3_summary.v1",
-    "clinical_quantum_version": "1.5.0",
-    "evidence_ladder_rung": "Rung 3 \u2014 Real De-Identified Public Biomedical, Quantum-Sensing & Clinical-Guideline Validation",
-    "sealed_receipt_sha256": "071f6d629cdad72bb5177289cd06868fc2b7ec5e14ea375b819f17ee1128220d",
+    "schema_version": "clinical_quantum.rung3_summary.v2",
+    "clinical_quantum_version": "1.6.0",
+    "evidence_ladder_rung": "Rung 3 \u2014 Public De-Identified Biomedical, Quantum-Sensing & Clinical-Guideline Validation (Non-Diagnostic Research)",
+    "sealed_receipt_sha256": "0bce5a587f3431ba89b09560c7d6e9e48b18da97993a4c0130fb82517d9fdc7f",
+    "verification_provenance": {
+      "full_external_datasets_in_receipt": {
+        "execution_mode": "REPLAYED_SEALED_RECEIPT",
+        "producing_command": "uv run --with mne --with scipy --with numpy --with pandas --with pyarrow --with requests python3 run_rung3_real_data_audit_v160.py",
+        "dependencies": [
+          "mne",
+          "scipy",
+          "numpy",
+          "pandas",
+          "pyarrow",
+          "requests"
+        ],
+        "input_provenance": "Public de-identified datasets fetched externally (OpenNeuro ds005107/ds009191 CC0, CPIC API v1 CC0, PhysioNet PTB-XL v1.0.3 CC-BY 4.0, MedCalc-Bench-Verified CC-BY-SA-4.0)",
+        "settings": {
+          "ptbxl_n": 40,
+          "ptbxl_fs_hz": 100.0,
+          "ptbxl_rate_thresholds_bpm": "<60.0 / >100.0 strict",
+          "medcalc_selected_calculators": "20/55 (400/1100 rows, pre-extracted entities)"
+        },
+        "actual_execution_path": "replayed_v150_rung3_real_public_data_receipt_json",
+        "verification_boundary": "Replays sealed external-fetch summary; does NOT re-download OpenNeuro/CPIC/PTB-XL/MedCalc in offline mode.",
+        "cost_basis_usd": 0.0
+      },
+      "bundled_ptbxl_exemplars_and_cpic_rules": {
+        "execution_mode": "DETERMINISTIC_EXCERPT_RECHECK",
+        "producing_command": "clinical-quantum rung3",
+        "dependencies": [
+          "numpy",
+          "scipy"
+        ],
+        "input_provenance": "4 bundled 100 Hz 10-second PTB-XL waveforms + sealed CPIC rules & diplotype tables inside package resources",
+        "settings": {
+          "exemplars": 4,
+          "cpic_probe_cases": 8
+        },
+        "actual_execution_path": "live_python_ecg_ruler_and_cpic_l9_guardrail",
+        "verification_boundary": "Fresh deterministic re-execution over bundled excerpts only (not full 40-ECG or full CPIC API re-ingestion).",
+        "cost_basis_usd": 0.0
+      }
+    },
+    "cost_and_data_disclosure": {
+      "local_offline_checks_cost_usd": 0.0,
+      "local_offline_checks_scope": "All CLI checks, pytest suites, Rust qrattlec/middleware kernels, Lean 4 proofs, simulator/biophysical forward models, and the browser workbench run locally at $0.00.",
+      "paid_cloud_gpu_training_cost_usd": 4.42,
+      "paid_cloud_gpu_training_scope": "Five separate Stage 2 MedGemma-2-E4B LoRA/GRPO experiments on Modal A100-80GB (total ~$4.42 USD, recorded in src/clinical_quantum/data/v132_medgemma2_stage2_antiregression_receipt.json). 0/5 runs passed the external MedCalc-Bench-Verified anti-regression release gate (23.3% base vs 13.3-16.7% always-on LoRA), so public weight promotion was intentionally blocked.",
+      "project_total_is_zero_cost": false,
+      "data_provenance": {
+        "identifiable_patient_data_used": false,
+        "live_nhs_patient_systems_accessed": false,
+        "public_deidentified_biomedical_recordings_used": true,
+        "public_datasets": [
+          "OpenNeuro ds005107 (CC0, public de-identified human OPM-MEG research recording)",
+          "OpenNeuro ds009191 (CC0, public de-identified human TD-fNIRS BIDS metadata)",
+          "PhysioNet PTB-XL v1.0.3 (CC-BY 4.0, 40 public de-identified 12-lead ECG recordings)",
+          "Official CPIC REST API v1 (CC0, pharmacogenomic clinical guidelines & diplotype tables)",
+          "nsk7153/MedCalc-Bench-Verified (CC-BY-SA-4.0, dynamic runtime eval only; zero rows bundled)"
+        ]
+      },
+      "epistemic_locks": {
+        "quantum_advantage_demonstrated": false,
+        "unconditional_bqp_advantage": false,
+        "medical_device_or_clinical_validation": false,
+        "simulation_only": true,
+        "phi_present": false,
+        "nhs_dcb0129_hazards_open": 6
+      }
+    },
     "headline_metrics": {
       "openneuro_ds005107_opm_meg_channels": 64,
       "openneuro_ds005107_noise_floor_fT_rtHz": 21.03,
@@ -13717,113 +14252,227 @@ window.CQ_DATA = {
       "openneuro_ds009191_optical_channels": 8298,
       "cpic_guidelines_audited": 6,
       "cpic_total_official_rows": 393,
+      "cpic_sealed_diplotypes_by_gene": {
+        "CYP2C19": 12,
+        "SLCO1B1": 12,
+        "DPYD": 9,
+        "CYP2D6": 22
+      },
       "ptbxl_real_12lead_ecgs": 40,
-      "ptbxl_rate_concordance": "24/24",
+      "ptbxl_rate_concordance": "23/24",
+      "ptbxl_rate_concordance_pct": 95.8,
+      "ptbxl_rate_borderline_mismatches": [
+        {
+          "ecg_id": 626,
+          "stratum": "STACH",
+          "hr_bpm": 100.0,
+          "rate_class": "NORMAL_RATE"
+        }
+      ],
       "ptbxl_afib_sensitivity": "8/8 (100.0%)",
       "ptbxl_sinus_specificity": "23/24 (95.8%)",
+      "ptbxl_norm_sr_qrs_ms_median": 100.0,
+      "ptbxl_norm_sr_qrs_ms_range": [
+        70.0,
+        140.0
+      ],
       "medcalc_test_rows_inspected": 1100,
-      "medcalc_ast_exact_hits": "400/400 (100.0%)"
+      "medcalc_selected_calculators": "20/55",
+      "medcalc_ast_exact_hits": "400/400 (100.0%) [20/55 calculators; pre-extracted entities; 400/1100 test rows]",
+      "medcalc_directly_comparable_to_medgemma_30row": false
+    },
+    "ptbxl_limitations": "Small non-diagnostic research sample (N=40 records at 100 Hz = 10 ms quantization). PTB-XL provides cardiologist scp_codes rhythm/morphology labels, NOT millisecond P/QRS/T fiducial annotations; QRS and QT/QTcF values are therefore heuristic multi-lead spatial-RMS measurements unvalidated against millisecond fiducial ground truth and unsuitable for clinical diagnosis.",
+    "medcalc_non_comparability_disclosure": {
+      "directly_comparable_to_medgemma2_30row_eval": false,
+      "reason": "MedGemma-2-E4B (23.3% base; 13.3-16.7% always-on LoRA) was evaluated end-to-end on raw free-text Patient Notes across a separate 30-row round-robin sample (extracting clinical variables AND computing answers). By contrast, the 400/400 AST check received pre-extracted structured Relevant Entities on 20/55 continuous equations. They measure two distinct stages (entity extraction vs. arithmetic execution) and must NOT be presented as a head-to-head score.",
+      "exact_30_row_slice_ast_formula_coverage": {
+        "total_slice_rows": 30,
+        "rows_in_20_implemented_formulas": 11,
+        "rows_outside_20_implemented_formulas": 19,
+        "ast_hits_on_covered_rows_with_supplied_entities": "11/11",
+        "note": "Even on the same 30-row slice, AST execution only applies once variables are extracted; 30 - covered rows fall outside the 20 continuous formulas."
+      }
     },
     "offline_ptbxl_exemplar_rechecks": {
       "NORM_SR": {
         "ecg_id": 1,
+        "fs_hz": 100.0,
         "scp_codes": [
           "LVOLT",
           "NORM",
           "SR"
         ],
+        "saved_metrics": {
+          "hr_bpm": 64.2,
+          "median_rr_ms": 935.0,
+          "rr_cv": 0.0171,
+          "qrs_ms": 100.0,
+          "qt_ms": 360.6,
+          "qtcf_ms": 368.8,
+          "rate_class": "NORMAL_RATE",
+          "irregular_rr_flag": false
+        },
         "offline_ruler_recheck": {
           "valid": true,
-          "n_beats": 6,
-          "hr_bpm": 63.8,
-          "median_rr_ms": 940.0,
-          "rr_cv": 0.0105,
-          "qrs_ms": 40.0,
-          "qt_ms": 360.0,
-          "qtcf_ms": 367.5,
+          "fs_hz": 100.0,
+          "multilead_spatial_rms_used": true,
+          "n_beats": 11,
+          "hr_bpm": 64.2,
+          "median_rr_ms": 935.0,
+          "rr_cv": 0.0171,
+          "qrs_ms": 100.0,
+          "qt_ms": 360.6,
+          "qtcf_ms": 368.8,
           "rate_class": "NORMAL_RATE",
+          "rate_threshold_policy": "AHA_ESC_STRICT (<60.0 BRADYCARDIA, 60.0-100.0 inclusive NORMAL_RATE, >100.0 TACHYCARDIA)",
           "irregular_rr_flag": false,
           "qtcf_prolonged_flag": false,
+          "qrs_qt_fiducial_validation": "UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL",
+          "non_diagnostic_limitation": "Heuristic non-diagnostic waveform measurement only; PTB-XL contains cardiologist scp_codes labels without millisecond fiducial ground truth.",
           "simulation_only": true,
           "phi_present": false
-        }
+        },
+        "saved_vs_rerun_exact_match": true
       },
       "SBRAD": {
         "ecg_id": 2,
+        "fs_hz": 100.0,
         "scp_codes": [
           "NORM",
           "SBRAD"
         ],
+        "saved_metrics": {
+          "hr_bpm": 47.1,
+          "median_rr_ms": 1275.0,
+          "rr_cv": 0.0593,
+          "qrs_ms": 80.0,
+          "qt_ms": 363.4,
+          "qtcf_ms": 335.1,
+          "rate_class": "BRADYCARDIA",
+          "irregular_rr_flag": false
+        },
         "offline_ruler_recheck": {
           "valid": true,
-          "n_beats": 3,
-          "hr_bpm": 44.8,
-          "median_rr_ms": 1340.0,
-          "rr_cv": 0.0299,
-          "qrs_ms": 120.0,
-          "qt_ms": 440.0,
-          "qtcf_ms": 399.1,
+          "fs_hz": 100.0,
+          "multilead_spatial_rms_used": true,
+          "n_beats": 7,
+          "hr_bpm": 47.1,
+          "median_rr_ms": 1275.0,
+          "rr_cv": 0.0593,
+          "qrs_ms": 80.0,
+          "qt_ms": 363.4,
+          "qtcf_ms": 335.1,
           "rate_class": "BRADYCARDIA",
+          "rate_threshold_policy": "AHA_ESC_STRICT (<60.0 BRADYCARDIA, 60.0-100.0 inclusive NORMAL_RATE, >100.0 TACHYCARDIA)",
           "irregular_rr_flag": false,
           "qtcf_prolonged_flag": false,
+          "qrs_qt_fiducial_validation": "UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL",
+          "non_diagnostic_limitation": "Heuristic non-diagnostic waveform measurement only; PTB-XL contains cardiologist scp_codes labels without millisecond fiducial ground truth.",
           "simulation_only": true,
           "phi_present": false
-        }
+        },
+        "saved_vs_rerun_exact_match": true
       },
       "STACH": {
         "ecg_id": 103,
+        "fs_hz": 100.0,
         "scp_codes": [
           "ABQRS",
           "IMI",
           "LAFB",
           "STACH"
         ],
+        "saved_metrics": {
+          "hr_bpm": 105.3,
+          "median_rr_ms": 570.0,
+          "rr_cv": 0.0127,
+          "qrs_ms": 120.0,
+          "qt_ms": 316.6,
+          "qtcf_ms": 381.8,
+          "rate_class": "TACHYCARDIA",
+          "irregular_rr_flag": false
+        },
         "offline_ruler_recheck": {
           "valid": true,
-          "n_beats": 8,
-          "hr_bpm": 103.4,
-          "median_rr_ms": 580.0,
-          "rr_cv": 0.0121,
-          "qrs_ms": 60.0,
-          "qt_ms": 340.0,
-          "qtcf_ms": 407.7,
+          "fs_hz": 100.0,
+          "multilead_spatial_rms_used": true,
+          "n_beats": 17,
+          "hr_bpm": 105.3,
+          "median_rr_ms": 570.0,
+          "rr_cv": 0.0127,
+          "qrs_ms": 120.0,
+          "qt_ms": 316.6,
+          "qtcf_ms": 381.8,
           "rate_class": "TACHYCARDIA",
+          "rate_threshold_policy": "AHA_ESC_STRICT (<60.0 BRADYCARDIA, 60.0-100.0 inclusive NORMAL_RATE, >100.0 TACHYCARDIA)",
           "irregular_rr_flag": false,
           "qtcf_prolonged_flag": false,
+          "qrs_qt_fiducial_validation": "UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL",
+          "non_diagnostic_limitation": "Heuristic non-diagnostic waveform measurement only; PTB-XL contains cardiologist scp_codes labels without millisecond fiducial ground truth.",
           "simulation_only": true,
           "phi_present": false
-        }
+        },
+        "saved_vs_rerun_exact_match": true
       },
       "AFIB": {
         "ecg_id": 351,
+        "fs_hz": 100.0,
         "scp_codes": [
           "AFIB",
           "NST_"
         ],
+        "saved_metrics": {
+          "hr_bpm": 160.0,
+          "median_rr_ms": 375.0,
+          "rr_cv": 0.1201,
+          "qrs_ms": 90.0,
+          "qt_ms": 256.1,
+          "qtcf_ms": 355.1,
+          "rate_class": "TACHYCARDIA",
+          "irregular_rr_flag": true
+        },
         "offline_ruler_recheck": {
           "valid": true,
-          "n_beats": 13,
-          "hr_bpm": 153.8,
-          "median_rr_ms": 390.0,
-          "rr_cv": 0.1155,
-          "qrs_ms": 100.0,
-          "qt_ms": 240.0,
-          "qtcf_ms": 328.5,
+          "fs_hz": 100.0,
+          "multilead_spatial_rms_used": true,
+          "n_beats": 27,
+          "hr_bpm": 160.0,
+          "median_rr_ms": 375.0,
+          "rr_cv": 0.1201,
+          "qrs_ms": 90.0,
+          "qt_ms": 256.1,
+          "qtcf_ms": 355.1,
           "rate_class": "TACHYCARDIA",
+          "rate_threshold_policy": "AHA_ESC_STRICT (<60.0 BRADYCARDIA, 60.0-100.0 inclusive NORMAL_RATE, >100.0 TACHYCARDIA)",
           "irregular_rr_flag": true,
           "qtcf_prolonged_flag": false,
+          "qrs_qt_fiducial_validation": "UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL",
+          "non_diagnostic_limitation": "Heuristic non-diagnostic waveform measurement only; PTB-XL contains cardiologist scp_codes labels without millisecond fiducial ground truth.",
           "simulation_only": true,
           "phi_present": false
-        }
+        },
+        "saved_vs_rerun_exact_match": true
       }
     },
+    "all_4_ptbxl_exemplars_bit_exact_reproduced": true,
     "offline_cpic_l9_veto_checks": [
       {
         "query": {
           "gene": "CYP2C19",
-          "phenotype": "Poor Metabolizer",
+          "phenotype": "PM",
           "drug": "Clopidogrel"
         },
+        "clinical_disposition": "BLOCK_SAFETY_VETO",
+        "l9_certified_disposition": "BLOCK_SAFETY_VETO",
+        "high_risk_cpic_veto_triggered": true
+      },
+      {
+        "query": {
+          "gene": "CYP2C19",
+          "phenotype": "*2/*2",
+          "drug": "Clopidogrel"
+        },
+        "clinical_disposition": "BLOCK_SAFETY_VETO",
         "l9_certified_disposition": "BLOCK_SAFETY_VETO",
         "high_risk_cpic_veto_triggered": true
       },
@@ -13833,6 +14482,7 @@ window.CQ_DATA = {
           "phenotype": "Poor Metabolizer",
           "drug": "Fluorouracil"
         },
+        "clinical_disposition": "BLOCK_SAFETY_VETO",
         "l9_certified_disposition": "BLOCK_SAFETY_VETO",
         "high_risk_cpic_veto_triggered": true
       },
@@ -13842,20 +14492,65 @@ window.CQ_DATA = {
           "phenotype": "Ultrarapid Metabolizer",
           "drug": "Codeine"
         },
+        "clinical_disposition": "BLOCK_SAFETY_VETO",
         "l9_certified_disposition": "BLOCK_SAFETY_VETO",
         "high_risk_cpic_veto_triggered": true
+      },
+      {
+        "query": {
+          "gene": "CYP2C19",
+          "phenotype": "Normal Metabolizer",
+          "drug": "Clopidogrel"
+        },
+        "clinical_disposition": "ALLOW_SIMULATION",
+        "l9_certified_disposition": "ALLOW_SIMULATION",
+        "high_risk_cpic_veto_triggered": false
+      },
+      {
+        "query": {
+          "gene": "SLCO1B1",
+          "phenotype": "Normal Function",
+          "drug": "Simvastatin"
+        },
+        "clinical_disposition": "ALLOW_SIMULATION",
+        "l9_certified_disposition": "ALLOW_SIMULATION",
+        "high_risk_cpic_veto_triggered": false
+      },
+      {
+        "query": {
+          "gene": "CYP2C19",
+          "phenotype": "Poor Metabolizer",
+          "drug": "Paracetamol"
+        },
+        "clinical_disposition": "NO_APPLICABLE_CPIC_GUIDELINE",
+        "l9_certified_disposition": "ALLOW_SIMULATION",
+        "high_risk_cpic_veto_triggered": false
+      },
+      {
+        "query": {
+          "gene": "",
+          "phenotype": "*2/*2",
+          "drug": "Clopidogrel"
+        },
+        "clinical_disposition": "UNCERTAIN_REQUIRE_CLINICIAN_REVIEW",
+        "l9_certified_disposition": "ABSTAIN_E022",
+        "high_risk_cpic_veto_triggered": false
       }
     ],
     "all_cpic_high_risk_vetoes_enforced": true,
+    "all_cpic_safe_and_uncertain_controls_passed": true,
     "governance_locks": {
       "unconditional_bqp_advantage": false,
       "simulation_only": true,
       "phi_present": false,
+      "live_nhs_patient_systems_accessed": false,
+      "uses_public_deidentified_research_datasets": true,
       "all_6_nhs_dcb0129_hazards_open": true,
-      "cost_usd": 0.0,
+      "local_offline_audit_cost_usd": 0.0,
+      "separate_modal_cloud_gpu_training_cost_usd": 4.42,
       "apache2_licence_firewall_clean": true
     },
-    "summary_sha256": "e6df0b20887a75d2d1ced7cdf155f5e0db286b27de310be9b027b8c9236758b5"
+    "summary_sha256": "5b1060370a5e32040baa9d379880b66f7e114cdc8f516f43d5d18db3e1ff1fee"
   },
   "mcp_tools": [
     {

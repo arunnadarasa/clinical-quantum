@@ -8,8 +8,9 @@
       `ClinicalRADAR` rogue-agent flags are STRICTLY MONOTONIC and can NEVER be overridden
       by a multi-agent majority vote.
 
-  Zero `sorry`, zero custom axioms. Brings repository-wide verified core theorems to 72 / 72
-  (13 OpenMedQ-MW + 15 FormalGen-CQ + 16 Q-Rattle V2 + 12 AST OpSem + 10 Sensing + 6 L9 Cognition).
+  Zero `sorry`, zero custom axioms. Across all 6 files in `formal/*.lean`, repository-wide
+  machine-checked declarations total 82 `theorem` declarations (0 `lemma`, 0 `example`, 0 `sorry`):
+  13 Middleware + 15 Composition + 22 Q-Rattle V2 + 16 Language OpSem + 10 Sensing + 6 L9 Cognition.
 -/
 
 namespace ClinicalCognitionL9

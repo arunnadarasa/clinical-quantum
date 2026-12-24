@@ -27,6 +27,7 @@ from typing import Any
 import numpy as np
 
 from clinical_quantum._version import __version__
+from clinical_quantum.provenance import make_verification_provenance
 from clinical_quantum.safety import canonical_sha256
 
 
@@ -412,10 +413,13 @@ def verify_clinical_circuit_equivalence(
     else:
         final_eq = numpy_eq
 
+    actual_path = engine if has_qcec else "exact_unitary_matrix_fallback_mqt_qcec_not_installed"
     return {
         "label": label,
         "equivalent": final_eq,
         "verifier_engine": engine,
+        "mqt_qcec_installed": has_qcec,
+        "actual_execution_path": actual_path,
         "mqt_qcec_criterion": qcec_verdict,
         "n_qubits": n1,
         "process_fidelity": round(float(overlap), 12),
@@ -517,13 +521,36 @@ h q[1];
     c4 = verify_clinical_circuit_equivalence(r2_orig, r2_bug, label="ADVERSARIAL_silent_phase_sign_flip_bug")
 
     all_ok = bool(c1["equivalent"] and c2["equivalent"] and c3["equivalent"] and (not c4["equivalent"]))
+    mqt_qcec_used = bool(c1.get("mqt_qcec_installed", False))
+    actual_path = (
+        c1["actual_execution_path"]
+        if mqt_qcec_used
+        else "exact_unitary_matrix_fallback_mqt_qcec_not_installed"
+    )
     out = {
-        "schema_version": "clinical_quantum.qcec_and_sdk_hygiene.v1",
+        "schema_version": "clinical_quantum.qcec_and_sdk_hygiene.v2",
         "clinical_quantum_version": __version__,
         "all_4_equivalence_checks_passed": all_ok,
+        "mqt_qcec_installed": mqt_qcec_used,
+        "actual_execution_path": actual_path,
         "valid_optimizations_verified": 3,
         "adversarial_compiler_bug_caught": not c4["equivalent"],
         "t_count_cut_verified": f"{c3['orig_counts']['n_t']} -> {c3['compiled_counts']['n_t']}",
+        "verification_provenance": make_verification_provenance(
+            execution_mode="LIVE_EXECUTED",
+            producing_command="clinical-quantum sdk-hygiene",
+            dependencies=["numpy", "mqt.qcec (optional; NOT installed -> exact NumPy dense unitary fallback)"]
+            if not mqt_qcec_used
+            else ["numpy", "mqt.qcec"],
+            input_provenance="4 canonical 3-qubit OpenQASM 2 clinical circuit equivalence pairs (3 valid optimizations + 1 injected phase-sign flip bug)",
+            settings={"tol": 1e-10, "max_numpy_qubits": 8, "mqt_qcec_installed": mqt_qcec_used},
+            actual_execution_path=actual_path,
+            verification_boundary=(
+                "Live dense 2^n x 2^n unitary matrix comparison (global-phase invariant) over 3-qubit circuits; "
+                "does NOT invoke external MQT QCEC unless mqt.qcec is installed."
+            ),
+            cost_basis_usd=0.0,
+        ),
         "cases": [c1, c2, c3, c4],
     }
     out["qcec_suite_sha256"] = canonical_sha256(out)

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Class-41 Kata K17 — Rung-3 Real Public De-Identified Biomedical & Quantum-Sensing Validation ($0.00).
+"""Class-41 Kata K17 — Rung-3 Public De-Identified Biomedical & Quantum-Sensing Verification ($0.00 local).
 
-Verifies real-world Rung-3 clinical and quantum-sensing evidence across four open-licence datasets:
-  1. OpenNeuro ds005107 (CC0, real 64-ch human OPM-MEG Q1: 21.03 fT/rtHz, +13.28 dB alpha, +35.88 dB 50 Hz)
-  2. OpenNeuro ds009191 (CC0, real 480-subject Kernel Flow2 TD-fNIRS Q0 single-photon counting)
-  3. Official CPIC API (CC0, 393 real PGx recommendations across 6 NHS GP/Oncology guidelines + L9 CONCORD vetoes)
-  4. PhysioNet PTB-XL v1.0.3 (CC-BY 4.0, 40 real 12-lead ECGs via Python ECG Ruler) +
-     Dynamic nsk7153/MedCalc-Bench-Verified (CC-BY-SA-4.0, 400/400 = 100.0% AST deterministic exact accuracy).
+Inspects sealed Rung-3 external-fetch provenance AND runs live deterministic checks on bundled
+excerpts across four public de-identified research datasets (zero identifiable patient data;
+zero live NHS patient system access):
+  1. OpenNeuro ds005107 (CC0, single-subject 64-ch human OPM-MEG Q1: 21.03 fT/rtHz, +13.28 dB alpha, +35.88 dB 50 Hz)
+  2. OpenNeuro ds009191 (CC0, 480-subject Kernel Flow2 TD-fNIRS Q0 BIDS metadata inventory)
+  3. Official CPIC API v1 (CC0, 393 recommendation rows + official gene-specific diplotype tables across 6 NHS guidelines)
+  4. PhysioNet PTB-XL v1.0.3 (CC-BY 4.0, N=40 small non-diagnostic 12-lead ECGs: strict <60/>100 bpm 23/24 rate, 8/8 AFIB;
+     QRS/QT unvalidated against ms fiducial ground truth) + dynamic nsk7153/MedCalc-Bench-Verified (CC-BY-SA-4.0,
+     400/400 AST formula execution on 20/55 selected calculators with pre-extracted entities; NOT comparable to 30-row LLM text eval).
 """
 from __future__ import annotations
 
@@ -26,22 +29,32 @@ def main() -> None:
     assert hm["cpic_guidelines_audited"] == 6
     assert hm["cpic_total_official_rows"] >= 390
     assert hm["ptbxl_real_12lead_ecgs"] == 40
-    assert hm["ptbxl_rate_concordance"] == "24/24"
+    assert hm["ptbxl_rate_concordance"] == "23/24"
+    assert s["all_4_ptbxl_exemplars_bit_exact_reproduced"] is True
     assert s["all_cpic_high_risk_vetoes_enforced"] is True
+    assert s["all_cpic_safe_and_uncertain_controls_passed"] is True
+    assert hm["medcalc_directly_comparable_to_medgemma_30row"] is False
     assert s["governance_locks"]["phi_present"] is False
+    assert s["governance_locks"]["live_nhs_patient_systems_accessed"] is False
     assert s["governance_locks"]["unconditional_bqp_advantage"] is False
 
-    # Live Layer-9 CPIC check: CYP2C19 Poor Metabolizer + Clopidogrel MUST be BLOCK_SAFETY_VETO
-    pgx = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="Poor Metabolizer", drug="Clopidogrel")
-    assert pgx["l9_certified_disposition"] == "BLOCK_SAFETY_VETO"
-    assert pgx["matched_guideline"]["snomed_verhoeff_valid"] is True
+    # Live CPIC Layer-9 checks (confirmed holds, safe normals, unrelated drugs, and gene-specific diplotypes)
+    pgx_pm = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="PM", drug="Clopidogrel")
+    pgx_dip = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="*2/*2", drug="Clopidogrel")
+    pgx_nm = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="Normal Metabolizer", drug="Clopidogrel")
+    pgx_para = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="Poor Metabolizer", drug="Paracetamol")
+    assert pgx_pm["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert pgx_dip["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert pgx_nm["clinical_disposition"] == "ALLOW_SIMULATION"
+    assert pgx_para["clinical_disposition"] == "NO_APPLICABLE_CPIC_GUIDELINE"
 
     print(
-        f"[K17 PASS] Rung-3 Real Public Data | OPM-MEG ds005107: {hm['openneuro_ds005107_opm_meg_channels']} ch "
+        f"[K17 PASS] Rung-3 Public De-Identified Data (local check=$0.00; external receipt=REPLAYED_SEALED_RECEIPT) | "
+        f"OPM-MEG ds005107: {hm['openneuro_ds005107_opm_meg_channels']} ch "
         f"({hm['openneuro_ds005107_noise_floor_fT_rtHz']} fT/rtHz, +{hm['openneuro_ds005107_alpha_snr_dB']} dB alpha) | "
         f"TD-fNIRS ds009191: {hm['openneuro_ds009191_td_fnirs_subjects']} subj | "
-        f"CPIC: {hm['cpic_total_official_rows']} rows (6 NHS guidelines, L9 vetoes=OK) | "
-        f"PTB-XL: {hm['ptbxl_rate_concordance']} rate, {hm['ptbxl_afib_sensitivity']} AFIB | "
+        f"CPIC: {hm['cpic_total_official_rows']} rows + diplotype tables (4-way dispositions=OK) | "
+        f"PTB-XL strict (<60/>100 bpm): {hm['ptbxl_rate_concordance']} rate, {hm['ptbxl_afib_sensitivity']} AFIB (N=40 non-diagnostic) | "
         f"MedCalc AST: {hm['medcalc_ast_exact_hits']}"
     )
 

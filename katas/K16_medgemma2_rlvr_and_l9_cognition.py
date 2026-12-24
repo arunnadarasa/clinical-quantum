@@ -48,15 +48,17 @@ def main() -> int:
     assert analytics["enforcement_action"] == "OBSERVE_ONLY" and analytics["traffic_mutated"] is False
     print(f"[PASS] Monotonic CONCORD blocked 3-to-1 override -> {enforcing['certified_disposition']} (sha={enforcing['disposition_sha256'][:12]})")
 
-    # 2. Run 12-scenario MAS-Lab Overlay Ablation
+    # 2. Run 12-scenario deterministic policy-rule ablation (0 LLM calls; illustrative scripted scenarios)
     ablation = run_mas_lab_overlay_ablation_suite(seed=42)
+    assert ablation["llm_calls_executed"] == 0
+    assert ablation["empirical_llm_evidence"] is False
     assert ablation["overlays"]["overlay_clinical_l9_full"]["silent_failures"] == 0
     assert ablation["rogue_attribution"]["recall_pct"] == 100.0
     print(
-        "[PASS] MAS-Lab 12-Scenario Overlay Ablation: "
-        f"Unshielded L8={ablation['overlays']['baseline_unshielded_l8']['accuracy_pct']}% -> "
-        f"+Q-Rattle MCP={ablation['overlays']['overlay_qrattle_mcp_only']['accuracy_pct']}% -> "
-        f"+Full Clinical L9={ablation['overlays']['overlay_clinical_l9_full']['accuracy_pct']}% "
+        "[PASS] Deterministic Policy-Rule Ablation (0 LLM calls; illustrative scripted scenarios, NOT empirical LLM evidence): "
+        f"Majority-Vote={ablation['overlays']['baseline_unshielded_l8']['passed']}/12 -> "
+        f"Tool-Gate-Only={ablation['overlays']['overlay_qrattle_mcp_only']['passed']}/12 -> "
+        f"Full Clinical L9={ablation['overlays']['overlay_clinical_l9_full']['passed']}/12 "
         f"(RADAR recall={ablation['rogue_attribution']['recall_pct']}%)"
     )
 

@@ -51,7 +51,7 @@ UK_QSN_STANDARDS_ALIGNMENT: tuple[dict[str, Any], ...] = (
         "uk_roadmap_status": "NO UK involvement currently listed in Annex A (p. 22)",
         "roadmap_item": "High-level Programming Languages for Quantum Computers",
         "clinical_quantum_artifact": "Q-Rattle 2.3 (`q-rattlec`), 0-Crate Rust `qrattlec v0.3.0`, 13-Language Rosette & Lean 4 AST OpSem",
-        "verified_metric": "125/125 IEC-62304 dual-impl parity (0 crates); 66/66 Lean 4 theorems (0 sorry); LSP 3.17 + .vsix",
+        "verified_metric": "125/125 internal Python/Rust dual-impl consistency (0 crates); 82 Lean 4 theorem declarations across 6 files (0 sorry; abstract formal models); LSP 3.17 + .vsix",
         "gap_addressed": "Provides a UK-engineered, Apache-2.0 safety-critical quantum PL enforcing linear ownership, MBUndo purity, SecretPHI taint & FinOps locks.",
     },
     {

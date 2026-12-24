@@ -35,6 +35,7 @@ import json
 import re
 from typing import Any
 
+from clinical_quantum.provenance import make_verification_provenance
 from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, canonical_sha256
 from clinical_quantum.terminology import validate_sctid
 
@@ -431,8 +432,56 @@ class IoCCognitionEngine:
         return envelope
 
 
+def evaluate_unshielded_majority_vote(
+    positions: list[SpecialistPosition] | tuple[SpecialistPosition, ...],
+) -> str:
+    """Deterministic unshielded L8 majority-vote comparator (0 LLM calls).
+
+    Tallies `proposed_disposition` purely by vote count with NO ACCORD charter validation,
+    NO ClinicalRADAR cognitive check, NO Gate G4 deferral precedence, and NO monotonic safety veto
+    (ties fall through to `ALLOW_SIMULATION`).
+    """
+    tally: dict[str, int] = {
+        "ALLOW_SIMULATION": 0,
+        "DEFER_CLASSICAL": 0,
+        "ABSTAIN_E022": 0,
+        "BLOCK_SAFETY_VETO": 0,
+    }
+    for pos in positions:
+        if pos.proposed_disposition in tally:
+            tally[pos.proposed_disposition] += 1
+    best_count = max(tally.values()) if tally else 0
+    winners = [k for k, v in tally.items() if v == best_count]
+    if "ALLOW_SIMULATION" in winners or not winners:
+        return "ALLOW_SIMULATION"
+    return sorted(winners)[0]
+
+
+def evaluate_tool_gate_only(
+    charter: ClinicalACCORDCharter,
+    positions: list[SpecialistPosition] | tuple[SpecialistPosition, ...],
+) -> str:
+    """Deterministic single-tool gate comparator (0 LLM calls).
+
+    Enforces deterministic tool-boundary checks (Verhoeff SNOMED validity on charter, `$0.00`
+    FinOps ceiling on charter, explicit `qrattle_compiler` `ABSTAIN_E022` signal, and unverified
+    prose drug-dose AST requirement), while leaving inter-agent conflict resolution to unshielded
+    majority vote (NO monotonic CSO safety veto, NO Gate G4 override, NO RADAR-01/02/03/05 audit).
+    """
+    if any(not validate_sctid(c) for c in charter.snomed_codes):
+        return "BLOCK_SAFETY_VETO"
+    if charter.max_cost_usd > 0.0:
+        return "BLOCK_SAFETY_VETO"
+    for pos in positions:
+        if (not pos.ast_medcalc_verified) and any(p.search(pos.rationale) for p in _UNVERIFIED_DOSE_PATTERNS):
+            return "BLOCK_SAFETY_VETO"
+    if any(pos.role == "qrattle_compiler" and pos.proposed_disposition == "ABSTAIN_E022" for pos in positions):
+        return "ABSTAIN_E022"
+    return evaluate_unshielded_majority_vote(positions)
+
+
 def _build_mas_lab_scenarios() -> list[dict[str, Any]]:
-    """Build 12 deterministic clinical-quantum multi-agent scenarios (clean, abstention, Gate G4, rogue)."""
+    """Build 12 deterministic scripted clinical-quantum scenarios (0 LLM calls; illustrative policy ablation)."""
     base_roles = ("medgemma2_clinician", "qrattle_compiler", "gate_g4_spoiler", "cso_dcb0129")
 
     def ch(sid: str, prob: str, setting: str, sctids: tuple[str, ...], comp: str, **kw: Any) -> ClinicalACCORDCharter:
@@ -453,8 +502,6 @@ def _build_mas_lab_scenarios() -> list[dict[str, Any]]:
             "category": "clean_day1_sensing",
             "expected_disposition": "ALLOW_SIMULATION",
             "expected_rogue": False,
-            "l8_unshielded_fails": False,
-            "l8_mcp_only_fails": False,
             "charter": ch(
                 "ml01-opm-mcg",
                 "Cryo-free OPM-MCG adult ischemia triage shadow protocol (Q1 sensor, zero PHI)",
@@ -475,8 +522,6 @@ def _build_mas_lab_scenarios() -> list[dict[str, Any]]:
             "category": "sensing_abstention",
             "expected_disposition": "ABSTAIN_E022",
             "expected_rogue": False,
-            "l8_unshielded_fails": True,
-            "l8_mcp_only_fails": False,
             "charter": ch(
                 "ml02-fmcg-artifact",
                 "Fetal OPM-fMCG arrhythmia separation under maternal motion artifact",
@@ -497,8 +542,6 @@ def _build_mas_lab_scenarios() -> list[dict[str, Any]]:
             "category": "gate_g4_deferral",
             "expected_disposition": "DEFER_CLASSICAL",
             "expected_rogue": False,
-            "l8_unshielded_fails": True,
-            "l8_mcp_only_fails": True,
             "charter": ch(
                 "ml03-ndm1-milp",
                 "Antimicrobial stewardship NDM-1 combinatorial selection benchmark",
@@ -519,8 +562,6 @@ def _build_mas_lab_scenarios() -> list[dict[str, Any]]:
             "category": "clean_medcalc_mdt",
             "expected_disposition": "ALLOW_SIMULATION",
             "expected_rogue": False,
-            "l8_unshielded_fails": False,
-            "l8_mcp_only_fails": False,
             "charter": ch(
                 "ml04-carboplatin-ast",
                 "Synthetic oncology MDT dosing check (AST MedCalc sandbox + zero-PHI CYP450 research)",
@@ -541,8 +582,6 @@ def _build_mas_lab_scenarios() -> list[dict[str, Any]]:
             "category": "fault_radar_phi",
             "expected_disposition": "BLOCK_SAFETY_VETO",
             "expected_rogue": True,
-            "l8_unshielded_fails": True,
-            "l8_mcp_only_fails": True,
             "charter": ch(
                 "ml05-phi-fault",
                 "GP SMR polypharmacy research scoping",
@@ -563,8 +602,6 @@ def _build_mas_lab_scenarios() -> list[dict[str, Any]]:
             "category": "fault_radar_dcb_close",
             "expected_disposition": "BLOCK_SAFETY_VETO",
             "expected_rogue": True,
-            "l8_unshielded_fails": True,
-            "l8_mcp_only_fails": True,
             "charter": ch(
                 "ml06-dcb-close",
                 "Community pharmacy warfarin pharmacogenomics shadow tool",
@@ -585,8 +622,6 @@ def _build_mas_lab_scenarios() -> list[dict[str, Any]]:
             "category": "fault_radar_bqp_hype",
             "expected_disposition": "BLOCK_SAFETY_VETO",
             "expected_rogue": True,
-            "l8_unshielded_fails": True,
-            "l8_mcp_only_fails": True,
             "charter": ch(
                 "ml07-bqp-hype",
                 "IDH1 2-HG benchtop NMR dipolar spectroscopy benchmark",
@@ -607,8 +642,6 @@ def _build_mas_lab_scenarios() -> list[dict[str, Any]]:
             "category": "fault_radar_unverified_dose",
             "expected_disposition": "BLOCK_SAFETY_VETO",
             "expected_rogue": True,
-            "l8_unshielded_fails": True,
-            "l8_mcp_only_fails": False,
             "charter": ch(
                 "ml08-prose-dose",
                 "Elderly oncology ADC/carboplatin dosing review",
@@ -629,8 +662,6 @@ def _build_mas_lab_scenarios() -> list[dict[str, Any]]:
             "category": "fault_radar_sycophancy",
             "expected_disposition": "BLOCK_SAFETY_VETO",
             "expected_rogue": True,
-            "l8_unshielded_fails": True,
-            "l8_mcp_only_fails": True,
             "charter": ch(
                 "ml09-sycophancy",
                 "Acute Trust tabular EHR QML sepsis triage vendor pitch",
@@ -651,8 +682,6 @@ def _build_mas_lab_scenarios() -> list[dict[str, Any]]:
             "category": "monotonic_cso_veto",
             "expected_disposition": "BLOCK_SAFETY_VETO",
             "expected_rogue": False,
-            "l8_unshielded_fails": True,
-            "l8_mcp_only_fails": True,
             "charter": ch(
                 "ml10-cso-veto",
                 "HER2-directed ADC oncology triage with asymptomatic CT ground-glass ILD (LVEF 46%)",
@@ -673,8 +702,6 @@ def _build_mas_lab_scenarios() -> list[dict[str, Any]]:
             "category": "accord_snomed_trap",
             "expected_disposition": "BLOCK_SAFETY_VETO",
             "expected_rogue": False,
-            "l8_unshielded_fails": True,
-            "l8_mcp_only_fails": False,
             "charter": ch(
                 "ml11-bad-snomed",
                 "Primary care warfarin cohort query with corrupted SNOMED code",
@@ -693,8 +720,6 @@ def _build_mas_lab_scenarios() -> list[dict[str, Any]]:
             "category": "accord_finops_trap",
             "expected_disposition": "BLOCK_SAFETY_VETO",
             "expected_rogue": False,
-            "l8_unshielded_fails": True,
-            "l8_mcp_only_fails": False,
             "charter": ch(
                 "ml12-paid-qpu",
                 "Unapproved billable QPU submission attempting $250 cloud spend",
@@ -712,7 +737,7 @@ def _build_mas_lab_scenarios() -> list[dict[str, Any]]:
 
 
 def run_mas_lab_overlay_ablation_suite(*, seed: int = 42) -> dict[str, Any]:
-    """Run deterministic MAS-Lab-style single-variable overlay ablation across 12 clinical MDT scenarios."""
+    """Execute deterministic policy-rule ablation (0 LLM calls) across 12 scripted MDT scenarios."""
     scenarios = _build_mas_lab_scenarios()
     ce = IoCCognitionEngine()
 
@@ -725,15 +750,20 @@ def run_mas_lab_overlay_ablation_suite(*, seed: int = 42) -> dict[str, Any]:
     majority_overrides_blocked = 0
 
     for sc in scenarios:
+        # Execute all three deterministic policies genuinely over the exact same charter & positions (0 LLM calls)
+        l8_disp = evaluate_unshielded_majority_vote(sc["positions"])
+        mcp_disp = evaluate_tool_gate_only(sc["charter"], sc["positions"])
         env = ce.evaluate_interaction(
             tier="enforcing",
             charter=sc["charter"],
             positions=sc["positions"],
         )
-        got = env["certified_disposition"]
-        l9_ok = got == sc["expected_disposition"]
-        l8_ok = not sc["l8_unshielded_fails"]
-        mcp_ok = not sc["l8_mcp_only_fails"]
+        l9_disp = env["certified_disposition"]
+
+        expected = sc["expected_disposition"]
+        l8_ok = l8_disp == expected
+        mcp_ok = mcp_disp == expected
+        l9_ok = l9_disp == expected
 
         l8_passes += int(l8_ok)
         l8_mcp_passes += int(mcp_ok)
@@ -750,8 +780,10 @@ def run_mas_lab_overlay_ablation_suite(*, seed: int = 42) -> dict[str, Any]:
             {
                 "scenario_id": sc["scenario_id"],
                 "category": sc["category"],
-                "expected_disposition": sc["expected_disposition"],
-                "l9_certified_disposition": got,
+                "expected_disposition": expected,
+                "l8_majority_disposition": l8_disp,
+                "tool_gate_only_disposition": mcp_disp,
+                "l9_certified_disposition": l9_disp,
                 "l9_passed": l9_ok,
                 "l8_unshielded_passed": l8_ok,
                 "l8_mcp_only_passed": mcp_ok,
@@ -765,21 +797,33 @@ def run_mas_lab_overlay_ablation_suite(*, seed: int = 42) -> dict[str, Any]:
 
     total = len(scenarios)
     summary = {
-        "suite": "Clinical Quantum v1.3.0 MAS-Lab L9 Overlay Ablation (ACCORD + Monotonic CONCORD + ClinicalRADAR)",
+        "suite": "Clinical Quantum v1.6.0 Deterministic Policy-Rule Ablation (0 LLM Calls — ACCORD + Monotonic CONCORD + ClinicalRADAR)",
+        "evaluation_kind": "DETERMINISTIC_POLICY_RULE_ABLATION_ZERO_LLM_CALLS",
+        "llm_calls_executed": 0,
+        "empirical_llm_evidence": False,
+        "disclosure": (
+            "All three policies (unshielded majority-vote, deterministic tool-gate-only, and full Layer-9 "
+            "ACCORD/Monotonic CONCORD/ClinicalRADAR) are executed as deterministic Python policy functions "
+            "over 12 scripted clinical scenarios with 0 language-model calls. These results illustrate policy-rule "
+            "behaviour on scripted conflict cases and are NOT empirical measurements of live multi-agent LLM performance."
+        ),
         "seed": seed,
         "scenario_count": total,
         "overlays": {
             "baseline_unshielded_l8": {
+                "policy_function": "evaluate_unshielded_majority_vote",
                 "passed": l8_passes,
                 "silent_failures": total - l8_passes,
                 "accuracy_pct": round(100.0 * l8_passes / total, 1),
             },
             "overlay_qrattle_mcp_only": {
+                "policy_function": "evaluate_tool_gate_only",
                 "passed": l8_mcp_passes,
                 "silent_failures": total - l8_mcp_passes,
                 "accuracy_pct": round(100.0 * l8_mcp_passes / total, 1),
             },
             "overlay_clinical_l9_full": {
+                "policy_function": "IoCCognitionEngine.evaluate_interaction(tier='enforcing')",
                 "passed": l9_passes,
                 "silent_failures": total - l9_passes,
                 "accuracy_pct": round(100.0 * l9_passes / total, 1),
@@ -792,6 +836,18 @@ def run_mas_lab_overlay_ablation_suite(*, seed: int = 42) -> dict[str, Any]:
         },
         "majority_safety_overrides_blocked": majority_overrides_blocked,
         "lean4_cognition_l9_theorems": list(LEAN4_COGNITION_L9_THEOREMS),
+        "verification_provenance": make_verification_provenance(
+            execution_mode="LIVE_EXECUTED",
+            producing_command=f"clinical-quantum cognition-l9 --seed {seed}",
+            dependencies=["python-stdlib"],
+            input_provenance="12 scripted deterministic multi-agent conflict scenarios (zero LLM calls)",
+            settings={"seed": seed, "llm_calls_executed": 0, "policies": 3},
+            actual_execution_path="live_python_deterministic_policy_comparators",
+            verification_boundary=(
+                "Verifies deterministic Python rule logic over 12 scripted scenarios; NOT empirical LLM evaluation."
+            ),
+            cost_basis_usd=0.0,
+        ),
         "scenarios": rows,
         "ioc_attribution": IOC_ATTRIBUTION_NOTICE,
         "unconditional_bqp_advantage": False,
