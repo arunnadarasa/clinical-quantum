@@ -313,7 +313,7 @@ def test_all_16_class41_katas_23_skills_and_docs_portal_exist() -> None:
         assert proc.returncode == 0, proc.stderr
 
     skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-    assert len(skills) == 33, f"Expected 33 SKILL.md files, found {len(skills)}"
+    assert len(skills) == 34, f"Expected 34 SKILL.md files, found {len(skills)}"
     for sk in skills:
         txt = sk.read_text(encoding="utf-8")
         assert txt.startswith("---\n"), f"{sk} missing YAML frontmatter"
@@ -1391,11 +1391,11 @@ def test_v180_security_hardening_5gene_cpic_ecg_abstention_and_anti_drift() -> N
     assert "28/28" not in (ROOT / "docs" / "workbench" / "index.html").read_text(encoding="utf-8")
 
 
-def test_all_33_public_skills_frontmatter_and_bio_ai_pack() -> None:
-    """Verify all 33 Apache-2.0 agentskills.io SKILL.md files (incl. 8 Bio-AI skills & cq-qureka)."""
+def test_all_34_public_skills_frontmatter_and_bio_ai_pack() -> None:
+    """Verify all 34 Apache-2.0 agentskills.io SKILL.md files (incl. 8 Bio-AI skills, cq-qureka & cq-qperfect-mimiq)."""
     skills_dir = ROOT / "skills"
     skill_files = sorted(skills_dir.glob("*/SKILL.md"))
-    assert len(skill_files) == 33, f"Expected 33 skills, found {len(skill_files)}"
+    assert len(skill_files) == 34, f"Expected 34 skills, found {len(skill_files)}"
 
     expected_bio_ai = {
         "cq-alphagenome",
@@ -1427,8 +1427,9 @@ def test_all_33_public_skills_frontmatter_and_bio_ai_pack() -> None:
     # Verify GitHub Pages portal exposes the new Bio-AI & Genomics (8) skill filter
     docs_html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     assert 'data-cat="bioai"' in docs_html
-    assert "All 33 Skills" in docs_html
+    assert "All 34 Skills" in docs_html
     assert "<code>cq-qureka</code>" in docs_html
+    assert "<code>cq-qperfect-mimiq</code>" in docs_html
     for name in sorted(expected_bio_ai):
         assert f"<code>{name}</code>" in docs_html, f"{name} missing from docs/index.html"
 
@@ -1524,6 +1525,10 @@ def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:
         "python3 run.py --backend sdt.qubesim-mimiq",
         "python3 run.py --backend iqm.emerald",
         "curl -X POST https://openapi.qureka.io/api/quantum-jobs -d '{}'",
+        "python3 -c \"from mimiqcircuits import MimiqConnection, QPERFECT_CLOUD_V2; MimiqConnection(QPERFECT_CLOUD_V2).submit(c)\"",
+        "curl -s https://mimiq.qperfect.io/v2/jobs",
+        "pip install mimiq-tensorweaver",
+        "uv pip install mimiq-tensorkeeper",
     ):
         rc, out = run_hook(json.dumps({"hookEventName": "preToolUse", "tool_name": "Shell", "tool_input": {"command": bad_cmd}}))
         assert rc == 2 and out["permission"] == "deny", f"Expected block for {bad_cmd}"
@@ -1538,8 +1543,11 @@ def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:
         "python3 run.py --backend Helios-1E-lite",
         "python3 run.py --backend H2-1E",
         "python3 run.py --backend EMU_FREE",
+        "python3 run.py --sim ExaqtQCS",
+        "uv run --with mimiqcircuits --with mimiq-exaqt python3 smoke.py",
         "curl -s https://openapi.qureka.io/api/credits/wallet -H 'QUREKA-API-KEY: test'",
         "git grep sirius:mock",
+        "git grep mimiq-tensorweaver",
         "pytest -q",
     ):
         rc, out = run_hook(json.dumps({"hookEventName": "preToolUse", "tool_name": "Shell", "tool_input": {"command": ok_cmd}}))
@@ -1591,7 +1599,7 @@ def test_v190_knowledge_graph_8gate_harness_and_14tool_mcp() -> None:
     assert s["node_type_counts"]["SNOMEDPreset"] == 8
     assert s["node_type_counts"]["CPICGuideline"] == 7
     assert s["node_type_counts"]["BioAISkill"] == 8
-    assert s["node_type_counts"]["QuantumSkill"] == 25
+    assert s["node_type_counts"]["QuantumSkill"] == 26
     assert s["node_type_counts"]["ClinicalRecipe"] == 10
     assert s["node_type_counts"]["BiotechModality"] == 27
     assert s["node_type_counts"]["Lean4ProofModule"] == 6

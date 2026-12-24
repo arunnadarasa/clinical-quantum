@@ -117,7 +117,7 @@ _READONLY_CMD_RE = re.compile(
     r"python3?\s+-m\s+py_compile|cargo\s+test|lean\s+|clinical-quantum\s+)\b"
 )
 _EXEC_RUNNER_RE = re.compile(
-    r"(?i)\b(?:python3?|uv\s+run|curl|wget|http|qnexus|superstaq|iqm|ionq|pasqal|qiskit|braket|az\s+quantum|qureka|qubestack)\b"
+    r"(?i)\b(?:python3?|uv\s+(?:run|pip|add|tool)|pip3?\s+install|curl|wget|http|qnexus|superstaq|iqm|ionq|pasqal|qiskit|braket|az\s+quantum|qureka|qubestack|mimiq|exaqt)\b"
 )
 _INLINE_OVERRIDE_RE = re.compile(r"\bCLINICAL_QUANTUM_ALLOW_PAID_QPU\s*=\s*(?:1|true|yes)\b", re.IGNORECASE)
 
@@ -159,6 +159,16 @@ _BILLABLE_BACKEND_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
             r"(?i)(?:\bsdt\.qubesim-mimiq\b|\bsdt\.kreo-sc20\b|\biqm\.(?:garnet|emerald)\b|\bionq\.forte(?:-enterprise)?-1\b|"
             r"\bqureka\.(?:mimiq|iqm|ionq)\b|openapi\.qureka\.io/api/quantum-jobs)"
         ),
+    ),
+    (
+        "QPerfect MIMIQ paid Cloud target (QPERFECT_CLOUD / QPERFECT_CLOUD_V2 / mimiq.qperfect.io / MimiqConnection().submit — develop locally on $0.00 Rust SIMD ExaqtQCS() first)",
+        re.compile(
+            r"(?i)(?:\bQPERFECT_CLOUD(?:_V2)?\b|mimiq\.qperfect\.io|\bMimiqConnection\s*\([^)]*\)\s*\.(?:submit|execute)\b)"
+        ),
+    ),
+    (
+        "QPerfect unlicensed PyPI mock package (mimiq-tensorweaver / mimiq-tensorkeeper contain NO local MPS/CAMPS simulator — use free local mimiq-exaqt ExaqtQCS() or authorized cloud MPS)",
+        re.compile(r"(?i)\bmimiq[-_](?:tensorweaver|tensorkeeper)\b"),
     ),
 )
 
