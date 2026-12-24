@@ -2618,6 +2618,145 @@
       }).join("") + '</tbody></table>';
   }
 
+  // ---- TAB 14: BET 4 -> BET 5 CLINICAL METALLOENZYME NQS GATE ----
+  var nqsData = DATA.primateria_bet4_bet5 || {};
+  var nqsDs = nqsData.dataset_audit_1240_complexes || {};
+  var nqsRidge = nqsData.deterministic_id_vs_ood_ridge_baseline || {};
+  var nqsKpis = document.getElementById("nqs-kpis");
+  if (nqsKpis && nqsDs.total_complexes) {
+    var oodA = (nqsRidge.channels && nqsRidge.channels.alpha) || {};
+    nqsKpis.innerHTML =
+      '<div class="kpi"><div class="val">' + esc(nqsDs.total_complexes) + ' Complexes</div><div class="lbl">CC-BY-4.0 Open-Shell 3d (306 h GW wall)</div></div>' +
+      '<div class="kpi"><div class="val">' + esc(nqsDs.spin_contamination_ge_0_10_pct) + '% / ' + esc(nqsDs.severe_spin_breaking_ge_0_50_pct) + '%</div><div class="lbl">|Δ&lt;S²&gt;| ≥ 0.10 (358) &amp; ≥ 0.50 (124)</div></div>' +
+      '<div class="kpi"><div class="val">' + esc(nqsDs.pbe0_to_gw_gap_alpha_mae_eV) + ' eV</div><div class="lbl">Raw UKS-PBE0 → G0W0 Gap MAE (60.0 kcal/mol)</div></div>' +
+      '<div class="kpi"><div class="val">' + esc(oodA.ridge_ood_mae_kcal_mol) + ' kcal/mol</div><div class="lbl">OOD Ridge (Co/Ni) — ' + esc(oodA.ood_vs_chemical_accuracy_ratio_x) + '× above 1.0 kcal/mol bar</div></div>';
+  }
+
+  var nqsMetalWrap = document.getElementById("nqs-metal-table");
+  if (nqsMetalWrap && nqsDs.per_metal_breakdown) {
+    nqsMetalWrap.innerHTML =
+      '<table><thead><tr><th>Metal</th><th>N</th><th>Med |Δ&lt;S²&gt;|</th><th>Max |Δ&lt;S²&gt;|</th><th>|Δ&lt;S²&gt;| ≥ 0.10</th><th>|Δ&lt;S²&gt;| ≥ 0.50</th><th>PBE0→GW α MAE (eV)</th><th>Med GW Wall</th></tr></thead><tbody>' +
+      nqsDs.per_metal_breakdown.map(function (m) {
+        var sevCls = m.severe_spin_breaking_ge_0_50_pct >= 15 ? "block" : (m.spin_contaminated_ge_0_10_pct >= 20 ? "blue" : "pass");
+        return '<tr><td><strong><code>' + esc(m.metal) + '</code></strong></td>' +
+          '<td>' + esc(m.count) + '</td>' +
+          '<td><code>' + esc(m.median_abs_delta_s2) + '</code></td>' +
+          '<td><code>' + esc(m.max_abs_delta_s2) + '</code></td>' +
+          '<td><span class="badge ' + sevCls + '">' + esc(m.spin_contaminated_ge_0_10) + ' (' + esc(m.spin_contaminated_ge_0_10_pct) + '%)</span></td>' +
+          '<td>' + esc(m.severe_spin_breaking_ge_0_50) + ' (' + esc(m.severe_spin_breaking_ge_0_50_pct) + '%)</td>' +
+          '<td><code>' + esc(m.pbe0_to_gw_gap_alpha_mae_eV) + '</code></td>' +
+          '<td>' + esc(m.median_gw_wall_time_s) + ' s</td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+
+  var nqsRidgeBox = document.getElementById("nqs-ridge-box");
+  if (nqsRidgeBox && nqsRidge.channels) {
+    var ca = nqsRidge.channels.alpha || {};
+    var cb = nqsRidge.channels.beta || {};
+    var pub = nqsData.published_primateria_benchmarks || {};
+    var sate = (pub.sate_arxiv_2611_12002 && pub.sate_arxiv_2611_12002.reported_benchmarks) || {};
+    var wfb = pub.wavefunctionbench_nov_2026 || {};
+    nqsRidgeBox.innerHTML =
+      '<div class="verdict-box blue">' +
+      '<span class="badge pass">DETERMINISTIC_EXCERPT_RECHECK (1,240 ROWS)</span>' +
+      '<span class="badge block">PUBLISHED_LITERATURE_BENCHMARK (SATE / WAVEFUNCTIONBENCH)</span>' +
+      '<p style="margin:6px 0 0;"><strong>Zero-Leakage Ridge (train_pool=' + esc(nqsRidge.train_n) + ' → test_random ID=' + esc(nqsRidge.test_random_id_n) + ' vs unseen Co/Ni OOD=' + esc(nqsRidge.test_unseen_metal_ood_n) + '):</strong> ' +
+      'α-gap ID <code>' + esc(ca.ridge_id_mae_eV) + ' eV</code> (' + esc(ca.ridge_id_mae_kcal_mol) + ' kcal/mol) → OOD <code>' + esc(ca.ridge_ood_mae_eV) + ' eV</code> (<strong>' + esc(ca.ridge_ood_mae_kcal_mol) + ' kcal/mol</strong>, ' + esc(ca.ood_vs_chemical_accuracy_ratio_x) + '× above 1.0 kcal/mol); ' +
+      'β-gap OOD <code>' + esc(cb.ridge_ood_mae_eV) + ' eV</code> (' + esc(cb.ridge_ood_mae_kcal_mol) + ' kcal/mol).</p>' +
+      '<p style="margin:6px 0 0;"><strong>Published Primateria Benchmarks (Not Re-Run Locally):</strong> ' +
+      '<code>SATE</code> (<code>arXiv:2611.12002</code>): <code>CrH</code>/<code>CuH</code> ~<code>' + esc(sate.CrH_CuH_bde_approx_kcal_mol) + ' kcal/mol</code>, blind <code>CrF</code> sextet joint well RMSE <code>' + esc(sate.CrF_sextet_blind_well_rmse_joint_mHa) + ' mHa</code> (<code>' + esc(sate.CrF_sextet_blind_well_rmse_joint_kcal_mol) + ' kcal/mol</code>). ' +
+      '<code>WavefunctionBench</code> (Orbformer 8h GPU, &lt;<code>' + esc(wfb.pass_criterion_mHa) + ' mHa</code>): <strong>' + esc(wfb.molecules_passed_of_9) + '/9 passed</strong> (<code>LiH</code>, <code>NaCl</code>, <code>MgCl2</code>; <strong>0/6 harder transition metals passed</strong>).</p></div>';
+  }
+
+  var nqsBetsWrap = document.getElementById("nqs-fivebets-table");
+  if (nqsBetsWrap && nqsData.five_bets_framework) {
+    nqsBetsWrap.innerHTML =
+      '<table><thead><tr><th>Bet</th><th>Drug-Discovery Paradigm</th><th>Wire</th><th>Core Strength &amp; Honest Bottleneck</th></tr></thead><tbody>' +
+      nqsData.five_bets_framework.map(function (b) {
+        var bCls = b.bet_number === 5 ? "pass" : (b.bet_number === 4 ? "blue" : "block");
+        return '<tr><td><span class="badge ' + bCls + '">Bet ' + esc(b.bet_number) + '</span></td>' +
+          '<td><strong>' + esc(b.name) + '</strong><br><small>' + esc(b.examples) + '</small></td>' +
+          '<td><code>' + esc(b.clinical_quantum_wire) + '</code></td>' +
+          '<td>' + esc(b.core_strength) + ' <em>Limit:</em> ' + esc(b.fundamental_bottleneck) + '</td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+
+  var nqsPresets = {
+    cyp2c19: { target: "CYP2C19 Heme Fe(IV)=O Compound I (Clopidogrel *2/*2)", metal: "Fe", centers: 1, ds2: 0.82, sctid: "386952008", cov: "yes", cpic: "CPIC 100405: CYP2C19 *2/*2 -> BLOCK_SAFETY_VETO (Avoid Clopidogrel; consider Prasugrel/Ticagrelor under clinician review)" },
+    cyp2c9: { target: "CYP2C9 Heme Fe-Oxo (S-Warfarin *3/*3)", metal: "Fe", centers: 1, ds2: 0.74, sctid: "372756006", cov: "yes", cpic: "CPIC 100425: CYP2C9 *3/*3 -> BLOCK_SAFETY_VETO (High bleeding risk; formal pharmacogenomic dose reduction & INR review)" },
+    cisd1: { target: "CISD1 (mitoNEET) [2Fe-2S] Cluster (PDB 7P0O Ferroptosis)", metal: "Fe", centers: 2, ds2: 1.45, sctid: "363346000", cov: "no", cpic: "No direct germline CPIC drug-gene rule; acute oncology multi-reference cluster governed under 6/6 OPEN NHS DCB0129" },
+    ndm1: { target: "NDM-1 Di-Zn2+ Metallo-Beta-Lactamase (Non-Covalent Control)", metal: "Zn", centers: 2, ds2: 0.0, sctid: "409774005", cov: "no", cpic: "Closed-shell d10 Zn2+ Gate G4 negative control: stays on Wire.C classical DFT/Boltz-2/SciPy MILP" },
+    idh1: { target: "IDH1 R132H Mn2+-Substituted Active Site (PDB 3INM)", metal: "Mn", centers: 1, ds2: 0.14, sctid: "363346000", cov: "yes", cpic: "Mononuclear Mn2+ moderate Δ<S²>=0.14: benchmark Primateria SATE/P2 + MBGF-Net G0W0 classical GPU spoiler first" }
+  };
+  var activeCpicNote = nqsPresets.cyp2c19.cpic;
+
+  function runNqsClientTriage() {
+    var outEl = document.getElementById("nqs-triage-out");
+    if (!outEl) return;
+    var target = (document.getElementById("nqs-target").value || "").trim();
+    var metal = document.getElementById("nqs-metal").value || "Fe";
+    var centers = Math.max(1, parseInt(document.getElementById("nqs-centers").value, 10) || 1);
+    var ds2 = Math.abs(parseFloat(document.getElementById("nqs-ds2").value) || 0);
+    var sctid = (document.getElementById("nqs-sctid").value || "").trim();
+    var cov = (document.getElementById("nqs-covalent").value || "no") === "yes";
+
+    var phiHits = scanPHI(target + " " + sctid);
+    if (phiHits.length > 0) {
+      outEl.innerHTML = '<div class="verdict-box block"><span class="badge block">BLOCKED · H-MEDQ-05 ZERO-PHI</span> Detected <code>' + esc(phiHits.join(", ")) + '</code>. Strip all patient identifiers before triage.</div>';
+      return;
+    }
+
+    var open3d = { Ti: 1, V: 1, Cr: 1, Mn: 1, Fe: 1, Co: 1, Ni: 1, Cu: 1 };
+    var isOpen = !!open3d[metal];
+    var tier, wire, cls, msg;
+    if (!isOpen && ds2 < 0.05 && !cov) {
+      tier = "TIER_1_WIRE_C_DFT_OR_BOLTZ";
+      wire = "WIRE_C_CLASSICAL_ONLY";
+      cls = "pass";
+      msg = "Closed-shell / non-open-shell-3d metal with negligible spin contamination. Keep on classical DFT, Boltz-2 (MIT), and SciPy HiGHS MILP; QPU rejected under Gate G4.";
+    } else if ((centers >= 2 && isOpen) || ds2 >= 0.50) {
+      tier = "TIER_3_WIRE_Q_MULTIREF_FTQC_WITH_BET5";
+      wire = "WIRE_Q_FTQC_TARGET";
+      cls = "block";
+      msg = "Polynuclear open-shell 3d cluster or severe spin-symmetry breaking (|Δ<S²>| ≥ 0.50). Benchmark classical DMRG/SHCI + spin-adapted NQS (SATE) first before any future FTQC claim; enforce Bet 5 CPIC/SNOMED/DCB0129 safety overlay.";
+    } else {
+      tier = "TIER_2_WIRE_C_NQS_GW_GATE_G4_SPOILER";
+      wire = "WIRE_C_CLASSICAL_ONLY";
+      cls = "blue";
+      msg = "Mononuclear reactive / moderately spin-contaminated 3d site. Classical GPU spin-adapted NQS (Primateria SATE/P2) and MBGF-Net G0W0 are the mandatory Gate G4 classical spoilers — block QPU spend until hardware beats NQS & DMRG below 1.594 mHa.";
+    }
+    var snOk = sctid ? validateSCTID(sctid) : null;
+    outEl.innerHTML =
+      '<div class="verdict-box ' + cls + '">' +
+      '<span class="badge ' + cls + '">' + esc(tier) + '</span>' +
+      '<span class="badge blue">' + esc(wire) + '</span>' +
+      (snOk !== null ? '<span class="badge ' + (snOk ? "pass" : "block") + '">SNOMED ' + esc(sctid) + ': ' + (snOk ? "VERHOEFF OK" : "INVALID CHECKSUM") + '</span>' : '') +
+      '<span class="badge block">6/6 NHS DCB0129 OPEN</span>' +
+      '<p style="margin:6px 0 0;"><strong>' + esc(target) + '</strong> (' + esc(centers) + '× ' + esc(metal) + ', |Δ&lt;S²&gt;|=<code>' + esc(ds2.toFixed(2)) + '</code>, covalent=' + (cov ? "YES" : "NO") + '): ' + esc(msg) + '</p>' +
+      '<p style="margin:6px 0 0;font-size:12.5px;color:#334155;"><strong>Bet 5 Clinical Overlay:</strong> ' + esc(activeCpicNote) + '</p></div>';
+  }
+
+  var nqsBtn = document.getElementById("btn-run-nqs-triage");
+  if (nqsBtn) {
+    nqsBtn.addEventListener("click", runNqsClientTriage);
+    document.querySelectorAll("#nqs-preset-rail .chip").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.getAttribute("data-nqs-preset");
+        var pr = nqsPresets[key];
+        if (!pr) return;
+        document.getElementById("nqs-target").value = pr.target;
+        document.getElementById("nqs-metal").value = pr.metal;
+        document.getElementById("nqs-centers").value = pr.centers;
+        document.getElementById("nqs-ds2").value = pr.ds2;
+        document.getElementById("nqs-sctid").value = pr.sctid;
+        document.getElementById("nqs-covalent").value = pr.cov;
+        activeCpicNote = pr.cpic;
+        runNqsClientTriage();
+      });
+    });
+    runNqsClientTriage();
+  }
+
   if (DATA.author) {
     document.getElementById("wb-author").textContent = DATA.author;
   }

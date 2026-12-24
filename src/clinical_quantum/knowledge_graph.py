@@ -8,7 +8,7 @@ Ontology (11 Typed Node Layers):
   1. `CareSetting`        — 5 NHS primary-to-tertiary settings (`CARE_SETTING_PROFILES`)
   2. `SNOMEDPreset`       — 8 Verhoeff-verified SNOMED CT presets (`SNOMED_PRESETS`)
   3. `CPICGuideline`      — 7 official CC0 CPIC drug–gene guidelines (`24,663` bundled diplotypes)
-  4. `BioAISkill`         — 8 Wire.C Bio-AI & Genomics clinician-innovator skills (`skills/cq-*`)
+  4. `BioAISkill`         — 9 Wire.C Bio-AI, Genomics & Neural-Physics skills (`skills/cq-*`)
   5. `QuantumSkill`       — 26 Umbrella, Formal-Verification & QPU/Simulator skills (`skills/`)
   6. `ClinicalRecipe`     — 10 Horizon 1–3 clinical quantum recipes (`R1`–`R10`)
   7. `BiotechModality`    — 27 quantum biotechnologies (`arXiv:2612.07508`, `Q0`/`Q1`/`Q2`)
@@ -56,8 +56,8 @@ SKILLS_DIR = REPO_ROOT / "skills"
 
 KG_BASE_IRI = "https://arunnadarasa.github.io/clinical-quantum/kg#"
 
-# Deterministic wheel-safe skill metadata for all 34 Apache-2.0 skills (verified against skills/ when present)
-_CANONICAL_34_SKILLS: tuple[dict[str, Any], ...] = (
+# Deterministic wheel-safe skill metadata for all 35 Apache-2.0 skills (verified against skills/ when present)
+_CANONICAL_35_SKILLS: tuple[dict[str, Any], ...] = (
     {"id": "clinical-quantum", "kind": "QuantumSkill", "group": "Umbrella & Governance", "wire": "WIRE_C_AND_Q", "recipes": ("R1", "R3"), "label": "Clinical Quantum Umbrella Skill"},
     {"id": "cq-alphagenome", "kind": "BioAISkill", "group": "Bio-AI & Genomics", "wire": "WIRE_C_CLASSICAL_ONLY", "recipes": ("R4", "R5", "R10"), "label": "AlphaGenome 1 Mb DNA Regulatory VUS"},
     {"id": "cq-alphafold", "kind": "BioAISkill", "group": "Bio-AI & Genomics", "wire": "WIRE_C_CLASSICAL_ONLY", "recipes": ("R4", "R5", "R10"), "label": "AlphaFold 3 & AlphaFold DB Structure"},
@@ -66,6 +66,7 @@ _CANONICAL_34_SKILLS: tuple[dict[str, Any], ...] = (
     {"id": "cq-biohub-esm", "kind": "BioAISkill", "group": "Bio-AI & Genomics", "wire": "WIRE_C_CLASSICAL_ONLY", "recipes": ("R4", "R10"), "label": "BioHub ESM3 / ESMC SAE / ESMFold2"},
     {"id": "cq-arc-evo2-bridge", "kind": "BioAISkill", "group": "Bio-AI & Genomics", "wire": "WIRE_C_CLASSICAL_ONLY", "recipes": ("R7", "R10"), "label": "Arc Evo 2, Bridge RNA & ScreenPro2"},
     {"id": "cq-cheminformatics-boltz", "kind": "BioAISkill", "group": "Bio-AI & Genomics", "wire": "WIRE_C_CLASSICAL_ONLY", "recipes": ("R4", "R5", "R7"), "label": "Boltz-2 (MIT), RDKit & ChEMBL Co-Folding"},
+    {"id": "cq-primateria-nqs", "kind": "BioAISkill", "group": "Bio-AI & Genomics", "wire": "WIRE_C_CLASSICAL_ONLY", "recipes": ("R2", "R4", "R5", "R7"), "label": "Primateria Bet 4->5 Spin-Adapted NQS & 3d GW Gate G4"},
     {"id": "cq-clinical-evidence-trials", "kind": "BioAISkill", "group": "Bio-AI & Genomics", "wire": "WIRE_C_CLASSICAL_ONLY", "recipes": ("R1", "R3", "R4"), "label": "PubMed, ClinicalTrials, openFDA & CPIC Evidence"},
     {"id": "cq-medgemma2-l9", "kind": "QuantumSkill", "group": "Umbrella & Governance", "wire": "WIRE_C_CLASSICAL_ONLY", "recipes": ("R3",), "label": "MedGemma 2 & Layer-9 Monotonic CONCORD"},
     {"id": "cq-qrattle-lang", "kind": "QuantumSkill", "group": "Formal Verification", "wire": "WIRE_Q_FTQC_TARGET", "recipes": ("R1", "R3", "R4", "R6"), "label": "Q-Rattle 2.3 Safety-Critical Quantum PL"},
@@ -897,6 +898,27 @@ def build_clinical_quantum_knowledge_graph() -> ClinicalQuantumKnowledgeGraph:
                 attributes={"gate": "Gate G4"},
             )
         )
+        if rid in ("R2", "R4", "R5"):
+            nqs_nid = "spoiler:primateria_sate_mbgfnet_nqs_gw"
+            if nqs_nid not in spoiler_seen:
+                spoiler_seen[nqs_nid] = "Primateria Spin-Adapted NQS (SATE/P2, arXiv:2611.12002) & MBGF-Net 3d G0W0 (Wire.C GPU Physics)"
+                nodes.append(
+                    KGNode(
+                        node_id=nqs_nid,
+                        node_type="ClassicalSpoiler",
+                        label=spoiler_seen[nqs_nid],
+                        attributes={"gate": "Gate G4", "mandatory_baseline": True, "bet": "Bet 4 -> Bet 5"},
+                    )
+                )
+            edges.append(
+                KGEdge(
+                    source=rnid,
+                    relation="BENCHMARKED_BY_SPOILER",
+                    target=nqs_nid,
+                    polarity="SAFE",
+                    attributes={"gate": "Gate G4", "regime": "mononuclear_3d_transition_metal"},
+                )
+            )
         for s in _RECIPE_TO_SETTINGS.get(rid, ("acute_hospital_trust",)):
             edges.append(
                 KGEdge(
@@ -957,11 +979,11 @@ def build_clinical_quantum_knowledge_graph() -> ClinicalQuantumKnowledgeGraph:
                 )
             )
 
-    # 8. 34 Agent Skills (8 Bio-AI Wire.C + 26 Umbrella/Formal/QPU)
+    # 8. 35 Agent Skills (9 Bio-AI & Neural-Physics Wire.C + 26 Umbrella/Formal/QPU)
     skills_disk_verified = SKILLS_DIR.is_dir() and all(
-        (SKILLS_DIR / sk["id"] / "SKILL.md").is_file() for sk in _CANONICAL_34_SKILLS
+        (SKILLS_DIR / sk["id"] / "SKILL.md").is_file() for sk in _CANONICAL_35_SKILLS
     )
-    for sk in _CANONICAL_34_SKILLS:
+    for sk in _CANONICAL_35_SKILLS:
         snid = f"skill:{sk['id']}"
         nodes.append(
             KGNode(

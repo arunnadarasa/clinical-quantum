@@ -5,7 +5,7 @@ Implements JSON-RPC 2.0 Model Context Protocol (`initialize`, `notifications/ini
 over stdin/stdout supporting both newline-delimited JSON-RPC (MCP 2025-03-26 stdio transport) and
 `Content-Length` framing — using Python stdlib ONLY (`$0.00`, 100% air-gap safe).
 
-Exposes 14 clinical-quantum verification, governance, harness & knowledge-graph tools natively to
+Exposes 15 clinical-quantum verification, governance, harness & knowledge-graph tools natively to
 Google Antigravity, Claude Code, GitHub Copilot, OpenCode, OpenClaw, Hermes Agent, and Grok Build:
   1. `qrattle_verify`             — Compile & check `.qrattle` against all 25 error classes (`E001`–`E025`)
   2. `qrattle_rlvr_score`         — Deterministic `[0.0, 1.0]` RLVR verifiable reward + safety veto flags
@@ -21,6 +21,7 @@ Google Antigravity, Claude Code, GitHub Copilot, OpenCode, OpenClaw, Hermes Agen
  12. `estimate_multivendor_finops`— Pre-flight `$0.00` FinOps lock & public Quantinuum/IQM/IBM/IonQ quote
  13. `run_clinical_harness`       — Execute 8-Gate Clinical Safety & Verification Attestation Harness (`G1`–`G8`)
  14. `query_knowledge_graph`      — Query Typed Clinical Quantum KG (safe paths, pathway audit, BLOCKED vetoes)
+ 15. `evaluate_metalloenzyme_nqs_gate` — Bet 4->5 Primateria 1,240 3d GW/NQS Gate G4 audit & metalloenzyme triage
 """
 from __future__ import annotations
 
@@ -42,6 +43,10 @@ from clinical_quantum.dcb0129 import build_dcb0129_safety_pack
 from clinical_quantum.harness import render_harness_markdown, run_clinical_safety_harness
 from clinical_quantum.knowledge_graph import build_clinical_quantum_knowledge_graph
 from clinical_quantum.medgemma_rlvr import execute_ast_medcalc_sandbox
+from clinical_quantum.metalloenzyme_nqs_gate import (
+    run_primateria_bet4_bet5_audit,
+    triage_metalloenzyme_bet4_bet5,
+)
 from clinical_quantum.proof_inventory import audit_lean4_proof_inventory
 from clinical_quantum.provenance import build_cost_and_data_disclosure
 from clinical_quantum.qrattle.compiler import QRattleCompileError, compile_qrattle_source
@@ -232,7 +237,7 @@ MCP_TOOLS_MANIFEST: list[dict[str, Any]] = [
     },
     {
         "name": "query_knowledge_graph",
-        "description": "Query the zero-dependency Typed Clinical Quantum Knowledge Graph (care settings, SNOMED, CPIC, 32 Bio-AI & Quantum skills, R1-R10, Gate G4 spoilers, Lean 4 proofs, DCB0129 hazards, and explicit BLOCKED_ANTI_PATTERN vetoes).",
+        "description": "Query the zero-dependency Typed Clinical Quantum Knowledge Graph (care settings, SNOMED, CPIC, 35 Bio-AI & Quantum skills, R1-R10, Gate G4 spoilers, Lean 4 proofs, DCB0129 hazards, and explicit BLOCKED_ANTI_PATTERN vetoes).",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -249,6 +254,27 @@ MCP_TOOLS_MANIFEST: list[dict[str, Any]] = [
                 "care_setting": {"type": "string", "description": "Care setting for action=pathway_audit (default: gp_practice_pcn)"},
                 "recipe_id": {"type": "string", "description": "Recipe ID for action=pathway_audit (default: R1)"},
                 "limit": {"type": "integer", "description": "Max nodes returned (default: 25)"},
+            },
+        },
+    },
+    {
+        "name": "evaluate_metalloenzyme_nqs_gate",
+        "description": "Execute the Bet 4->5 Primateria 1,240 open-shell 3d transition-metal GW/NQS Gate G4 audit or triage a zero-PHI clinical metalloenzyme across Tier 1 (DFT/Boltz), Tier 2 (Spin-Adapted NQS/GW spoiler), and Tier 3 (Multi-Ref DMRG/FTQC + Bet 5 CPIC/DCB0129).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "mode": {"type": "string", "enum": ["audit", "triage"], "description": "Operation mode (default: audit)"},
+                "target_name": {"type": "string"},
+                "metal": {"type": "string"},
+                "metal_centers": {"type": "integer"},
+                "delta_s2": {"type": "number"},
+                "active_site_atoms": {"type": "integer"},
+                "covalent_bond_breaking": {"type": "boolean"},
+                "cpic_gene": {"type": "string"},
+                "cpic_drug": {"type": "string"},
+                "cpic_phenotype": {"type": "string"},
+                "snomed_sctid": {"type": "string"},
+                "care_setting": {"type": "string"},
             },
         },
     },
@@ -582,6 +608,23 @@ class ClinicalQuantumMCPServer:
                 node_type=str(args["node_type"]) if args.get("node_type") else None,
                 limit=int(args.get("limit", 25)),
             )
+
+        if name == "evaluate_metalloenzyme_nqs_gate":
+            if str(args.get("mode", "audit")).lower() == "triage":
+                return triage_metalloenzyme_bet4_bet5(
+                    target_name=str(args.get("target_name", "CYP2C19 Heme Fe(IV)=O")),
+                    metal=str(args.get("metal", "Fe")),
+                    metal_centers=int(args.get("metal_centers", 1)),
+                    delta_s2=float(args.get("delta_s2", 0.82)),
+                    active_site_atoms=int(args.get("active_site_atoms", 58)),
+                    covalent_bond_breaking=bool(args.get("covalent_bond_breaking", True)),
+                    cpic_gene=str(args["cpic_gene"]) if args.get("cpic_gene") else None,
+                    cpic_drug=str(args["cpic_drug"]) if args.get("cpic_drug") else None,
+                    cpic_phenotype=str(args["cpic_phenotype"]) if args.get("cpic_phenotype") else None,
+                    snomed_sctid=str(args["snomed_sctid"]) if args.get("snomed_sctid") else None,
+                    care_setting=str(args.get("care_setting", "gp_practice_pcn")),
+                )
+            return run_primateria_bet4_bet5_audit()
 
         raise KeyError(f"Unknown MCP tool: {name}")
 

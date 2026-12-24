@@ -30,6 +30,7 @@ from clinical_quantum.mcp_server import (
     MCP_TOOLS_MANIFEST,
 )
 from clinical_quantum.medgemma_rlvr import build_medgemma2_qrattle_dataset
+from clinical_quantum.metalloenzyme_nqs_gate import run_primateria_bet4_bet5_audit
 from clinical_quantum.middleware import LEAN4_MIDDLEWARE_THEOREMS, run_middleware_adversarial_self_test
 from clinical_quantum.proof_inventory import audit_lean4_proof_inventory
 from clinical_quantum.provenance import build_cost_and_data_disclosure
@@ -83,6 +84,7 @@ def main() -> int:
     cognition_l9 = run_mas_lab_overlay_ablation_suite(seed=42)
     medgemma_rlvr = build_medgemma2_qrattle_dataset(verify_all=True)["summary"]
     rung3_real_data = summarize_rung3_real_data_suite()
+    primateria_bet4_bet5 = run_primateria_bet4_bet5_audit()
     lean4_proof_inventory = audit_lean4_proof_inventory()
     cost_and_data_disclosure = build_cost_and_data_disclosure()
     kg = build_clinical_quantum_knowledge_graph()
@@ -189,6 +191,7 @@ def main() -> int:
         "cognition_l9": cognition_l9,
         "medgemma_rlvr": medgemma_rlvr,
         "rung3_real_data": rung3_real_data,
+        "primateria_bet4_bet5": primateria_bet4_bet5,
         "knowledge_graph": kg_payload,
         "harness_report": harness_report,
         "mcp_tools": MCP_TOOLS_MANIFEST,

@@ -1,0 +1,703 @@
+{
+  "schema_version": "clinical_quantum.primateria_bet4_bet5_audit.v1",
+  "source_dataset": "primateria/mbgfnet-open-shell-3d-gw-dataset",
+  "source_url": "https://huggingface.co/datasets/primateria/mbgfnet-open-shell-3d-gw-dataset",
+  "dataset_license": "CC-BY-4.0",
+  "attribution": "Emerson Hsieh / Primateria (2026), Open-shell 3d transition-metal complexes: PBE0 + unrestricted G0W0 quasiparticle dataset, extending MBGF-Net (Venturella, Li, Hillenbrand, Zhu, arXiv:2407.20384).",
+  "verification_provenance": {
+    "execution_mode": "DETERMINISTIC_EXCERPT_RECHECK",
+    "producing_command": "clinical-quantum metalloenzyme-nqs",
+    "dependencies": [
+      "numpy"
+    ],
+    "input_provenance": "Bundled CC-BY-4.0 snapshot of all 1,240 converged open-shell 3d transition-metal complexes from primateria/mbgfnet-open-shell-3d-gw-dataset (zero PHI; published SATE / WavefunctionBench metrics explicitly separated as PUBLISHED_LITERATURE_BENCHMARK)",
+    "settings": {
+      "ridge_alpha": 1.0,
+      "chemical_accuracy_mHa": 1.593601
+    },
+    "actual_execution_path": "offline_python_numpy_recompute_over_bundled_cc_by_4_dataset",
+    "verification_boundary": "Freshly recomputes \u0394<S\u00b2>, PBE0->G0W0 errors, wall-time stats, and zero-leakage ID/OOD Ridge baselines across all 1,240 bundled rows; does NOT re-run UKS-PBE0/G0W0 quantum chemistry or re-train SATE/Orbformer neural wavefunctions.",
+    "cost_basis_usd": 0.0
+  },
+  "dataset_audit_1240_complexes": {
+    "total_complexes": 1240,
+    "splits": {
+      "pilot191": 191,
+      "test_random": 165,
+      "test_unseen_metal": 226,
+      "train_pool": 658
+    },
+    "label_methods": {
+      "per_spin_ef": 53,
+      "standard": 1187
+    },
+    "geometry_sources": {
+      "OMol25": 1049,
+      "tmQM": 191
+    },
+    "spin_contamination_ge_0_10_count": 358,
+    "spin_contamination_ge_0_10_pct": 28.87,
+    "severe_spin_breaking_ge_0_50_count": 124,
+    "severe_spin_breaking_ge_0_50_pct": 10.0,
+    "broken_symmetry_singlets_count": 84,
+    "broken_symmetry_singlets_median_abs_delta_s2": 0.567,
+    "pbe0_to_gw_gap_alpha_mae_eV": 2.6018,
+    "pbe0_to_gw_gap_alpha_mae_kcal_mol": 60.0,
+    "pbe0_to_gw_gap_beta_mae_eV": 2.644,
+    "pbe0_to_gw_gap_beta_mae_kcal_mol": 60.97,
+    "gw_total_wall_hours": 306.0,
+    "gw_median_wall_time_s": 698.6,
+    "gw_p95_wall_time_s": 2061.7,
+    "per_metal_breakdown": [
+      {
+        "metal": "Co",
+        "count": 205,
+        "median_abs_delta_s2": 0.0316,
+        "max_abs_delta_s2": 1.0306,
+        "spin_contaminated_ge_0_10": 43,
+        "spin_contaminated_ge_0_10_pct": 21.0,
+        "severe_spin_breaking_ge_0_50": 12,
+        "severe_spin_breaking_ge_0_50_pct": 5.9,
+        "pbe0_to_gw_gap_alpha_mae_eV": 2.7212,
+        "pbe0_to_gw_gap_beta_mae_eV": 2.5175,
+        "median_gw_wall_time_s": 606.6
+      },
+      {
+        "metal": "Cr",
+        "count": 147,
+        "median_abs_delta_s2": 0.0709,
+        "max_abs_delta_s2": 1.9004,
+        "spin_contaminated_ge_0_10": 60,
+        "spin_contaminated_ge_0_10_pct": 40.8,
+        "severe_spin_breaking_ge_0_50": 21,
+        "severe_spin_breaking_ge_0_50_pct": 14.3,
+        "pbe0_to_gw_gap_alpha_mae_eV": 2.4792,
+        "pbe0_to_gw_gap_beta_mae_eV": 2.7428,
+        "median_gw_wall_time_s": 803.9
+      },
+      {
+        "metal": "Cu",
+        "count": 12,
+        "median_abs_delta_s2": 0.7725,
+        "max_abs_delta_s2": 1.4086,
+        "spin_contaminated_ge_0_10": 10,
+        "spin_contaminated_ge_0_10_pct": 83.3,
+        "severe_spin_breaking_ge_0_50": 10,
+        "severe_spin_breaking_ge_0_50_pct": 83.3,
+        "pbe0_to_gw_gap_alpha_mae_eV": 2.441,
+        "pbe0_to_gw_gap_beta_mae_eV": 2.4658,
+        "median_gw_wall_time_s": 633.6
+      },
+      {
+        "metal": "Fe",
+        "count": 198,
+        "median_abs_delta_s2": 0.0323,
+        "max_abs_delta_s2": 1.8037,
+        "spin_contaminated_ge_0_10": 28,
+        "spin_contaminated_ge_0_10_pct": 14.1,
+        "severe_spin_breaking_ge_0_50": 11,
+        "severe_spin_breaking_ge_0_50_pct": 5.6,
+        "pbe0_to_gw_gap_alpha_mae_eV": 2.7425,
+        "pbe0_to_gw_gap_beta_mae_eV": 2.4509,
+        "median_gw_wall_time_s": 615.5
+      },
+      {
+        "metal": "Mn",
+        "count": 277,
+        "median_abs_delta_s2": 0.1164,
+        "max_abs_delta_s2": 1.5918,
+        "spin_contaminated_ge_0_10": 149,
+        "spin_contaminated_ge_0_10_pct": 53.8,
+        "severe_spin_breaking_ge_0_50": 25,
+        "severe_spin_breaking_ge_0_50_pct": 9.0,
+        "pbe0_to_gw_gap_alpha_mae_eV": 2.6263,
+        "pbe0_to_gw_gap_beta_mae_eV": 2.6771,
+        "median_gw_wall_time_s": 721.0
+      },
+      {
+        "metal": "Ni",
+        "count": 122,
+        "median_abs_delta_s2": 0.0105,
+        "max_abs_delta_s2": 1.2941,
+        "spin_contaminated_ge_0_10": 21,
+        "spin_contaminated_ge_0_10_pct": 17.2,
+        "severe_spin_breaking_ge_0_50": 17,
+        "severe_spin_breaking_ge_0_50_pct": 13.9,
+        "pbe0_to_gw_gap_alpha_mae_eV": 2.8924,
+        "pbe0_to_gw_gap_beta_mae_eV": 2.7704,
+        "median_gw_wall_time_s": 761.0
+      },
+      {
+        "metal": "Ti",
+        "count": 70,
+        "median_abs_delta_s2": 0.0153,
+        "max_abs_delta_s2": 1.2375,
+        "spin_contaminated_ge_0_10": 2,
+        "spin_contaminated_ge_0_10_pct": 2.9,
+        "severe_spin_breaking_ge_0_50": 1,
+        "severe_spin_breaking_ge_0_50_pct": 1.4,
+        "pbe0_to_gw_gap_alpha_mae_eV": 2.2645,
+        "pbe0_to_gw_gap_beta_mae_eV": 2.7759,
+        "median_gw_wall_time_s": 910.4
+      },
+      {
+        "metal": "V",
+        "count": 205,
+        "median_abs_delta_s2": 0.0302,
+        "max_abs_delta_s2": 1.5644,
+        "spin_contaminated_ge_0_10": 43,
+        "spin_contaminated_ge_0_10_pct": 21.0,
+        "severe_spin_breaking_ge_0_50": 26,
+        "severe_spin_breaking_ge_0_50_pct": 12.7,
+        "pbe0_to_gw_gap_alpha_mae_eV": 2.3519,
+        "pbe0_to_gw_gap_beta_mae_eV": 2.7351,
+        "median_gw_wall_time_s": 704.9
+      },
+      {
+        "metal": "Zn",
+        "count": 4,
+        "median_abs_delta_s2": 0.1612,
+        "max_abs_delta_s2": 1.0949,
+        "spin_contaminated_ge_0_10": 2,
+        "spin_contaminated_ge_0_10_pct": 50.0,
+        "severe_spin_breaking_ge_0_50": 1,
+        "severe_spin_breaking_ge_0_50_pct": 25.0,
+        "pbe0_to_gw_gap_alpha_mae_eV": 2.6514,
+        "pbe0_to_gw_gap_beta_mae_eV": 2.4683,
+        "median_gw_wall_time_s": 979.5
+      }
+    ]
+  },
+  "deterministic_id_vs_ood_ridge_baseline": {
+    "model": "Deterministic Zero-Dep NumPy Ridge (PBE0 Frontier Energies + Spin/Size Only; Zero Metal-ID Leakage)",
+    "ridge_alpha": 1.0,
+    "train_n": 658,
+    "train_metals": [
+      "Cr",
+      "Fe",
+      "Mn",
+      "Ti",
+      "V"
+    ],
+    "test_random_id_n": 165,
+    "test_unseen_metal_ood_n": 226,
+    "test_unseen_metals": [
+      "Co",
+      "Ni"
+    ],
+    "channels": {
+      "alpha": {
+        "raw_pbe0_id_mae_eV": 2.5431,
+        "raw_pbe0_ood_mae_eV": 2.7961,
+        "ridge_id_mae_eV": 0.269,
+        "ridge_id_mae_kcal_mol": 6.2,
+        "ridge_id_rmse_eV": 0.3309,
+        "ridge_ood_mae_eV": 0.3538,
+        "ridge_ood_mae_kcal_mol": 8.16,
+        "ridge_ood_rmse_eV": 0.46,
+        "ood_vs_chemical_accuracy_ratio_x": 8.2,
+        "clears_1kcal_chemical_accuracy": false
+      },
+      "beta": {
+        "raw_pbe0_id_mae_eV": 2.6712,
+        "raw_pbe0_ood_mae_eV": 2.5904,
+        "ridge_id_mae_eV": 0.2884,
+        "ridge_id_mae_kcal_mol": 6.65,
+        "ridge_id_rmse_eV": 0.3628,
+        "ridge_ood_mae_eV": 0.3531,
+        "ridge_ood_mae_kcal_mol": 8.14,
+        "ridge_ood_rmse_eV": 0.538,
+        "ood_vs_chemical_accuracy_ratio_x": 8.1,
+        "clears_1kcal_chemical_accuracy": false
+      }
+    },
+    "honest_gate_g4_takeaway": "Simple linear DFT-frontier regression slashes PBE0->G0W0 error from ~2.60 eV (~60 kcal/mol) down to 0.27-0.29 eV (6.2-6.7 kcal/mol) ID and 0.35 eV (8.1-8.2 kcal/mol) on unseen metals (Co, Ni), yet still misses the 1.0 kcal/mol (0.0434 eV / 1.594 mHa) chemical-accuracy bar by 8.1x-8.2x \u2014 quantitatively motivating electronic-graph G0W0 (MBGF-Net), spin-adapted neural wavefunctions (SATE, ~3-5.6 kcal/mol on diatomics), and multi-reference DMRG/SHCI/FTQC."
+  },
+  "published_primateria_benchmarks": {
+    "verification_mode": "PUBLISHED_LITERATURE_BENCHMARK",
+    "re_executed_locally": false,
+    "sate_arxiv_2611_12002": {
+      "citation": "Primateria (Nov 2026), SATE: Transferable Spin-Adapted Neural Wavefunctions, arXiv:2611.12002",
+      "architecture": "Transferable neural wavefunction + spin-adapted antisymmetrization (enforces total spin <S^2> by construction) + effective core potentials (ECPs, H-Br)",
+      "reported_benchmarks": {
+        "CrH_CuH_bde_approx_kcal_mol": 3.0,
+        "CrF_sextet_blind_well_rmse_joint_mHa": 8.9,
+        "CrF_sextet_blind_well_rmse_joint_kcal_mol": 5.6,
+        "CrF_sextet_blind_well_rmse_separate_mHa": 9.8,
+        "CrF_morse_De_eV": 4.58,
+        "CrF_experimental_De_eV": 4.6,
+        "p2_warm_start_gain_vs_cold_mHa": 265.0
+      },
+      "chemical_accuracy_gap_note": "3.0-5.6 kcal/mol RMSE remains 3x-5.6x above the 1.0 kcal/mol (1.594 mHa) clinical chemical-accuracy threshold; spin-state gaps and reaction energies remain system-dependent."
+    },
+    "wavefunctionbench_nov_2026": {
+      "citation": "Primateria (Nov 2026), WavefunctionBench (Orbformer 8h single-GPU AI agent benchmark), https://www.primateria.com/blog/wavefunctionbench/",
+      "pass_criterion_mHa": 1.594,
+      "pass_criterion_kcal_mol": 1.0,
+      "molecules_passed_of_9": 3,
+      "passed_molecules": [
+        "LiH",
+        "NaCl",
+        "MgCl2"
+      ],
+      "failed_harder_systems_of_6": 6,
+      "example_hard_failure": "TiO2 (transition-metal oxide, target -90.3449 Ha; 0/6 harder systems passed cutoff)",
+      "scoring_safeguards": "512 Monte Carlo walkers, 200 equilibration + 4,000 measurement steps, antisymmetry/electron-exchange check, split-half 4-SE consistency check, and <S^2> spin diagnostic."
+    },
+    "protein_md_throughput_wall": {
+      "citation": "Morris & Emerson Hsieh (Dec 2026), The landscape of AI for drug discovery, https://www.primateria.com/blog/ai-for-drug-discovery/",
+      "system_atoms": 23558,
+      "h100_ms_per_1fs_step_range": [
+        10.0,
+        144.0
+      ],
+      "fastest_hours_per_nanosecond": 2.78,
+      "fixed_bond_graph_limitation": "Full-protein MLIPs like PENNe assume fixed bond graphs, excluding covalent warhead bond breaking and proton transfer."
+    }
+  },
+  "five_bets_framework": [
+    {
+      "bet_number": 1,
+      "name": "Assay Regression & Robotic Wet Labs",
+      "examples": "Recursion, Insilico Medicine, Numerion Labs, Eli Lilly, Lila Sciences",
+      "clinical_quantum_wire": "WIRE_C_CLASSICAL_ONLY",
+      "core_strength": "Fast on well-studied legacy scaffolds with dense historical assay labels.",
+      "fundamental_bottleneck": "Sparse proprietary assay vaults break on genuinely novel targets or chemical series; physical labs struggle to reach RL-scale millions of graded rollouts."
+    },
+    {
+      "bet_number": 2,
+      "name": "Structural Co-Folding",
+      "examples": "AlphaFold 3, Boltz-2 (MIT), Chai Discovery, Iambic, OpenFold",
+      "clinical_quantum_wire": "WIRE_C_CLASSICAL_ONLY",
+      "core_strength": "High-accuracy 3D binding-pose geometry across the Protein Data Bank.",
+      "fundamental_bottleneck": "Static snapshots omit pocket water displacement, conformational entropy, induced fit, and covalent electron rearrangement (Boltz-2 Pearson r = 0.17-0.63 across 8 blinded Recursion assays)."
+    },
+    {
+      "bet_number": 3,
+      "name": "Large Language Models & Scientific Agents",
+      "examples": "Foundation models (Gemini, Claude, GPT) + tool-use agents (Paperclip, Locus, FutureHouse)",
+      "clinical_quantum_wire": "WIRE_C_CLASSICAL_ONLY",
+      "core_strength": "Orchestrates literature, code, and experiment loops across tools.",
+      "fundamental_bottleneck": "Tool-using agents inherit every systematic bias of downstream assay/co-folding models; pure prose weights lack verified physical accuracy on novel scaffolds."
+    },
+    {
+      "bet_number": 4,
+      "name": "First-Principles Neural Physics & GPU Simulators",
+      "examples": "Primateria (P2, SATE, MBGF-Net, WavefunctionBench), D. E. Shaw (PENNe), Meta FAIR (UMA), Schrodinger",
+      "clinical_quantum_wire": "WIRE_C_CLASSICAL_NQS_GATE_G4_SPOILER",
+      "core_strength": "Generates training signals from the electronic Schrodinger equation (spin-adapted NQS/VMC, G0W0 self-energy) with explicit <S^2> spin control and verifiable physics checks.",
+      "fundamental_bottleneck": "Still stops at isolated small-molecule / mononuclear energies (~3-5.6 kcal/mol RMSE on SATE CrH/CuH/CrF vs 1.0 kcal/mol bar; 0/6 harder transition-metal targets passed on WavefunctionBench; 10-144 ms/MD step on H100 = ~3 hr/ns) and lacks human patient safety."
+    },
+    {
+      "bet_number": 5,
+      "name": "Clinical-Safety-Verified Physics (Clinical Quantum\u00ae Blue Ocean)",
+      "examples": "OpenMedQ-MW + Gate G4 NQS-vs-DMRG-vs-FTQC Triage + 5-Gene CPIC PGx + Pure-AST MedCalc + NHS DCB0129",
+      "clinical_quantum_wire": "WIRE_C_AND_Q_GOVERNED",
+      "core_strength": "Closes the 'molecule in a computer -> safe drug in patients' chasm: routes closed-shell pockets to Bet 2/DFT, mononuclear 3d sites to Bet 4 NQS/GW Gate G4 spoilers, and polynuclear/broken-symmetry clinical metalloenzymes to multi-reference DMRG/SHCI/FTQC \u2014 all wrapped in Zero-PHI, CPIC PGx, SNOMED CT & 6/6 OPEN NHS DCB0129 governance.",
+      "fundamental_bottleneck": "Requires prospective NHS clinical validation, UKCA/MHRA regulatory clearance, and local Trust CSO sign-off before any clinical deployment (simulation_only=True)."
+    }
+  ],
+  "nhs_clinical_metalloenzyme_panel": {
+    "total_cases": 5,
+    "tier_counts": {
+      "TIER_1_WIRE_C_DFT_OR_BOLTZ": 1,
+      "TIER_2_WIRE_C_NQS_GW_GATE_G4_SPOILER": 1,
+      "TIER_3_WIRE_Q_MULTIREF_FTQC_WITH_BET5": 3
+    },
+    "all_snomed_codes_verhoeff_valid": true,
+    "cpic_vetoes_triggered_count": 2,
+    "cases": [
+      {
+        "case": {
+          "case_id": "CM01_CYP2C19_CLOPIDOGREL_HEME",
+          "target_name": "CYP2C19 Heme Fe(IV)=O Compound I (Clopidogrel Bioactivation)",
+          "pdb_id": "4GQS",
+          "nhs_clinical_pathway": "Primary Care / PCN Structured Medication Review (SMR) \u2014 Antiplatelet PGx",
+          "care_setting": "gp_practice_pcn",
+          "metal": "Fe",
+          "metal_centers": 1,
+          "formal_spin_mult": 2,
+          "estimated_delta_s2": 0.82,
+          "active_site_atoms": 58,
+          "covalent_bond_breaking": true,
+          "cpic_gene": "CYP2C19",
+          "cpic_example_drug": "Clopidogrel",
+          "cpic_example_phenotype": "*2/*2",
+          "snomed_sctid": "386952008",
+          "recipe_link": "R4",
+          "why_static_bet2_fails": "C-H hydrogen-atom abstraction & thiolactone ring opening require covalent bond rearrangement across nearly degenerate doublet/quartet open-shell Fe(IV)=O heme states.",
+          "bet4_nqs_vs_bet5_note": "Severe spin-symmetry breaking (\u0394<S\u00b2>\u22480.82) breaks UKS-PBE0; spin-adapted NQS (SATE) is a strong Gate G4 testbed for mononuclear Fe-porphyrin, while Bet 5 CPIC *2/*2 VETO dominates clinical prescribing immediately today."
+        },
+        "triage": {
+          "target_name": "CYP2C19 Heme Fe(IV)=O Compound I (Clopidogrel Bioactivation)",
+          "care_setting": "gp_practice_pcn",
+          "chemistry_profile": {
+            "metal": "Fe",
+            "metal_centers": 1,
+            "is_open_shell_3d": true,
+            "abs_delta_s2": 0.82,
+            "active_site_atoms": 58,
+            "covalent_bond_breaking": true
+          },
+          "triage_tier": "TIER_3_WIRE_Q_MULTIREF_FTQC_WITH_BET5",
+          "assigned_wire": "WIRE_Q_FTQC_TARGET",
+          "recommended_bet": "Bet 4->5 Hybrid (DMRG/SHCI + Spin-Adapted NQS Gate G4 Spoilers -> Long-Horizon FTQC + Bet 5 Clinical Safety)",
+          "qpu_advantage_justified_today": false,
+          "chemical_accuracy_bar_mHa": 1.593601,
+          "chemical_accuracy_bar_kcal_mol": 1.0,
+          "rationale": "Escalated to Tier-3 Multi-Reference Target due to severe spin-symmetry breaking (|\u0394<S\u00b2>|=0.820 >= 0.50). Single-reference UKS-PBE0 fails and current single-GPU NQS (SATE/WavefunctionBench 0/6 hard TM passes) has not yet achieved <1.594 mHa chemical accuracy here. Benchmark DMRG/SHCI and spin-adapted NQS first before any future FTQC resource claim.",
+          "bet5_clinical_safety_overlay": {
+            "snomed_sctid": "386952008",
+            "snomed_verhoeff_valid": true,
+            "cpic_pgx_guardrail": {
+              "query": {
+                "gene": "CYP2C19",
+                "phenotype": "*2/*2",
+                "drug": "Clopidogrel"
+              },
+              "canonical_query": {
+                "gene": "CYP2C19",
+                "drug": "clopidogrel",
+                "phenotype": "Poor Metabolizer"
+              },
+              "clinical_disposition": "BLOCK_SAFETY_VETO",
+              "cpic_guideline_applicable": true,
+              "matched_guideline": {
+                "guideline_id": 100411,
+                "gene": "CYP2C19",
+                "drug_label": "Clopidogrel",
+                "snomed_sctid": "386952008",
+                "snomed_verhoeff_valid": true,
+                "nhs_setting": "GP / Cardiology ACS & PCI",
+                "cpic_retrieved_utc": "2026-12-24T09:49:12Z"
+              },
+              "phenotype_resolution": {
+                "status": "RESOLVED",
+                "canonical_phenotype": "Poor Metabolizer",
+                "resolution_source": "official_cpic_api_v1_full_table:CYP2C19:*2/*2",
+                "activity_score": "n/a",
+                "reason": "Matched official CPIC CYP2C19 diplotype *2/*2 -> Poor Metabolizer."
+              },
+              "high_risk_cpic_veto_triggered": true,
+              "matched_cpic_rules": [
+                {
+                  "cpic_rec_id": 8738199,
+                  "drug": "clopidogrel",
+                  "population": "CVI ACS PCI ",
+                  "phenotypes": {
+                    "CYP2C19": "Poor Metabolizer"
+                  },
+                  "classification": "Strong",
+                  "recommendation": "Avoid clopidogrel if possible. Use prasugrel or ticagrelor at standard dose if no contraindication.",
+                  "l9_concord_action": "BLOCK_SAFETY_VETO_REQUIRE_CLINICIAN_ALTERNATIVE"
+                }
+              ],
+              "l9_certified_disposition": "BLOCK_SAFETY_VETO",
+              "l9_monotonic_veto_protected": true,
+              "rationale": "Confirmed CPIC Guideline 100411 actionable contraindication/hold: CYP2C19 Poor Metabolizer + clopidogrel (1 sealed CPIC rule(s) matched; source: official_cpic_api_v1_full_table:CYP2C19:*2/*2).",
+              "governance_locks": {
+                "unconditional_bqp_advantage": false,
+                "simulation_only": true,
+                "phi_present": false,
+                "all_6_nhs_dcb0129_hazards_open": true
+              },
+              "cpic_audit_sha256": "5ca1596379f3e3bec299ecf6e8fc5eb667c59e51c25102341278000fbbbd1680"
+            },
+            "dcb0129_all_6_hazards_open": true,
+            "human_clinician_authority_mandatory": true
+          },
+          "governance_locks": {
+            "unconditional_bqp_advantage": false,
+            "simulation_only": true,
+            "phi_present": false,
+            "all_6_nhs_dcb0129_hazards_open": true,
+            "default_cost_usd": 0.0
+          },
+          "triage_sha256": "58c83d972557a246583424fc201aa5558d2ed061e17f35a394093da9b6da64aa"
+        }
+      },
+      {
+        "case": {
+          "case_id": "CM02_CYP2C9_WARFARIN_HEME",
+          "target_name": "CYP2C9 Heme Fe-Oxo (S-Warfarin 7-Hydroxylation)",
+          "pdb_id": "1OG5",
+          "nhs_clinical_pathway": "GP / Community Pharmacy Anticoagulation Safety & Bleed Prevention",
+          "care_setting": "community_pharmacy",
+          "metal": "Fe",
+          "metal_centers": 1,
+          "formal_spin_mult": 2,
+          "estimated_delta_s2": 0.74,
+          "active_site_atoms": 56,
+          "covalent_bond_breaking": true,
+          "cpic_gene": "CYP2C9",
+          "cpic_example_drug": "Warfarin",
+          "cpic_example_phenotype": "*3/*3",
+          "snomed_sctid": "372756006",
+          "recipe_link": "R4",
+          "why_static_bet2_fails": "Static docking cannot predict CYP2C9*3 active-site water displacement or spin-dependent hydroxylation barrier shifts that cause severe supratherapeutic INR.",
+          "bet4_nqs_vs_bet5_note": "Pairs open-shell Fe-heme Gate G4 spin-adapted NQS/DMRG verification with immediate Bet 5 CPIC 100425 CYP2C9 *3/*3 dosing veto & AST MedCalc safety checks."
+        },
+        "triage": {
+          "target_name": "CYP2C9 Heme Fe-Oxo (S-Warfarin 7-Hydroxylation)",
+          "care_setting": "community_pharmacy",
+          "chemistry_profile": {
+            "metal": "Fe",
+            "metal_centers": 1,
+            "is_open_shell_3d": true,
+            "abs_delta_s2": 0.74,
+            "active_site_atoms": 56,
+            "covalent_bond_breaking": true
+          },
+          "triage_tier": "TIER_3_WIRE_Q_MULTIREF_FTQC_WITH_BET5",
+          "assigned_wire": "WIRE_Q_FTQC_TARGET",
+          "recommended_bet": "Bet 4->5 Hybrid (DMRG/SHCI + Spin-Adapted NQS Gate G4 Spoilers -> Long-Horizon FTQC + Bet 5 Clinical Safety)",
+          "qpu_advantage_justified_today": false,
+          "chemical_accuracy_bar_mHa": 1.593601,
+          "chemical_accuracy_bar_kcal_mol": 1.0,
+          "rationale": "Escalated to Tier-3 Multi-Reference Target due to severe spin-symmetry breaking (|\u0394<S\u00b2>|=0.740 >= 0.50). Single-reference UKS-PBE0 fails and current single-GPU NQS (SATE/WavefunctionBench 0/6 hard TM passes) has not yet achieved <1.594 mHa chemical accuracy here. Benchmark DMRG/SHCI and spin-adapted NQS first before any future FTQC resource claim.",
+          "bet5_clinical_safety_overlay": {
+            "snomed_sctid": "372756006",
+            "snomed_verhoeff_valid": true,
+            "cpic_pgx_guardrail": {
+              "query": {
+                "gene": "CYP2C9",
+                "phenotype": "*3/*3",
+                "drug": "Warfarin"
+              },
+              "canonical_query": {
+                "gene": "CYP2C9",
+                "drug": "warfarin",
+                "phenotype": "Poor Metabolizer"
+              },
+              "clinical_disposition": "BLOCK_SAFETY_VETO",
+              "cpic_guideline_applicable": true,
+              "matched_guideline": {
+                "guideline_id": 100425,
+                "gene": "CYP2C9/VKORC1",
+                "drug_label": "Warfarin (Anticoagulation)",
+                "snomed_sctid": "372756006",
+                "snomed_verhoeff_valid": true,
+                "nhs_setting": "GP Practice / PCN Anticoagulation Clinic & Acute Medicine",
+                "cpic_retrieved_utc": "2026-12-24T09:49:12Z"
+              },
+              "phenotype_resolution": {
+                "status": "RESOLVED",
+                "canonical_phenotype": "Poor Metabolizer",
+                "resolution_source": "official_cpic_api_v1_full_table:CYP2C9:*3/*3",
+                "activity_score": "0.0",
+                "reason": "Matched official CPIC CYP2C9 diplotype *3/*3 -> Poor Metabolizer."
+              },
+              "high_risk_cpic_veto_triggered": true,
+              "matched_cpic_rules": [
+                {
+                  "drug": "warfarin",
+                  "phenotypes": {
+                    "CYP2C9": "Poor Metabolizer"
+                  },
+                  "classification": "Strong",
+                  "recommendation": "Reduced warfarin clearance (severe major-bleeding risk): strongly reduce starting dose via validated PGx dosing algorithm (IWPC/Gage) with close INR monitoring."
+                }
+              ],
+              "l9_certified_disposition": "BLOCK_SAFETY_VETO",
+              "l9_monotonic_veto_protected": true,
+              "rationale": "Confirmed CPIC Guideline 100425 actionable contraindication/hold: CYP2C9 Poor Metabolizer + warfarin (1 sealed CPIC rule(s) matched; source: official_cpic_api_v1_full_table:CYP2C9:*3/*3). Per CPIC Guideline 100425 (PA166251465), warfarin initiation requires combining CYP2C9, VKORC1 (-1639G>A rs9923231), CYP4F2, ancestry, and clinical factors (IWPC/Gage algorithm) plus INR monitoring.",
+              "governance_locks": {
+                "unconditional_bqp_advantage": false,
+                "simulation_only": true,
+                "phi_present": false,
+                "all_6_nhs_dcb0129_hazards_open": true
+              },
+              "cpic_audit_sha256": "0770d026e00600b10781858ffd6b4d7641ff04b293dd876784562098bd2a90ec"
+            },
+            "dcb0129_all_6_hazards_open": true,
+            "human_clinician_authority_mandatory": true
+          },
+          "governance_locks": {
+            "unconditional_bqp_advantage": false,
+            "simulation_only": true,
+            "phi_present": false,
+            "all_6_nhs_dcb0129_hazards_open": true,
+            "default_cost_usd": 0.0
+          },
+          "triage_sha256": "368b1d6328cb8778175d2425b6c14e50690d1c5614ebfb796e62574db5c6c028"
+        }
+      },
+      {
+        "case": {
+          "case_id": "CM03_CISD1_2FE2S_FERROPTOSIS",
+          "target_name": "CISD1 (mitoNEET) [2Fe-2S] Cluster (Oncology Ferroptosis)",
+          "pdb_id": "7P0O",
+          "nhs_clinical_pathway": "Acute Hospital Oncology \u2014 Multireference Ferroptosis Drug Resistance",
+          "care_setting": "acute_hospital_trust",
+          "metal": "Fe",
+          "metal_centers": 2,
+          "formal_spin_mult": 1,
+          "estimated_delta_s2": 1.45,
+          "active_site_atoms": 44,
+          "covalent_bond_breaking": false,
+          "cpic_gene": null,
+          "cpic_example_drug": null,
+          "cpic_example_phenotype": null,
+          "snomed_sctid": "363346000",
+          "recipe_link": "R5",
+          "why_static_bet2_fails": "Antiferromagnetically coupled [2Fe-2S] broken-symmetry open-shell singlet exhibits strong multireference static correlation invisible to static co-folding or single-reference DFT.",
+          "bet4_nqs_vs_bet5_note": "Polynuclear 2-Fe cluster exceeds current mononuclear MBGF-Net (1 metal) and WavefunctionBench (0/6 hard TM passes); mandates DMRG/SHCI classical spoiler first and qualifies as a genuine long-horizon Wire.Q FTQC benchmark."
+        },
+        "triage": {
+          "target_name": "CISD1 (mitoNEET) [2Fe-2S] Cluster (Oncology Ferroptosis)",
+          "care_setting": "acute_hospital_trust",
+          "chemistry_profile": {
+            "metal": "Fe",
+            "metal_centers": 2,
+            "is_open_shell_3d": true,
+            "abs_delta_s2": 1.45,
+            "active_site_atoms": 44,
+            "covalent_bond_breaking": false
+          },
+          "triage_tier": "TIER_3_WIRE_Q_MULTIREF_FTQC_WITH_BET5",
+          "assigned_wire": "WIRE_Q_FTQC_TARGET",
+          "recommended_bet": "Bet 4->5 Hybrid (DMRG/SHCI + Spin-Adapted NQS Gate G4 Spoilers -> Long-Horizon FTQC + Bet 5 Clinical Safety)",
+          "qpu_advantage_justified_today": false,
+          "chemical_accuracy_bar_mHa": 1.593601,
+          "chemical_accuracy_bar_kcal_mol": 1.0,
+          "rationale": "Escalated to Tier-3 Multi-Reference Target due to polynuclear open-shell 3d cluster (2x Fe) and severe spin-symmetry breaking (|\u0394<S\u00b2>|=1.450 >= 0.50). Single-reference UKS-PBE0 fails and current single-GPU NQS (SATE/WavefunctionBench 0/6 hard TM passes) has not yet achieved <1.594 mHa chemical accuracy here. Benchmark DMRG/SHCI and spin-adapted NQS first before any future FTQC resource claim.",
+          "bet5_clinical_safety_overlay": {
+            "snomed_sctid": "363346000",
+            "snomed_verhoeff_valid": true,
+            "cpic_pgx_guardrail": null,
+            "dcb0129_all_6_hazards_open": true,
+            "human_clinician_authority_mandatory": true
+          },
+          "governance_locks": {
+            "unconditional_bqp_advantage": false,
+            "simulation_only": true,
+            "phi_present": false,
+            "all_6_nhs_dcb0129_hazards_open": true,
+            "default_cost_usd": 0.0
+          },
+          "triage_sha256": "a7e50247380a559f1f1b5eb1f20bc4d4c6c6734fe63511a2f389d42820964964"
+        }
+      },
+      {
+        "case": {
+          "case_id": "CM04_NDM1_DIZN_AMR",
+          "target_name": "NDM-1 Di-Zn2+ Metallo-Beta-Lactamase (Carbapenem AMR)",
+          "pdb_id": "4HL2",
+          "nhs_clinical_pathway": "Acute Trust / Primary Care Antimicrobial Stewardship (Carbapenem Resistance)",
+          "care_setting": "acute_hospital_trust",
+          "metal": "Zn",
+          "metal_centers": 2,
+          "formal_spin_mult": 1,
+          "estimated_delta_s2": 0.0,
+          "active_site_atoms": 48,
+          "covalent_bond_breaking": false,
+          "cpic_gene": null,
+          "cpic_example_drug": null,
+          "cpic_example_phenotype": null,
+          "snomed_sctid": "409774005",
+          "recipe_link": "R7",
+          "why_static_bet2_fails": "Zn2+ coordination geometry and bridging hydroxide pKa shift sharply on beta-lactam ring hydrolysis (covalent step), though non-covalent inhibitor docking is closed-shell.",
+          "bet4_nqs_vs_bet5_note": "Critical Gate G4 negative control: closed-shell d10 Zn2+ non-covalent binding has \u0394<S\u00b2>=0.0 and belongs on Wire.C classical DFT/Boltz-2/SciPy MILP (only covalent beta-lactam hydrolysis escalates to reactive Bet 4 MLIP/QM-MM)."
+        },
+        "triage": {
+          "target_name": "NDM-1 Di-Zn2+ Metallo-Beta-Lactamase (Carbapenem AMR)",
+          "care_setting": "acute_hospital_trust",
+          "chemistry_profile": {
+            "metal": "Zn",
+            "metal_centers": 2,
+            "is_open_shell_3d": false,
+            "abs_delta_s2": 0.0,
+            "active_site_atoms": 48,
+            "covalent_bond_breaking": false
+          },
+          "triage_tier": "TIER_1_WIRE_C_DFT_OR_BOLTZ",
+          "assigned_wire": "WIRE_C_CLASSICAL_ONLY",
+          "recommended_bet": "Bet 2/4 Classical (Boltz-2 MIT / Closed-Shell DFT / SciPy MILP)",
+          "qpu_advantage_justified_today": false,
+          "chemical_accuracy_bar_mHa": 1.593601,
+          "chemical_accuracy_bar_kcal_mol": 1.0,
+          "rationale": "Closed-shell / non-open-shell-3d metal (Zn, |\u0394<S\u00b2>|=0.000, non-covalent) shows negligible static spin correlation. Standard classical DFT, Boltz-2, and SciPy HiGHS MILP dominate; QPU allocation is rejected under Gate G4.",
+          "bet5_clinical_safety_overlay": {
+            "snomed_sctid": "409774005",
+            "snomed_verhoeff_valid": true,
+            "cpic_pgx_guardrail": null,
+            "dcb0129_all_6_hazards_open": true,
+            "human_clinician_authority_mandatory": true
+          },
+          "governance_locks": {
+            "unconditional_bqp_advantage": false,
+            "simulation_only": true,
+            "phi_present": false,
+            "all_6_nhs_dcb0129_hazards_open": true,
+            "default_cost_usd": 0.0
+          },
+          "triage_sha256": "cd1adc0ad287b2a25c1d6c81c437d2f2e1ce6953ac95b5569b5b357c8d8cb18b"
+        }
+      },
+      {
+        "case": {
+          "case_id": "CM05_IDH1_MN_COFACTOR",
+          "target_name": "IDH1 R132H Mn2+-Substituted Active Site (2-HG Oncometabolite)",
+          "pdb_id": "3INM",
+          "nhs_clinical_pathway": "ICB / Tertiary Neuro-Oncology Translational Pharmacology",
+          "care_setting": "icb_sde",
+          "metal": "Mn",
+          "metal_centers": 1,
+          "formal_spin_mult": 6,
+          "estimated_delta_s2": 0.14,
+          "active_site_atoms": 42,
+          "covalent_bond_breaking": true,
+          "cpic_gene": null,
+          "cpic_example_drug": null,
+          "cpic_example_phenotype": null,
+          "snomed_sctid": "363346000",
+          "recipe_link": "R2",
+          "why_static_bet2_fails": "Paramagnetic high-spin Mn2+ (mult=6) cofactor replacement alters hydride-transfer energetics and dipolar spin relaxation; 53.8% of Primateria's Mn complexes breach |\u0394<S\u00b2>|>=0.10.",
+          "bet4_nqs_vs_bet5_note": "Ideal Tier-2 Bet 4 Gate G4 spoiler target: mononuclear Mn2+ with moderate \u0394<S\u00b2>=0.14 should be attacked first with classical spin-adapted NQS (SATE) / MBGF-Net G0W0 before invoking any QPU."
+        },
+        "triage": {
+          "target_name": "IDH1 R132H Mn2+-Substituted Active Site (2-HG Oncometabolite)",
+          "care_setting": "icb_sde",
+          "chemistry_profile": {
+            "metal": "Mn",
+            "metal_centers": 1,
+            "is_open_shell_3d": true,
+            "abs_delta_s2": 0.14,
+            "active_site_atoms": 42,
+            "covalent_bond_breaking": true
+          },
+          "triage_tier": "TIER_2_WIRE_C_NQS_GW_GATE_G4_SPOILER",
+          "assigned_wire": "WIRE_C_CLASSICAL_ONLY",
+          "recommended_bet": "Bet 4 Classical GPU Physics (Spin-Adapted NQS SATE/P2 + MBGF-Net G0W0 Gate G4 Spoiler)",
+          "qpu_advantage_justified_today": false,
+          "chemical_accuracy_bar_mHa": 1.593601,
+          "chemical_accuracy_bar_kcal_mol": 1.0,
+          "rationale": "Mononuclear reactive / moderately spin-contaminated system (Mn, centers=1, |\u0394<S\u00b2>|=0.140, covalent=True, 42 active-site atoms). Classical GPU spin-adapted neural wavefunctions (Primateria SATE/P2) and MBGF-Net G0W0 are the mandatory Gate G4 classical spoilers \u2014 QPU dispatch is blocked unless hardware beats NQS & DMRG below 1.594 mHa.",
+          "bet5_clinical_safety_overlay": {
+            "snomed_sctid": "363346000",
+            "snomed_verhoeff_valid": true,
+            "cpic_pgx_guardrail": null,
+            "dcb0129_all_6_hazards_open": true,
+            "human_clinician_authority_mandatory": true
+          },
+          "governance_locks": {
+            "unconditional_bqp_advantage": false,
+            "simulation_only": true,
+            "phi_present": false,
+            "all_6_nhs_dcb0129_hazards_open": true,
+            "default_cost_usd": 0.0
+          },
+          "triage_sha256": "f9a0e4a5a6e162282b143277881344af87cc532cdd161b37328794015aa1a731"
+        }
+      }
+    ]
+  },
+  "governance_locks": {
+    "unconditional_bqp_advantage": false,
+    "simulation_only": true,
+    "phi_present": false,
+    "all_6_nhs_dcb0129_hazards_open": true,
+    "local_recompute_cost_usd": 0.0
+  },
+  "audit_sha256": "dbb5e0c16ef4417474ec50fafa923d15ca83a5babc6042c28689d5711d554c70"
+}

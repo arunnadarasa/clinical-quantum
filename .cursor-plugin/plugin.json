@@ -1,7 +1,7 @@
 {
   "name": "clinical-quantum",
   "version": "1.8.0",
-  "description": "Clinical Quantum® — Open-source NHS Clinical Quantum Middleware (OpenMedQ-MW), Q-Rattle 2.3 verified language (q-rattlec), 8-Gate Safety Harness, Typed Knowledge Graph, 14-Tool MCP Server, hardened Zero-PHI & pure-AST MedCalc sandbox, 5-gene 24,663-diplotype CPIC (incl. Warfarin/Co-codamol/DPYD-AS), PhysioNet PTB-XL + LUDB 200-ECG flat-T abstention, live MQT QCEC (>8q)/PyZX, Layer-9 ACCORD/CONCORD/RADAR governance, 34 zero-PII bio-AI & quantum skills, and fail-closed Zero-PHI + $0.00 FinOps safety hooks.",
+  "description": "Clinical Quantum® — Open-source NHS Clinical Quantum Middleware (OpenMedQ-MW), Q-Rattle 2.3 verified language (q-rattlec), 8-Gate Safety Harness, Typed Knowledge Graph, 15-Tool MCP Server, hardened Zero-PHI & pure-AST MedCalc sandbox, 5-gene 24,663-diplotype CPIC (incl. Warfarin/Co-codamol/DPYD-AS), PhysioNet PTB-XL + LUDB 200-ECG flat-T abstention, live MQT QCEC (>8q)/PyZX, Layer-9 ACCORD/CONCORD/RADAR governance, 35 zero-PII bio-AI, neural-physics & quantum skills, and fail-closed Zero-PHI + $0.00 FinOps safety hooks.",
   "author": {
     "name": "Arun Nadarasa"
   },

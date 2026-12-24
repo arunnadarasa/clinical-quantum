@@ -306,14 +306,14 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
 
 def test_all_16_class41_katas_23_skills_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
-    assert len(katas) == 17
+    assert len(katas) == 18
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     for k in katas:
         proc = subprocess.run([sys.executable, str(k)], capture_output=True, text=True, env=env, timeout=30)
         assert proc.returncode == 0, proc.stderr
 
     skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-    assert len(skills) == 34, f"Expected 34 SKILL.md files, found {len(skills)}"
+    assert len(skills) == 35, f"Expected 35 SKILL.md files, found {len(skills)}"
     for sk in skills:
         txt = sk.read_text(encoding="utf-8")
         assert txt.startswith("---\n"), f"{sk} missing YAML frontmatter"
@@ -772,7 +772,7 @@ def test_v100_nhs_sensing_qrb125_ir50_rlvr_mcp_sde_gate_and_vsix() -> None:
     replies = [json.loads(line) for line in out_buf.getvalue().decode("utf-8").splitlines() if line.strip()]
     assert len(replies) == 4
     assert replies[0]["result"]["serverInfo"]["name"] == "clinical-quantum-mcp"
-    assert len(replies[1]["result"]["tools"]) == 14
+    assert len(replies[1]["result"]["tools"]) == 15
     assert json.loads(replies[2]["result"]["content"][0]["text"])["compiled"] is True
     assert json.loads(replies[3]["result"]["content"][0]["text"])["verhoeff_valid"] is False
 
@@ -1391,11 +1391,11 @@ def test_v180_security_hardening_5gene_cpic_ecg_abstention_and_anti_drift() -> N
     assert "28/28" not in (ROOT / "docs" / "workbench" / "index.html").read_text(encoding="utf-8")
 
 
-def test_all_34_public_skills_frontmatter_and_bio_ai_pack() -> None:
-    """Verify all 34 Apache-2.0 agentskills.io SKILL.md files (incl. 8 Bio-AI skills, cq-qureka & cq-qperfect-mimiq)."""
+def test_all_35_public_skills_frontmatter_and_bio_ai_pack() -> None:
+    """Verify all 35 Apache-2.0 agentskills.io SKILL.md files (incl. 9 Bio-AI/NQS skills, cq-qureka & cq-qperfect-mimiq)."""
     skills_dir = ROOT / "skills"
     skill_files = sorted(skills_dir.glob("*/SKILL.md"))
-    assert len(skill_files) == 34, f"Expected 34 skills, found {len(skill_files)}"
+    assert len(skill_files) == 35, f"Expected 35 skills, found {len(skill_files)}"
 
     expected_bio_ai = {
         "cq-alphagenome",
@@ -1405,6 +1405,7 @@ def test_all_34_public_skills_frontmatter_and_bio_ai_pack() -> None:
         "cq-biohub-esm",
         "cq-arc-evo2-bridge",
         "cq-cheminformatics-boltz",
+        "cq-primateria-nqs",
         "cq-clinical-evidence-trials",
     }
     found_names = {p.parent.name for p in skill_files}
@@ -1427,9 +1428,10 @@ def test_all_34_public_skills_frontmatter_and_bio_ai_pack() -> None:
     # Verify GitHub Pages portal exposes the new Bio-AI & Genomics (8) skill filter
     docs_html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     assert 'data-cat="bioai"' in docs_html
-    assert "All 34 Skills" in docs_html
+    assert "All 35 Skills" in docs_html
     assert "<code>cq-qureka</code>" in docs_html
     assert "<code>cq-qperfect-mimiq</code>" in docs_html
+    assert "<code>cq-primateria-nqs</code>" in docs_html
     for name in sorted(expected_bio_ai):
         assert f"<code>{name}</code>" in docs_html, f"{name} missing from docs/index.html"
 
@@ -1598,7 +1600,7 @@ def test_v190_knowledge_graph_8gate_harness_and_14tool_mcp() -> None:
     assert s["node_type_counts"]["CareSetting"] == 5
     assert s["node_type_counts"]["SNOMEDPreset"] == 8
     assert s["node_type_counts"]["CPICGuideline"] == 7
-    assert s["node_type_counts"]["BioAISkill"] == 8
+    assert s["node_type_counts"]["BioAISkill"] == 9
     assert s["node_type_counts"]["QuantumSkill"] == 26
     assert s["node_type_counts"]["ClinicalRecipe"] == 10
     assert s["node_type_counts"]["BiotechModality"] == 27
@@ -1650,8 +1652,8 @@ def test_v190_knowledge_graph_8gate_harness_and_14tool_mcp() -> None:
     sarif = render_harness_sarif(rep1)
     assert sarif["version"] == "2.1.0" and len(sarif["runs"][0]["results"]) == 0
 
-    # 4. Upgraded 14-Tool MCP Server + Fixed generate_dcb0129_pack JSON + Resources + Prompts
-    assert len(MCP_TOOLS_MANIFEST) == 14
+    # 4. Upgraded 15-Tool MCP Server + Fixed generate_dcb0129_pack JSON + Resources + Prompts
+    assert len(MCP_TOOLS_MANIFEST) == 15
     assert len(MCP_RESOURCES_MANIFEST) == 4
     assert len(MCP_PROMPTS_MANIFEST) == 2
 
@@ -1682,6 +1684,7 @@ def test_v190_knowledge_graph_8gate_harness_and_14tool_mcp() -> None:
         (12, "estimate_multivendor_finops", {"vendor_model": "iqm_resonance_cr", "backend": "sirius:mock", "est_runtime_s": 10.0}),
         (13, "run_clinical_harness", {"format": "markdown"}),
         (14, "query_knowledge_graph", {"action": "pathway_audit", "care_setting": "gp_practice_pcn", "recipe_id": "R4"}),
+        (15, "evaluate_metalloenzyme_nqs_gate", {"mode": "triage", "target_name": "CYP2C19 Fe-Heme", "metal": "Fe", "metal_centers": 1, "delta_s2": 0.82, "covalent_bond_breaking": True, "cpic_gene": "CYP2C19", "cpic_drug": "Clopidogrel", "cpic_phenotype": "*2/*2", "snomed_sctid": "386952008"}),
     ):
         resp = srv.handle_message(
             {"jsonrpc": "2.0", "id": call_id, "method": "tools/call", "params": {"name": tname, "arguments": targs}}
@@ -1747,6 +1750,52 @@ def test_qureka_live_garnet_mimiq_idh1_receipt_recomputes_from_raw_counts() -> N
     mimiq = rec["run_1_qperfect_mimiq_64q"]
     assert mimiq["qubits_used"] == 64 and mimiq["analysis"]["exact_return_hits"] == 1000
     assert rec["pre_flight_formal_verification"]["anti_cancellation_barriers_enforced"] is True
+
+
+def test_v192_primateria_bet4_bet5_metalloenzyme_nqs_gate() -> None:
+    """Verify Bet 4->5 Primateria 1,240 open-shell 3d GW/NQS Gate G4 audit, receipt parity, triage & KG link."""
+    from clinical_quantum import (
+        build_clinical_quantum_knowledge_graph,
+        run_primateria_bet4_bet5_audit,
+        triage_metalloenzyme_bet4_bet5,
+    )
+
+    a1 = run_primateria_bet4_bet5_audit()
+    a2 = run_primateria_bet4_bet5_audit()
+    assert a1["audit_sha256"] == a2["audit_sha256"]
+
+    rec_path = ROOT / "src" / "clinical_quantum" / "data" / "v192_primateria_bet4_bet5_nqs_receipt.json"
+    assert rec_path.is_file()
+    sealed = json.loads(rec_path.read_text(encoding="utf-8"))
+    assert sealed["audit_sha256"] == a1["audit_sha256"]
+
+    ds = a1["dataset_audit_1240_complexes"]
+    assert ds["total_complexes"] == 1240
+    assert ds["spin_contamination_ge_0_10_count"] == 358
+    assert ds["severe_spin_breaking_ge_0_50_count"] == 124
+    assert ds["broken_symmetry_singlets_count"] == 84
+    assert a1["deterministic_id_vs_ood_ridge_baseline"]["channels"]["alpha"]["clears_1kcal_chemical_accuracy"] is False
+    assert a1["nhs_clinical_metalloenzyme_panel"]["all_snomed_codes_verhoeff_valid"] is True
+    assert a1["nhs_clinical_metalloenzyme_panel"]["cpic_vetoes_triggered_count"] == 2
+    assert a1["governance_locks"]["unconditional_bqp_advantage"] is False
+    assert a1["governance_locks"]["all_6_nhs_dcb0129_hazards_open"] is True
+
+    # Zero-PHI guard enforced on triage
+    with pytest.raises(PHIViolationError):
+        triage_metalloenzyme_bet4_bet5(target_name="Patient 943 476 5919 CYP2C19", metal="Fe")
+
+    # Verify all 3 routing tiers cleanly
+    t1 = triage_metalloenzyme_bet4_bet5(target_name="NDM-1 non-covalent", metal="Zn", metal_centers=2, delta_s2=0.0)
+    t2 = triage_metalloenzyme_bet4_bet5(target_name="IDH1 Mn2+", metal="Mn", metal_centers=1, delta_s2=0.14, covalent_bond_breaking=True)
+    t3 = triage_metalloenzyme_bet4_bet5(target_name="CISD1 [2Fe-2S]", metal="Fe", metal_centers=2, delta_s2=1.45)
+    assert t1["triage_tier"] == "TIER_1_WIRE_C_DFT_OR_BOLTZ"
+    assert t2["triage_tier"] == "TIER_2_WIRE_C_NQS_GW_GATE_G4_SPOILER"
+    assert t3["triage_tier"] == "TIER_3_WIRE_Q_MULTIREF_FTQC_WITH_BET5"
+
+    # KG links Primateria skill & Gate G4 NQS classical spoiler
+    kg = build_clinical_quantum_knowledge_graph()
+    assert kg.get_node("skill:cq-primateria-nqs") is not None
+    assert kg.get_node("spoiler:primateria_sate_mbgfnet_nqs_gw") is not None
 
 
 def test_zero_leak_privacy_firewall_across_entire_public_repo() -> None:

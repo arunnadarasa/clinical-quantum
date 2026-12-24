@@ -24,6 +24,10 @@ from clinical_quantum.harness import (
 from clinical_quantum.knowledge_graph import build_clinical_quantum_knowledge_graph
 from clinical_quantum.mcp_server import run_stdio_mcp_server
 from clinical_quantum.medgemma_rlvr import build_medgemma2_qrattle_dataset, export_medgemma2_dataset_jsonl
+from clinical_quantum.metalloenzyme_nqs_gate import (
+    run_primateria_bet4_bet5_audit,
+    triage_metalloenzyme_bet4_bet5,
+)
 from clinical_quantum.middleware import run_middleware_adversarial_self_test
 from clinical_quantum.proof_inventory import audit_lean4_proof_inventory
 from clinical_quantum.provenance import build_cost_and_data_disclosure
@@ -171,7 +175,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("lsp", help="Start the zero-dependency Q-Rattle 2.3 LSP 3.17 JSON-RPC stdio server")
 
-    sub.add_parser("mcp", help="Start the zero-dependency Clinical Quantum stdio MCP server (14 tools, 4 resources & 2 prompts)")
+    sub.add_parser("mcp", help="Start the zero-dependency Clinical Quantum stdio MCP server (15 tools, 4 resources & 2 prompts)")
 
     p_har = sub.add_parser("harness", help="Run the unified 8-Gate Clinical Safety & Engineering Attestation Harness (G1-G8, $0.00)")
     p_har.add_argument("--require-external", action="store_true", help="Fail unless live external MQT QCEC, PyZX, Rust qrattlec & Lean 4 compiler all execute")
@@ -225,6 +229,23 @@ def build_parser() -> argparse.ArgumentParser:
     p_r3.add_argument("--cpic-phenotype", default="Poor Metabolizer", help="CPIC phenotype or star-allele diplotype (default: Poor Metabolizer)")
     p_r3.add_argument("--cpic-drug", default="Clopidogrel", help="Drug name (default: Clopidogrel)")
     p_r3.add_argument("--ludb", action="store_true", help="Print the sealed PhysioNet LUDB v1.0.1 (N=200) millisecond fiducial benchmark receipt")
+
+    p_mnqs = sub.add_parser(
+        "metalloenzyme-nqs",
+        help="Run Bet 4->5 Primateria 1,240 open-shell 3d transition-metal GW/NQS Gate G4 audit or triage a metalloenzyme ($0.00)",
+    )
+    p_mnqs.add_argument("--triage", action="store_true", help="Triage a single metalloenzyme target across Tier 1 (DFT/Boltz) / Tier 2 (NQS/GW) / Tier 3 (Multi-Ref/FTQC+Bet 5)")
+    p_mnqs.add_argument("--target", default="CYP2C19 Heme Fe(IV)=O", help="Zero-PHI target name for --triage")
+    p_mnqs.add_argument("--metal", default="Fe", help="Transition or bio metal symbol (e.g. Fe, Mn, Zn, Co, Cr)")
+    p_mnqs.add_argument("--centers", type=int, default=1, help="Number of metal centers in active site (default: 1)")
+    p_mnqs.add_argument("--delta-s2", type=float, default=0.82, help="Estimated |Δ<S²>| spin contamination (default: 0.82)")
+    p_mnqs.add_argument("--atoms", type=int, default=58, help="Active-site atom count (default: 58)")
+    p_mnqs.add_argument("--covalent", action="store_true", help="Set when covalent bond breaking / proton transfer occurs")
+    p_mnqs.add_argument("--cpic-gene", default=None, help="Optional Bet 5 CPIC gene (e.g. CYP2C19, CYP2C9)")
+    p_mnqs.add_argument("--cpic-drug", default=None, help="Optional Bet 5 CPIC drug (e.g. Clopidogrel, Warfarin)")
+    p_mnqs.add_argument("--cpic-phenotype", default=None, help="Optional Bet 5 CPIC phenotype/diplotype (e.g. *2/*2)")
+    p_mnqs.add_argument("--sctid", default=None, help="Optional SNOMED CT SCTID to Verhoeff-validate")
+    p_mnqs.add_argument("--setting", default="gp_practice_pcn", help="NHS care setting (default: gp_practice_pcn)")
 
     p_srv = sub.add_parser("serve", help="Serve the offline zero-dependency Docs Portal & Interactive Workbench")
     p_srv.add_argument("--host", default="127.0.0.1")
@@ -562,6 +583,28 @@ def main(argv: list[str] | None = None) -> int:
         res = summarize_rung3_real_data_suite()
         _print_json(res)
         return 0 if res["all_cpic_high_risk_vetoes_enforced"] else 1
+
+    if args.command == "metalloenzyme-nqs":
+        if args.triage:
+            _print_json(
+                triage_metalloenzyme_bet4_bet5(
+                    target_name=args.target,
+                    metal=args.metal,
+                    metal_centers=args.centers,
+                    delta_s2=args.delta_s2,
+                    active_site_atoms=args.atoms,
+                    covalent_bond_breaking=bool(args.covalent),
+                    cpic_gene=args.cpic_gene,
+                    cpic_drug=args.cpic_drug,
+                    cpic_phenotype=args.cpic_phenotype,
+                    snomed_sctid=args.sctid,
+                    care_setting=args.setting,
+                )
+            )
+            return 0
+        res = run_primateria_bet4_bet5_audit()
+        _print_json(res)
+        return 0 if res["nhs_clinical_metalloenzyme_panel"]["all_snomed_codes_verhoeff_valid"] else 1
 
     if args.command == "serve":
         docs_dir = Path(__file__).resolve().parents[2] / "docs"
