@@ -57,7 +57,7 @@
     });
   });
 
-  // 13 Agent Skills category filtering
+  // 32 Agent Skills category filtering
   var skillChips = document.querySelectorAll(".skill-filter-chip");
   var skillCards = document.querySelectorAll(".skill-card");
   skillChips.forEach(function (chip) {

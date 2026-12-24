@@ -71,7 +71,7 @@
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
-          <span class="meta-pill">v1.7.0 Closure (LUDB 200-ECG · 21,813 CPIC · Live QCEC/PyZX/Lean4 CI)</span>
+          <span class="meta-pill">v1.8.0 Hardened (Zero-PHI · Pure-AST · 5-Gene 24,663 CPIC · LUDB Abstention · 32 Skills)</span>
           <span class="meta-pill">Zero Identifiable PHI (H-MEDQ-05)</span>
           <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
           <span class="meta-pill">82 Lean 4 Theorems (0 sorry · Abstract Models)</span>
@@ -316,7 +316,7 @@ clinical-quantum serve --port 18780</pre>
         <h2>FormalGen-CQ, Frontier QEC &amp; Dec 23 Interoperability</h2>
         <p>
           Adapting <a href="https://arxiv.org/abs/2611.41809v1" target="_blank" rel="noopener"><strong>FormalGen</strong> (<code>arXiv:2611.41809v1</code>, Marom &amp; Buehler, MIT)</a>,
-          <code>formal/FormalGenCQ.lean</code> (<code>15/15</code> pure Lean 4 theorems, <code>0 sorry</code>; <code>28/28</code> total) and
+          <code>formal/FormalGenCQ.lean</code> (<code>15/15</code> pure Lean 4 theorems, <code>0 sorry</code>; part of <strong>82 theorem declarations across 6 files</strong>) and
           <code>clinical_quantum.formalgen</code> verify <strong>27 typed mechanisms</strong> (including MQSC's Dec 23 open-source <code>ibm-qdmi-device</code>,
           Google Research's 95% classical 1D/2D NMR boundary <code>arXiv:2612.28288</code>, and IBM Virtual Error Cancellation <code>arXiv:2610.12400v2</code>).
         </p>
@@ -348,8 +348,8 @@ clinical-quantum serve --port 18780</pre>
       <section id="qrattle" class="doc-section">
         <h2>Q-Rattle 2.3 (<code>q-rattlec</code>), <code>QRB-100</code> / <code>QRB-125</code> &amp; POPL / Quantum-Journal Proof Triad</h2>
         <p>
-          Hardened in <code>v0.8.0</code> against hostile peer review, <strong>Q-Rattle 2.2</strong> combines <strong>20 compile-time error classes
-          (<code>E001</code>–<code>E020</code>)</strong> and <strong>13 gate-faithful open-source quantum language emitters</strong> with a complete
+          Hardened against hostile peer review, <strong>Q-Rattle 2.3</strong> combines <strong>25 compile-time error classes
+          (<code>E001</code>–<code>E025</code>, covering frozen <code>QRB-100</code> + Day-1 NHS Sensing <code>QRB-Sense-25</code>)</strong> and <strong>13 gate-faithful open-source quantum language emitters</strong> with a complete
           three-pillar scientific proof suite (reconciled to <strong>82 Lean 4 <code>theorem</code> declarations</strong> across all 6 files, <code>0</code> lemmas, <code>0 sorry</code> — proving abstract formal model properties only; <code>CITATION.cff</code> + reproducible
           <code>clinical-quantum paper-tables --format latex</code>):
         </p>
@@ -376,10 +376,10 @@ clinical-quantum serve --port 18780</pre>
       </section>
 
       <section id="katas" class="doc-section">
-        <h2>Class-41 Learning Academy: 16 Runnable Katas (<code>$0.00</code>)</h2>
+        <h2>Class-41 Learning Academy: 17 Runnable Katas (<code>$0.00</code>)</h2>
         <p>Every kata runs offline in seconds with zero cloud spend across GP practices, community pharmacies, hospitals, and quantum labs. Filter by role:</p>
         <div class="chip-rail" role="tablist" aria-label="Filter learning katas by role" style="margin-bottom: 12px;">
-          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 16 Katas</button>
+          <button class="filter-chip kata-filter-chip active" type="button" data-track="all">All 17 Katas</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="clinician">GP, Pharmacy &amp; CCIO Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="quantum">Quantum Scientist Track</button>
           <button class="filter-chip kata-filter-chip" type="button" data-track="joint">Joint Interdisciplinary</button>
@@ -484,8 +484,8 @@ clinical-quantum serve --port 18780</pre>
           </div>
           <div class="card accent-teal kata-card" data-track="clinician">
             <span class="tag teal">K17 · Rung-3 Public De-Identified Biomedical Data</span>
-            <h3>OpenNeuro <code>ds005107</code> OPM-MEG, <code>21,813</code> Official CPIC Diplotypes, PhysioNet <code>PTB-XL</code> &amp; <code>LUDB</code> (<code>N=200</code> ms Fiducials), Live <code>MQT QCEC</code> (<code>&gt;8q</code>) &amp; <code>20/55</code> AST MedCalc</h3>
-            <p>Inspect sealed Rung-3 public de-identified datasets (zero identifiable PHI / zero live NHS systems): single-subject 64-ch OPM-MEG (<code>ds005107</code>), 480-subj TD-fNIRS metadata (<code>ds009191</code>), <strong>100.0% (<code>21,813 / 21,813</code>) official CPIC API v1 diplotype tables</strong> with 4-way clinical dispositions, PhysioNet <code>PTB-XL</code> (<code>N=40</code>, strict <code>&lt;60/&gt;100 bpm</code> <code>23/24</code> rate, <code>8/8</code> AFIB), <strong>PhysioNet <code>LUDB v1.0.1</code> (<code>N=200</code> cardiologist-annotated 500 Hz 12-lead ECGs</strong>; strict <code>dev 1–100</code> / untouched held-out <code>test 101–200</code> AHA <code>0.05–40 Hz</code> QRS MAE <code>5.34 ms</code>, QT MAE <code>12.95 ms</code> vs 12-lead median; <code>100 Hz</code>, global-extremum &amp; worst-5 errors preserved openly), live external <code>MQT QCEC</code> (<code>12q</code>/<code>16q</code> DD) + <code>PyZX</code> (<code>12→4</code> T-gates), and <code>400/400</code> AST on <code>20/55</code> calculators (<code>400/1,100</code> rows, pre-extracted entities; not comparable to 30-row free-text LLM eval).</p>
+            <h3>OpenNeuro <code>ds005107</code> OPM-MEG, <code>24,663</code> Official 5-Gene CPIC Diplotypes, PhysioNet <code>PTB-XL</code> &amp; <code>LUDB</code> (<code>N=200</code> + Flat-T Abstention), Live <code>MQT QCEC</code> (<code>&gt;8q</code>) &amp; <code>20/55</code> AST MedCalc</h3>
+            <p>Inspect sealed Rung-3 public de-identified datasets (zero identifiable PHI / zero live NHS systems): single-subject 64-ch OPM-MEG (<code>ds005107</code>), 480-subj TD-fNIRS metadata (<code>ds009191</code>), <strong>100.0% (<code>24,663 / 24,663</code>) official CPIC API v1 diplotype tables across 5 NHS genes</strong> (incl. Warfarin <code>CYP2C9</code>/<code>VKORC1</code>, UK <code>Co-codamol</code>/<code>Tramacet</code> &amp; <code>DPYD</code> Activity Scores <code>AS 0.0–2.0</code>), PhysioNet <code>PTB-XL</code> (<code>N=40</code>, strict <code>&lt;60/&gt;100 bpm</code> <code>23/24</code> rate, <code>8/8</code> AFIB), <strong>PhysioNet <code>LUDB v1.0.1</code> (<code>N=200</code></strong>; strict held-out <code>101–200</code> AHA <code>0.05–40 Hz</code> QRS MAE <code>5.34 ms</code>, QT MAE <code>12.95 ms</code>, plus dev-calibrated <code>H-MEDQ-04</code> flat-T abstention retaining <code>95/100</code> at <code>9.61 ms</code> QT MAE while flagging <code>#133</code>/<code>#124</code>/<code>#125</code>), live external <code>MQT QCEC</code> (<code>12q</code>/<code>16q</code> DD) + <code>PyZX</code> (<code>12→4</code> T-gates), and <code>400/400</code> pure-AST on <code>20/55</code> calculators (<code>400/1,100</code> rows, pre-extracted entities; not comparable to 30-row free-text LLM eval).</p>
             <code>python katas/K17_rung3_real_public_data_opm_cpic_ecg.py</code>
           </div>
         </div>

@@ -1,6 +1,6 @@
 {
   "schema_version": "clinical_quantum.external_qcec_pyzx.v1",
-  "clinical_quantum_version": "1.7.0",
+  "clinical_quantum_version": "1.8.0",
   "live_executed": true,
   "replayed_from_sealed_receipt": false,
   "mqt_qcec_version": "3.12.0",
@@ -136,5 +136,5 @@
     "phi_present": false,
     "all_6_nhs_dcb0129_hazards_open": true
   },
-  "external_qcec_sha256": "ef1cee0d83441b7a80917f49d4fe25330263ee38a25f6bb32dc240d7019faf1c"
+  "external_qcec_sha256": "b54ba09906809f23d638b23d3283714f1b41e4851c86c4929d323c0194f6370f"
 }

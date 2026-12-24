@@ -6,6 +6,7 @@ declarations across 6 files, `0` lemmas, `0` `sorry`, `0` custom axioms).
 """
 from __future__ import annotations
 
+from clinical_quantum._version import __version__
 from clinical_quantum.proof_inventory import audit_lean4_proof_inventory
 from clinical_quantum.qrattle.benchmark import run_qrb100_benchmark
 from clinical_quantum.qrattle.empirical_audit import run_proof_triad_suite
@@ -22,7 +23,7 @@ def generate_reproducible_paper_tables(*, fmt: str = "markdown") -> str:
 
     if fmt == "latex":
         lines = [
-            "% Auto-generated directly from Clinical Quantum v1.6.0 sealed receipts & formal/*.lean ($0.00 local)",
+            f"% Auto-generated directly from Clinical Quantum v{__version__} sealed receipts & formal/*.lean ($0.00 local)",
             f"% QRB-100 SHA-256: {bench['benchmark_sha256']}",
             f"% Proof Triad SHA-256: {triad['proof_triad_sha256']}",
             f"% Lean 4 Proof Inventory SHA-256: {inv['inventory_sha256']} ({n_thm} theorem declarations, {n_lem} lemmas)",
@@ -103,7 +104,7 @@ def generate_reproducible_paper_tables(*, fmt: str = "markdown") -> str:
 
     # Markdown output
     md = [
-        "# Clinical Quantum® v1.6.0 — Reproducible Benchmark & Proof Inventory Tables",
+        f"# Clinical Quantum® v{__version__} — Reproducible Benchmark & Proof Inventory Tables",
         f"- **QRB-100 SHA-256:** `{bench['benchmark_sha256']}` (`100/100` tasks, `$0.00` local)",
         f"- **Proof Triad SHA-256:** `{triad['proof_triad_sha256']}` (`80` recorded compiler runs; offline mode replays sealed receipt)",
         f"- **Lean 4 Source-Verified Inventory (`formal/*.lean`):** `{n_thm}` `theorem` declarations (`{n_lem}` `lemma`, `0` `example`, `0` `sorry`, `0` custom `axiom`) across all 6 files.",

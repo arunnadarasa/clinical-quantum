@@ -18,7 +18,6 @@ from clinical_quantum import (
     LEAN4_OPSEM_THEOREMS,
     PINNED_JEV_MODEL,
     QRATTLE_ERROR_CATALOG,
-    QRattleLanguageServer,
     ROSETTE_TARGET_IDS,
     SNOMED_PRESETS,
     TOP_10_CLINICAL_QUANTUM_RECIPES,
@@ -59,7 +58,6 @@ from clinical_quantum import (
     run_skqd_dual_regime_suite,
     run_stdio_mcp_server,
     run_uk_qsn_standards_conformance_suite,
-    score_qrattle_rlvr_source,
     simulate_virtual_error_cancellation,
     summarize_biotech_radar,
     summarize_sdk_hygiene_catalog,
@@ -67,14 +65,13 @@ from clinical_quantum import (
     verify_claim_against_receipt_with_jev,
 )
 from clinical_quantum.costing import CircuitOperationCounts, HQCCostEstimator, MultiVendorFinOpsEstimator
-from clinical_quantum.middleware import ClinicalQuantumMiddleware, MiddlewareJobRequest
 from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRouter
 
 
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "1.7.0"
+    assert __version__ == "1.8.0"
     assert (ROOT / "CITATION.cff").is_file()
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
@@ -970,7 +967,7 @@ def test_rung3_real_public_data_opm_cpic_ecg_and_medcalc_ast() -> None:
     assert hm["openneuro_ds005107_opm_meg_channels"] == 64
     assert hm["openneuro_ds005107_alpha_snr_dB"] > 10.0
     assert hm["openneuro_ds009191_td_fnirs_subjects"] == 480
-    assert hm["cpic_guidelines_audited"] == 6
+    assert hm["cpic_guidelines_audited"] == 7
     assert hm["ptbxl_real_12lead_ecgs"] == 40
     # Finding #2: Strict AHA/ESC <60 / >100 bpm boundary gives honest 23/24 (95.8%); ECG #626 at 100.0 bpm documented
     assert hm["ptbxl_rate_concordance"] == "23/24"
@@ -1205,14 +1202,15 @@ def test_v170_ludb_fiducial_cpic_21813_and_external_qcec_pyzx() -> None:
         summarize_rung3_real_data_suite,
     )
 
-    # 1. 100.0% (21,813 / 21,813) official CC0 CPIC API v1 diplotype table packaged in data/cpic_diplotypes_v1.json.gz
+    # 1. 100.0% (24,663 / 24,663) official CC0 CPIC API v1 5-gene diplotype table packaged in data/cpic_diplotypes_v1.json.gz
     tbl = load_cpic_full_diplotype_table()
-    assert tbl["total_entries"] == 21813
+    assert tbl["total_entries"] == 24663
     assert tbl["counts_by_gene"] == {
         "CYP2C19": 666,
         "SLCO1B1": 741,
         "DPYD": 3570,
         "CYP2D6": 16836,
+        "CYP2C9": 2850,
     }
     # Rare official CPIC diplotypes + reversed allele order + HGVS notation + unmapped safety guard
     r_22 = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="*1/*22", drug="Clopidogrel")
@@ -1274,10 +1272,113 @@ def test_v170_ludb_fiducial_cpic_21813_and_external_qcec_pyzx() -> None:
     assert ext["pyzx_t_reduction"]["mqt_qcec_verified_equivalent"] is True
     assert ext["verification_provenance"]["execution_mode"] in ("LIVE_EXECUTED", "REPLAYED_SEALED_RECEIPT")
 
-    # 4. Rung-3 summary reflects both 21,813 CPIC diplotypes & LUDB N=200
+    # 4. Rung-3 summary reflects both 24,663 5-gene CPIC diplotypes & LUDB N=200
     r3 = summarize_rung3_real_data_suite()
-    assert r3["headline_metrics"]["cpic_full_diplotype_entries_bundled"] == 21813
+    assert r3["headline_metrics"]["cpic_full_diplotype_entries_bundled"] == 24663
     assert r3["headline_metrics"]["ludb_ms_fiducial_benchmark_n"] == 200
+
+
+def test_v180_security_hardening_5gene_cpic_ecg_abstention_and_anti_drift() -> None:
+    """Verify v1.8.0 security hardening (Zero-PHI parity + pure-AST MedCalc DoS), 5-gene CPIC, ECG flat-T abstention & anti-drift."""
+    import numpy as np
+    from clinical_quantum import (
+        evaluate_cpic_pgx_l9_guardrail,
+        execute_ast_medcalc_sandbox,
+        load_ludb_fiducial_benchmark_receipt,
+        run_python_ecg_waveform_ruler,
+    )
+
+    # 1. Zero-PHI obfuscation hardening parity across Python ClinicianFirewall AND fail-closed shell hook
+    hook_script = str(ROOT / "scripts" / "clinical_quantum_hook.py")
+    phi_vectors = [
+        "Patient 943.476.5919",
+        "Patient 943\u200b476\u200b5919",
+        "Patient 943\u00a0476\u00a05919",
+        "Address EC1A1BB London",
+        "Address SW1A 2AA London",
+        "DOB: 14/03/1958",
+        "MRN: 8472910",
+        "Hospital No: H981234",
+        "CHI: 1403581234",
+    ]
+    for vec in phi_vectors:
+        with pytest.raises(PHIViolationError):
+            ClinicianFirewall.assert_zero_pii(vec)
+        proc = subprocess.run(
+            [sys.executable, hook_script],
+            input=json.dumps({"hookEventName": "beforeSubmitPrompt", "prompt": vec}),
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        assert proc.returncode == 2, f"Shell hook missed PHI vector: {vec!r}"
+
+    # Zero false positives on legitimate clinical-quantum identifiers
+    for clean in (
+        "RCSB PDB 7P0O 3INM 1OG5 6FNF CYP2C19 CYP2C9 SLCO1B1 DPYD CYP2D6 E022 G188 Q1 L9",
+        "SNOMED SCTID: 372756006 386952008 414545008 released 24/12/2026",
+    ):
+        ClinicianFirewall.assert_zero_pii(clean)
+
+    # 2. Pure-AST bounded MedCalc sandbox blocks DoS attacks while preserving valid clinical calculations
+    for bad_code in (
+        "x = 'A' * 100000000",
+        "x = 10 ** 1000000",
+        "import math\nx = math.pow(10, 500)",
+        "import math\nx = math.exp(500)",
+        "x = 1 / 0",
+    ):
+        with pytest.raises((ValueError, ZeroDivisionError)):
+            execute_ast_medcalc_sandbox(bad_code, {})
+
+    # 3. 5-gene CPIC: Warfarin (CYP2C9 & VKORC1), UK combo drugs (Co-codamol & Tramacet), and DPYD/CYP2C9 Activity Scores
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2C9", phenotype="*3/*3", drug="Warfarin")["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2C9", phenotype="*1/*2", drug="Warfarin")["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    r_w_nm = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C9", phenotype="*1/*1", drug="Warfarin")
+    assert r_w_nm["clinical_disposition"] == "ALLOW_SIMULATION" and "VKORC1" in r_w_nm["rationale"]
+    assert evaluate_cpic_pgx_l9_guardrail(gene="VKORC1", phenotype="A/A", drug="Warfarin")["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="VKORC1", phenotype="G/G", drug="Warfarin")["clinical_disposition"] == "ALLOW_SIMULATION"
+    r_coco = evaluate_cpic_pgx_l9_guardrail(gene="CYP2D6", phenotype="PM", drug="Co-codamol")
+    assert r_coco["clinical_disposition"] == "BLOCK_SAFETY_VETO" and "codeine" in r_coco["rationale"].lower()
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2D6", phenotype="UM", drug="Co-codamol")["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2D6", phenotype="PM", drug="Tramacet")["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="DPYD", phenotype="AS 0.5", drug="Fluorouracil")["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="DPYD", phenotype="Activity Score 1.0", drug="Capecitabine")["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="DPYD", phenotype="AS 2.0", drug="Fluorouracil")["clinical_disposition"] == "ALLOW_SIMULATION"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2C9", phenotype="AS 0.5", drug="Warfarin")["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+
+    # 4. Dev-calibrated ECG flat-T-wave clinical abstention gate (LUDB receipt v2 + live synthetic flat-T check)
+    ludb = load_ludb_fiducial_benchmark_receipt()
+    assert ludb["schema_version"] == "clinical_quantum.ludb_fiducial_benchmark.v2"
+    ab_ho = ludb["v180_dev_calibrated_t_wave_abstention_h_medq_04"]["heldout_test_101_200_500hz_vs_12lead_median"]
+    assert ab_ho["clears_h_medq_04_25pct_floor"] is True
+    assert ab_ho["retained_n"] == 95 and ab_ho["abstained_n"] == 5
+    assert ab_ho["retained_qt_mae_ms"] < ab_ho["unabstained_qt_mae_ms"]
+    assert any(r["ludb_id"] == 133 for r in ab_ho["abstained_records"])
+
+    # Live flat-T synthetic 12-lead ECG MUST trigger qt_abstain_low_t_quality=True
+    fs = 500.0
+    t = np.arange(int(10.0 * fs), dtype=np.float64) / fs
+    flat_sig = np.zeros_like(t)
+    bt = 0.6
+    while bt < 9.4:
+        dt = t - bt
+        flat_sig += 1.2 * np.exp(-0.5 * (dt / 0.015) ** 2) + 0.03 * np.exp(-0.5 * ((dt - 0.24) / 0.045) ** 2)
+        bt += 0.80
+    flat_12 = np.stack([flat_sig * (0.7 + 0.03 * i) for i in range(12)], axis=1)
+    r_flat = run_python_ecg_waveform_ruler(flat_12[:, 1], fs_hz=fs, leads_12_mv=flat_12)
+    assert r_flat["valid"] is True and r_flat["qt_abstain_low_t_quality"] is True
+
+    # 5. Anti-drift & adoption artifacts verification
+    assert (ROOT / "src" / "clinical_quantum" / "py.typed").is_file()
+    assert (ROOT / "CHANGELOG.md").is_file()
+    assert (ROOT / "docs" / "CLINICIAN_QUICKSTART.md").is_file()
+    assert (ROOT / ".github" / "pull_request_template.md").is_file()
+    assert "6-tool" not in (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    assert "8 clinical-quantum MCP" not in (ROOT / "docs" / "workbench" / "app.js").read_text(encoding="utf-8")
+    assert "All 16 Katas" not in (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    assert "28/28" not in (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    assert "28/28" not in (ROOT / "docs" / "workbench" / "index.html").read_text(encoding="utf-8")
 
 
 def test_all_32_public_skills_frontmatter_and_bio_ai_pack() -> None:

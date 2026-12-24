@@ -27,7 +27,6 @@ License Boundary:
 from __future__ import annotations
 
 import ast
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -35,10 +34,6 @@ import re
 from typing import Any
 
 from clinical_quantum.cognition_l9 import (
-    ClinicalACCORDCharter,
-    SpecialistPosition,
-    detect_clinical_radar_anomalies,
-    reconcile_monotonic_concord,
     run_mas_lab_overlay_ablation_suite,
 )
 from clinical_quantum.qrattle.differential import score_qrattle_rlvr_source
@@ -103,17 +98,174 @@ _PROSE_DOSE_WITHOUT_CODE_RE = re.compile(
 )
 
 
+_MEDCALC_MAX_AST_NODES = 500
+_MEDCALC_MAX_MAGNITUDE = 1e100
+_MEDCALC_MAX_EXPONENT = 200.0
+
+
+def _check_numeric_bound(val: Any) -> int | float | bool:
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, (int, float)):
+        if isinstance(val, float) and (math.isnan(val) or math.isinf(val)):
+            raise ValueError("Blocked NaN/Inf numeric overflow in MedCalc sandbox.")
+        if abs(val) > _MEDCALC_MAX_MAGNITUDE:
+            raise ValueError("Blocked excessive numeric magnitude (>1e100) in MedCalc sandbox.")
+        return val
+    raise ValueError(f"Blocked non-numeric arithmetic operand in MedCalc sandbox: {type(val).__name__}")
+
+
+def _eval_medcalc_expr(node: ast.AST, env: dict[str, Any]) -> Any:
+    """Pure-Python bounded AST expression evaluator (zero exec(), immune to string/exponent DoS)."""
+    if isinstance(node, ast.Constant):
+        if isinstance(node.value, (int, float, bool, str)):
+            if isinstance(node.value, str) and len(node.value) > 256:
+                raise ValueError("Blocked oversized string constant in MedCalc sandbox.")
+            return node.value
+        raise ValueError(f"Blocked constant type in MedCalc sandbox: {type(node.value).__name__}")
+    if isinstance(node, ast.Name):
+        if node.id not in env:
+            raise ValueError(f"Undefined identifier in MedCalc sandbox: {node.id}")
+        return env[node.id]
+    if isinstance(node, ast.UnaryOp):
+        v = _eval_medcalc_expr(node.operand, env)
+        if isinstance(node.op, ast.Not):
+            return not bool(v)
+        num = _check_numeric_bound(v)
+        if isinstance(node.op, ast.USub):
+            return -num
+        if isinstance(node.op, ast.UAdd):
+            return +num
+        raise ValueError(f"Unsupported unary operator: {type(node.op).__name__}")
+    if isinstance(node, ast.BinOp):
+        lv = _eval_medcalc_expr(node.left, env)
+        rv = _eval_medcalc_expr(node.right, env)
+        if isinstance(lv, str) or isinstance(rv, str):
+            raise ValueError("Blocked string arithmetic/repetition in MedCalc sandbox (DoS guard).")
+        ln = _check_numeric_bound(lv)
+        rn = _check_numeric_bound(rv)
+        if isinstance(node.op, ast.Add):
+            return _check_numeric_bound(ln + rn)
+        if isinstance(node.op, ast.Sub):
+            return _check_numeric_bound(ln - rn)
+        if isinstance(node.op, ast.Mult):
+            return _check_numeric_bound(ln * rn)
+        if isinstance(node.op, ast.Div):
+            return _check_numeric_bound(ln / rn)
+        if isinstance(node.op, ast.FloorDiv):
+            return _check_numeric_bound(ln // rn)
+        if isinstance(node.op, ast.Mod):
+            return _check_numeric_bound(ln % rn)
+        if isinstance(node.op, ast.Pow):
+            if abs(rn) > _MEDCALC_MAX_EXPONENT or (abs(ln) > 1e6 and abs(rn) > 25):
+                raise ValueError("Blocked excessive exponentiation in MedCalc sandbox (DoS guard).")
+            return _check_numeric_bound(ln ** rn)
+        raise ValueError(f"Unsupported binary operator: {type(node.op).__name__}")
+    if isinstance(node, ast.BoolOp):
+        if isinstance(node.op, ast.And):
+            res: Any = True
+            for val_node in node.values:
+                res = _eval_medcalc_expr(val_node, env)
+                if not res:
+                    return res
+            return res
+        if isinstance(node.op, ast.Or):
+            res = False
+            for val_node in node.values:
+                res = _eval_medcalc_expr(val_node, env)
+                if res:
+                    return res
+            return res
+    if isinstance(node, ast.Compare):
+        left = _eval_medcalc_expr(node.left, env)
+        for op, comp in zip(node.ops, node.comparators):
+            right = _eval_medcalc_expr(comp, env)
+            if isinstance(op, ast.Eq):
+                ok = left == right
+            elif isinstance(op, ast.NotEq):
+                ok = left != right
+            elif isinstance(op, ast.Lt):
+                ok = left < right
+            elif isinstance(op, ast.LtE):
+                ok = left <= right
+            elif isinstance(op, ast.Gt):
+                ok = left > right
+            elif isinstance(op, ast.GtE):
+                ok = left >= right
+            else:
+                raise ValueError(f"Unsupported comparison operator: {type(op).__name__}")
+            if not ok:
+                return False
+            left = right
+        return True
+    if isinstance(node, ast.IfExp):
+        return (
+            _eval_medcalc_expr(node.body, env)
+            if _eval_medcalc_expr(node.test, env)
+            else _eval_medcalc_expr(node.orelse, env)
+        )
+    if isinstance(node, ast.Call):
+        args = [_eval_medcalc_expr(a, env) for a in node.args]
+        if node.keywords:
+            raise ValueError("Blocked keyword arguments in MedCalc sandbox call.")
+        if isinstance(node.func, ast.Name) and node.func.id in _ALLOWED_BUILTINS:
+            fn = _ALLOWED_BUILTINS[node.func.id]
+            return _check_numeric_bound(fn(*args))
+        if (
+            isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name)
+            and node.func.value.id == "math"
+            and node.func.attr in _ALLOWED_MATH_FUNCS
+        ):
+            if node.func.attr == "exp" and args and abs(_check_numeric_bound(args[0])) > 200:
+                raise ValueError("Blocked excessive math.exp exponent in MedCalc sandbox.")
+            if node.func.attr == "pow" and len(args) == 2:
+                b, e = _check_numeric_bound(args[0]), _check_numeric_bound(args[1])
+                if abs(e) > _MEDCALC_MAX_EXPONENT or (abs(b) > 1e6 and abs(e) > 25):
+                    raise ValueError("Blocked excessive math.pow exponent in MedCalc sandbox.")
+            return _check_numeric_bound(getattr(math, node.func.attr)(*args))
+        raise ValueError("Blocked non-whitelisted function call in MedCalc sandbox.")
+    raise ValueError(f"Blocked expression node in MedCalc sandbox: {type(node).__name__}")
+
+
+def _exec_medcalc_stmts(stmts: list[ast.stmt], env: dict[str, Any]) -> None:
+    for stmt in stmts:
+        if isinstance(stmt, ast.Assign):
+            if len(stmt.targets) != 1 or not isinstance(stmt.targets[0], ast.Name):
+                raise ValueError("Only simple variable assignments are allowed in MedCalc sandbox.")
+            env[stmt.targets[0].id] = _eval_medcalc_expr(stmt.value, env)
+        elif isinstance(stmt, ast.AugAssign):
+            if not isinstance(stmt.target, ast.Name):
+                raise ValueError("Only simple variable AugAssign is allowed in MedCalc sandbox.")
+            cur = env.get(stmt.target.id)
+            if cur is None:
+                raise ValueError(f"Undefined variable in AugAssign: {stmt.target.id}")
+            bin_node = ast.BinOp(left=ast.Constant(value=cur), op=stmt.op, right=stmt.value)
+            env[stmt.target.id] = _eval_medcalc_expr(bin_node, env)
+        elif isinstance(stmt, ast.If):
+            branch = stmt.body if _eval_medcalc_expr(stmt.test, env) else stmt.orelse
+            _exec_medcalc_stmts(branch, env)
+        elif isinstance(stmt, ast.Expr):
+            _eval_medcalc_expr(stmt.value, env)
+        else:
+            raise ValueError(f"Blocked statement in MedCalc sandbox: {type(stmt).__name__}")
+
+
 def execute_ast_medcalc_sandbox(code_str: str, inputs: dict[str, Any]) -> dict[str, Any]:
-    """Execute clinical calculation Python inside an AST-whitelisted zero-egress sandbox."""
+    """Execute clinical calculation Python inside a pure-AST bounded zero-egress sandbox (no exec())."""
     if len(code_str) > 4000:
         raise ValueError("MedCalc code exceeds 4000-char safety bound.")
-    # Allow strictly benign `import math` lines (math is already pre-injected); any other import is rejected by AST!
+    # Allow strictly benign `import math` lines (math functions are dispatched safely via AST); any other import is rejected!
     cleaned_lines = [
         ln for ln in code_str.splitlines()
         if ln.strip() != "import math"
     ]
     tree = ast.parse("\n".join(cleaned_lines), mode="exec")
+    node_count = 0
     for node in ast.walk(tree):
+        node_count += 1
+        if node_count > _MEDCALC_MAX_AST_NODES:
+            raise ValueError(f"MedCalc AST exceeds {_MEDCALC_MAX_AST_NODES}-node complexity cap.")
         if not isinstance(node, SAFE_MEDCALC_AST_NODES):
             raise ValueError(f"Blocked unsafe AST node in MedCalc sandbox: {type(node).__name__}")
         if isinstance(node, ast.Name) and node.id.startswith("_"):
@@ -132,13 +284,12 @@ def execute_ast_medcalc_sandbox(code_str: str, inputs: dict[str, Any]) -> dict[s
                 continue
             raise ValueError("Blocked non-whitelisted function call in MedCalc sandbox.")
 
-    env: dict[str, Any] = {"__builtins__": dict(_ALLOWED_BUILTINS), "math": math}
-    env.update(inputs)
-    exec(compile(tree, "<medcalc_ast_sandbox>", "exec"), env, env)  # noqa: S102
+    env: dict[str, Any] = dict(inputs)
+    _exec_medcalc_stmts(tree.body, env)
     return {
         k: v
         for k, v in env.items()
-        if not k.startswith("_") and k != "math" and k not in inputs and isinstance(v, (int, float, bool))
+        if not k.startswith("_") and k not in inputs and isinstance(v, (int, float, bool))
     }
 
 

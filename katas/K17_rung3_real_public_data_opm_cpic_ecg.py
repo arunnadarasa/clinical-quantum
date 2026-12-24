@@ -29,9 +29,9 @@ def main() -> None:
     assert hm["openneuro_ds005107_alpha_snr_dB"] > 10.0
     assert hm["openneuro_ds005107_mains_50Hz_dB"] > 20.0
     assert hm["openneuro_ds009191_td_fnirs_subjects"] == 480
-    assert hm["cpic_guidelines_audited"] == 6
+    assert hm["cpic_guidelines_audited"] == 7
     assert hm["cpic_total_official_rows"] >= 390
-    assert hm["cpic_full_diplotype_entries_bundled"] == 21813
+    assert hm["cpic_full_diplotype_entries_bundled"] == 24663
     assert hm["ptbxl_real_12lead_ecgs"] == 40
     assert hm["ptbxl_rate_concordance"] == "23/24"
     assert hm["ludb_ms_fiducial_benchmark_n"] == 200
@@ -47,11 +47,17 @@ def main() -> None:
     pgx_pm = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="PM", drug="Clopidogrel")
     pgx_dip = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="*2/*2", drug="Clopidogrel")
     pgx_rare = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="*1/*22", drug="Clopidogrel")
+    pgx_warf = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C9", phenotype="*3/*3", drug="Warfarin")
+    pgx_coco = evaluate_cpic_pgx_l9_guardrail(gene="CYP2D6", phenotype="PM", drug="Co-codamol")
+    pgx_dpyd_as = evaluate_cpic_pgx_l9_guardrail(gene="DPYD", phenotype="AS 0.5", drug="Fluorouracil")
     pgx_nm = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="Normal Metabolizer", drug="Clopidogrel")
     pgx_para = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="Poor Metabolizer", drug="Paracetamol")
     assert pgx_pm["clinical_disposition"] == "BLOCK_SAFETY_VETO"
     assert pgx_dip["clinical_disposition"] == "BLOCK_SAFETY_VETO"
     assert pgx_rare["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert pgx_warf["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert pgx_coco["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert pgx_dpyd_as["clinical_disposition"] == "BLOCK_SAFETY_VETO"
     assert pgx_nm["clinical_disposition"] == "ALLOW_SIMULATION"
     assert pgx_para["clinical_disposition"] == "NO_APPLICABLE_CPIC_GUIDELINE"
 

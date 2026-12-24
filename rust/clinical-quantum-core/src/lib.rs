@@ -27,14 +27,82 @@ pub fn is_valid_nhs_number_mod11(digits: &str) -> bool {
     check == (bytes[9] - b'0') as u32
 }
 
-/// Zero-PHI heuristic scanner (H-MEDQ-05): detects valid 10-digit NHS numbers, email addresses,
-/// and UK postcode patterns inside free-text payloads.
+fn is_uk_postcode_inward(s: &str) -> bool {
+    let b = s.as_bytes();
+    if b.len() != 3 || !b[0].is_ascii_digit() {
+        return false;
+    }
+    let ok_inward_letter = |c: u8| {
+        c.is_ascii_uppercase() && !matches!(c, b'C' | b'I' | b'K' | b'M' | b'O' | b'V')
+    };
+    ok_inward_letter(b[1]) && ok_inward_letter(b[2])
+}
+
+fn is_uk_postcode_outward(s: &str) -> bool {
+    let b = s.as_bytes();
+    if b.len() < 2 || b.len() > 4 {
+        return false;
+    }
+    let ok_first = |c: u8| c.is_ascii_uppercase() && !matches!(c, b'Q' | b'V' | b'X');
+    let ok_second = |c: u8| c.is_ascii_uppercase() && !matches!(c, b'I' | b'J' | b'Z');
+    match b.len() {
+        2 => ok_first(b[0]) && b[1].is_ascii_digit(),
+        3 => {
+            (ok_first(b[0]) && b[1].is_ascii_digit() && (b[2].is_ascii_digit() || b[2].is_ascii_uppercase()))
+                || (ok_first(b[0]) && ok_second(b[1]) && b[2].is_ascii_digit())
+        }
+        4 => {
+            ok_first(b[0])
+                && ok_second(b[1])
+                && b[2].is_ascii_digit()
+                && (b[3].is_ascii_digit() || b[3].is_ascii_uppercase())
+        }
+        _ => false,
+    }
+}
+
+fn contains_uk_postcode(text: &str) -> bool {
+    let tokens: Vec<&str> = text
+        .split(|c: char| !(c.is_ascii_alphanumeric()))
+        .filter(|t| !t.is_empty())
+        .collect();
+    for (idx, tok) in tokens.iter().enumerate() {
+        // Spaceless UK postcode (e.g. EC1A1BB, SW1A2AA, GIR0AA)
+        if *tok == "GIR0AA" {
+            return true;
+        }
+        if tok.len() >= 5 && tok.len() <= 7 {
+            let split_at = tok.len() - 3;
+            if is_uk_postcode_outward(&tok[..split_at]) && is_uk_postcode_inward(&tok[split_at..]) {
+                return true;
+            }
+        }
+        // Spaced UK postcode across two adjacent tokens (e.g. SW1A 2AA, GIR 0AA)
+        if idx + 1 < tokens.len() {
+            let nxt = tokens[idx + 1];
+            if (*tok == "GIR" && nxt == "0AA")
+                || (is_uk_postcode_outward(tok) && is_uk_postcode_inward(nxt))
+            {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// Zero-PHI heuristic scanner (H-MEDQ-05): detects valid 10-digit NHS numbers (incl. dot & Unicode
+/// obfuscated forms), UK postcodes (spaced & spaceless), personal emails, and labeled PHI markers.
 pub fn scan_zero_phi_violations(text: &str) -> Vec<String> {
     let mut violations = Vec::new();
+    let normalized: String = text
+        .chars()
+        .filter(|c| !matches!(c, '\u{200b}' | '\u{200c}' | '\u{200d}' | '\u{2060}' | '\u{feff}' | '\u{00ad}'))
+        .map(|c| if c == '\u{00a0}' { ' ' } else { c })
+        .collect();
 
-    // 1. Check contiguous or space/hyphen-separated 10-digit NHS numbers (Mod-11 validated)
+    // 1. Check contiguous or space/hyphen/dot-separated 10-digit NHS numbers (Mod-11 validated)
     let mut digit_buf = String::new();
-    for ch in text.chars() {
+    for ch in normalized.chars() {
         if ch.is_ascii_digit() {
             digit_buf.push(ch);
             if digit_buf.len() == 10 {
@@ -44,13 +112,18 @@ pub fn scan_zero_phi_violations(text: &str) -> Vec<String> {
                 }
                 digit_buf.remove(0);
             }
-        } else if ch != ' ' && ch != '-' {
+        } else if ch != ' ' && ch != '-' && ch != '.' {
             digit_buf.clear();
         }
     }
 
-    // 2. Check email pattern
-    for tok in text.split_whitespace() {
+    // 2. Check UK residential postcode (spaced & spaceless)
+    if contains_uk_postcode(&normalized) {
+        violations.push("H-MEDQ-05: UK residential postcode pattern detected".to_string());
+    }
+
+    // 3. Check email pattern
+    for tok in normalized.split_whitespace() {
         if let Some(at_pos) = tok.find('@') {
             if at_pos > 0 && tok[at_pos + 1..].contains('.') && !tok.contains("example.org") {
                 violations.push("H-MEDQ-05: Personal email identifier detected".to_string());
@@ -59,9 +132,19 @@ pub fn scan_zero_phi_violations(text: &str) -> Vec<String> {
         }
     }
 
-    // 3. Check explicit PHI markers
-    let lower = text.to_ascii_lowercase();
-    for marker in ["nhs number:", "patient_name", "date_of_birth", "dob:"] {
+    // 4. Check explicit PHI markers
+    let lower = normalized.to_ascii_lowercase();
+    for marker in [
+        "nhs number:",
+        "patient_name",
+        "date_of_birth",
+        "dob:",
+        "mrn:",
+        "mrn_id",
+        "hospital no:",
+        "hospital number:",
+        "chi:",
+    ] {
         if lower.contains(marker) {
             violations.push(format!("H-MEDQ-05: Explicit PHI marker '{}' detected", marker));
         }
@@ -279,7 +362,12 @@ mod tests {
         assert!(is_valid_nhs_number_mod11("9434765919"));
         assert!(!is_valid_nhs_number_mod11("9434765918"));
         assert!(!scan_zero_phi_violations("Evaluate patient 943 476 5919").is_empty());
-        assert!(scan_zero_phi_violations("RCSB PDB 7P0O CISD1 [2Fe-2S] CAS(7e,7o)").is_empty());
+        assert!(!scan_zero_phi_violations("Evaluate patient 943.476.5919").is_empty());
+        assert!(!scan_zero_phi_violations("Evaluate patient 943\u{200b}476\u{200b}5919").is_empty());
+        assert!(!scan_zero_phi_violations("Address EC1A1BB London").is_empty());
+        assert!(!scan_zero_phi_violations("Address SW1A 2AA London").is_empty());
+        assert!(!scan_zero_phi_violations("DOB: 14/03/1958 MRN: 8472910").is_empty());
+        assert!(scan_zero_phi_violations("RCSB PDB 7P0O 3INM CYP2C19 SLCO1B1 CISD1 [2Fe-2S] E022").is_empty());
     }
 
     #[test]

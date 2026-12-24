@@ -78,18 +78,63 @@ class PHIViolationError(ValueError):
 class ClinicianFirewall:
     """Zero-PHI deterministic firewall preventing patient-identifiable data from entering pipelines."""
 
-    _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-        ("nhs_number_formatted", re.compile(r"\b\d{3}[-\s]\d{3}[-\s]\d{4}\b")),
-        ("uk_postcode", re.compile(r"\b[A-Z]{1,2}\d[A-Z\d]?\s+\d[A-Z]{2}\b")),
-        ("email_address", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
-        ("explicit_patient_id", re.compile(r"(?i)\b(patient_name|nhs_number|date_of_birth|mrn_id)\b")),
+    _ZERO_WIDTH_RE: re.Pattern[str] = re.compile(r"[\u200b\u200c\u200d\u2060\ufeff\u00ad]")
+    _NHS_CANDIDATE_RE: re.Pattern[str] = re.compile(
+        r"(?<!\d)(\d{3}[-\s.\u00a0]?\d{3}[-\s.\u00a0]?\d{4})(?!\d)"
     )
+    _NON_NHS_PREFIX_RE: re.Pattern[str] = re.compile(
+        r"(?i)(?:sctid|snomed|uk0000|sha256|commit|port)\s*[:=#-]?\s*$"
+    )
+    _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+        ("nhs_number_formatted", re.compile(r"\b\d{3}[-\s.\u00a0]\d{3}[-\s.\u00a0]\d{4}\b")),
+        (
+            "uk_postcode",
+            re.compile(r"\b(?:GIR\s*0AA|[A-PR-UWYZ][A-HK-Y]?\d[A-Z\d]?\s?\d[ABD-HJLNP-UW-Z]{2})\b"),
+        ),
+        ("email_address", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
+        (
+            "explicit_patient_id",
+            re.compile(
+                r"\b(?:patient_name|nhs_number|date_of_birth|mrn_id)\b"
+                r"|(?:^|[\s{\[,\"'])(?:nhs\s+number|dob|mrn|hospital[\s_]+(?:no|number)|chi[\s_]*(?:no|number)?)\s*[:=]\s*['\"]?[A-Za-z0-9]",
+                re.IGNORECASE,
+            ),
+        ),
+    )
+
+    @staticmethod
+    def is_valid_nhs_number_mod11(digits: str) -> bool:
+        """Official NHS 10-digit Modulus-11 check-digit verification."""
+        if len(digits) != 10 or not digits.isdigit():
+            return False
+        total = sum(int(digits[i]) * (10 - i) for i in range(9))
+        rem = total % 11
+        check = 11 - rem
+        if check == 11:
+            check = 0
+        elif check == 10:
+            return False
+        return check == int(digits[9])
+
+    @classmethod
+    def _normalize_text(cls, text: str) -> str:
+        cleaned = cls._ZERO_WIDTH_RE.sub("", text)
+        return cleaned.replace("\u00a0", " ")
 
     @classmethod
     def scan(cls, payload: Any) -> list[str]:
         """Return list of matched PHI pattern names (empty list means clean)."""
-        text = payload if isinstance(payload, str) else json.dumps(payload, sort_keys=True, default=str)
+        raw_text = payload if isinstance(payload, str) else json.dumps(payload, sort_keys=True, default=str)
+        text = cls._normalize_text(raw_text)
         hits: list[str] = []
+        for match in cls._NHS_CANDIDATE_RE.finditer(text):
+            prefix = text[max(0, match.start() - 16) : match.start()]
+            if cls._NON_NHS_PREFIX_RE.search(prefix):
+                continue
+            digits = re.sub(r"[-\s.\u00a0]", "", match.group(1))
+            if cls.is_valid_nhs_number_mod11(digits):
+                hits.append("nhs_number_mod11")
+                break
         for name, rx in cls._PATTERNS:
             if rx.search(text):
                 hits.append(name)

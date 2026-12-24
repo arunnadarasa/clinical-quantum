@@ -1,4 +1,4 @@
-"""Rung-3 Public De-Identified Biomedical & Quantum-Sensing Validation (`v1.7.0`).
+"""Rung-3 Public De-Identified Biomedical & Quantum-Sensing Validation (`v1.8.0`).
 
 Advances Clinical Quantum® across **public de-identified research datasets** (zero identifiable
 patient data; zero live NHS patient systems accessed):
@@ -11,12 +11,14 @@ patient data; zero live NHS patient systems accessed):
      Kernel Flow2 cognitive aging BIDS inventory (`480` subjects, ages `18.0–87.0`, `8,298` optical
      channels) — typed as `Q0` discrete single-photon counting, distinct from `Q1` OPM-MEG.
   3. **Track 2 — Official CPIC Pharmacogenomics (`api.cpicpgx.org`, `CC0-1.0`):**
-     `393` official CPIC recommendation rows across 6 NHS-relevant drug-gene guidelines plus
-     **100.0% (`21,813 / 21,813`) official gene-specific CPIC API v1 diplotype->phenotype entries**
-     (`CYP2C19`: `666`, `SLCO1B1`: `741`, `DPYD`: `3,570`, `CYP2D6`: `16,836`) shipped cleanly in
-     `data/cpic_diplotypes_v1.json.gz` (`~69 KB`). Enforces explicit gene+drug matching, canonical
-     abbreviations, gene-specific diplotype resolution, negation/ambiguity guards, and 4-way
-     clinical dispositions (`BLOCK_SAFETY_VETO`, `ALLOW_SIMULATION`,
+     `393` official CPIC recommendation rows across 7 NHS-relevant drug-gene guidelines (including
+     CPIC Guideline `100425` `CYP2C9/VKORC1` + Warfarin) plus **100.0% (`24,663 / 24,663`) official
+     gene-specific CPIC API v1 diplotype->phenotype entries** (`CYP2C19`: `666`, `SLCO1B1`: `741`,
+     `DPYD`: `3,570`, `CYP2D6`: `16,836`, `CYP2C9`: `2,850`) shipped cleanly in
+     `data/cpic_diplotypes_v1.json.gz` (`~78 KB`). Enforces explicit gene+drug matching, UK NHS
+     combination-medicine aliases (`Co-codamol`, `Tramacet`), official `DPYD`/`CYP2C9` Activity Scores
+     (`AS 0.0`–`2.0`), canonical abbreviations, negation/ambiguity guards, and 4-way clinical
+     dispositions (`BLOCK_SAFETY_VETO`, `ALLOW_SIMULATION`,
      `UNCERTAIN_REQUIRE_CLINICIAN_REVIEW`, `NO_APPLICABLE_CPIC_GUIDELINE`).
   4. **Track 3A — Public De-Identified 12-Lead ECGs (`PhysioNet PTB-XL v1.0.3` + `LUDB v1.0.1`, `CC-BY 4.0`):**
      - **PTB-XL (`N=40`, `100 Hz`, non-diagnostic):** Strict AHA/ESC rate thresholds (`< 60.0` /
@@ -24,9 +26,10 @@ patient data; zero live NHS patient systems accessed):
        at `100.0 bpm` classified `NORMAL_RATE`), `8/8` (`100.0%`) AFIB irregular-RR sensitivity,
        `23/24` (`95.8%`) sinus regularity specificity.
      - **LUDB v1.0.1 (`N=200`, `500 Hz` & `100 Hz`, cardiologist-annotated ms P/QRS/T boundaries):**
-       Independent millisecond fiducial validation sealing BOTH raw untouched `v1.6.0` errors AND
-       strictly split `dev (1–100)` / `held-out test (101–200)` results for the AHA `0.05–40 Hz`
-       spatial-velocity + Lepeschkin-Surawicz zero-baseline tangent ruler. Non-diagnostic research only.
+       Independent millisecond fiducial validation sealing raw untouched `v1.6.0` errors, strictly
+       split `dev (1–100)` / untouched `held-out test (101–200)` results for the AHA `0.05–40 Hz`
+       ruler, AND a dev-calibrated `H-MEDQ-04` flat/ambiguous T-wave clinical abstention flag
+       (`qt_abstain_low_t_quality`). Non-diagnostic research only.
   5. **Track 3B — `nsk7153/MedCalc-Bench-Verified` Test Split (`CC-BY-SA-4.0`, dynamic runtime only):**
      `400/400` (`100.0%`) deterministic AST formula execution across **`20/55` selected continuous
      calculators (`400/1,100 = 36.4%` of test rows)** with **pre-extracted `Relevant Entities`
@@ -75,8 +78,18 @@ _DRUG_ALIASES: dict[str, str] = {
     "capecitabine": "capecitabine",
     "tegafur": "tegafur",
     "codeine": "codeine",
+    "codeine phosphate": "codeine",
+    "co-codamol": "codeine",
+    "cocodamol": "codeine",
+    "solpadol": "codeine",
+    "zapain": "codeine",
+    "kapake": "codeine",
     "tramadol": "tramadol",
+    "tramacet": "tramadol",
     "hydrocodone": "hydrocodone",
+    "warfarin": "warfarin",
+    "warfarin sodium": "warfarin",
+    "coumadin": "warfarin",
     "tamoxifen": "tamoxifen",
     "citalopram": "citalopram",
     "escitalopram": "escitalopram",
@@ -84,6 +97,88 @@ _DRUG_ALIASES: dict[str, str] = {
     "paroxetine": "paroxetine",
     "fluvoxamine": "fluvoxamine",
 }
+
+_COMBINATION_DRUG_DISCLOSURES: dict[str, str] = {
+    "co-codamol": "UK NHS combination analgesic containing codeine phosphate + paracetamol (CPIC CYP2D6 opioid rule applies to the codeine component).",
+    "cocodamol": "UK NHS combination analgesic containing codeine phosphate + paracetamol (CPIC CYP2D6 opioid rule applies to the codeine component).",
+    "solpadol": "UK combination analgesic containing codeine + paracetamol (CPIC CYP2D6 opioid rule applies to the codeine component).",
+    "zapain": "UK combination analgesic containing codeine + paracetamol (CPIC CYP2D6 opioid rule applies to the codeine component).",
+    "kapake": "UK combination analgesic containing codeine + paracetamol (CPIC CYP2D6 opioid rule applies to the codeine component).",
+    "tramacet": "UK NHS combination analgesic containing tramadol + paracetamol (CPIC CYP2D6 opioid rule applies to the tramadol component).",
+}
+
+_VKORC1_PHENO_MAP: dict[str, str] = {
+    "a/a": "High Warfarin Sensitivity (rs9923231 A/A)",
+    "aa": "High Warfarin Sensitivity (rs9923231 A/A)",
+    "high sensitivity": "High Warfarin Sensitivity (rs9923231 A/A)",
+    "g/a": "Intermediate Warfarin Sensitivity (rs9923231 G/A)",
+    "a/g": "Intermediate Warfarin Sensitivity (rs9923231 G/A)",
+    "ga": "Intermediate Warfarin Sensitivity (rs9923231 G/A)",
+    "ag": "Intermediate Warfarin Sensitivity (rs9923231 G/A)",
+    "intermediate sensitivity": "Intermediate Warfarin Sensitivity (rs9923231 G/A)",
+    "g/g": "Normal Warfarin Sensitivity (rs9923231 G/G)",
+    "gg": "Normal Warfarin Sensitivity (rs9923231 G/G)",
+    "normal sensitivity": "Normal Warfarin Sensitivity (rs9923231 G/G)",
+}
+
+_ACTIVITY_SCORE_RE = re.compile(
+    r"^(?:activity\s+score|as)\s*[:=]?\s*(0(?:\.0|\.5)?|1(?:\.0|\.5)?|2(?:\.0)?)$",
+    re.IGNORECASE,
+)
+
+# Official CPIC Guideline 100425 (CYP2C9 / VKORC1 / CYP4F2 + Warfarin, ClinPGx PA166251465, CC0)
+_SUPPLEMENTAL_CPIC_GUIDELINES: tuple[dict[str, Any], ...] = (
+    {
+        "guideline_id": 100425,
+        "gene": "CYP2C9/VKORC1",
+        "genes": ["CYP2C9", "VKORC1"],
+        "drug_label": "Warfarin (Anticoagulation)",
+        "canonical_drugs": ["warfarin"],
+        "snomed_sctid": "372756006",
+        "nhs_setting": "GP Practice / PCN Anticoagulation Clinic & Acute Medicine",
+        "high_risk_phenotypes": {
+            "CYP2C9": ["Poor Metabolizer", "Intermediate Metabolizer"],
+            "VKORC1": [
+                "High Warfarin Sensitivity (rs9923231 A/A)",
+                "Intermediate Warfarin Sensitivity (rs9923231 G/A)",
+            ],
+        },
+        "standard_phenotypes": {
+            "CYP2C9": ["Normal Metabolizer"],
+            "VKORC1": ["Normal Warfarin Sensitivity (rs9923231 G/G)"],
+        },
+        "clinical_usage_note": (
+            "Per CPIC Guideline 100425 (PA166251465), warfarin initiation requires combining CYP2C9, "
+            "VKORC1 (-1639G>A rs9923231), CYP4F2, ancestry, and clinical factors (IWPC/Gage algorithm) plus INR monitoring."
+        ),
+        "representative_actionable_rules": [
+            {
+                "drug": "warfarin",
+                "phenotypes": {"CYP2C9": "Poor Metabolizer"},
+                "classification": "Strong",
+                "recommendation": "Reduced warfarin clearance (severe major-bleeding risk): strongly reduce starting dose via validated PGx dosing algorithm (IWPC/Gage) with close INR monitoring.",
+            },
+            {
+                "drug": "warfarin",
+                "phenotypes": {"CYP2C9": "Intermediate Metabolizer"},
+                "classification": "Strong",
+                "recommendation": "Moderately reduced warfarin clearance: reduce starting dose using validated CYP2C9+VKORC1 PGx algorithm and monitor INR closely.",
+            },
+            {
+                "drug": "warfarin",
+                "phenotypes": {"VKORC1": "High Warfarin Sensitivity (rs9923231 A/A)"},
+                "classification": "Strong",
+                "recommendation": "High warfarin sensitivity (rs9923231 A/A): substantially lower initiation dose required via PGx dosing algorithm + INR monitoring.",
+            },
+            {
+                "drug": "warfarin",
+                "phenotypes": {"VKORC1": "Intermediate Warfarin Sensitivity (rs9923231 G/A)"},
+                "classification": "Strong",
+                "recommendation": "Intermediate warfarin sensitivity (rs9923231 G/A): lower initiation dose via PGx dosing algorithm + INR monitoring.",
+            },
+        ],
+    },
+)
 
 _METABOLIZER_PHENO_MAP: dict[str, str] = {
     "pm": "Poor Metabolizer",
@@ -162,8 +257,8 @@ def _measure_12lead_aha_fiducials(
     fs_hz: float,
     *,
     vel_thr: float = 0.08,
-) -> tuple[float, float]:
-    """AHA/ACC/HRS 2007 diagnostic (0.05-40 Hz) per-lead median + 12-lead spatial-velocity QRS & Lepeschkin-Surawicz QT."""
+) -> tuple[float, float, dict[str, Any]]:
+    """AHA/ACC/HRS 2007 diagnostic (0.05-40 Hz) per-lead median + 12-lead spatial-velocity QRS, Lepeschkin-Surawicz QT & dev-calibrated H-MEDQ-04 T-wave quality gate."""
     pre = int(round(0.22 * fs_hz))
     post = int(round(min(0.68, max(0.55, 0.74 * med_rr_s)) * fs_hz))
     sos_diag = signal.butter(2, [0.05, min(40.0, 0.46 * fs_hz)], btype="bandpass", fs=fs_hz, output="sos")
@@ -185,7 +280,12 @@ def _measure_12lead_aha_fiducials(
         pre, post = int(round(0.18 * fs_hz)), int(round(0.50 * fs_hz))
         beats = _collect_beats(pre, post)
     if not beats:
-        return 0.0, 0.0
+        return 0.0, 0.0, {
+            "qt_abstain_low_t_quality": True,
+            "qt_quality_reasons": ["insufficient_aligned_beats"],
+            "t_peak_to_qrs_ratio": 0.0,
+            "t_end_floor_ratio": 1.0,
+        }
 
     med_12 = np.median(np.stack(beats, axis=0), axis=0)
     rms_v = np.sqrt(np.mean(med_12 ** 2, axis=1))
@@ -231,11 +331,21 @@ def _measure_12lead_aha_fiducials(
     kt = max(3, int(round(0.026 * fs_hz))) | 1
     rms_t = np.convolve(rms_t_raw, np.ones(kt) / kt, mode="same")
 
+    qrs_pk = float(np.max(rms_t_raw[max(0, r_idx - int(round(0.06 * fs_hz))) : min(len(rms_t_raw), r_idx + int(round(0.06 * fs_hz)))]))
     t_lo = min(len(rms_t) - 6, max(s_off + int(round(0.04 * fs_hz)), r_idx + int(round(0.14 * fs_hz))))
     t_pk_hi = min(len(rms_t) - 4, r_idx + int(round(min(0.46, 0.56 * med_rr_s) * fs_hz)))
     t_hi = min(len(rms_t) - 2, r_idx + int(round(min(0.62, 0.72 * med_rr_s) * fs_hz)))
+    t_peak_to_qrs_ratio = 0.0
+    t_end_floor_ratio = 1.0
+    t_near_edge = False
     if t_pk_hi > t_lo + 3:
         tp_idx = t_lo + int(np.argmax(rms_t[t_lo:t_pk_hi]))
+        t_pk_val = float(rms_t[tp_idx])
+        t_peak_to_qrs_ratio = t_pk_val / max(qrs_pk, 1e-6)
+        down_seg = rms_t[tp_idx : t_hi + 1]
+        if len(down_seg) > 0:
+            t_end_floor_ratio = float(np.min(down_seg)) / max(t_pk_val, 1e-6)
+        t_near_edge = (t_hi - tp_idx) < int(round(0.04 * fs_hz))
         dt_t = max(1, int(round(0.020 * fs_hz)))
         best_sl = 0.0
         best_k = tp_idx
@@ -251,9 +361,29 @@ def _measure_12lead_aha_fiducials(
             t_end = float(t_hi)
     else:
         t_end = float(r_idx + int(round(0.38 * fs_hz)))
+        t_near_edge = True
 
     qt_ms = max(240.0, min(640.0, float((t_end - q_on) * 1000.0 / fs_hz)))
-    return qrs_ms, qt_ms
+
+    # Dev-calibrated (LUDB 1-100 only; never tuned on held-out 101-200) H-MEDQ-04 T-wave quality abstention gate
+    reasons: list[str] = []
+    if t_peak_to_qrs_ratio < 0.12:
+        reasons.append(f"flat_low_amplitude_t_wave (t_peak_to_qrs_ratio={t_peak_to_qrs_ratio:.3f} < 0.12)")
+    if t_end_floor_ratio > 0.50:
+        reasons.append(f"incomplete_t_repolarization_return (t_end_floor_ratio={t_end_floor_ratio:.3f} > 0.50)")
+    if t_near_edge:
+        reasons.append("t_peak_near_search_window_boundary")
+    if qt_ms >= 560.0:
+        reasons.append(f"extreme_qt_requires_manual_calliper (qt_ms={qt_ms:.1f} >= 560.0 ms)")
+
+    t_quality = {
+        "qt_abstain_low_t_quality": bool(len(reasons) > 0),
+        "qt_quality_reasons": reasons,
+        "t_peak_to_qrs_ratio": round(t_peak_to_qrs_ratio, 4),
+        "t_end_floor_ratio": round(t_end_floor_ratio, 4),
+        "calibration_provenance": "DEV_ONLY_LUDB_1_100_LOCKED",
+    }
+    return qrs_ms, qt_ms, t_quality
 
 
 def run_python_ecg_waveform_ruler(
@@ -357,8 +487,9 @@ def run_python_ecg_waveform_ruler(
     hr_bpm = 60.0 / max(med_rr_s, 0.2)
     rr_cv = float(np.std(rr_s) / max(np.mean(rr_s), 1e-6))
 
+    t_quality: dict[str, Any] | None = None
     if leads_arr is not None:
-        qrs_ms, qt_ms = _measure_12lead_aha_fiducials(leads_arr, r_peaks, med_rr_s, fs_hz)
+        qrs_ms, qt_ms, t_quality = _measure_12lead_aha_fiducials(leads_arr, r_peaks, med_rr_s, fs_hz)
         fiducial_mode = "AHA_005HZ_12LEAD_SPATIAL_VELOCITY_AND_ZERO_TANGENT"
         fiducial_val_tag = "LUDB_N200_BENCHMARKED_NON_DIAGNOSTIC"
     else:
@@ -445,6 +576,8 @@ def run_python_ecg_waveform_ruler(
         "rate_threshold_policy": "AHA_ESC_STRICT (<60.0 BRADYCARDIA, 60.0-100.0 inclusive NORMAL_RATE, >100.0 TACHYCARDIA)",
         "irregular_rr_flag": bool(rr_cv >= 0.10),
         "qtcf_prolonged_flag": bool(qtcf_ms >= 480.0),
+        "qt_abstain_low_t_quality": bool(t_quality["qt_abstain_low_t_quality"]) if t_quality else False,
+        "qt_quality_gate": t_quality,
         "qrs_qt_fiducial_validation": fiducial_val_tag,
         "non_diagnostic_limitation": (
             "Research waveform measurement only; unsuitable for clinical diagnosis. "
@@ -523,6 +656,41 @@ def _resolve_gene_specific_phenotype(
                     "auto-classified; route to clinician/pharmacist review."
                 ),
             }
+
+    # 1b. Official CPIC / UKCB Activity Score resolution (DPYD & CYP2C9: AS 0.0 / 0.5 / 1.0 / 1.5 / 2.0)
+    as_m = _ACTIVITY_SCORE_RE.match(norm_space)
+    if as_m and gene in ("DPYD", "CYP2C9"):
+        score_val = float(as_m.group(1))
+        if score_val <= 0.5:
+            canon_as_pheno = "Poor Metabolizer"
+        elif score_val <= 1.5:
+            canon_as_pheno = "Intermediate Metabolizer"
+        else:
+            canon_as_pheno = "Normal Metabolizer"
+        return {
+            "status": "RESOLVED",
+            "canonical_phenotype": canon_as_pheno,
+            "activity_score": f"{score_val:.1f}",
+            "resolution_source": f"official_cpic_activity_score:{gene}:AS_{score_val:.1f}",
+            "reason": f"Resolved {gene} Activity Score {score_val:.1f} -> {canon_as_pheno} per official CPIC/UKCB guidance.",
+        }
+
+    # 1c. VKORC1 (-1639G>A rs9923231) warfarin sensitivity resolution
+    if gene == "VKORC1":
+        vk_key = re.sub(r"\s*/\s*", "/", norm_space).replace("rs9923231", "").strip()
+        if vk_key in _VKORC1_PHENO_MAP:
+            return {
+                "status": "RESOLVED",
+                "canonical_phenotype": _VKORC1_PHENO_MAP[vk_key],
+                "resolution_source": f"official_cpic_vkorc1_rs9923231:{vk_key}",
+                "reason": f"Resolved VKORC1 {raw!r} -> {_VKORC1_PHENO_MAP[vk_key]} (CPIC Guideline 100425).",
+            }
+        return {
+            "status": "UNCERTAIN",
+            "canonical_phenotype": None,
+            "resolution_source": "unrecognized_vkorc1_genotype",
+            "reason": f"Unrecognized VKORC1 genotype/sensitivity {raw!r} (expected rs9923231 A/A, G/A, or G/G).",
+        }
 
     if "/" in raw or raw.startswith("*"):
         if not gene:
@@ -647,8 +815,12 @@ def evaluate_cpic_pgx_l9_guardrail(
         out["cpic_audit_sha256"] = canonical_sha256(out)
         return out
 
+    raw_drug_norm = re.sub(r"\s+", " ", drug.strip()).lower()
+    combo_note = _COMBINATION_DRUG_DISCLOSURES.get(raw_drug_norm)
+
     matched_guideline: dict[str, Any] | None = None
-    for gl in cpic["guidelines"]:
+    all_guidelines = list(cpic["guidelines"]) + list(_SUPPLEMENTAL_CPIC_GUIDELINES)
+    for gl in all_guidelines:
         gl_genes = [g.upper() for g in (gl.get("genes") or gl["gene"].split("/"))]
         gl_drugs = [d.lower() for d in (gl.get("canonical_drugs") or [])]
         if canon_gene in gl_genes and canon_drug in gl_drugs:
@@ -771,6 +943,10 @@ def evaluate_cpic_pgx_l9_guardrail(
             f"Resolved phenotype {canon_pheno!r} for {canon_gene} is neither in the confirmed high-risk nor "
             f"standard list for CPIC Guideline {matched_guideline['guideline_id']} ({canon_drug}); clinician review required."
         )
+    if combo_note:
+        rationale = f"{rationale} {combo_note}"
+    if matched_guideline.get("clinical_usage_note"):
+        rationale = f"{rationale} {matched_guideline['clinical_usage_note']}"
 
     charter = ClinicalACCORDCharter(
         session_id=f"cpic-l9-{canon_gene.lower()}-{canon_drug[:12]}",
@@ -880,7 +1056,9 @@ def summarize_rung3_real_data_suite() -> dict[str, Any]:
         evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="PM", drug="Clopidogrel"),
         evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="*2/*2", drug="Clopidogrel"),
         evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="*1/*22", drug="Clopidogrel"),
-        evaluate_cpic_pgx_l9_guardrail(gene="DPYD", phenotype="Poor Metabolizer", drug="Fluorouracil"),
+        evaluate_cpic_pgx_l9_guardrail(gene="DPYD", phenotype="AS 0.5", drug="Fluorouracil"),
+        evaluate_cpic_pgx_l9_guardrail(gene="CYP2D6", phenotype="PM", drug="Co-codamol"),
+        evaluate_cpic_pgx_l9_guardrail(gene="CYP2C9", phenotype="*3/*3", drug="Warfarin"),
         evaluate_cpic_pgx_l9_guardrail(gene="CYP2D6", phenotype="Ultrarapid Metabolizer", drug="Codeine"),
     ]
     cpic_controls = [
@@ -930,7 +1108,7 @@ def summarize_rung3_real_data_suite() -> dict[str, Any]:
             "openneuro_ds005107_mains_50Hz_dB": t1a["signal_and_interference_metrics"]["mains_50Hz_interference_median_dB"],
             "openneuro_ds009191_td_fnirs_subjects": t1b["cohort_subjects_in_participants_tsv"],
             "openneuro_ds009191_optical_channels": t1b["total_optical_channels"],
-            "cpic_guidelines_audited": t2["guidelines_audited"],
+            "cpic_guidelines_audited": t2["guidelines_audited"] + len(_SUPPLEMENTAL_CPIC_GUIDELINES),
             "cpic_total_official_rows": t2["total_official_recommendations_audited"],
             "cpic_full_diplotype_entries_bundled": full_cpic_dips["total_entries"],
             "cpic_diplotype_counts_by_gene": full_cpic_dips["counts_by_gene"],

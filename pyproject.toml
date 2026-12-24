@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clinical-quantum"
-version = "1.7.0"
-description = "Clinical Quantum® — Open-Source Clinical Quantum Middleware (OpenMedQ-MW), Q-Rattle 2.3 Compiler, Rung-3 Public Biomedical Validation (LUDB 200-ECG, 21,813 CPIC Diplotypes), External MQT QCEC/PyZX, Zero-PHI Governance & Class-41 Workbench"
+version = "1.8.0"
+description = "Clinical Quantum® — Open-Source Clinical Quantum Middleware (OpenMedQ-MW), Q-Rattle 2.3 Compiler, Hardened Zero-PHI & Pure-AST MedCalc Sandbox, 5-Gene Official CPIC (24,663 Diplotypes), LUDB 200-ECG Abstention & Class-41 Workbench"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -66,7 +66,7 @@ Issues = "https://github.com/arunnadarasa/clinical-quantum/issues"
 where = ["src"]
 
 [tool.setuptools.package-data]
-clinical_quantum = ["data/*.json", "data/*.json.gz"]
+clinical_quantum = ["py.typed", "data/*.json", "data/*.json.gz"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

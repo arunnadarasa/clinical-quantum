@@ -27,9 +27,10 @@ from typing import Any
 # 1. Zero-PHI Scanner (H-MEDQ-05 — mirrors Rust clinical-quantum-core 1:1)
 # ---------------------------------------------------------------------------
 
-_NHS_CANDIDATE_RE = re.compile(r"(?<!\d)(\d{3}[-\s]?\d{3}[-\s]?\d{4})(?!\d)")
+_ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\u2060\ufeff\u00ad]")
+_NHS_CANDIDATE_RE = re.compile(r"(?<!\d)(\d{3}[-\s.\u00a0]?\d{3}[-\s.\u00a0]?\d{4})(?!\d)")
 _UK_POSTCODE_RE = re.compile(
-    r"\b(?:GIR\s*0AA|[A-PR-UWYZ][A-HK-Y]?\d[A-Z\d]?\s+\d[ABD-HJLNP-UW-Z]{2})\b"
+    r"\b(?:GIR\s*0AA|[A-PR-UWYZ][A-HK-Y]?\d[A-Z\d]?\s?\d[ABD-HJLNP-UW-Z]{2})\b"
 )
 _EMAIL_RE = re.compile(r"\b([A-Za-z0-9._%+-]+)@([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b")
 _SAFE_EMAIL_DOMAINS = frozenset(
@@ -43,7 +44,7 @@ _SAFE_EMAIL_DOMAINS = frozenset(
     }
 )
 _EXPLICIT_PHI_KV_RE = re.compile(
-    r"(?i)(?:^|[\s{\[,\"'])(patient_name|nhs_number|nhs\s+number|date_of_birth|mrn_id|dob)\s*[:=]\s*['\"]?[A-Za-z0-9]"
+    r"(?i)(?:^|[\s{\[,\"'])(patient_name|nhs_number|nhs\s+number|date_of_birth|mrn_id|mrn|hospital[\s_]+(?:no|number)|chi[\s_]*(?:no|number)?|dob)\s*[:=]\s*['\"]?[A-Za-z0-9]"
 )
 _NON_NHS_PREFIX_RE = re.compile(r"(?i)(?:sctid|snomed|uk0000|sha256|commit|port)\s*[:=#-]?\s*$")
 
@@ -64,14 +65,15 @@ def is_valid_nhs_number_mod11(digits: str) -> bool:
 
 def scan_zero_phi(text: str) -> list[str]:
     """Return list of Zero-PHI (H-MEDQ-05) violations detected in text."""
+    text = _ZERO_WIDTH_RE.sub("", text).replace("\u00a0", " ")
     violations: list[str] = []
 
-    # 1. Mod-11 validated 10-digit NHS Number
+    # 1. Mod-11 validated 10-digit NHS Number (space/hyphen/dot/Unicode-normalized)
     for match in _NHS_CANDIDATE_RE.finditer(text):
         prefix = text[max(0, match.start() - 16) : match.start()]
         if _NON_NHS_PREFIX_RE.search(prefix):
             continue
-        digits = re.sub(r"[-\s]", "", match.group(1))
+        digits = re.sub(r"[-\s.\u00a0]", "", match.group(1))
         if is_valid_nhs_number_mod11(digits):
             violations.append(
                 "H-MEDQ-05 Zero-PHI Block: Valid 10-digit NHS Number (Mod-11) detected. "

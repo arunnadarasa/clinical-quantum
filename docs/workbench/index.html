@@ -267,7 +267,7 @@
         <p class="sub">
           Adapts <a href="https://arxiv.org/abs/2611.41809v1" target="_blank" rel="noopener"><strong>FormalGen</strong> (<code>arXiv:2611.41809v1</code>, Marom &amp; Buehler, MIT)</a>
           to clinical quantum engineering: mechanisms are typed morphisms <code>f : (X, D_X) → (Y, D_Y)</code> verified by Lean 4 proof reuse
-          (<code>formal/FormalGenCQ.lean</code>, 15/15 theorems, <code>0 sorry</code>; 28/28 repo total). Lean certifies formal interface, Zero-PHI, FinOps, and topology soundness — never unconditional quantum advantage.
+          (<code>formal/FormalGenCQ.lean</code>, 15/15 theorems, <code>0 sorry</code>; part of 82 theorems across 6 Lean 4 files). Lean certifies formal interface, Zero-PHI, FinOps, and topology soundness — never unconditional quantum advantage.
         </p>
         <div id="fg-kpis" class="grid-4"></div>
       </div>
@@ -320,15 +320,12 @@
       </div>
     </section>
 
-    <!-- TAB 8: Q-RATTLE 2.1 VERIFIED COMPILER & 13-LANGUAGE ROSETTE PLAYGROUND -->
+    <!-- TAB 8: Q-RATTLE 2.3 VERIFIED COMPILER & 13-LANGUAGE ROSETTE PLAYGROUND -->
     <section id="tab-qrattle" class="panel">
       <div class="card">
-        <h2>Q-Rattle 2.1 (<code>q-rattlec</code>) — 20-Class Verified Compiler &amp; 13-Language Rosette</h2>
+        <h2>Q-Rattle 2.3 (<code>q-rattlec</code>) — 25-Class Verified Compiler &amp; 13-Language Rosette</h2>
         <p class="sub">
-          Edit and compile real <code>.qrattle</code> kernels 100% client-side with zero PHI: enforces all <strong>20 compile-time error classes (<code>E001</code>–<code>E020</code>)</strong>
-          including Ying <code>SecretPHI</code> taint (<code>2611.14147</code>), Twist + <code>MBUndo</code> (<code>2611.02345</code>), FTQC topology/FreezeLock (<code>2611.13301</code>),
-          <code>$0.00</code> FinOps, Verhoeff SNOMED CT, <code>HAZ-IQM-BATCH-001</code>, legacy Guppy v0.x <code>result()</code> (<code>E016</code>), <code>qnexus 0.52</code> silent config traps (<code>E017</code>),
-          sunset <code>pytket-*</code> quarantine (<code>E018</code>), reversible <code>dagger</code> purity (<code>E019</code>), and bounded RUS / high-noise U(1) guards (<code>E020</code>) — lowering to
+          Edit and compile real <code>.qrattle</code> kernels 100% client-side with zero PHI: enforces <strong>25 compile-time error classes (<code>E001</code>–<code>E025</code>)</strong> across QPU &amp; Day-1 NHS Sensing (including Ying <code>SecretPHI</code> taint <code>2611.14147</code>, Twist + <code>MBUndo</code> <code>2611.02345</code>, FTQC topology/FreezeLock <code>2611.13301</code>, <code>$0.00</code> FinOps, Verhoeff SNOMED CT, <code>HAZ-IQM-BATCH-001</code>, Guppy 1.3 / <code>qnexus 0.52</code> / sunset <code>pytket-*</code> / reversible <code>dagger</code> / bounded RUS, and <code>E021</code>–<code>E025</code> clinical sensing contracts) — lowering to
           <strong>13 open-source quantum languages + Lean 4 VC</strong>.
         </p>
         <div id="qr-kpis" class="grid-4"></div>
@@ -337,7 +334,7 @@
       <div class="card">
         <h3>Live <code>.qrattle</code> Editor &amp; 13-Language Multi-Target Compiler</h3>
         <p class="sub">Load a flagship valid kernel or an adversarial compile-fail trap, or edit the code directly (try breaking a SNOMED digit, swapping <code>dfs2</code> → <code>dfs3</code>, targeting <code>sirius:mock</code>, or using legacy Guppy v0.x <code>result()</code>):</p>
-        <div class="chip-rail" id="qr-presets" aria-label="Q-Rattle 2.1 kernel presets">
+        <div class="chip-rail" id="qr-presets" aria-label="Q-Rattle 2.3 kernel presets">
           <button class="chip" type="button" data-qr-preset="valid:01_gp_smr_cyp2c19_pgx_iceberg.qrattle">Valid: GP SMR CYP2C19 + MBUndo</button>
           <button class="chip" type="button" data-qr-preset="valid:02_oncology_cisd1_7p0o_ferroptosis_dfs2.qrattle">Valid: CISD1 DFS-2 + Folded Reset</button>
           <button class="chip" type="button" data-qr-preset="valid:04_uq_single_shot_306_54_18_vec.qrattle">Valid: UQ Single-Shot + VEC</button>
@@ -351,10 +348,10 @@
           <button class="chip danger" type="button" data-qr-preset="inline:e016_legacy_guppy">Trap E016: Legacy Guppy v0.x</button>
           <button class="chip danger" type="button" data-qr-preset="inline:e017_qnexus_cost">Trap E017: qnexus max_cost</button>
         </div>
-        <label class="field-label" for="qr-editor" style="margin-top: 8px;">Editable Q-Rattle 2.1 Source (<code>*.qrattle</code>)</label>
+        <label class="field-label" for="qr-editor" style="margin-top: 8px;">Editable Q-Rattle 2.3 Source (<code>*.qrattle</code>)</label>
         <textarea id="qr-editor" rows="15" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;"></textarea>
         <div class="btn-row">
-          <button id="btn-qr-compile" class="btn btn-primary" type="button">Compile Q-Rattle 2.2 (E001–E020)</button>
+          <button id="btn-qr-compile" class="btn btn-primary" type="button">Compile Q-Rattle 2.3 (E001–E025)</button>
           <button id="btn-qr-format" class="btn btn-secondary" type="button">Format .qrattle (Canonical)</button>
         </div>
         <div id="qr-verdict-box"></div>
@@ -739,9 +736,9 @@ clinical-quantum mcp</pre>
       </div>
 
       <div class="card">
-        <h3>3. Rung-3 Public De-Identified Validation: PhysioNet <code>LUDB v1.0.1</code> (<code>N=200</code> ms Fiducials) &amp; <code>21,813</code> Official CPIC Diplotypes (<code>v1.7.0</code>)</h3>
+        <h3>3. Rung-3 Public De-Identified Validation: PhysioNet <code>LUDB v1.0.1</code> (<code>N=200</code> ms Fiducials + Flat-T Abstention) &amp; <code>24,663</code> Official 5-Gene CPIC Diplotypes (<code>v1.8.0</code>)</h3>
         <p class="sub">
-          Independent millisecond cardiologist-annotated ECG benchmark (strict <code>dev 1–100</code> / untouched held-out <code>test 101–200</code> split; raw <code>v1.6.0</code> negative bias and worst-5 held-out failure cases openly preserved) alongside <strong>100.0% (<code>21,813 / 21,813</code>) official CC0 CPIC API v1 diplotype tables</strong>. Non-diagnostic research only; not a medical device.
+          Independent millisecond cardiologist-annotated ECG benchmark (strict <code>dev 1–100</code> / untouched held-out <code>test 101–200</code> split + dev-calibrated <code>H-MEDQ-04</code> flat-T abstention retaining <code>95/100</code> at <code>9.61 ms</code> QT MAE while flagging <code>#133</code>/<code>#124</code>/<code>#125</code>) alongside <strong>100.0% (<code>24,663 / 24,663</code>) official CC0 CPIC API v1 diplotype tables across 5 NHS genes</strong> (incl. Warfarin <code>CYP2C9</code>/<code>VKORC1</code>, <code>Co-codamol</code> &amp; <code>DPYD</code> Activity Scores). Non-diagnostic research only; not a medical device.
         </p>
         <div id="rung3-ludb-cpic-wrap" class="table-wrap"></div>
       </div>

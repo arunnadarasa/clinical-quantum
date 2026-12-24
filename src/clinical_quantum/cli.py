@@ -12,7 +12,7 @@ from typing import Any
 from clinical_quantum._version import __version__
 from clinical_quantum.biotech_radar import summarize_biotech_radar
 from clinical_quantum.cognition_l9 import run_mas_lab_overlay_ablation_suite
-from clinical_quantum.costing import CircuitOperationCounts, HQCCostEstimator, MultiVendorFinOpsEstimator
+from clinical_quantum.costing import MultiVendorFinOpsEstimator
 from clinical_quantum.dcb0129 import CARE_SETTING_PROFILES, build_dcb0129_safety_pack
 from clinical_quantum.formalgen import compose_and_verify_pipeline, run_formalgen_cq_suite
 from clinical_quantum.frontier_qec_and_diagnostics import run_frontier_dec23_suite
@@ -132,12 +132,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_fr = sub.add_parser("frontier", help="Run Dec 23 frontier VEC (1/F), UQ Single-Shot/BB Dissection QRE & S_2 Entanglement Spectroscopy ($0.00)")
     p_fr.add_argument("--seed", type=int, default=42)
 
-    p_qr = sub.add_parser("compile", help="Compile Q-Rattle 2.1 (.qrattle) clinical kernels to 13 open-source languages + Lean 4 ($0.00)")
+    p_qr = sub.add_parser("compile", help="Compile Q-Rattle 2.3 (.qrattle) clinical kernels to 13 open-source languages + Lean 4 ($0.00)")
     p_qr.add_argument("file", nargs="?", help="Path to a .qrattle file to compile (omit with --check-all)")
     p_qr.add_argument("--check-all", action="store_true", help="Compile all 6 valid + 10 illegal trap kernels in qrattle_kernels/")
     p_qr.add_argument("--target", choices=("json", "lean4") + ROSETTE_TARGET_IDS, default="json")
-    p_qr.add_argument("--migrate-qiskit", help="Path to a Qiskit .py snippet to migrate into a Q-Rattle 2.1 safety kernel")
-    p_qr.add_argument("--migrate-guppy", help="Path to a legacy Guppy v0.x .py snippet to upgrade to Q-Rattle 2.1 -> Guppy 1.3")
+    p_qr.add_argument("--migrate-qiskit", help="Path to a Qiskit .py snippet to migrate into a Q-Rattle 2.3 safety kernel")
+    p_qr.add_argument("--migrate-guppy", help="Path to a legacy Guppy v0.x .py snippet to upgrade to Q-Rattle 2.3 -> Guppy 1.3")
 
     p_bench = sub.add_parser("bench", help="Run Q-RattleBench-100 (QRB-100: 50 valid + 50 traps, 13-language leaderboard & live Guppy 1.3/Selene)")
     p_bench.add_argument("--live-sdk", action="store_true", help="Execute live Guppy 1.3/HUGR/Selene/GuppyFT/Qiskit/PyTKET locally ($0.00)")
@@ -159,7 +159,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_fmt.add_argument("file", help="Path to .qrattle file")
     p_fmt.add_argument("--write", action="store_true", help="Overwrite the file in place")
 
-    p_lint = sub.add_parser("lint", help="Lint .qrattle files/directories against E001-E020 (JSON or SARIF 2.1)")
+    p_lint = sub.add_parser("lint", help="Lint .qrattle files/directories against E001-E025 (JSON or SARIF 2.1)")
     p_lint.add_argument("paths", nargs="+", help="One or more .qrattle files or directories")
     p_lint.add_argument("--sarif", action="store_true", help="Emit GitHub Code Scanning SARIF 2.1.0 JSON")
 
@@ -195,7 +195,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_mg = sub.add_parser("medgemma-rlvr", help="Verify or export the 600-example 5-track Apache-2.0 MedGemma 2 + Q-Rattle RLVR dataset ($0.00)")
     p_mg.add_argument("--export-dir", help="Optional output directory to write train/validation/test JSONL + dataset_manifest.json")
 
-    p_r3 = sub.add_parser("rung3", help="Run Rung-3 real public de-identified data audit (OpenNeuro OPM-MEG/TD-fNIRS, 21,813 CPIC PGx, PTB-XL + LUDB 200-ECG & MedCalc AST)")
+    p_r3 = sub.add_parser("rung3", help="Run Rung-3 real public de-identified data audit (OpenNeuro OPM-MEG/TD-fNIRS, 5-gene 24,663 CPIC PGx, PTB-XL + LUDB 200-ECG & MedCalc AST)")
     p_r3.add_argument("--cpic-gene", help="Optional CPIC PGx gene to check via Layer-9 MonotonicCONCORD (e.g. CYP2C19)")
     p_r3.add_argument("--cpic-phenotype", default="Poor Metabolizer", help="CPIC phenotype or star-allele diplotype (default: Poor Metabolizer)")
     p_r3.add_argument("--cpic-drug", default="Clopidogrel", help="Drug name (default: Clopidogrel)")

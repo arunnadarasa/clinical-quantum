@@ -47,18 +47,20 @@
     return check === parseInt(digits.charAt(9), 10);
   }
   function scanPHI(text) {
+    var clean = String(text || "").replace(/[\u200b\u200c\u200d\u2060\ufeff\u00ad]/g, "").replace(/\u00a0/g, " ");
     var hits = [];
-    if (/\b\d{3}[-\s]\d{3}[-\s]\d{4}\b/.test(text)) hits.push("nhs_number_formatted");
-    var digitsOnly = text.replace(/[^0-9]/g, " ").split(/\s+/);
-    for (var i = 0; i < digitsOnly.length; i++) {
-      if (digitsOnly[i].length === 10 && isValidNHSMod11(digitsOnly[i])) {
+    if (/\b\d{3}[-\s.]\d{3}[-\s.]\d{4}\b/.test(clean)) hits.push("nhs_number_formatted");
+    var nhsMatches = clean.match(/(?:^|[^0-9])(\d{3}[-\s.]?\d{3}[-\s.]?\d{4})(?=[^0-9]|$)/g) || [];
+    for (var i = 0; i < nhsMatches.length; i++) {
+      var d10 = nhsMatches[i].replace(/[^0-9]/g, "");
+      if (d10.length === 10 && isValidNHSMod11(d10)) {
         hits.push("nhs_number_mod11");
         break;
       }
     }
-    if (/\b[A-Z]{1,2}\d[A-Z\d]?\s+\d[A-Z]{2}\b/.test(text)) hits.push("uk_postcode");
-    if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/.test(text)) hits.push("email_address");
-    if (/\b(patient_name|nhs_number|date_of_birth|mrn_id)\b/i.test(text)) hits.push("explicit_patient_id");
+    if (/\b(?:GIR\s*0AA|[A-PR-UWYZ][A-HK-Y]?\d[A-Z\d]?\s?\d[ABD-HJLNP-UW-Z]{2})\b/.test(clean)) hits.push("uk_postcode");
+    if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/.test(clean)) hits.push("email_address");
+    if (/\b(patient_name|nhs_number|date_of_birth|mrn_id)\b/i.test(clean) || /(?:^|[\s{\[,"'])(?:nhs\s+number|dob|mrn|hospital[\s_]+(?:no|number)|chi[\s_]*(?:no|number)?)\s*[:=]\s*['"]?[A-Za-z0-9]/i.test(clean)) hits.push("explicit_patient_id");
     return hits;
   }
 
@@ -899,9 +901,9 @@
   if (qrKpisEl) {
     qrKpisEl.innerHTML =
       '<div class="kpi"><div class="val">13 Languages</div><div class="lbl">Guppy 1.3..QREF Universal Rosette</div></div>' +
-      '<div class="kpi"><div class="val">20 Classes</div><div class="lbl">E001–E020 Taint/Purity/Guppy/FinOps</div></div>' +
-      '<div class="kpi"><div class="val">50 / 50</div><div class="lbl">QRB-100 Exact Trap Catch Rate</div></div>' +
-      '<div class="kpi"><div class="val">38 / 82 Total</div><div class="lbl">Lean 4 Q-Rattle + OpSem (82 across 6 files, 0 sorry)</div></div>';
+      '<div class="kpi"><div class="val">25 Classes</div><div class="lbl">E001–E025 QPU + Day-1 Sensing</div></div>' +
+      '<div class="kpi"><div class="val">65 / 65</div><div class="lbl">QRB-125 Exact Trap Catch Rate</div></div>' +
+      '<div class="kpi"><div class="val">48 / 82 Total</div><div class="lbl">Lean 4 Q-Rattle + OpSem + Sensing (82 across 6 files, 0 sorry)</div></div>';
   }
 
   var FREE_BACKENDS_JS = {
@@ -1051,13 +1053,13 @@
     var qasm = [
       "OPENQASM 3.0;",
       'include "stdgates.inc";',
-      "// Compiled live by q-rattlec v2.1 (client-side) | Kernel: " + fnName,
+      "// Compiled live by q-rattlec v2.3 (client-side) | Kernel: " + fnName,
       "// Topology: " + topo + " | Code: " + code + " | Backend: " + backend,
       "qubit[" + Math.max(2, Math.min(8, constN)) + "] q;",
       "bit[" + Math.max(2, Math.min(8, constN)) + "] c;"
     ];
     var guppy = [
-      "# Auto-lowered by q-rattlec v2.1 (" + fnName + ") — Live Guppy 1.3 -> HUGR 0.18 -> Selene 0.3.8 (0.00 HQC)",
+      "# Auto-lowered by q-rattlec v2.3 (" + fnName + ") — Live Guppy 1.3 -> HUGR 0.18 -> Selene 0.3.8 (0.00 HQC)",
       "from guppylang import guppy",
       "from guppylang.std.angles import angle",
       "from guppylang.std.builtins import output",
@@ -2302,7 +2304,7 @@
     var trackDescs = {
       qrattle_synthesis_repair: "QRB-125 valid synthesis (60) + E001-E025 trap diagnosis (65) + kernel repair (55) scored by 0-crate Rust qrattlec",
       medcalc_ast_sandbox: "8 NHS SI-unit equations (CrCl, Calvert, BSA, QTcF, CKD-EPI 2021, Ca2+, IBW, CHA2DS2-VASc) inside AST sandbox",
-      mcp_fhir_snomed_toolcall: "Structured Gemma-4 JSON tool calls across all 8 clinical-quantum MCP tools + Verhoeff SNOMED + UK Core FHIR (_ZeroPID=true)",
+      mcp_fhir_snomed_toolcall: "Structured Gemma-4 JSON tool calls across all 9 clinical-quantum MCP tools + Verhoeff SNOMED + UK Core FHIR (_ZeroPID=true)",
       agent_ehr_retrosum: "AgentEHR-style RetroSum concise state summaries (<=180 words) + MHRA/NICE/CPIC Commit Gate holds (G185/G186/G188/H-MEDQ-04)",
       l9_accord_concord_radar: "Layer-9 Clinical ACCORD charters, Monotonic CONCORD dispositions & ClinicalRADAR RADAR-01..05 rogue attributions"
     };
@@ -2347,12 +2349,16 @@
     var worstNote = wQt.length
       ? "Worst held-out QT outlier (honestly preserved): LUDB #" + wQt[0].ludb_id + " (" + wQt[0].rhythm + ", GT " + wQt[0].gt_12lead_median_qt_ms + " ms vs pred " + wQt[0].pred_v17_500hz_qt_ms + " ms, err " + wQt[0].abs_err_ms + " ms)."
       : "";
+    var ab18 = ludb.v180_dev_calibrated_t_wave_abstention_h_medq_04 && ludb.v180_dev_calibrated_t_wave_abstention_h_medq_04.heldout_test_101_200_500hz_vs_12lead_median;
+    var abNote = ab18
+      ? " Dev-calibrated H-MEDQ-04 flat-T abstention (held-out 101–200): retained " + ab18.retained_n + "/100 (" + ab18.retention_pct + "%) at " + ab18.retained_qt_mae_ms + " ms QT MAE (max " + ab18.retained_qt_max_err_ms + " ms); flagged " + ab18.abstained_n + " outliers (" + ab18.abstained_qt_mae_ms + " ms mean err)."
+      : "";
     r3Wrap.innerHTML =
       '<div class="verdict-box pass" style="margin-bottom:8px;">' +
-      '<span class="badge pass">CPIC 100.0%: ' + Number(r3hm.cpic_full_diplotype_entries_bundled || 21813).toLocaleString() + ' OFFICIAL DIPLOTYPES (CYP2C19/SLCO1B1/DPYD/CYP2D6)</span>' +
+      '<span class="badge pass">CPIC 100.0%: ' + Number(r3hm.cpic_full_diplotype_entries_bundled || 24663).toLocaleString() + ' OFFICIAL 5-GENE DIPLOTYPES (CYP2C19/SLCO1B1/DPYD/CYP2D6/CYP2C9)</span>' +
       '<span class="badge blue">LUDB v1.0.1: N=' + esc(ludb.total_records) + ' (Strict Held-Out 101–200)</span>' +
       '<span class="badge warn">NON-DIAGNOSTIC RESEARCH ONLY · NOT A MEDICAL DEVICE</span>' +
-      '<p style="margin:6px 0 0;">' + esc(worstNote) + '</p></div>' +
+      '<p style="margin:6px 0 0;">' + esc(worstNote + abNote) + '</p></div>' +
       '<table><thead><tr><th>Held-Out Test Reference (LUDB 101–200, Untouched)</th><th>v1.6.0 Raw QRS MAE</th><th>v1.7.0 AHA 0.05Hz QRS MAE</th><th>v1.6.0 Raw QT MAE</th><th>v1.7.0 AHA 0.05Hz QT MAE</th></tr></thead><tbody>' + rowsL.join("") + '</tbody></table>';
   }
 

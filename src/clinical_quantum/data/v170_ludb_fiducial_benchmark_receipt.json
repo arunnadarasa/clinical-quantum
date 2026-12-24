@@ -1,5 +1,5 @@
 {
-  "schema_version": "clinical_quantum.ludb_fiducial_benchmark.v1",
+  "schema_version": "clinical_quantum.ludb_fiducial_benchmark.v2",
   "dataset_id": "PhysioNet LUDB v1.0.1 (Lobachevsky University Electrocardiography Database; Kalyakulina et al., IEEE Access 2020)",
   "url": "https://physionet.org/content/ludb/1.0.1/",
   "license": "CC-BY 4.0 (public de-identified research dataset; zero identifiable patient data)",
@@ -1997,5 +1997,168 @@
     "all_6_nhs_dcb0129_hazards_open": true,
     "local_offline_audit_cost_usd": 0.0
   },
-  "receipt_sha256": "4e6d99eedc38b2f2b192ee3507aa34156f7a921c2255487232b0ebde5d52f01d"
+  "v180_dev_calibrated_t_wave_abstention_h_medq_04": {
+    "calibration_protocol": "Locked strictly on dev records 1-100 (t_peak_to_qrs_ratio < 0.12 OR t_end_floor_ratio > 0.50 OR t_peak within 40 ms of window edge OR qt_ms >= 560.0 ms). Evaluated ONCE untouched on held-out records 101-200 with zero threshold changes. Un-abstained 100% coverage predictions are unchanged.",
+    "dev_1_100_500hz_vs_12lead_median": {
+      "total_n": 100,
+      "retained_n": 91,
+      "abstained_n": 9,
+      "retention_pct": 91.0,
+      "clears_h_medq_04_25pct_floor": true,
+      "unabstained_qt_mae_ms": 15.5,
+      "unabstained_qt_median_ae_ms": 12.0,
+      "retained_qt_mae_ms": 13.21,
+      "retained_qt_median_ae_ms": 11.4,
+      "retained_qt_max_err_ms": 68.5,
+      "abstained_qt_mae_ms": 38.73,
+      "abstained_records": [
+        {
+          "ludb_id": 81,
+          "pred_qt_ms": 529.4,
+          "gt_12lead_median_qt_ms": 396.0,
+          "abs_err_ms": 133.4,
+          "reasons": [
+            "flat_low_amplitude_t_wave (t_peak_to_qrs_ratio=0.099 < 0.12)",
+            "incomplete_t_repolarization_return (t_end_floor_ratio=0.776 > 0.50)"
+          ]
+        },
+        {
+          "ludb_id": 93,
+          "pred_qt_ms": 569.1,
+          "gt_12lead_median_qt_ms": 483.0,
+          "abs_err_ms": 86.1,
+          "reasons": [
+            "incomplete_t_repolarization_return (t_end_floor_ratio=0.597 > 0.50)",
+            "extreme_qt_requires_manual_calliper (qt_ms=569.1 >= 560.0 ms)"
+          ]
+        },
+        {
+          "ludb_id": 57,
+          "pred_qt_ms": 441.9,
+          "gt_12lead_median_qt_ms": 408.0,
+          "abs_err_ms": 33.9,
+          "reasons": [
+            "flat_low_amplitude_t_wave (t_peak_to_qrs_ratio=0.087 < 0.12)"
+          ]
+        },
+        {
+          "ludb_id": 88,
+          "pred_qt_ms": 415.0,
+          "gt_12lead_median_qt_ms": 382.0,
+          "abs_err_ms": 33.0,
+          "reasons": [
+            "flat_low_amplitude_t_wave (t_peak_to_qrs_ratio=0.088 < 0.12)",
+            "incomplete_t_repolarization_return (t_end_floor_ratio=0.606 > 0.50)"
+          ]
+        },
+        {
+          "ludb_id": 95,
+          "pred_qt_ms": 462.9,
+          "gt_12lead_median_qt_ms": 444.0,
+          "abs_err_ms": 18.9,
+          "reasons": [
+            "flat_low_amplitude_t_wave (t_peak_to_qrs_ratio=0.119 < 0.12)"
+          ]
+        },
+        {
+          "ludb_id": 14,
+          "pred_qt_ms": 365.5,
+          "gt_12lead_median_qt_ms": 352.0,
+          "abs_err_ms": 13.5,
+          "reasons": [
+            "flat_low_amplitude_t_wave (t_peak_to_qrs_ratio=0.094 < 0.12)"
+          ]
+        },
+        {
+          "ludb_id": 96,
+          "pred_qt_ms": 352.7,
+          "gt_12lead_median_qt_ms": 366.0,
+          "abs_err_ms": 13.3,
+          "reasons": [
+            "flat_low_amplitude_t_wave (t_peak_to_qrs_ratio=0.100 < 0.12)"
+          ]
+        },
+        {
+          "ludb_id": 70,
+          "pred_qt_ms": 353.5,
+          "gt_12lead_median_qt_ms": 341.0,
+          "abs_err_ms": 12.5,
+          "reasons": [
+            "flat_low_amplitude_t_wave (t_peak_to_qrs_ratio=0.114 < 0.12)"
+          ]
+        },
+        {
+          "ludb_id": 21,
+          "pred_qt_ms": 415.0,
+          "gt_12lead_median_qt_ms": 411.0,
+          "abs_err_ms": 4.0,
+          "reasons": [
+            "flat_low_amplitude_t_wave (t_peak_to_qrs_ratio=0.092 < 0.12)"
+          ]
+        }
+      ]
+    },
+    "heldout_test_101_200_500hz_vs_12lead_median": {
+      "total_n": 100,
+      "retained_n": 95,
+      "abstained_n": 5,
+      "retention_pct": 95.0,
+      "clears_h_medq_04_25pct_floor": true,
+      "unabstained_qt_mae_ms": 12.58,
+      "unabstained_qt_median_ae_ms": 8.4,
+      "retained_qt_mae_ms": 9.61,
+      "retained_qt_median_ae_ms": 7.6,
+      "retained_qt_max_err_ms": 42.7,
+      "abstained_qt_mae_ms": 69.14,
+      "abstained_records": [
+        {
+          "ludb_id": 133,
+          "pred_qt_ms": 640.0,
+          "gt_12lead_median_qt_ms": 448.0,
+          "abs_err_ms": 192.0,
+          "reasons": [
+            "incomplete_t_repolarization_return (t_end_floor_ratio=1.000 > 0.50)",
+            "extreme_qt_requires_manual_calliper (qt_ms=640.0 >= 560.0 ms)"
+          ]
+        },
+        {
+          "ludb_id": 124,
+          "pred_qt_ms": 514.7,
+          "gt_12lead_median_qt_ms": 442.0,
+          "abs_err_ms": 72.7,
+          "reasons": [
+            "incomplete_t_repolarization_return (t_end_floor_ratio=0.504 > 0.50)"
+          ]
+        },
+        {
+          "ludb_id": 125,
+          "pred_qt_ms": 525.4,
+          "gt_12lead_median_qt_ms": 492.0,
+          "abs_err_ms": 33.4,
+          "reasons": [
+            "flat_low_amplitude_t_wave (t_peak_to_qrs_ratio=0.097 < 0.12)"
+          ]
+        },
+        {
+          "ludb_id": 179,
+          "pred_qt_ms": 447.5,
+          "gt_12lead_median_qt_ms": 422.0,
+          "abs_err_ms": 25.5,
+          "reasons": [
+            "flat_low_amplitude_t_wave (t_peak_to_qrs_ratio=0.084 < 0.12)"
+          ]
+        },
+        {
+          "ludb_id": 180,
+          "pred_qt_ms": 398.1,
+          "gt_12lead_median_qt_ms": 376.0,
+          "abs_err_ms": 22.1,
+          "reasons": [
+            "flat_low_amplitude_t_wave (t_peak_to_qrs_ratio=0.099 < 0.12)"
+          ]
+        }
+      ]
+    }
+  },
+  "receipt_sha256": "eac4ad2b9a32582eebe654dc0d2db61e81e8f44459d73dc4aa79a9895bd6d7cf"
 }
