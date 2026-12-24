@@ -1,6 +1,6 @@
 # Clinical Quantum® Open Agent Skills Pack (`skills/`)
 
-This directory provides **23 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) following the open [`agentskills.io`](https://agentskills.io/specification) & [`agent-plugins.org`](https://agent-plugins.org/) standards — compatible with **Google Antigravity**, **OpenClaw** (`https://docs.openclaw.ai/`), **Hermes Agent by Nous Research** (`https://hermes-agent.nousresearch.com/`), **OpenCode** (`https://opencode.ai/docs/skills/`), **Claude Code**, **OpenAI Codex**, and **Grok Build** ([`docs.grok.com/build`](https://docs.grok.com/build), *(formerly Cursor)*). Every skill enforces:
+This directory provides **24 zero-PII, Apache-2.0 Agent Skills** (`SKILL.md`) following the open [`agentskills.io`](https://agentskills.io/specification) & [`agent-plugins.org`](https://agent-plugins.org/) standards — compatible with **Google Antigravity**, **OpenClaw** (`https://docs.openclaw.ai/`), **Hermes Agent by Nous Research** (`https://hermes-agent.nousresearch.com/`), **OpenCode** (`https://opencode.ai/docs/skills/`), **Claude Code**, **OpenAI Codex**, and **Grok Build** ([`docs.grok.com/build`](https://docs.grok.com/build), *(formerly Cursor)*). Every skill enforces:
 
 1. **Zero-PHI Firewall (`H-MEDQ-05`):** Never pass patient-identifiable data into external quantum APIs or agent prompts.
 2. **Default `$0.00` Simulator-First FinOps Lock:** Block paid QPUs and non-zero cloud simulators (`sirius:mock` 0.67 cr/s) unless explicitly authorized.
@@ -36,7 +36,7 @@ mkdir -p ~/.agents/skills && cp -R skills/* ~/.agents/skills/
 ## Grok Build Dual-Surface Discovery & Fail-Closed Safety Hooks
 
 - **Agents Window vs. Terminal UI (`grok`):** Per [`docs.grok.com/build/agents-window/skills`](https://docs.grok.com/build/agents-window/skills), Agents Window scans `.agents/skills/` & `.cursor/skills/` while Terminal UI scans `./.grok/skills/` & `~/.grok/skills/` — making **`~/.agents/skills/`** the single shared user-level path read by both surfaces. Both surfaces also read root [`AGENTS.md`](../AGENTS.md).
-- **1-Step Agent Plugin (`plugin.json` + `.cursor-plugin/plugin.json`):** Conforms to the open [`agent-plugins.org`](https://agent-plugins.org/) v1.1.0 schema at the repo root plus Grok Build's `.cursor-plugin/plugin.json` (packaging logo, all 23 skills, and fail-closed hooks).
+- **1-Step Agent Plugin (`plugin.json` + `.cursor-plugin/plugin.json`):** Conforms to the open [`agent-plugins.org`](https://agent-plugins.org/) v1.1.0 schema at the repo root plus Grok Build's `.cursor-plugin/plugin.json` (packaging logo, all 24 skills, and fail-closed hooks).
 - **Fail-Closed Zero-PHI & `$0.00` FinOps Hook (`scripts/clinical_quantum_hook.py`):** Configured in [`.cursor/hooks.json`](../.cursor/hooks.json) and [`hooks/hooks.json`](../hooks/hooks.json) with `"failClosed": true` (read by both Agents Window and Terminal UI with zero duplicate execution; grant project trust in Terminal UI via `/hooks-trust`). Deterministically blocks Mod-11 NHS numbers, UK postcodes, personal emails, explicit PHI fields (`H-MEDQ-05`), and paid QPU / billable mock commands (`sirius:mock`, paid IQM/Quantinuum/IBM/IonQ/Pasqal/Superstaq targets). To authorize an approved paid QPU run, explicitly export `CLINICAL_QUANTUM_ALLOW_PAID_QPU=1` (Zero-PHI can never be bypassed).
 - **Grok Bot Zero-PHI Warning (`H-MEDQ-05`):** [Grok Bot](https://docs.grok.com/grok-bot/overview) runs routines on shared cloud computers connected to Slack, Microsoft Teams, and X. **Never** send patient-identifiable data, NHS numbers, or raw clinical exports into Grok Bot or any external cloud bot — keep all external cloud routines strictly Zero-PHI.
 
@@ -46,12 +46,12 @@ mkdir -p ~/.agents/skills && cp -R skills/* ~/.agents/skills/
 - **[`../PERSONA.md`](../PERSONA.md):** Dual-mode operating persona switching cleanly between Primary/Secondary Care Clinical Safety Partner and Quantum Systems Architect.
 - **[`../AGENTS.md`](../AGENTS.md):** Deterministic repo verification, Privacy Firewall, and zero-dependency mobile-first engineering rules.
 
-## Included Skills (23)
+## Included Skills (24)
 
 | Skill | Category | Primary Stack & Clinical Safety Focus |
 | :--- | :--- | :--- |
 | [`clinical-quantum`](clinical-quantum/SKILL.md) | **Umbrella** | 8-Stage Primary-to-Tertiary Lifecycle (GP/PCN/Pharmacy/Hospital), `OpenMedQ-MW`, SNOMED Verhoeff, DCB0129 + Curistica CSC-QT |
-| [`cq-medgemma2-l9`](cq-medgemma2-l9/SKILL.md) | **L9 Cognition & MedGemma 2** | Zero-code Layer-9 `ClinicalACCORD`, `MonotonicCONCORD` (non-overridable safety veto), `ClinicalRADAR`, AST `MedCalc` sandbox & `MedGemma 2` HAI-DEF RLVR |
+| [`cq-medgemma2-l9`](cq-medgemma2-l9/SKILL.md) | **L9 Cognition & MedGemma 2** | Zero-code Layer-9 `ClinicalACCORD`, `MonotonicCONCORD` (non-overridable safety veto), `ClinicalRADAR`, *Gemini 4 in Medicine* 4-rung/Critic safeguards, AST `MedCalc` sandbox & Adapter-Routed `MedGemma 2` HAI-DEF RLVR |
 | [`cq-qrattle-lang`](cq-qrattle-lang/SKILL.md) | **Safety-Critical Quantum PL** | **Q-Rattle 2.0 (`q-rattlec`)**: 15-pass compiler (`SecretPHI` taint `2611.14147`, Twist/`MBUndo` `2611.02345`, Pauli-frame folding `2605.28439`, FTQC/FinOps/SNOMED, Qiskit migration & `QRattleV2.lean`) |
 | [`cq-formalgen-composer`](cq-formalgen-composer/SKILL.md) | **Compositional Proofs** | **FormalGen-CQ** (`arXiv:2611.41809v1`): typed Lean 4 morphisms (`formal/FormalGenCQ.lean`), `g ∘ f` proof reuse, naive-KG vs typed screening & Gate G4 mutations |
 | [`cq-mqt-qcec-pyzx`](cq-mqt-qcec-pyzx/SKILL.md) | **Formal Verification** | `MQT QCEC` equivalence checking, `PyZX` `T`-count reduction & Rust `QDMI` C-ABI safety parity |
@@ -68,6 +68,7 @@ mkdir -p ~/.agents/skills && cp -R skills/* ~/.agents/skills/
 | [`cq-rigetti-qcs`](cq-rigetti-qcs/SKILL.md) | **Superconducting QCS** | Modern Ankaa QCS via `pytket`/OpenQASM + explicit Dec 2026 Dead-SDK quarantine of legacy `pyQuil`/`Forest` |
 | [`cq-nvidia-cudaq`](cq-nvidia-cudaq/SKILL.md) | **GPU-QPU HPC Hybrid** | NVIDIA CUDA-Q (`cuStateVec`/`cuTensorNet` classical spoilers & freeze-locked neural QEC decoding) |
 | [`cq-aws-azure-cloud`](cq-aws-azure-cloud/SKILL.md) | **Multi-Cloud Brokers** | Amazon Braket & Microsoft Azure Quantum (`$0.00` Q# FTQC Resource Estimator + FinOps locks) |
+| [`cq-modal-compute`](cq-modal-compute/SKILL.md) | **Serverless Cloud Offload** | Modal `1.7.1+` air-gapped `eu-west` CPU spoilers (`PySCF`/`DMRG`/`quimb`/`NetKet`/`Selene`), `MedGemma 2 E4B` `A100-80GB` frozen-vision LoRA, `TorchVersion` JSON RPC hygiene & `timeout=` FinOps locks |
 | [`cq-xanadu-pennylane`](cq-xanadu-pennylane/SKILL.md) | **Universal MLIR / Chemistry** | PennyLane 2 / Lightning / Catalyst MLIR / QMProt / TrotterCDF / SafeCQ P09 QML firewall |
 | [`cq-psiquantum`](cq-psiquantum/SKILL.md) | **Photonic FBQC QRE** | Construct / PsiQDK Active-Volume QRE, Bartiq `QREF 0.11` symbolic sizing, simulator-only guard |
 | [`cq-hqs`](cq-hqs/SKILL.md) | **Spin Dynamics & NMR** | HQStage, `struqture-py`, `qoqo`, benchtop & high-field clinical NMR spectroscopy |

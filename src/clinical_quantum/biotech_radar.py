@@ -207,6 +207,22 @@ DEC23_FRONTIER_WATCHLIST: tuple[dict[str, str], ...] = (
         "quantum_resource": "Hybrid Quantum-Classical MCMC (117q IBM Hardware)",
         "nhs_clinical_takeaway": "Key hybrid comparator for Recipe R7 (NDM-1 AMR MIS); under OpenMedQ zero-confounding rules, must still be benchmarked head-to-head against pure classical Parallel Tempering & SciPy HiGHS MILP.",
     },
+    {
+        "id": "DEC23-05",
+        "title": "Micron-Scale Periodically Poled 3R-MoS2 Layered-Semiconductor SPDC Entangled-Photon Sources",
+        "citation": "Alessandrini, Walther, Trovatello, Rozema & Marini (Dec 2026), arXiv:2612.33144",
+        "wire": "WIRE_Q_SENSING_TARGET",
+        "quantum_resource": "Q2 (Integrated Nanophotonic SPDC Entangled Photons — Horizon-3 Lab Research)",
+        "nhs_clinical_takeaway": "Models Fabry-Perot cavity resonances, pump absorption & full susceptibility tensor restoring N^2 pair-rate scaling in thin van der Waals 3R-MoS2 — long-horizon integrated photonic Q2 watch item (NOT a Day-1 NHS clinic sensor).",
+    },
+    {
+        "id": "DEC23-06",
+        "title": "Capabilities of Gemini 4 in Medicine: 4-Rung Clinical Ladder, Antigravity Critic & Last-Mile Reliability Cliff",
+        "citation": "Google DeepMind, Stanford, Broad, Johns Hopkins, Gamow-NICUnet, Abridge & Practo (22 Dec 2026), gstatic.com/medpalm/capabilities_of_gemini_4_in_medicine.pdf",
+        "wire": "WIRE_C_CLASSICAL_ONLY",
+        "quantum_resource": "Multimodal Clinical AI + Deterministic Python/MCP Tooling (0 QPU)",
+        "nhs_clinical_takeaway": "Across 12 benchmarks (11,359 tasks), Antigravity Multi-Agent Orchestrator/Critic + Python pixel-rulers lift flawed-premise (+13.9-21.5 pts) & 12-lead ECG (+11.4-13.7 pts) scores at 5-9x async MDT cost, while exposing the last-mile cliff (90-92% single-check -> 23.3-55.6% strict pass@1) & partner failure modes (lithium hold-and-resume omission, cross-assay overprediction) — reinforcing Layer-9 MonotonicCONCORD, AST MedCalc verification & mandatory prospective trials.",
+    },
 )
 
 

@@ -368,6 +368,18 @@ PQC_CRYPTOGRAPHIC_HYGIENE: dict[str, Any] = {
         "UK NCSC 2028/2031/2035 PQC Migration Roadmap",
         "Audited open implementations: OpenSSL 3.5+, BoringSSL, Open Quantum Safe (liboqs)",
     ),
+    "real_time_ecc_threat_update": {
+        "citation": "Khattar, Zalcman, Ekerå, Babbush & Gidney (Google Quantum AI, Dec 2026), arXiv:2612.13694",
+        "headline": "Primed pre-key + single-operation post-key Shor ECC attack cuts 256-bit secp256k1 recovery to ~21 seconds",
+        "networked_ftqc_machines_required": "<= 13 quantumly networked OR <= 37 classically networked fast-clock superconducting machines",
+        "on_spend_success_shift": "~61% -> ~96% (exposing live transaction and session signatures beyond archival HNDL)",
+        "nhs_pqc_implication": (
+            "Reinforces NHS NCSC 2028/2031/2035 migration to NIST FIPS 203 (ML-KEM) & FIPS 204 (ML-DSA): "
+            "once networked FTQC fleets mature, ECC threats expand from Harvest-Now-Decrypt-Later (HNDL) "
+            "to real-time live-session key compromise and clinical digital-signature forgery across GP, "
+            "pharmacy, and hospital NHS Spine/FHIR endpoints."
+        ),
+    },
     "quarantined_unverified_crypto_pqc": (
         {
             "name": "Dytallix (DytallixHQ/dytallix)",

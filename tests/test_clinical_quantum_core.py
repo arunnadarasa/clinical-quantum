@@ -74,7 +74,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "1.3.2"
+    assert __version__ == "1.4.0"
     assert (ROOT / "CITATION.cff").is_file()
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
@@ -306,7 +306,7 @@ def test_all_16_class41_katas_23_skills_and_docs_portal_exist() -> None:
         assert proc.returncode == 0, proc.stderr
 
     skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-    assert len(skills) == 23, f"Expected 23 SKILL.md files, found {len(skills)}"
+    assert len(skills) == 24, f"Expected 24 SKILL.md files, found {len(skills)}"
     for sk in skills:
         txt = sk.read_text(encoding="utf-8")
         assert txt.startswith("---\n"), f"{sk} missing YAML frontmatter"
@@ -367,6 +367,8 @@ def test_all_16_class41_katas_23_skills_and_docs_portal_exist() -> None:
         "scripts/build_qrattle_vsix.py",
         "CITATION.cff",
         "skills/README.md",
+        "skills/cq-medgemma2-l9/SKILL.md",
+        "skills/cq-modal-compute/SKILL.md",
         "skills/cq-formalgen-composer/SKILL.md",
         "skills/cq-qrattle-lang/SKILL.md",
         "docs/.nojekyll",
@@ -496,12 +498,19 @@ def test_frontier_dec23_vec_qldpc_entanglement_nmr_and_pqc_hygiene() -> None:
     assert t_pqc["verdict"] == "BLOCKED_UNVERIFIED_CRYPTO_PQC"
     assert t_pqc["allowed_to_proceed"] is False
 
-    # Determinism of full frontier suite
+    # Determinism of full frontier suite + Dec 2026 real-time ECC PQC & radar additions
     f1 = run_frontier_dec23_suite(seed=42)
     f2 = run_frontier_dec23_suite(seed=42)
     assert f1["frontier_suite_sha256"] == f2["frontier_suite_sha256"]
     assert len(f1["clinical_quantum_vs_orcheq"]) == 4
     assert "AGPL-3.0" in f1["sovereign_fdp_interop"]["licence_firewall_rule"]
+    ecc_upd = f1["pqc_cryptographic_hygiene"]["real_time_ecc_threat_update"]
+    assert "2612.13694" in ecc_upd["citation"] and "21 seconds" in ecc_upd["headline"]
+
+    radar = summarize_biotech_radar()
+    watch_by_id = {w["id"]: w for w in radar["dec23_frontier_watchlist"]}
+    assert "DEC23-05" in watch_by_id and "2612.33144" in watch_by_id["DEC23-05"]["citation"]
+    assert "DEC23-06" in watch_by_id and "capabilities_of_gemini_4_in_medicine.pdf" in watch_by_id["DEC23-06"]["citation"]
 
 
 def test_qrattle_v2_verified_compiler_corpus_and_migrator() -> None:
