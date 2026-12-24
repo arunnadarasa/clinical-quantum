@@ -306,7 +306,7 @@ def test_all_16_class41_katas_23_skills_and_docs_portal_exist() -> None:
         assert proc.returncode == 0, proc.stderr
 
     skills = sorted((ROOT / "skills").glob("*/SKILL.md"))
-    assert len(skills) == 24, f"Expected 24 SKILL.md files, found {len(skills)}"
+    assert len(skills) == 32, f"Expected 32 SKILL.md files, found {len(skills)}"
     for sk in skills:
         txt = sk.read_text(encoding="utf-8")
         assert txt.startswith("---\n"), f"{sk} missing YAML frontmatter"
@@ -1278,6 +1278,47 @@ def test_v170_ludb_fiducial_cpic_21813_and_external_qcec_pyzx() -> None:
     r3 = summarize_rung3_real_data_suite()
     assert r3["headline_metrics"]["cpic_full_diplotype_entries_bundled"] == 21813
     assert r3["headline_metrics"]["ludb_ms_fiducial_benchmark_n"] == 200
+
+
+def test_all_32_public_skills_frontmatter_and_bio_ai_pack() -> None:
+    """Verify all 32 Apache-2.0 agentskills.io SKILL.md files (incl. 8 clinician-innovator Bio-AI skills)."""
+    skills_dir = ROOT / "skills"
+    skill_files = sorted(skills_dir.glob("*/SKILL.md"))
+    assert len(skill_files) == 32, f"Expected 32 skills, found {len(skill_files)}"
+
+    expected_bio_ai = {
+        "cq-alphagenome",
+        "cq-alphafold",
+        "cq-alphafold-kinome",
+        "cq-cellgemma",
+        "cq-biohub-esm",
+        "cq-arc-evo2-bridge",
+        "cq-cheminformatics-boltz",
+        "cq-clinical-evidence-trials",
+    }
+    found_names = {p.parent.name for p in skill_files}
+    assert expected_bio_ai.issubset(found_names)
+
+    for sf in skill_files:
+        txt = sf.read_text(encoding="utf-8")
+        assert txt.startswith("---\n"), f"{sf} missing YAML frontmatter"
+        assert f"name: {sf.parent.name}" in txt, f"{sf} frontmatter name mismatch"
+        assert "license: Apache-2.0" in txt, f"{sf} missing Apache-2.0 license"
+        assert "agentskills.io" in txt, f"{sf} missing agentskills.io compatibility"
+
+    # Verify all 8 Bio-AI skills enforce Zero-PHI, NHS DCB0129 OPEN, and Wire.C/Wire.Q discipline
+    for name in sorted(expected_bio_ai):
+        txt = (skills_dir / name / "SKILL.md").read_text(encoding="utf-8")
+        assert "H-MEDQ-05" in txt, f"{name} missing Zero-PHI H-MEDQ-05 lock"
+        assert "DCB0129" in txt, f"{name} missing NHS DCB0129 disclosure"
+        assert "simulation_only = True" in txt, f"{name} missing simulation_only = True lock"
+
+    # Verify GitHub Pages portal exposes the new Bio-AI & Genomics (8) skill filter
+    docs_html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    assert 'data-cat="bioai"' in docs_html
+    assert "All 32 Skills" in docs_html
+    for name in sorted(expected_bio_ai):
+        assert f"<code>{name}</code>" in docs_html, f"{name} missing from docs/index.html"
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:
