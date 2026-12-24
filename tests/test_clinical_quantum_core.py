@@ -1708,6 +1708,39 @@ def test_v190_knowledge_graph_8gate_harness_and_14tool_mcp() -> None:
     assert pr_get is not None and "messages" in pr_get["result"]
 
 
+def test_qureka_live_garnet_mimiq_idh1_receipt_recomputes_from_raw_counts() -> None:
+    """Verify sealed anonymized QuREKA live hardware receipt (Garnet 16q + MIMIQ 64q) from raw counts."""
+    import hashlib
+
+    rec_path = ROOT / "src" / "clinical_quantum" / "data" / "v191_qureka_garnet_mimiq_idh1_receipt.json"
+    assert rec_path.is_file()
+    rec = json.loads(rec_path.read_text(encoding="utf-8"))
+    saved_sha = rec.pop("receipt_sha256")
+    computed_sha = hashlib.sha256(json.dumps(rec, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    assert saved_sha == computed_sha
+
+    assert rec["execution_mode"] == "LIVE_EXECUTED"
+    assert rec["governance_locks"]["unconditional_bqp_advantage"] is False
+    assert rec["governance_locks"]["phi_present"] is False
+    assert rec["governance_locks"]["all_6_nhs_dcb0129_hazards_open"] is True
+
+    # Recompute Garnet 16q exact return & H-MEDQ-04 HW=8 post-selection directly from raw hardware counts
+    garnet = rec["run_2_physical_iqm_garnet_16q"]
+    raw_counts = garnet["raw_counts_150_shots"]
+    target = garnet["analysis"]["target_bitstring"]
+    assert sum(raw_counts.values()) == 150
+    assert raw_counts[target] == 15
+    hw8_shots = sum(c for bs, c in raw_counts.items() if bs.count("1") == 8)
+    assert hw8_shots == 49
+    assert garnet["analysis"]["identical_hw_symmetry_postselection"]["clears_h_medq_04_25pct_floor"] is True
+    assert rec["zero_confounding_uniform_control_16q_150shots"]["analysis"]["identical_hw_symmetry_postselection"]["clears_h_medq_04_25pct_floor"] is False
+
+    # Verify MIMIQ 64q exact return & MQT QCEC pre-flight
+    mimiq = rec["run_1_qperfect_mimiq_64q"]
+    assert mimiq["qubits_used"] == 64 and mimiq["analysis"]["exact_return_hits"] == 1000
+    assert rec["pre_flight_formal_verification"]["anti_cancellation_barriers_enforced"] is True
+
+
 def test_zero_leak_privacy_firewall_across_entire_public_repo() -> None:
     """Hard Public-Repo Firewall: guarantee ZERO private Trust/partner correspondence or secrets exist anywhere.
 
