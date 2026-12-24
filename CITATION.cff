@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "Clinical Quantum® v1.4.0: Open-Source NHS Clinical Quantum Middleware, Layer-9 ACCORD/Monotonic CONCORD Governance, MedGemma 2 + Q-Rattle Dual-Verifier RLVR, Gemini 4 in Medicine Safeguards, Day-1 OPM-MCG/fMCG Sensing Lab & Class-41 Academy"
-message: "If you use Clinical Quantum®, OpenMedQ-MW, Q-Rattle 2.3, QRB-125, Layer-9 Monotonic CONCORD, or the MedGemma 2 + Q-Rattle RLVR dataset in academic research, NHS clinical governance, or AI4Quantum benchmarking, please cite this software."
+title: "Clinical Quantum® v1.5.0: Open-Source NHS Clinical Quantum Middleware, Rung-3 Real Public Biomedical & Quantum-Sensing Validation, Layer-9 ACCORD/Monotonic CONCORD Governance, MedGemma 2 + Q-Rattle RLVR & Class-41 Academy"
+message: "If you use Clinical Quantum®, OpenMedQ-MW, Q-Rattle 2.3, QRB-125, Rung-3 Real-Data Validation, Layer-9 Monotonic CONCORD, or the MedGemma 2 + Q-Rattle RLVR dataset in academic research, NHS clinical governance, or AI4Quantum benchmarking, please cite this software."
 type: software
 authors:
   - family-names: "Nadarasa"
@@ -9,7 +9,7 @@ authors:
 repository-code: "https://github.com/arunnadarasa/clinical-quantum"
 url: "https://arunnadarasa.github.io/clinical-quantum/"
 license: Apache-2.0
-version: "1.4.0"
+version: "1.5.0"
 date-released: "2026-12-24"
 keywords:
   - clinical-quantum

@@ -1,0 +1,57 @@
+name: "Publish Clinical Quantum to PyPI (OIDC Trusted Publisher)"
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    name: "Build sdist + wheel and smoke-test clean wheel install"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: "Build sdist and wheel"
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          twine check dist/*
+      - name: "Smoke-test clean wheel install in isolated venv"
+        run: |
+          python -m venv /tmp/wheel-test-venv
+          /tmp/wheel-test-venv/bin/pip install --upgrade pip
+          /tmp/wheel-test-venv/bin/pip install dist/clinical_quantum-*.whl
+          /tmp/wheel-test-venv/bin/clinical-quantum info
+          /tmp/wheel-test-venv/bin/clinical-quantum middleware
+          /tmp/wheel-test-venv/bin/clinical-quantum rung3
+      - name: "Upload release distributions"
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+
+  publish-pypi:
+    name: "Publish to PyPI via OIDC Trusted Publishing"
+    needs: build-and-verify
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/clinical-quantum
+    permissions:
+      id-token: write
+    steps:
+      - name: "Download release distributions"
+        uses: actions/download-artifact@v4
+        with:
+          name: python-package-distributions
+          path: dist/
+      - name: "Publish to PyPI with PEP 740 attestations"
+        uses: pypa/gh-action-pypi-publish@release/v1

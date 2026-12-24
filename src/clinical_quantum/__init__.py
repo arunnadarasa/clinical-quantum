@@ -149,6 +149,12 @@ from clinical_quantum.recipes import (
     run_all_recipes_via_middleware,
     run_recipe_via_middleware,
 )
+from clinical_quantum.rung3_real_data import (
+    evaluate_cpic_pgx_l9_guardrail,
+    load_rung3_real_data_receipt,
+    run_python_ecg_waveform_ruler,
+    summarize_rung3_real_data_suite,
+)
 from clinical_quantum.safety import (
     COMPENDIUM_24_SUMMARY,
     NHS_DCB0129_HAZARDS,
@@ -281,6 +287,7 @@ __all__ = [
     "detect_clinical_radar_anomalies",
     "emit_lean4_vc_module",
     "evaluate_biotech_dispatch_with_jev",
+    "evaluate_cpic_pgx_l9_guardrail",
     "evaluate_pitch_with_jev",
     "evaluate_proposal_triage",
     "execute_ast_medcalc_sandbox",
@@ -290,6 +297,7 @@ __all__ = [
     "format_qrattle_source",
     "generate_reproducible_paper_tables",
     "lint_qrattle_paths",
+    "load_rung3_real_data_receipt",
     "migrate_legacy_guppy_v0_to_qrattle",
     "migrate_qiskit_to_qrattle",
     "reconcile_monotonic_concord",
@@ -310,6 +318,7 @@ __all__ = [
     "run_nhs_10yr_pathway_sensitivity_model",
     "run_nhs_sde_gate",
     "run_proof_triad_suite",
+    "run_python_ecg_waveform_ruler",
     "run_qrb100_benchmark",
     "run_qrb125_benchmark",
     "run_qrb125_rust_parity_and_rlvr_benchmark",
@@ -328,6 +337,7 @@ __all__ = [
     "snomed_gp_urgent_triage_amr_memory",
     "split_homogeneous_batches",
     "summarize_biotech_radar",
+    "summarize_rung3_real_data_suite",
     "summarize_sdk_hygiene_catalog",
     "validate_accord_charter",
     "validate_sctid",

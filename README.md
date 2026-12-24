@@ -16,9 +16,11 @@
 
 **Clinical Quantum®** (`clinical-quantum`) is an open-source, vendor-neutral Python + Rust + Lean 4 middleware, clinical triage toolkit, and Class-41 educational academy built for **GP practices, Primary Care Networks (PCNs), community pharmacies, acute hospitals, NHS CCIOs, Clinical Safety Officers (CSOs), and quantum scientists** to fork, inspect, and extend.
 
-> **Live Documentation Portal & Zero-Install Interactive Browser Workbench:**
+> **Live Portal, Browser Workbench & Interactive Hugging Face Space:**
 > - **Docs & Class-41 Academy:** https://arunnadarasa.github.io/clinical-quantum/
 > - **Live Interactive Workbench (100% client-side, zero PHI):** https://arunnadarasa.github.io/clinical-quantum/workbench/
+> - **Live Gradio Space (Zero-PHI Python Backend):** https://huggingface.co/spaces/socialprescribing/clinical-quantum
+> - **Hugging Face Dataset (`Apache-2.0`, 600 Verified Rows):** https://huggingface.co/datasets/socialprescribing/clinical-quantum-qrattle-medgemma2
 
 ---
 
@@ -51,6 +53,9 @@ Zero-PHI Clinical Proposal / Circuit IR
 ## Quick Start (`$0.00`, Python 3.11+)
 
 ```bash
+# Install from PyPI (or editable from git)
+pip install clinical-quantum
+# Or clone for katas, Lean 4 proofs & local workbench:
 git clone https://github.com/arunnadarasa/clinical-quantum.git
 cd clinical-quantum
 pip install -e ".[dev]"
@@ -84,6 +89,7 @@ clinical-quantum standards
 clinical-quantum sensing-lab
 clinical-quantum cognition-l9
 clinical-quantum medgemma-rlvr
+clinical-quantum rung3
 clinical-quantum paper-tables --format latex > tables.tex
 python3 scripts/build_qrattle_vsix.py  # zero-dep VS Code / Antigravity .vsix
 
@@ -97,7 +103,7 @@ clinical-quantum serve --port 18780
 
 ---
 
-## Sixteen Runnable Class-41 Learning Katas (`katas/`)
+## Seventeen Runnable Class-41 Learning Katas (`katas/`)
 
 | Kata | Audience | Focus | Run Command |
 | :--- | :--- | :--- | :--- |
@@ -117,6 +123,7 @@ clinical-quantum serve --port 18780
 | **K14** | UK QSN / CEN-CENELEC Standards | **UK QSN Roadmap Alignment & Multiscale Gate G4**: audit `OpenMedQ-MW` against UK QSN, CEN-CENELEC JTC 22 & IEEE P7130 milestones and verify Gate G4 classical boundaries | `python katas/K14_uk_qsn_standards_and_multiscale_gate_g4.py` |
 | **K15** | Day-1 OPM-MCG / fMCG Biophysics | **OPM-MCG / fMCG Sensor Lab & NHS Pathways**: simulate zero-cryogen OPM-MCG/fMCG magnetic field SNR vs 12-lead ECG / SQUID-MEG, verify `QRattleQuantumSensing.lean` (`10/10` theorems) & DCB0129 packs | `python katas/K15_day1_opm_mcg_fmcg_biophysics_and_nhs_pathways.py` |
 | **K16** | L9 Cognition & MedGemma 2 RLVR | **Layer-9 `ClinicalACCORD` / `MonotonicCONCORD` / `ClinicalRADAR` & MedGemma 2 × Q-Rattle RLVR**: run 12-scenario `MAS-Lab` overlay ablation (`0` silent failures, `100%` RADAR recall), verify `600/600` 5-track `Apache-2.0` dataset & AST `MedCalc` sandbox | `python katas/K16_medgemma2_rlvr_and_l9_cognition.py` |
+| **K17** | Rung-3 Real Public Biomedical Data | **OpenNeuro `ds005107` OPM-MEG (`64` ch, `21.03 fT/√Hz`, `+13.28 dB` alpha) + `ds009191` TD-fNIRS (`480` subj) + Official CPIC (`393` rows / 6 NHS guidelines) + PhysioNet `PTB-XL` (40 real 12-lead ECGs, `24/24` rate, `8/8` AFIB) + `MedCalc-Bench-Verified` (`400/400` AST exact)** | `python katas/K17_rung3_real_public_data_opm_cpic_ecg.py` |
 
 ---
 

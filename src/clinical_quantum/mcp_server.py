@@ -33,6 +33,7 @@ from clinical_quantum.dcb0129 import build_dcb0129_safety_pack
 from clinical_quantum.medgemma_rlvr import execute_ast_medcalc_sandbox
 from clinical_quantum.qrattle.compiler import QRattleCompileError, compile_qrattle_source
 from clinical_quantum.qrattle.differential import score_qrattle_rlvr_source
+from clinical_quantum.rung3_real_data import evaluate_cpic_pgx_l9_guardrail, summarize_rung3_real_data_suite
 from clinical_quantum.sde_gate import run_nhs_sde_gate
 from clinical_quantum.terminology import SNOMED_PRESETS, validate_sctid
 from clinical_quantum.triage import evaluate_proposal_triage
@@ -129,6 +130,18 @@ MCP_TOOLS_MANIFEST: list[dict[str, Any]] = [
                 "positions": {"type": "array", "items": {"type": "object"}},
             },
             "required": ["tier", "session_id"],
+        },
+    },
+    {
+        "name": "rung3_real_data_audit",
+        "description": "Inspect Rung-3 real public de-identified data audit (OpenNeuro ds005107 OPM-MEG, ds009191 TD-fNIRS, official CPIC PGx, PhysioNet PTB-XL ECG ruler, MedCalc AST) or evaluate a CPIC drug-gene phenotype via Layer-9 MonotonicCONCORD.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "gene": {"type": "string", "description": "Optional CPIC gene (e.g. CYP2C19, DPYD, CYP2D6, SLCO1B1)"},
+                "phenotype": {"type": "string", "description": "Optional CPIC phenotype (e.g. Poor Metabolizer, Ultrarapid Metabolizer)"},
+                "drug": {"type": "string", "description": "Optional drug name (e.g. Clopidogrel, Fluorouracil, Codeine, Simvastatin)"},
+            },
         },
     },
 ]
@@ -251,6 +264,15 @@ class ClinicalQuantumMCPServer:
                 charter=charter,
                 positions=positions,
             )
+
+        if name == "rung3_real_data_audit":
+            if args.get("gene"):
+                return evaluate_cpic_pgx_l9_guardrail(
+                    gene=str(args["gene"]),
+                    phenotype=str(args.get("phenotype", "Poor Metabolizer")),
+                    drug=str(args.get("drug", "Clopidogrel")),
+                )
+            return summarize_rung3_real_data_suite()
 
         raise KeyError(f"Unknown MCP tool: {name}")
 

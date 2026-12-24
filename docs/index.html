@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Clinical Quantum® — Open-Source Middleware, Workbench &amp; Class-41 Academy</title>
-  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + 0-crate Rust + Q-Rattle 2.3 + Lean 4 72/72), Layer-9 Clinical ACCORD/Monotonic CONCORD/RADAR, MedGemma 2 Dual-Verifier RLVR Dataset & Gemini 4 in Medicine safeguards, QRB-125, Day-1 OPM-MCG/fMCG Sensing Lab, 16 Class-41 Katas, 24 Agent Skills, 8-Tool MCP/LSP/VSIX, and Zero-Install Interactive Workbench." />
+  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + 0-crate Rust + Q-Rattle 2.3 + Lean 4 72/72), Rung-3 Real Public Data Validation (OpenNeuro OPM-MEG, CPIC PGx, PhysioNet PTB-XL ECG, MedCalc AST), Layer-9 ACCORD/Monotonic CONCORD/RADAR, MedGemma 2 RLVR Dataset, 17 Class-41 Katas, 24 Agent Skills, 9-Tool MCP/LSP/VSIX, and Zero-Install Interactive Workbench." />
   <link rel="icon" type="image/svg+xml" href="./assets/clinical-quantum-mark.svg" />
   <link rel="stylesheet" href="./docs.css" />
 </head>
@@ -44,7 +44,7 @@
       <a class="nav-link" href="#qrattle">Q-Rattle 2.3 &amp; Proof Triad</a>
       <a class="nav-link" href="#jev">Optional Veto-Only Jev</a>
       <div class="nav-group-label">Class-41 Academy</div>
-      <a class="nav-link" href="#katas">16 Learning Katas (K1–K16)</a>
+      <a class="nav-link" href="#katas">17 Learning Katas (K1–K17)</a>
       <a class="nav-link" href="#skills">24 Agent Skills (SKILL.md)</a>
       <a class="nav-link" href="#fork">Fork, Credits &amp; Trademark</a>
       <div class="nav-group-label">Interactive Tool</div>
@@ -66,12 +66,12 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="./workbench/">Launch Interactive Workbench →</a>
-          <a class="btn btn-teal" href="#katas">Explore 16 Class-41 Katas</a>
+          <a class="btn btn-teal" href="#katas">Explore 17 Class-41 Katas</a>
           <a class="btn btn-outline-light" href="#skills">24 Agent Skills</a>
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
-          <span class="meta-pill">v1.4.0 L9 ACCORD/CONCORD/RADAR + MedGemma 2 &amp; Gemini 4 Safeguards</span>
+          <span class="meta-pill">v1.5.0 Rung-3 Real Data (OpenNeuro · CPIC · PTB-XL · MedCalc AST)</span>
           <span class="meta-pill">Zero PHI (H-MEDQ-05)</span>
           <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
           <span class="meta-pill">72/72 Lean 4 Proofs (0 sorry)</span>
@@ -481,6 +481,12 @@ clinical-quantum serve --port 18780</pre>
             <h3>Clinical <code>ACCORD</code> / Monotonic <code>CONCORD</code>, <code>ClinicalRADAR</code> &amp; 600-Row MedGemma 2 RLVR</h3>
             <p>Prove 3-to-1 majority cannot override a single CSO safety veto (Lean 4 <code>72/72</code>), run the 12-scenario <code>MAS-Lab</code> overlay ablation, verify AST <code>MedCalc</code> dosing, and inspect our <code>Apache-2.0</code> HF dataset.</p>
             <code>python katas/K16_medgemma2_rlvr_and_l9_cognition.py</code>
+          </div>
+          <div class="card accent-teal kata-card" data-track="clinician">
+            <span class="tag teal">K17 · Rung-3 Real Public Biomedical Data</span>
+            <h3>OpenNeuro <code>ds005107</code> OPM-MEG, Official CPIC PGx, PhysioNet <code>PTB-XL</code> ECG &amp; 400/400 AST MedCalc</h3>
+            <p>Verify 64-ch real human OPM-MEG (<code>21.03 fT/√Hz</code>, <code>+13.28 dB</code> alpha, <code>+35.88 dB</code> 50 Hz), 480-subject TD-fNIRS (<code>ds009191</code>), 393 official CPIC PGx rules, 40 real 12-lead ECGs (<code>24/24</code> rate, <code>8/8</code> AFIB), and <code>400/400</code> dynamic MedCalc AST parity.</p>
+            <code>python katas/K17_rung3_real_public_data_opm_cpic_ecg.py</code>
           </div>
         </div>
       </section>

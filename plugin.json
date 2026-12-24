@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "clinical-quantum",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "displayName": "Clinical Quantum®",
-  "description": "Open-source NHS Clinical Quantum Middleware (OpenMedQ-MW), Q-Rattle 2.3 verified clinical quantum language (q-rattlec), Layer-9 Clinical ACCORD/Monotonic CONCORD/RADAR cognition governance, MedGemma 2 dual-verifier RLVR dataset & Gemini 4 in Medicine 4-rung safeguards, FormalGen-CQ categorical Lean 4 proofs (72/72, 0 sorry), Zero-PHI firewall, SNOMED CT Verhoeff validator, DCB0129/CSC-QT safety packs, $0.00 FinOps locks, and 24 simulator-first quantum & serverless cloud agent skills across primary and secondary care.",
+  "description": "Open-source NHS Clinical Quantum Middleware (OpenMedQ-MW), Q-Rattle 2.3 verified clinical quantum language (q-rattlec), Rung-3 real public data validation (OpenNeuro OPM-MEG/TD-fNIRS, official CPIC PGx, PhysioNet PTB-XL ECG ruler, MedCalc AST), Layer-9 Clinical ACCORD/Monotonic CONCORD/RADAR governance, MedGemma 2 dual-verifier RLVR dataset, FormalGen-CQ Lean 4 proofs (72/72, 0 sorry), Zero-PHI firewall, SNOMED CT Verhoeff validator, DCB0129/CSC-QT safety packs, $0.00 FinOps locks, and 24 simulator-first quantum & serverless cloud agent skills.",
   "author": {
     "name": "Arun Nadarasa",
     "url": "https://github.com/arunnadarasa"

@@ -40,6 +40,7 @@ from clinical_quantum.qrattle import (
     run_rust_python_differential_parity,
 )
 from clinical_quantum.recipes import TOP_10_CLINICAL_QUANTUM_RECIPES, run_all_recipes_via_middleware
+from clinical_quantum.rung3_real_data import summarize_rung3_real_data_suite
 from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
 from clinical_quantum.sensing_biophysics import run_day1_sensing_biophysics_suite
 from clinical_quantum.skqd import run_skqd_dual_regime_suite
@@ -68,6 +69,7 @@ def main() -> int:
     sensing_biophysics = run_day1_sensing_biophysics_suite(seed=42)
     cognition_l9 = run_mas_lab_overlay_ablation_suite(seed=42)
     medgemma_rlvr = build_medgemma2_qrattle_dataset(verify_all=True)["summary"]
+    rung3_real_data = summarize_rung3_real_data_suite()
     # Write static zero-PHI Open-Bench JSONL, SARIF 2.1, and reproducible LaTeX/MD paper tables for Tab 9
     wb_dir = ROOT / "docs" / "workbench"
     wb_dir.mkdir(parents=True, exist_ok=True)
@@ -155,6 +157,7 @@ def main() -> int:
         "sensing_biophysics": sensing_biophysics,
         "cognition_l9": cognition_l9,
         "medgemma_rlvr": medgemma_rlvr,
+        "rung3_real_data": rung3_real_data,
         "mcp_tools": MCP_TOOLS_MANIFEST,
     }
 

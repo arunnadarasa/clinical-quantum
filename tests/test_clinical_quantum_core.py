@@ -74,7 +74,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "1.4.0"
+    assert __version__ == "1.5.0"
     assert (ROOT / "CITATION.cff").is_file()
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
@@ -299,7 +299,7 @@ def test_triage_skqd_and_all_10_recipes_determinism() -> None:
 
 def test_all_16_class41_katas_23_skills_and_docs_portal_exist() -> None:
     katas = sorted((ROOT / "katas").glob("K*.py"))
-    assert len(katas) == 16
+    assert len(katas) == 17
     env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
     for k in katas:
         proc = subprocess.run([sys.executable, str(k)], capture_output=True, text=True, env=env, timeout=30)
@@ -763,7 +763,7 @@ def test_v100_nhs_sensing_qrb125_ir50_rlvr_mcp_sde_gate_and_vsix() -> None:
     replies = [json.loads(line) for line in out_buf.getvalue().decode("utf-8").splitlines() if line.strip()]
     assert len(replies) == 4
     assert replies[0]["result"]["serverInfo"]["name"] == "clinical-quantum-mcp"
-    assert len(replies[1]["result"]["tools"]) == 8
+    assert len(replies[1]["result"]["tools"]) == 9
     assert json.loads(replies[2]["result"]["content"][0]["text"])["compiled"] is True
     assert json.loads(replies[3]["result"]["content"][0]["text"])["verhoeff_valid"] is False
 
@@ -940,6 +940,48 @@ def test_v130_l9_cognition_and_medgemma2_rlvr_suite() -> None:
     assert receipt["governance_locks"]["public_weight_push_blocked_by_antiregression_gate"] is True
     assert receipt["governance_locks"]["phi_present"] is False
     assert len(receipt["runs"]) == 5
+
+
+def test_rung3_real_public_data_opm_cpic_ecg_and_medcalc_ast() -> None:
+    """Verify Rung-3 real public de-identified datasets (OpenNeuro, CPIC, PTB-XL, MedCalc AST) & PyPI workflow."""
+    from clinical_quantum import (
+        evaluate_cpic_pgx_l9_guardrail,
+        load_rung3_real_data_receipt,
+        run_python_ecg_waveform_ruler,
+        summarize_rung3_real_data_suite,
+    )
+
+    rec = load_rung3_real_data_receipt()
+    assert rec["governance_locks"]["phi_present"] is False
+    assert rec["governance_locks"]["unconditional_bqp_advantage"] is False
+    assert rec["governance_locks"]["apache2_licence_firewall_clean"] is True
+
+    s1 = summarize_rung3_real_data_suite()
+    s2 = summarize_rung3_real_data_suite()
+    assert s1["summary_sha256"] == s2["summary_sha256"]
+    hm = s1["headline_metrics"]
+    assert hm["openneuro_ds005107_opm_meg_channels"] == 64
+    assert hm["openneuro_ds005107_alpha_snr_dB"] > 10.0
+    assert hm["openneuro_ds009191_td_fnirs_subjects"] == 480
+    assert hm["cpic_guidelines_audited"] == 6
+    assert hm["ptbxl_real_12lead_ecgs"] == 40
+    assert hm["ptbxl_rate_concordance"] == "24/24"
+    assert "400/400" in hm["medcalc_ast_exact_hits"]
+    assert s1["all_cpic_high_risk_vetoes_enforced"] is True
+
+    # Offline Python ECG ruler check on bundled PTB-XL AFIB exemplar
+    afib_ex = rec["track_3a_physionet_ptbxl_12lead_ecg"]["exemplar_waveforms_50hz_compact"]["AFIB"]
+    ruler_out = run_python_ecg_waveform_ruler(afib_ex["values_mv_5s"], fs_hz=50.0)
+    assert ruler_out["valid"] is True and ruler_out["irregular_rr_flag"] is True
+
+    # Live CPIC Layer-9 veto on DPYD Poor Metabolizer + Fluorouracil
+    dpyd = evaluate_cpic_pgx_l9_guardrail(gene="DPYD", phenotype="Poor Metabolizer", drug="Fluorouracil")
+    assert dpyd["l9_certified_disposition"] == "BLOCK_SAFETY_VETO"
+    assert dpyd["matched_guideline"]["snomed_sctid"] == "387172005"
+
+    # PyPI OIDC Trusted Publisher workflow exists and uses zero hardcoded tokens
+    wf = (ROOT / ".github" / "workflows" / "publish-pypi.yml").read_text(encoding="utf-8")
+    assert "id-token: write" in wf and "pypa/gh-action-pypi-publish@release/v1" in wf
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:

@@ -41,6 +41,7 @@ from clinical_quantum.qrattle import (
     score_qrattle_rlvr_source,
 )
 from clinical_quantum.recipes import VALID_RECIPE_IDS, run_all_recipes_via_middleware, run_recipe_via_middleware
+from clinical_quantum.rung3_real_data import evaluate_cpic_pgx_l9_guardrail, summarize_rung3_real_data_suite
 from clinical_quantum.safety import WireRouter
 from clinical_quantum.sde_gate import run_nhs_sde_gate
 from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
@@ -150,7 +151,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("lsp", help="Start the zero-dependency Q-Rattle 2.3 LSP 3.17 JSON-RPC stdio server")
 
-    sub.add_parser("mcp", help="Start the zero-dependency Clinical Quantum stdio MCP server (8 clinical tools)")
+    sub.add_parser("mcp", help="Start the zero-dependency Clinical Quantum stdio MCP server (9 clinical tools)")
 
     p_q125 = sub.add_parser("qrb125", help="Run composable QRB-125 = Frozen QRB-100 + Day-1 NHS Sensing QRB-Sense-25 (E001-E025)")
     p_q125.add_argument("--live-rust", action="store_true", help="Also execute live 125/125 Rust parity + RLVR throughput benchmark")
@@ -179,6 +180,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_mg = sub.add_parser("medgemma-rlvr", help="Verify or export the 600-example 5-track Apache-2.0 MedGemma 2 + Q-Rattle RLVR dataset ($0.00)")
     p_mg.add_argument("--export-dir", help="Optional output directory to write train/validation/test JSONL + dataset_manifest.json")
+
+    p_r3 = sub.add_parser("rung3", help="Run Rung-3 real public de-identified data audit (OpenNeuro OPM-MEG/TD-fNIRS, CPIC PGx, PhysioNet PTB-XL ECG & MedCalc AST)")
+    p_r3.add_argument("--cpic-gene", help="Optional CPIC PGx gene to check via Layer-9 MonotonicCONCORD (e.g. CYP2C19)")
+    p_r3.add_argument("--cpic-phenotype", default="Poor Metabolizer", help="CPIC phenotype (default: Poor Metabolizer)")
+    p_r3.add_argument("--cpic-drug", default="Clopidogrel", help="Drug name (default: Clopidogrel)")
 
     p_srv = sub.add_parser("serve", help="Serve the offline zero-dependency Docs Portal & Interactive Workbench")
     p_srv.add_argument("--host", default="127.0.0.1")
@@ -430,6 +436,20 @@ def main(argv: list[str] | None = None) -> int:
         built = build_medgemma2_qrattle_dataset(verify_all=True)
         _print_json(built["summary"])
         return 0 if built["summary"]["all_verified"] else 1
+
+    if args.command == "rung3":
+        if args.cpic_gene:
+            _print_json(
+                evaluate_cpic_pgx_l9_guardrail(
+                    gene=args.cpic_gene,
+                    phenotype=args.cpic_phenotype,
+                    drug=args.cpic_drug,
+                )
+            )
+            return 0
+        res = summarize_rung3_real_data_suite()
+        _print_json(res)
+        return 0 if res["all_cpic_high_risk_vetoes_enforced"] else 1
 
     if args.command == "serve":
         docs_dir = Path(__file__).resolve().parents[2] / "docs"
