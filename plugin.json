@@ -3,7 +3,7 @@
   "name": "clinical-quantum",
   "version": "1.8.0",
   "displayName": "Clinical Quantum®",
-  "description": "Open-source NHS Clinical Quantum Middleware (OpenMedQ-MW), Q-Rattle 2.3 verified clinical quantum language (q-rattlec), hardened Zero-PHI & pure-AST MedCalc sandbox, Rung-3 public de-identified validation (OpenNeuro OPM-MEG/TD-fNIRS, 100% 24,663-diplotype 5-gene official CPIC PGx incl. Warfarin/Co-codamol/DPYD-AS, PhysioNet PTB-XL + LUDB 200-ECG ms fiducials & H-MEDQ-04 flat-T abstention), live external MQT QCEC (>8q) & PyZX verification, Layer-9 ACCORD/Monotonic CONCORD/RADAR, FormalGen-CQ Lean 4 proofs (82 theorem declarations across 6 files, 0 sorry), SNOMED CT Verhoeff validator, DCB0129/CSC-QT packs, $0.00 FinOps locks, and 32 zero-PII bio-AI, translational genomics, quantum & serverless cloud agent skills.",
+  "description": "Open-source NHS Clinical Quantum Middleware (OpenMedQ-MW), Q-Rattle 2.3 verified clinical quantum language (q-rattlec), 8-Gate Clinical Safety Harness, Typed Knowledge Graph, 14-Tool Stdio MCP Server, hardened Zero-PHI & pure-AST MedCalc sandbox, Rung-3 public de-identified validation (OpenNeuro OPM-MEG/TD-fNIRS, 100% 24,663-diplotype 5-gene official CPIC PGx incl. Warfarin/Co-codamol/DPYD-AS, PhysioNet PTB-XL + LUDB 200-ECG ms fiducials & H-MEDQ-04 flat-T abstention), live external MQT QCEC (>8q) & PyZX verification, Layer-9 ACCORD/Monotonic CONCORD/RADAR, FormalGen-CQ Lean 4 proofs (82 theorem declarations across 6 files, 0 sorry), SNOMED CT Verhoeff validator, DCB0129/CSC-QT packs, $0.00 FinOps locks, and 33 zero-PII bio-AI, translational genomics, quantum & serverless cloud agent skills.",
   "author": {
     "name": "Arun Nadarasa",
     "url": "https://github.com/arunnadarasa"

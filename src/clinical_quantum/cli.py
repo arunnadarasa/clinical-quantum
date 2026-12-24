@@ -99,7 +99,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_snomed.add_argument("--fhir", action="store_true", help="Print UK Core HL7 FHIR R4 ValueSet JSON")
 
     p_hqc = sub.add_parser("hqc", help="Estimate pre-flight Quantinuum HQC or multi-vendor public FinOps quote")
-    p_hqc.add_argument("--vendor-model", choices=("quantinuum_hqc", "iqm_resonance_cr", "ibm_quantum_ru", "ionq_cloud_usd"), default="quantinuum_hqc")
+    p_hqc.add_argument("--vendor-model", choices=("quantinuum_hqc", "iqm_resonance_cr", "ibm_quantum_ru", "ionq_cloud_usd", "qureka_credits"), default="quantinuum_hqc")
     p_hqc.add_argument("--backend", default="local_selene_sim")
     p_hqc.add_argument("--n1q", type=int, default=112)
     p_hqc.add_argument("--n2q", type=int, default=48)

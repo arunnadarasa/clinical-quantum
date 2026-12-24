@@ -56,8 +56,8 @@ SKILLS_DIR = REPO_ROOT / "skills"
 
 KG_BASE_IRI = "https://arunnadarasa.github.io/clinical-quantum/kg#"
 
-# Deterministic wheel-safe skill metadata for all 32 Apache-2.0 skills (verified against skills/ when present)
-_CANONICAL_32_SKILLS: tuple[dict[str, Any], ...] = (
+# Deterministic wheel-safe skill metadata for all 33 Apache-2.0 skills (verified against skills/ when present)
+_CANONICAL_33_SKILLS: tuple[dict[str, Any], ...] = (
     {"id": "clinical-quantum", "kind": "QuantumSkill", "group": "Umbrella & Governance", "wire": "WIRE_C_AND_Q", "recipes": ("R1", "R3"), "label": "Clinical Quantum Umbrella Skill"},
     {"id": "cq-alphagenome", "kind": "BioAISkill", "group": "Bio-AI & Genomics", "wire": "WIRE_C_CLASSICAL_ONLY", "recipes": ("R4", "R5", "R10"), "label": "AlphaGenome 1 Mb DNA Regulatory VUS"},
     {"id": "cq-alphafold", "kind": "BioAISkill", "group": "Bio-AI & Genomics", "wire": "WIRE_C_CLASSICAL_ONLY", "recipes": ("R4", "R5", "R10"), "label": "AlphaFold 3 & AlphaFold DB Structure"},
@@ -90,6 +90,7 @@ _CANONICAL_32_SKILLS: tuple[dict[str, Any], ...] = (
     {"id": "cq-hqs", "kind": "QuantumSkill", "group": "Chemistry, NMR & QUBO", "wire": "WIRE_Q_FTQC_TARGET", "recipes": ("R2",), "label": "HQS Quantum Simulations Clinical NMR"},
     {"id": "cq-qutip-open-systems", "kind": "QuantumSkill", "group": "Chemistry, NMR & QUBO", "wire": "WIRE_Q_SENSING_TARGET", "recipes": ("R1", "R2", "R9"), "label": "QuTiP Open Quantum Systems & Sensing"},
     {"id": "cq-jij", "kind": "QuantumSkill", "group": "Chemistry, NMR & QUBO", "wire": "WIRE_C_AND_Q", "recipes": ("R7",), "label": "JijModeling QUBO + SciPy HiGHS MILP Gate"},
+    {"id": "cq-qureka", "kind": "QuantumSkill", "group": "QPU Hardware Adapters", "wire": "WIRE_Q_FTQC_TARGET", "recipes": ("R2", "R6", "R7"), "label": "QuREKA / QubeStack Multi-QPU & MIMIQ Cloud"},
 )
 
 # 7 official CC0 CPIC guidelines integrated in rung3_real_data.py
@@ -133,7 +134,7 @@ _BLOCKED_ANTI_PATTERNS: tuple[dict[str, Any], ...] = (
         "lean4_module": "formal/ClinicalQuantumMiddleware.lean",
         "hazard_id": "H-MEDQ-01",
         "remediation": "Use free `emerald:mock` / `garnet:mock`, `Helios-1E-lite` (0.00 HQC), local Aer/Selene, or explicit signed FinOps override.",
-        "blocked_from": ("skill:cq-iqm", "skill:cq-quantinuum", "skill:cq-ionq", "skill:cq-pasqal", "recipe:R2", "recipe:R6"),
+        "blocked_from": ("skill:cq-iqm", "skill:cq-quantinuum", "skill:cq-ionq", "skill:cq-pasqal", "skill:cq-qureka", "recipe:R2", "recipe:R6"),
     },
     {
         "id": "AP_DEAD_ARCHIVED_SDK",
@@ -955,11 +956,11 @@ def build_clinical_quantum_knowledge_graph() -> ClinicalQuantumKnowledgeGraph:
                 )
             )
 
-    # 8. 32 Agent Skills (8 Bio-AI Wire.C + 24 Umbrella/Formal/QPU)
+    # 8. 33 Agent Skills (8 Bio-AI Wire.C + 25 Umbrella/Formal/QPU)
     skills_disk_verified = SKILLS_DIR.is_dir() and all(
-        (SKILLS_DIR / sk["id"] / "SKILL.md").is_file() for sk in _CANONICAL_32_SKILLS
+        (SKILLS_DIR / sk["id"] / "SKILL.md").is_file() for sk in _CANONICAL_33_SKILLS
     )
-    for sk in _CANONICAL_32_SKILLS:
+    for sk in _CANONICAL_33_SKILLS:
         snid = f"skill:{sk['id']}"
         nodes.append(
             KGNode(

@@ -200,13 +200,13 @@ MCP_TOOLS_MANIFEST: list[dict[str, Any]] = [
     },
     {
         "name": "estimate_multivendor_finops",
-        "description": "Estimate pre-flight cloud quantum cost across Quantinuum HQC, IQM Resonance PAYG credits/s (blocks sirius:mock), IBM Runtime Units, and IonQ per-shot USD under OpenMedQ-MW $0.00 default locks.",
+        "description": "Estimate pre-flight cloud quantum cost across Quantinuum HQC, IQM Resonance PAYG credits/s (blocks sirius:mock), IBM Runtime Units, IonQ per-shot USD, and QuREKA Credits (blocks all-billable MIMIQ/IQM/IonQ targets) under OpenMedQ-MW $0.00 default locks.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "vendor_model": {
                     "type": "string",
-                    "enum": ["quantinuum_hqc", "iqm_resonance_cr", "ibm_quantum_ru", "ionq_cloud_usd"],
+                    "enum": ["quantinuum_hqc", "iqm_resonance_cr", "ibm_quantum_ru", "ionq_cloud_usd", "qureka_credits"],
                 },
                 "backend": {"type": "string"},
                 "n_1q": {"type": "integer"},

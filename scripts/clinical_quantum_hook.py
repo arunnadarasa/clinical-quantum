@@ -117,7 +117,7 @@ _READONLY_CMD_RE = re.compile(
     r"python3?\s+-m\s+py_compile|cargo\s+test|lean\s+|clinical-quantum\s+)\b"
 )
 _EXEC_RUNNER_RE = re.compile(
-    r"(?i)\b(?:python3?|uv\s+run|curl|wget|http|qnexus|superstaq|iqm|ionq|pasqal|qiskit|braket|az\s+quantum)\b"
+    r"(?i)\b(?:python3?|uv\s+run|curl|wget|http|qnexus|superstaq|iqm|ionq|pasqal|qiskit|braket|az\s+quantum|qureka|qubestack)\b"
 )
 _INLINE_OVERRIDE_RE = re.compile(r"\bCLINICAL_QUANTUM_ALLOW_PAID_QPU\s*=\s*(?:1|true|yes)\b", re.IGNORECASE)
 
@@ -152,6 +152,13 @@ _BILLABLE_BACKEND_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "Infleqtion Superstaq billable QPU (cq_sqale_qpu — use cq_sqale_simulator with method='dry-run')",
         re.compile(r"(?i)\bcq_sqale_qpu\b"),
+    ),
+    (
+        "QuREKA / QubeStack billable cloud target (ALL QuREKA backends incl. sdt.qubesim-mimiq [20.63 Cr/min], iqm.garnet/emerald, ionq.forte-*, sdt.kreo-sc20 & POST /api/quantum-jobs consume credits — develop locally on $0.00 Aer/default.qubit first)",
+        re.compile(
+            r"(?i)(?:\bsdt\.qubesim-mimiq\b|\bsdt\.kreo-sc20\b|\biqm\.(?:garnet|emerald)\b|\bionq\.forte(?:-enterprise)?-1\b|"
+            r"\bqureka\.(?:mimiq|iqm|ionq)\b|openapi\.qureka\.io/api/quantum-jobs)"
+        ),
     ),
 )
 

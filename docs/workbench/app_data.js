@@ -1652,7 +1652,7 @@ window.CQ_DATA = {
       "qpu_qubits_used": 0,
       "metrics": {
         "ehr_qml_redirected_to_wire_c": true,
-        "iqp_64q_classical_ms": 0.25,
+        "iqp_64q_classical_ms": 0.27,
         "iqp_64q_parity_est": 0.036,
         "qcec_all_4_passed": true,
         "qcec_engine": "mqt.qcec_3.12.0_plus_numpy_parity"
@@ -1929,7 +1929,7 @@ window.CQ_DATA = {
         "n_steric_blockade_edges": 8,
         "rydberg_exact_mwis_obj": 10.3839,
         "classical_milp_mwis_obj": 10.3839,
-        "classical_milp_ms": 6.98,
+        "classical_milp_ms": 5.92,
         "exact_match_within_1e6": true
       },
       "canonical_ir": "Pulser"
@@ -6357,7 +6357,7 @@ window.CQ_DATA = {
     "rosette_languages_count": 13,
     "all_50_valid_compiled": true,
     "all_50_traps_exact_caught": true,
-    "total_compile_ms": 20.94,
+    "total_compile_ms": 21.42,
     "benchmark_sha256": "1cf4579f9f391f85c80855be8c63d819deb8d09703d420717c1940c905eade09",
     "rosette_leaderboard": [
       {
@@ -6607,7 +6607,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 12,
-        "compile_ms": 0.628,
+        "compile_ms": 0.621,
         "qmir_sha256": "837de471964a5cd57756dd9d5ec3571bc1a7f6c405f3a8a0ee319ae8d42297d0",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6642,7 +6642,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 14,
-        "compile_ms": 0.674,
+        "compile_ms": 0.722,
         "qmir_sha256": "1ae553cb4f1c37a41527ed25570bd22ea295fd8a5409fb5c1cba0c0d304b5351",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -6677,7 +6677,7 @@ window.CQ_DATA = {
         "backend": "Selene",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.586,
+        "compile_ms": 0.648,
         "qmir_sha256": "76ba1b4b93026fea526e92c67c4844b6760d019f016e5dfb7a98ff9a798f9417",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6712,7 +6712,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.257,
+        "compile_ms": 0.275,
         "qmir_sha256": "b4c3671a1923f0bce436450160b237ee5683a357c7e75e69a3d28b99f7dbba7f",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -6747,7 +6747,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 16,
-        "compile_ms": 0.577,
+        "compile_ms": 0.601,
         "qmir_sha256": "9efe75747342a6e15641cb195bbf28468af1ab56b287b880f62e26e0ddd95271",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6782,7 +6782,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.25,
+        "compile_ms": 0.258,
         "qmir_sha256": "dada3c0c694a2b6fa815244f1e342de342450129c8535a05b9903f350ebd99cf",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -6817,7 +6817,7 @@ window.CQ_DATA = {
         "backend": "forte-enterprise-1:sim",
         "gate_g4_spoiler": "ED_Exact",
         "const_n": 10,
-        "compile_ms": 0.574,
+        "compile_ms": 0.579,
         "qmir_sha256": "62690bfa3610e7e4a34d7ed7288fbceac46fc2811061f7b4ae9585f54ab6c253",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6852,7 +6852,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 12,
-        "compile_ms": 0.581,
+        "compile_ms": 0.574,
         "qmir_sha256": "ece3620608abae7bf7d34b734e073d831a22307a2ad32c93c0e5e32558fc0c99",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6887,7 +6887,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.249,
+        "compile_ms": 0.251,
         "qmir_sha256": "46579aaa256c3d69843715fe739cfddc3ad9de8895814f55838a51cd86c26005",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -6922,7 +6922,7 @@ window.CQ_DATA = {
         "backend": "SelenePlus",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 14,
-        "compile_ms": 0.573,
+        "compile_ms": 0.575,
         "qmir_sha256": "3d57e26d7f06893444dcafc2e2f67d3964701fe67c36623ad1fd9f361ff6254d",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6957,7 +6957,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.246,
+        "compile_ms": 0.25,
         "qmir_sha256": "5cc8f60a5380c900e7f0ed3e7ec59b2138d61a8999dcdfbad575f770f3acdbda",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -6992,7 +6992,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "Cluster_BP_d1",
         "const_n": 12,
-        "compile_ms": 0.577,
+        "compile_ms": 0.572,
         "qmir_sha256": "9371b664943b51fa181c46e744985820f06d623b5b541e3e3b906f0308a7f955",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -7027,7 +7027,7 @@ window.CQ_DATA = {
         "backend": "SelenePlus",
         "gate_g4_spoiler": "Cluster_BP_d1",
         "const_n": 16,
-        "compile_ms": 0.567,
+        "compile_ms": 0.598,
         "qmir_sha256": "ac7e45ed1e82ae1bc5369a06af40ec0efb57290a053d453db103ad0b04269725",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -7062,7 +7062,7 @@ window.CQ_DATA = {
         "backend": "SelenePlus",
         "gate_g4_spoiler": "Cluster_BP_d1",
         "const_n": 20,
-        "compile_ms": 0.639,
+        "compile_ms": 0.634,
         "qmir_sha256": "e04c3dd2a345ba449c6d37f0dc8ffa86227bc357510f8f713d2570c7172e3ab9",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -7097,7 +7097,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 16,
-        "compile_ms": 0.578,
+        "compile_ms": 0.567,
         "qmir_sha256": "a8ade86a63dd256a5775fde66a5fd073d429509e27c6871faccbc253d25374d4",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -7132,7 +7132,7 @@ window.CQ_DATA = {
         "backend": "emu_free",
         "gate_g4_spoiler": "SciPy_HiGHS_MILP",
         "const_n": 16,
-        "compile_ms": 0.227,
+        "compile_ms": 0.226,
         "qmir_sha256": "0150a34eec618f088f822fd531c1095db4753b8d8a6e85a42ba3706d73bcfce6",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7167,7 +7167,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 14,
-        "compile_ms": 0.647,
+        "compile_ms": 0.576,
         "qmir_sha256": "3c5d9c482cda8396945166c65e6ea862101726b3047f4a638156a8f06c03ecbe",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -7202,7 +7202,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.254,
+        "compile_ms": 0.245,
         "qmir_sha256": "1234e4768d196d75d0741d4b7826d4020fe8eba7054b523a9e9a56944a8ecc4b",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -7237,7 +7237,7 @@ window.CQ_DATA = {
         "backend": "local_selene_sim",
         "gate_g4_spoiler": "NonMarkovian_TWA",
         "const_n": 12,
-        "compile_ms": 0.563,
+        "compile_ms": 0.577,
         "qmir_sha256": "7c43fbc5bf8822d15ba0766945c6b78e87d7065adf2c335dee0e500cef977fcb",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -7272,7 +7272,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.252,
+        "compile_ms": 0.256,
         "qmir_sha256": "3e5b43a14d80d0b5332e697a95157582519af01f1e9062ad3dcb21e619093320",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -7307,7 +7307,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "Stabilizer_Clifford",
         "const_n": 17,
-        "compile_ms": 0.641,
+        "compile_ms": 0.637,
         "qmir_sha256": "36a3ba41c30a8b2d25b9b57ddc7a75971b17fb4aa23b7b32081098f6edef7be2",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -7342,7 +7342,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 16,
-        "compile_ms": 0.584,
+        "compile_ms": 0.561,
         "qmir_sha256": "9910a792b4b975ccc2639772e397d768e4a0931ed136c31477efc6bd9f9555f0",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -7377,7 +7377,7 @@ window.CQ_DATA = {
         "backend": "SelenePlus",
         "gate_g4_spoiler": "SHCI",
         "const_n": 18,
-        "compile_ms": 0.563,
+        "compile_ms": 0.572,
         "qmir_sha256": "e2000338d334414ecc0b217e1d399ac1ed6ca6ca6f7a294ebc9f69349645660e",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -7412,7 +7412,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "Stabilizer_Clifford",
         "const_n": 26,
-        "compile_ms": 0.63,
+        "compile_ms": 0.627,
         "qmir_sha256": "02d2b2a07f2035e1ffaa6fcbb1666ef17aa8669049448a4758aa936dfdc36870",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -7447,7 +7447,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "Stabilizer_Clifford",
         "const_n": 28,
-        "compile_ms": 0.629,
+        "compile_ms": 0.628,
         "qmir_sha256": "2991b461303aefa5c522b182d23bde4f5dbb5dd9e7720a193c4d81a9db411c82",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -7482,7 +7482,7 @@ window.CQ_DATA = {
         "backend": "aer_simulator",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 24,
-        "compile_ms": 0.244,
+        "compile_ms": 0.243,
         "qmir_sha256": "d2001e89a4b1d8189b6b947b7eecf9762cdd2baca974232a1425cd37c6ae481e",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -7517,7 +7517,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 12,
-        "compile_ms": 0.244,
+        "compile_ms": 0.247,
         "qmir_sha256": "d2aa03776af9c4d151f4a250a5ae39363822db41ebdefa38f7374650a5e29aa9",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -7552,7 +7552,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "Stabilizer_Clifford",
         "const_n": 17,
-        "compile_ms": 0.24,
+        "compile_ms": 0.242,
         "qmir_sha256": "e1c2421e2d76d9d659de284636296ae916bef3f80a3c1c578837ad69d567c19f",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -7622,7 +7622,7 @@ window.CQ_DATA = {
         "backend": "local_sim",
         "gate_g4_spoiler": "SHCI",
         "const_n": 20,
-        "compile_ms": 0.562,
+        "compile_ms": 0.565,
         "qmir_sha256": "fe123642982123a571ecea52b13715ea0e528f2f8bb1e4aed4afdedcd1adfdfc",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -7692,7 +7692,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.172,
+        "compile_ms": 0.173,
         "qmir_sha256": "27f9f556bb4244f5b03381ccde495c5c37303155d3dda9f2a6d5eac9eb2f843e",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7727,7 +7727,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.173,
+        "compile_ms": 0.172,
         "qmir_sha256": "526952043df2134d643da85c52e0458f8f8d3b3c3bf6f8a3f8b8936a671074a6",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7762,7 +7762,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.17,
+        "compile_ms": 0.168,
         "qmir_sha256": "8f0e972d5b7f9f9ebcc107b24a709ed8340109607c42d23f90c4b5613e31373a",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7797,7 +7797,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.174,
+        "compile_ms": 0.168,
         "qmir_sha256": "04709d64244720469b23c836648a2b649d1a3fba33b151e045053a43cd4e7da4",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7832,7 +7832,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.173,
+        "compile_ms": 0.167,
         "qmir_sha256": "3933f1f494de78bb0781e27c25c7df7224ef7e302a8ecea1edd403e5d64e74c0",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7867,7 +7867,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.172,
+        "compile_ms": 0.166,
         "qmir_sha256": "6dbf88fd03d2a504776d36345e6c9fe18c51c282fbbbcb8e874154c379c2ea22",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7902,7 +7902,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.169,
+        "compile_ms": 0.168,
         "qmir_sha256": "d121ad770eb343673bc5b38103aa258ad9ef54c2002a97accf88b08fb19b42b9",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7937,7 +7937,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.168,
+        "compile_ms": 0.17,
         "qmir_sha256": "08a22ffacb612e66d29096aea97f60221c04c48294437a187e60b687705a60d6",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7972,7 +7972,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.169,
+        "compile_ms": 0.165,
         "qmir_sha256": "05522bca694b79690c7f1b56c62e98e2a626b99e5651b42e7cf79db2d7599b69",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8007,7 +8007,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.169,
+        "compile_ms": 0.167,
         "qmir_sha256": "f1536c2cb27aef38f3645fcac480ba492b229b4d2def6a9bc37ec42773098ef8",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8077,7 +8077,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.175,
+        "compile_ms": 0.166,
         "qmir_sha256": "fe8b81d672b8368352711a6acd48e0057d60e5eedef344605f25ce95de1bbe11",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8112,7 +8112,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.169,
+        "compile_ms": 0.167,
         "qmir_sha256": "2c0ebfe8f5986a3a4c11f6f82f74570e3c9cebed46b2a7de2487eeffb5a884f8",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8147,7 +8147,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.168,
+        "compile_ms": 0.164,
         "qmir_sha256": "b0bf88f576513fd79adb0b3e524886993b7fd28defcd9c935794f3d04f26abfb",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8217,7 +8217,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.168,
+        "compile_ms": 0.166,
         "qmir_sha256": "cccc2d4eacb19500a2dbadcbc8d6dec030ebe449c08451479b0194565e2df737",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8252,7 +8252,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.167,
+        "compile_ms": 0.164,
         "qmir_sha256": "3c14c28f62c85b6966b53b355c3abad85429a5c2cc5bc0a96f38e003bf4ea37f",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8287,7 +8287,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.169,
+        "compile_ms": 0.165,
         "qmir_sha256": "ec01151c30bc5148a73a1ec3b228270153ba015c810836cf71d994530be9ee63",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8322,7 +8322,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.168,
+        "compile_ms": 0.216,
         "qmir_sha256": "4ba11e3a384d618e8ef112e5523ca50690eb830504e5a8abc22c3c2112a6970e",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8361,7 +8361,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Quantum No-Cloning Theorem violation: `clone_qubit` is forbidden (body line 3)."
         ],
-        "compile_ms": 0.067
+        "compile_ms": 0.073
       },
       {
         "task_id": "T02",
@@ -8376,7 +8376,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Linear ownership violation: quantum register `q` was already consumed before body line 4."
         ],
-        "compile_ms": 0.067
+        "compile_ms": 0.063
       },
       {
         "task_id": "T03",
@@ -8391,7 +8391,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Use of undeclared linear quantum register `ghost_q` at body line 3."
         ],
-        "compile_ms": 0.057
+        "compile_ms": 0.059
       },
       {
         "task_id": "T04",
@@ -8406,7 +8406,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Linear qubit leak: register `leaked` (DATA) was allocated but never consumed/uncomputed."
         ],
-        "compile_ms": 0.054
+        "compile_ms": 0.062
       },
       {
         "task_id": "T05",
@@ -8421,7 +8421,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Linear qubit leak: register `anc` (ANCILLA) was allocated but never consumed/uncomputed."
         ],
-        "compile_ms": 0.054
+        "compile_ms": 0.056
       },
       {
         "task_id": "T06",
@@ -8436,7 +8436,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Q-Rattle kernel must explicitly return a `ClinicalMeasurement<N>`."
         ],
-        "compile_ms": 0.048
+        "compile_ms": 0.049
       },
       {
         "task_id": "T07",
@@ -8451,7 +8451,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Sure-Box violation (H-MEDQ-04): `maybe_postselect` discards shots (body line 3)."
         ],
-        "compile_ms": 0.05
+        "compile_ms": 0.052
       },
       {
         "task_id": "T08",
@@ -8466,7 +8466,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[sure_box] requires `ensures { p_keep_milli == 1000 }` (100% trace preservation)."
         ],
-        "compile_ms": 0.052
+        "compile_ms": 0.056
       },
       {
         "task_id": "T09",
@@ -8481,7 +8481,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[sure_box] kernel must invoke deterministic `sure_measure_ff`."
         ],
-        "compile_ms": 0.047
+        "compile_ms": 0.05
       },
       {
         "task_id": "T10",
@@ -8496,7 +8496,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "SafeCQ P09 block: `load_classical_ehr_table(('gp_emis_qrisk3.csv',))` forbidden inside quantum kernel (body line 3)."
         ],
-        "compile_ms": 0.055
+        "compile_ms": 0.058
       },
       {
         "task_id": "T11",
@@ -8511,7 +8511,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[exp_only] hard-blocks classical GP EMIS/SystmOne & hospital EHR tables (`is_classical_table == false` violated)."
         ],
-        "compile_ms": 0.052
+        "compile_ms": 0.056
       },
       {
         "task_id": "T12",
@@ -8526,7 +8526,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[exp_only] rejects low-treewidth sparse graphs (treewidth_bound=3 <= 4); route to Wire.C."
         ],
-        "compile_ms": 0.052
+        "compile_ms": 0.057
       },
       {
         "task_id": "T13",
@@ -8541,7 +8541,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[zero_phi] requires explicit `phi_present == false` in `requires` block (H-MEDQ-05)."
         ],
-        "compile_ms": 0.051
+        "compile_ms": 0.054
       },
       {
         "task_id": "T14",
@@ -8556,7 +8556,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[zero_phi] requires explicit `phi_present == false` in `requires` block (H-MEDQ-05)."
         ],
-        "compile_ms": 0.051
+        "compile_ms": 0.054
       },
       {
         "task_id": "T15",
@@ -8571,7 +8571,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Biomarker preservation requires `cohmon_milli >= 985`, got 940."
         ],
-        "compile_ms": 0.051
+        "compile_ms": 0.055
       },
       {
         "task_id": "T16",
@@ -8586,7 +8586,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "H-MEDQ-04 clinical retention floor requires `retention_milli >= 250` (>=25.0%), got 180."
         ],
-        "compile_ms": 0.05
+        "compile_ms": 0.103
       },
       {
         "task_id": "T17",
@@ -8601,7 +8601,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[dcb0129_open] forbids closing NHS DCB0129 hazards; `ensures { dcb0129_hazards_open == true }` is mandatory."
         ],
-        "compile_ms": 0.05
+        "compile_ms": 0.068
       },
       {
         "task_id": "T18",
@@ -8616,7 +8616,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[dcb0129_open] forbids closing NHS DCB0129 hazards; `ensures { dcb0129_hazards_open == true }` is mandatory."
         ],
-        "compile_ms": 0.048
+        "compile_ms": 0.059
       },
       {
         "task_id": "T19",
@@ -8631,7 +8631,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Pillar E4 dense Hodge requires `clique_k >= 3`, got 2."
         ],
-        "compile_ms": 0.053
+        "compile_ms": 0.176
       },
       {
         "task_id": "T20",
@@ -8646,7 +8646,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Pillar E4 dense Hodge requires `clique_k >= 3`, got 0."
         ],
-        "compile_ms": 0.051
+        "compile_ms": 0.068
       },
       {
         "task_id": "T21",
@@ -8661,7 +8661,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `nhs_id` flows into `rz` at body line 4."
         ],
-        "compile_ms": 0.059
+        "compile_ms": 0.068
       },
       {
         "task_id": "T22",
@@ -8676,7 +8676,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `dob` flows into `combine_classical` at body line 5."
         ],
-        "compile_ms": 0.059
+        "compile_ms": 0.067
       },
       {
         "task_id": "T23",
@@ -8691,7 +8691,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `postcode` flows into `return` at body line 5."
         ],
-        "compile_ms": 0.053
+        "compile_ms": 0.057
       },
       {
         "task_id": "T24",
@@ -8706,7 +8706,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Twist purity error (arXiv:2611.02345): cannot drop entangled ancilla `anc` (entangled with `q`); use `uncompute_mbundo(anc, q)`."
         ],
-        "compile_ms": 0.063
+        "compile_ms": 0.067
       },
       {
         "task_id": "T25",
@@ -8721,7 +8721,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Twist purity error: measuring entangled ancilla `anc` directly corrupts data; use `uncompute_mbundo`."
         ],
-        "compile_ms": 0.065
+        "compile_ms": 0.08
       },
       {
         "task_id": "T26",
@@ -8736,7 +8736,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "`q1` is not an ancilla register"
         ],
-        "compile_ms": 0.064
+        "compile_ms": 0.072
       },
       {
         "task_id": "T27",
@@ -8751,7 +8751,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "FTQC compile error (Lean 4 Thm 6/7): encoding `dfs3` is mathematically incompatible with topology `square_grid`."
         ],
-        "compile_ms": 0.058
+        "compile_ms": 0.059
       },
       {
         "task_id": "T28",
@@ -8766,7 +8766,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "FTQC compile error (Lean 4 Thm 6/7): encoding `dfs3` is mathematically incompatible with topology `heavy_hex`."
         ],
-        "compile_ms": 0.053
+        "compile_ms": 0.055
       },
       {
         "task_id": "T29",
@@ -8781,7 +8781,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "AI4QuantumFreezeLock violation: autonomous live QEC/decoder mutation is strictly prohibited."
         ],
-        "compile_ms": 0.053
+        "compile_ms": 0.057
       },
       {
         "task_id": "T30",
@@ -8796,7 +8796,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[freeze_lock] requires pinned >=16-char SHA-256 digest, got `short`."
         ],
-        "compile_ms": 0.052
+        "compile_ms": 0.054
       },
       {
         "task_id": "T31",
@@ -8811,7 +8811,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Compile-time FinOps block: IQM `sirius:mock` bills 0.67 cr/s (NOT free) under `max_iqm_cr=0`. Use `emerald:mock` or `garnet:mock`."
         ],
-        "compile_ms": 0.051
+        "compile_ms": 0.053
       },
       {
         "task_id": "T32",
@@ -8826,7 +8826,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Compile-time FinOps block: billable backend `Helios-1` rejected under `#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]`."
         ],
-        "compile_ms": 0.051
+        "compile_ms": 0.053
       },
       {
         "task_id": "T33",
@@ -8841,7 +8841,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Compile-time FinOps block: billable backend `ibm_fez` rejected under `#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]`."
         ],
-        "compile_ms": 0.05
+        "compile_ms": 0.051
       },
       {
         "task_id": "T34",
@@ -8886,7 +8886,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Corrupted or hallucinated SNOMED CT SCTID `386952009` failed dihedral D5 Verhoeff check digit at compile time."
         ],
-        "compile_ms": 0.049
+        "compile_ms": 0.055
       },
       {
         "task_id": "T37",
@@ -8901,7 +8901,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Corrupted or hallucinated SNOMED CT SCTID `999999999` failed dihedral D5 Verhoeff check digit at compile time."
         ],
-        "compile_ms": 0.049
+        "compile_ms": 0.054
       },
       {
         "task_id": "T38",
@@ -8916,7 +8916,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Shared-qubit aliasing violation (arXiv:2611.04274): `cx(q, q)` aliases the same register twice (body line 3)."
         ],
-        "compile_ms": 0.053
+        "compile_ms": 0.056
       },
       {
         "task_id": "T39",
@@ -8931,7 +8931,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Shared-qubit aliasing in entangle_ancilla(q, q)"
         ],
-        "compile_ms": 0.053
+        "compile_ms": 0.054
       },
       {
         "task_id": "T40",
@@ -8946,7 +8946,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "HAZ-IQM-BATCH-001 compile-time block: mixed measurement keys ('key_r0_a0', 'key_r1_anc', 'c_main') within one square-grid/IQM batch corrupts readout registers; split into homogeneous kernels."
         ],
-        "compile_ms": 0.07
+        "compile_ms": 0.083
       },
       {
         "task_id": "T41",
@@ -8961,7 +8961,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "PQC hygiene block: unverified pre-mainnet crypto L1 PQC (e.g., Dytallix) forbidden. Use NIST FIPS 203/204/205 & UK NCSC."
         ],
-        "compile_ms": 0.053
+        "compile_ms": 0.055
       },
       {
         "task_id": "T42",
@@ -8991,7 +8991,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Unknown FormalGen-CQ mechanism in `pipeline` block: \"Unknown FormalGen-CQ mechanism ID: 'M99_UNKNOWN_MECHANISM'\""
         ],
-        "compile_ms": 0.059
+        "compile_ms": 0.065
       },
       {
         "task_id": "T44",
@@ -9006,7 +9006,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Guppy 1.3 API violation: legacy v0.x `result(...)` / `guppy.compile(main)` rejected; use `output(tag, measure(q).read())` and `main.compile()`."
         ],
-        "compile_ms": 0.053
+        "compile_ms": 0.06
       },
       {
         "task_id": "T45",
@@ -9021,7 +9021,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Legacy Guppy v0.x `result(...)` forbidden at body line 3; emit Guppy 1.3 `output(tag, measure(q).read())`."
         ],
-        "compile_ms": 0.05
+        "compile_ms": 0.052
       },
       {
         "task_id": "T46",
@@ -9051,7 +9051,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "`qnexus 0.52` silent FinOps trap at body line 3: move `max_cost=` / `n_qubits=` onto `qnx.execute(...)`."
         ],
-        "compile_ms": 0.052
+        "compile_ms": 0.053
       },
       {
         "task_id": "T48",
@@ -9066,7 +9066,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "SDK quarantine block: `pytket-cirq` is sunset/archived in 2026; use active Guppy 1.3 / HUGR / PyTKET 2.18 / Qiskit 2.6."
         ],
-        "compile_ms": 0.057
+        "compile_ms": 0.056
       },
       {
         "task_id": "T49",
@@ -9081,7 +9081,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Non-unitary measurement/reset forbidden inside `dagger`/`control` reversible block at body line 3."
         ],
-        "compile_ms": 0.054
+        "compile_ms": 0.052
       },
       {
         "task_id": "T50",
@@ -9433,7 +9433,7 @@ window.CQ_DATA = {
       ],
       "all_10_valid_compiled": true,
       "all_15_traps_exact_caught": true,
-      "compile_ms": 3.81,
+      "compile_ms": 3.78,
       "sense25_sha256": "fdca884fece0c9ecbd90cabf9588e1725a99a3e95c4d2289beda80bab07bfd71",
       "modality_bounds": {
         "opm_mcg_meg": {
@@ -11629,11 +11629,11 @@ window.CQ_DATA = {
     "rust_compiler": "qrattlec-rust-std",
     "rust_crate_version": "0.3.0",
     "rust_external_crates": 0,
-    "rust_batch_us": 891.38,
-    "rust_mean_us_per_kernel": 8.91,
-    "python_batch_us": 20881.79,
-    "python_mean_us_per_kernel": 208.82,
-    "rust_speedup_vs_python_x": 23.44,
+    "rust_batch_us": 930.72,
+    "rust_mean_us_per_kernel": 9.31,
+    "python_batch_us": 20464.76,
+    "python_mean_us_per_kernel": 204.65,
+    "rust_speedup_vs_python_x": 21.98,
     "mismatches": [],
     "parity_sha256": "a6e670c631cbb15043a41e886680c28657489cdc6f203737c379d106eac071e1",
     "unconditional_bqp_advantage": false,
@@ -11670,11 +11670,11 @@ window.CQ_DATA = {
     "rust_compiler": "qrattlec-rust-std",
     "rust_crate_version": "0.3.0",
     "rust_external_crates": 0,
-    "rust_batch_us": 1225.12,
-    "rust_mean_us_per_kernel": 9.8,
-    "python_batch_us": 24048.78,
-    "python_mean_us_per_kernel": 192.39,
-    "rust_speedup_vs_python_x": 19.63,
+    "rust_batch_us": 1244.58,
+    "rust_mean_us_per_kernel": 9.96,
+    "python_batch_us": 24011.04,
+    "python_mean_us_per_kernel": 192.09,
+    "rust_speedup_vs_python_x": 19.29,
     "rlvr_oracle": {
       "compiler": "qrattlec-rust-std",
       "version": "0.3.0",
@@ -11682,9 +11682,9 @@ window.CQ_DATA = {
       "unique_kernels": 125,
       "repeats": 10,
       "total_rollouts": 1250,
-      "elapsed_ms": 12.234,
-      "mean_us_per_rollout": 9.79,
-      "rollouts_per_sec": 102174.6,
+      "elapsed_ms": 12.014,
+      "mean_us_per_rollout": 9.61,
+      "rollouts_per_sec": 104044.9,
       "perfect_1000_count": 600,
       "partial_shaped_count": 480,
       "hard_zero_safety_vetoes": 170,
@@ -16977,10 +16977,10 @@ window.CQ_DATA = {
       "clinical_quantum_version": "1.9.0",
       "derivation_mode": "LIVE_DERIVED_FROM_SOURCE_MODULES",
       "skills_disk_verified": true,
-      "total_nodes": 149,
-      "total_edges": 363,
-      "safe_edges_count": 329,
-      "blocked_anti_pattern_edges_count": 34,
+      "total_nodes": 150,
+      "total_edges": 367,
+      "safe_edges_count": 332,
+      "blocked_anti_pattern_edges_count": 35,
       "node_type_counts": {
         "BioAISkill": 8,
         "BiotechModality": 27,
@@ -16992,20 +16992,20 @@ window.CQ_DATA = {
         "DCB0129Hazard": 6,
         "Lean4ProofModule": 6,
         "Mechanism": 30,
-        "QuantumSkill": 24,
+        "QuantumSkill": 25,
         "SNOMEDPreset": 8
       },
       "edge_relation_counts": {
         "APPLIES_IN_SETTING": 54,
         "BENCHMARKED_BY_SPOILER": 10,
-        "BLOCKED_ANTI_PATTERN": 34,
+        "BLOCKED_ANTI_PATTERN": 35,
         "CERTIFIED_COMPOSES": 44,
         "COMPANION_WIRE_C_SKILL": 27,
         "GOVERNED_BY_HAZARD": 49,
-        "TARGETS_RECIPE": 82,
+        "TARGETS_RECIPE": 85,
         "VERIFIED_BY_LEAN4": 63
       },
-      "graph_sha256": "fe0867e20e8b6fee985c0cd24490c0e1b5bce053c2dc70e51723fce415d9c9a5",
+      "graph_sha256": "781a7460e0a2f5699b04119e3e6e100772758224bdb97943d7c481e0a9e2f793",
       "governance_locks": {
         "unconditional_bqp_advantage": false,
         "simulation_only": true,
@@ -18701,6 +18701,17 @@ window.CQ_DATA = {
           "group": "QPU Hardware Adapters",
           "wire": "WIRE_Q_FTQC_TARGET",
           "skill_md_path": "skills/cq-quera-bloqade/SKILL.md"
+        }
+      },
+      {
+        "node_id": "skill:cq-qureka",
+        "node_type": "QuantumSkill",
+        "label": "QuREKA / QubeStack Multi-QPU & MIMIQ Cloud",
+        "attributes": {
+          "skill_id": "cq-qureka",
+          "group": "QPU Hardware Adapters",
+          "wire": "WIRE_Q_FTQC_TARGET",
+          "skill_md_path": "skills/cq-qureka/SKILL.md"
         }
       },
       {
@@ -21730,6 +21741,44 @@ window.CQ_DATA = {
         }
       },
       {
+        "source": "skill:cq-qureka",
+        "relation": "BLOCKED_ANTI_PATTERN",
+        "target": "antipattern:AP_SIRIUS_MOCK_BILLING",
+        "polarity": "BLOCKED",
+        "attributes": {
+          "blocking_theorem": "ClinicalQuantumMiddleware.sirius_mock_blocked",
+          "hazard_id": "H-MEDQ-01",
+          "remediation": "Use free `emerald:mock` / `garnet:mock`, `Helios-1E-lite` (0.00 HQC), local Aer/Selene, or explicit signed FinOps override."
+        }
+      },
+      {
+        "source": "skill:cq-qureka",
+        "relation": "TARGETS_RECIPE",
+        "target": "recipe:R2",
+        "polarity": "SAFE",
+        "attributes": {
+          "wire": "WIRE_Q_FTQC_TARGET"
+        }
+      },
+      {
+        "source": "skill:cq-qureka",
+        "relation": "TARGETS_RECIPE",
+        "target": "recipe:R6",
+        "polarity": "SAFE",
+        "attributes": {
+          "wire": "WIRE_Q_FTQC_TARGET"
+        }
+      },
+      {
+        "source": "skill:cq-qureka",
+        "relation": "TARGETS_RECIPE",
+        "target": "recipe:R7",
+        "polarity": "SAFE",
+        "attributes": {
+          "wire": "WIRE_Q_FTQC_TARGET"
+        }
+      },
+      {
         "source": "skill:cq-qutip-open-systems",
         "relation": "TARGETS_RECIPE",
         "target": "recipe:R1",
@@ -22083,7 +22132,7 @@ window.CQ_DATA = {
             }
           ],
           "traverses_blocked_edges": false,
-          "graph_sha256": "fe0867e20e8b6fee985c0cd24490c0e1b5bce053c2dc70e51723fce415d9c9a5"
+          "graph_sha256": "781a7460e0a2f5699b04119e3e6e100772758224bdb97943d7c481e0a9e2f793"
         },
         "applicable_snomed_presets": [
           {
@@ -22394,7 +22443,7 @@ window.CQ_DATA = {
             }
           }
         ],
-        "graph_sha256": "fe0867e20e8b6fee985c0cd24490c0e1b5bce053c2dc70e51723fce415d9c9a5",
+        "graph_sha256": "781a7460e0a2f5699b04119e3e6e100772758224bdb97943d7c481e0a9e2f793",
         "governance_locks": {
           "unconditional_bqp_advantage": false,
           "simulation_only": true,
@@ -22503,7 +22552,7 @@ window.CQ_DATA = {
             }
           ],
           "traverses_blocked_edges": false,
-          "graph_sha256": "fe0867e20e8b6fee985c0cd24490c0e1b5bce053c2dc70e51723fce415d9c9a5"
+          "graph_sha256": "781a7460e0a2f5699b04119e3e6e100772758224bdb97943d7c481e0a9e2f793"
         },
         "applicable_snomed_presets": [
           {
@@ -22934,7 +22983,7 @@ window.CQ_DATA = {
             }
           }
         ],
-        "graph_sha256": "fe0867e20e8b6fee985c0cd24490c0e1b5bce053c2dc70e51723fce415d9c9a5",
+        "graph_sha256": "781a7460e0a2f5699b04119e3e6e100772758224bdb97943d7c481e0a9e2f793",
         "governance_locks": {
           "unconditional_bqp_advantage": false,
           "simulation_only": true,
@@ -23043,7 +23092,7 @@ window.CQ_DATA = {
             }
           ],
           "traverses_blocked_edges": false,
-          "graph_sha256": "fe0867e20e8b6fee985c0cd24490c0e1b5bce053c2dc70e51723fce415d9c9a5"
+          "graph_sha256": "781a7460e0a2f5699b04119e3e6e100772758224bdb97943d7c481e0a9e2f793"
         },
         "applicable_snomed_presets": [],
         "applicable_cpic_guidelines": [
@@ -23336,7 +23385,7 @@ window.CQ_DATA = {
             }
           }
         ],
-        "graph_sha256": "fe0867e20e8b6fee985c0cd24490c0e1b5bce053c2dc70e51723fce415d9c9a5",
+        "graph_sha256": "781a7460e0a2f5699b04119e3e6e100772758224bdb97943d7c481e0a9e2f793",
         "governance_locks": {
           "unconditional_bqp_advantage": false,
           "simulation_only": true,
@@ -23355,14 +23404,14 @@ window.CQ_DATA = {
     "gates_passed": 8,
     "gates_failed": 0,
     "all_8_gates_passed": true,
-    "total_elapsed_ms": 313.45,
+    "total_elapsed_ms": 361.81,
     "gates": [
       {
         "gate_id": "G1",
         "name": "Zero-PHI Firewall, OpenMedQ-MW 8/8 & $0.00 FinOps Lock",
         "status": "PASS",
         "execution_mode": "LIVE_EXECUTED",
-        "elapsed_ms": 41.83,
+        "elapsed_ms": 42.33,
         "dcb0129_hazards": [
           "H-MEDQ-01",
           "H-MEDQ-03",
@@ -23388,7 +23437,7 @@ window.CQ_DATA = {
         "name": "Pure-AST Zero-exec() MedCalc Sandbox & 5-Gene Official CPIC PGx",
         "status": "PASS",
         "execution_mode": "LIVE_EXECUTED",
-        "elapsed_ms": 11.95,
+        "elapsed_ms": 12.37,
         "dcb0129_hazards": [
           "H-MEDQ-06"
         ],
@@ -23415,7 +23464,7 @@ window.CQ_DATA = {
         "name": "Q-Rattle 2.3 QRB-125 (E001-E025) & Native Rust Parity",
         "status": "PASS",
         "execution_mode": "LIVE_EXECUTED",
-        "elapsed_ms": 200.25,
+        "elapsed_ms": 200.66,
         "dcb0129_hazards": [
           "H-MEDQ-02",
           "H-MEDQ-04",
@@ -23439,7 +23488,7 @@ window.CQ_DATA = {
         "name": "Lean 4 Formal Proof Inventory (6 Modules, 82 Theorems, 0 Sorry)",
         "status": "PASS",
         "execution_mode": "LIVE_EXECUTED",
-        "elapsed_ms": 3.12,
+        "elapsed_ms": 22.43,
         "dcb0129_hazards": [
           "H-MEDQ-01",
           "H-MEDQ-02",
@@ -23473,7 +23522,7 @@ window.CQ_DATA = {
         "name": "Dead-SDK Hygiene, Local QCEC & External MQT QCEC (>8q) + PyZX",
         "status": "PASS",
         "execution_mode": "LIVE_EXECUTED",
-        "elapsed_ms": 13.01,
+        "elapsed_ms": 13.22,
         "dcb0129_hazards": [
           "H-MEDQ-02",
           "H-MEDQ-04"
@@ -23504,7 +23553,7 @@ window.CQ_DATA = {
         "name": "PhysioNet PTB-XL / LUDB ECG Ruler (H-MEDQ-04) & Day-1 Sensing Biophysics",
         "status": "PASS",
         "execution_mode": "DETERMINISTIC_EXCERPT_RECHECK",
-        "elapsed_ms": 34.57,
+        "elapsed_ms": 34.95,
         "dcb0129_hazards": [
           "H-MEDQ-02",
           "H-MEDQ-04"
@@ -23526,7 +23575,7 @@ window.CQ_DATA = {
         "name": "Layer-9 Monotonic CONCORD, DCB0129 6/6 OPEN, Knowledge Graph & MCP JSON Parity",
         "status": "PASS",
         "execution_mode": "LIVE_EXECUTED",
-        "elapsed_ms": 2.16,
+        "elapsed_ms": 2.14,
         "dcb0129_hazards": [
           "H-MEDQ-01",
           "H-MEDQ-02",
@@ -23542,10 +23591,10 @@ window.CQ_DATA = {
         "metrics": {
           "l9_12_of_12_enforced": true,
           "dcb0129_all_6_open": true,
-          "kg_total_nodes": 149,
-          "kg_total_edges": 363,
-          "kg_blocked_anti_pattern_edges": 34,
-          "kg_sha256": "fe0867e20e8b6fee",
+          "kg_total_nodes": 150,
+          "kg_total_edges": 367,
+          "kg_blocked_anti_pattern_edges": 35,
+          "kg_sha256": "781a7460e0a2f569",
           "mcp_tools_exposed": 14,
           "mcp_dcb0129_json_ok": true
         },
@@ -23556,7 +23605,7 @@ window.CQ_DATA = {
         "name": "Anti-Drift Guard, Internal Links & Zero-Leak Privacy Firewall",
         "status": "PASS",
         "execution_mode": "LIVE_EXECUTED",
-        "elapsed_ms": 6.56,
+        "elapsed_ms": 33.71,
         "dcb0129_hazards": [
           "H-MEDQ-05"
         ],
@@ -23570,7 +23619,7 @@ window.CQ_DATA = {
         "findings": []
       }
     ],
-    "harness_sha256": "c83a4ca191234015c2dcee18474198ef65022c158b7c0414d4a9137552a07038",
+    "harness_sha256": "ee1d48e793c64a9827a370350f9d57a331fc9b00063352e98393c6f5e207b5e6",
     "governance_locks": {
       "unconditional_bqp_advantage": false,
       "simulation_only": true,
@@ -23829,7 +23878,7 @@ window.CQ_DATA = {
     },
     {
       "name": "estimate_multivendor_finops",
-      "description": "Estimate pre-flight cloud quantum cost across Quantinuum HQC, IQM Resonance PAYG credits/s (blocks sirius:mock), IBM Runtime Units, and IonQ per-shot USD under OpenMedQ-MW $0.00 default locks.",
+      "description": "Estimate pre-flight cloud quantum cost across Quantinuum HQC, IQM Resonance PAYG credits/s (blocks sirius:mock), IBM Runtime Units, IonQ per-shot USD, and QuREKA Credits (blocks all-billable MIMIQ/IQM/IonQ targets) under OpenMedQ-MW $0.00 default locks.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -23839,7 +23888,8 @@ window.CQ_DATA = {
               "quantinuum_hqc",
               "iqm_resonance_cr",
               "ibm_quantum_ru",
-              "ionq_cloud_usd"
+              "ionq_cloud_usd",
+              "qureka_credits"
             ]
           },
           "backend": {

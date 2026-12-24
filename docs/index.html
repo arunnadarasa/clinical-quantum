@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Clinical Quantum® — Open-Source Middleware, Workbench &amp; Class-41 Academy</title>
-  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + 0-crate Rust + Q-Rattle 2.3 + 82 Lean 4 theorem declarations across 6 abstract models), 8-Gate Safety Harness, Typed Knowledge Graph with Formal Anti-Pattern Vetoes, 14-Tool MCP Server, Rung-3 Public De-Identified Biomedical Data Verification (OpenNeuro OPM-MEG, 24,663 5-Gene CPIC PGx, PhysioNet PTB-XL + LUDB 200-ECG, MedCalc AST), Layer-9 ACCORD/Monotonic CONCORD/RADAR, MedGemma 2 RLVR Dataset, 17 Class-41 Katas, 32 Bio-AI & Quantum Agent Skills, and Zero-Install Interactive Workbench." />
+  <meta name="description" content="Vendor-neutral Apache-2.0 Clinical Quantum Middleware (Python + 0-crate Rust + Q-Rattle 2.3 + 82 Lean 4 theorem declarations across 6 abstract models), 8-Gate Safety Harness, Typed Knowledge Graph with Formal Anti-Pattern Vetoes, 14-Tool MCP Server, Rung-3 Public De-Identified Biomedical Data Verification (OpenNeuro OPM-MEG, 24,663 5-Gene CPIC PGx, PhysioNet PTB-XL + LUDB 200-ECG, MedCalc AST), Layer-9 ACCORD/Monotonic CONCORD/RADAR, MedGemma 2 RLVR Dataset, 17 Class-41 Katas, 33 Bio-AI & Quantum Agent Skills, and Zero-Install Interactive Workbench." />
   <link rel="icon" type="image/svg+xml" href="./assets/clinical-quantum-mark.svg" />
   <link rel="stylesheet" href="./docs.css" />
 </head>
@@ -45,7 +45,7 @@
       <a class="nav-link" href="#jev">Optional Veto-Only Jev</a>
       <div class="nav-group-label">Class-41 Academy</div>
       <a class="nav-link" href="#katas">17 Learning Katas (K1–K17)</a>
-      <a class="nav-link" href="#skills">32 Agent Skills (SKILL.md)</a>
+      <a class="nav-link" href="#skills">33 Agent Skills (SKILL.md)</a>
       <a class="nav-link" href="#fork">Fork, Credits &amp; Trademark</a>
       <div class="nav-group-label">Interactive Tool</div>
       <a class="nav-link" href="./workbench/"><strong>Launch Live Workbench →</strong></a>
@@ -67,11 +67,11 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="./workbench/">Launch Interactive Workbench →</a>
           <a class="btn btn-teal" href="#katas">Explore 17 Class-41 Katas</a>
-          <a class="btn btn-outline-light" href="#skills">32 Agent Skills</a>
+          <a class="btn btn-outline-light" href="#skills">33 Agent Skills</a>
           <a class="btn btn-outline-light" href="https://github.com/arunnadarasa/clinical-quantum" target="_blank" rel="noopener">Fork on GitHub</a>
         </div>
         <div class="chip-rail" aria-label="Core governance invariants">
-          <span class="meta-pill">v1.9.0 Triad (8-Gate Safety Harness · Typed KG · 14-Tool MCP · 5-Gene 24,663 CPIC · 32 Skills)</span>
+          <span class="meta-pill">v1.9.0 Triad (8-Gate Safety Harness · Typed KG · 14-Tool MCP · 5-Gene 24,663 CPIC · 33 Skills)</span>
           <span class="meta-pill">Zero Identifiable PHI (H-MEDQ-05)</span>
           <span class="meta-pill">6/6 NHS DCB0129 OPEN</span>
           <span class="meta-pill">82 Lean 4 Theorems (0 sorry · Abstract Models)</span>
@@ -529,7 +529,7 @@ clinical-quantum serve --port 18780</pre>
         </div>
         <div class="code-wrap">
           <div class="code-head">
-            <span>bash · Install SOUL.md, Agent Plugin &amp; All 32 Skills (Antigravity · OpenClaw · Hermes · OpenCode · Claude Code · Codex · Grok Build)</span>
+            <span>bash · Install SOUL.md, Agent Plugin &amp; All 33 Skills (Antigravity · OpenClaw · Hermes · OpenCode · Claude Code · Codex · Grok Build)</span>
             <button class="copy-btn" type="button" data-copy-target="code-skills">Copy</button>
           </div>
           <pre id="code-skills"># Google Antigravity
@@ -553,10 +553,10 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
         </div>
 
         <div class="chip-rail" role="tablist" aria-label="Filter agent skills by category" style="margin: 12px 0;">
-          <button class="filter-chip skill-filter-chip active" type="button" data-cat="all">All 32 Skills</button>
+          <button class="filter-chip skill-filter-chip active" type="button" data-cat="all">All 33 Skills</button>
           <button class="filter-chip skill-filter-chip" type="button" data-cat="bioai">Bio-AI &amp; Genomics (8)</button>
           <button class="filter-chip skill-filter-chip" type="button" data-cat="umbrella">Governance &amp; Verification (7)</button>
-          <button class="filter-chip skill-filter-chip" type="button" data-cat="qpu">QPU, HPC &amp; Cloud Adapters (12)</button>
+          <button class="filter-chip skill-filter-chip" type="button" data-cat="qpu">QPU, HPC &amp; Cloud Adapters (13)</button>
           <button class="filter-chip skill-filter-chip" type="button" data-cat="domain">Chemistry, Sensing &amp; QUBO (5)</button>
         </div>
 
@@ -690,6 +690,11 @@ mkdir -p ~/.agents/skills &amp;&amp; cp -R skills/* ~/.agents/skills/</pre>
             <span class="tag teal">Multi-Cloud Brokers</span>
             <h3><code>cq-aws-azure-cloud</code></h3>
             <p>Amazon Braket &amp; Microsoft Azure Quantum ($0.00 local <code>Q#</code> FTQC Resource Estimator + FinOps locks).</p>
+          </div>
+          <div class="card accent-teal skill-card" data-cat="qpu">
+            <span class="tag teal">Multi-QPU Cloud (QubeStack)</span>
+            <h3><code>cq-qureka</code></h3>
+            <p>QuREKA <code>1.6.0</code> (<code>qubestack-qiskit</code>/<code>pennylane</code>/<code>cudaq</code> + OpenQASM 2.0 OpenAPI) across IonQ/IQM/MIMIQ/Kreo-SC20 with strict <code>$0.00</code> local-first lock (all cloud targets incl. MIMIQ bill credits).</p>
           </div>
           <div class="card accent-teal skill-card" data-cat="qpu">
             <span class="tag teal">Serverless Offload</span>

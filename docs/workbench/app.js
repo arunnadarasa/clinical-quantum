@@ -433,6 +433,19 @@
         { id: "forte-enterprise-1:sim", label: "IonQ Calibrated Noise Simulator ($0.00 Free)", free: true },
         { id: "qpu.forte-enterprise-1", label: "Billable IonQ Forte QPU (Requires Paid Auth)", free: false }
       ]
+    },
+    qureka_credits: {
+      name: "QuREKA / QubeStack Credits",
+      docs: "QuREKA public billing docs (docs.qureka.io/en/credits/ & ionq-billing/)",
+      formula: "IQM Garnet 45.05+0.22*C | Emerald 45.05+0.25*C | MIMIQ 20.63/min (ALL cloud targets bill!)",
+      unit: "QuREKA credits",
+      backends: [
+        { id: "local_aer_sim", label: "Local Aer / PennyLane default.qubit (0.00 Credits Free)", free: true },
+        { id: "sdt.qubesim-mimiq", label: "BILLABLE TRAP: QPerfect MIMIQ Emulator (20.63 Cr/min!)", free: false },
+        { id: "iqm.garnet", label: "Billable QuREKA IQM Garnet QPU (45.05 + 0.22/shot)", free: false },
+        { id: "iqm.emerald", label: "Billable QuREKA IQM Emerald QPU (45.05 + 0.25/shot)", free: false },
+        { id: "ionq.forte-enterprise-1", label: "Billable QuREKA IonQ Forte Enterprise-1 (Dynamic; Debiasing ON >=500 shots)", free: false }
+      ]
     }
   };
 
@@ -471,15 +484,23 @@
       refCost = Math.max(1.0, Math.round((shots / 100.0) * 10) / 10.0);
     } else if (vKey === "ionq_cloud_usd") {
       refCost = 0.30 + 0.08 * shots;
+    } else if (vKey === "qureka_credits") {
+      if (bkId === "iqm.garnet") refCost = 45.05 + 0.22 * shots;
+      else if (bkId === "iqm.emerald") refCost = 45.05 + 0.25 * shots;
+      else if (bkId === "sdt.qubesim-mimiq") refCost = 20.63; // 1-min minimum billed unit
+      else if (bkId === "ionq.forte-enterprise-1") refCost = Math.max(1.0, (n1 * 0.00022 + n2 * 0.000975) * shots);
+      else refCost = 0.0;
     }
 
     var blocked = !bkObj.free;
     var eff = blocked ? refCost : 0.0;
     var msg = bkId === "sirius:mock"
       ? "FINOPS-BLOCK: IQM sirius:mock bills 0.67 cr/s (non-zero cloud simulator trap)! Blocked by OpenMedQ-MW $0.00 default lock."
-      : (blocked
-        ? "FINOPS-BLOCK: Billable QPU '" + bkId + "' blocked while allow_paid_qpu=False. Requires explicit GP/Trust/ICB budget authorization."
-        : "FINOPS-PASS: $0.00 / 0.00 free local or hosted emulator permitted under OpenMedQ-MW default lock.");
+      : (bkId === "sdt.qubesim-mimiq"
+        ? "FINOPS-BLOCK: Even QuREKA's QPerfect MIMIQ emulator bills 20.63 Credits/min (min 1 min; FAILED/CANCELLED non-refundable)! Develop locally on $0.00 Aer/default.qubit first."
+        : (blocked
+          ? "FINOPS-BLOCK: Billable QPU '" + bkId + "' blocked while allow_paid_qpu=False. Requires explicit GP/Trust/ICB budget authorization."
+          : "FINOPS-PASS: $0.00 / 0.00 free local or hosted emulator permitted under OpenMedQ-MW default lock."));
 
     document.getElementById("hqc-output").innerHTML =
       '<div class="verdict-box ' + (blocked ? "block" : "pass") + '">' +

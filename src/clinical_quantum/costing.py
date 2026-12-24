@@ -821,7 +821,52 @@ class MultiVendorFinOpsEstimator:
                 ),
             )
 
+        if vm == "qureka_credits":
+            is_free = bk_low in ("local_aer_sim", "local_sim", "default.qubit", "lightning.qubit")
+            if is_free:
+                ref_cr = 0.0
+                formula = "Local $0.00 simulator (Aer / default.qubit / local CUDA-Q)"
+            elif bk_low == "iqm.garnet":
+                ref_cr = round(45.05 + 0.22 * int(shots), 2)
+                formula = "QuREKA Credits = 45.05/job + 0.22 * shots (IQM Garnet, upfront)"
+            elif bk_low == "iqm.emerald":
+                ref_cr = round(45.05 + 0.25 * int(shots), 2)
+                formula = "QuREKA Credits = 45.05/job + 0.25 * shots (IQM Emerald, upfront)"
+            elif bk_low == "sdt.qubesim-mimiq":
+                billed_min = max(1, min(180, int(math.ceil(max(0.01, float(est_runtime_s)) / 60.0))))
+                ref_cr = round(20.63 * billed_min, 2)
+                formula = f"QuREKA Credits = 20.63/min * {billed_min} billed min (MIMIQ emulator IS billable!)"
+            elif bk_low in ("ionq.forte-1", "ionq.forte-enterprise-1"):
+                # VENDOR_DYNAMIC (exact r_1q/r_2q live in QuREKA Cost Calculator; non-zero gatexshot proxy)
+                debias_note = " [Debiasing AUTO-ON >=500 shots: higher min charge]" if int(shots) >= 500 else ""
+                ref_cr = round(max(1.0, ((int(n_1q) * 0.00022 + int(n_2q) * 0.000975) * int(shots))), 2)
+                formula = f"VENDOR_DYNAMIC: (N_1q*r_1q + N_2q*r_2q)*shots (3+q=6*(N-2) 2q){debias_note}"
+            else:
+                # sdt.kreo-sc20 or other paid QuREKA cloud target
+                ref_cr = round(45.05 + 0.22 * int(shots), 2)
+                formula = "QuREKA FIXED cloud target (check live GET /api/devices creditPolicy)"
+            allowed = is_free or allow_paid_qpu
+            return MultiVendorFinOpsQuote(
+                vendor_model="qureka_credits",
+                backend=bk,
+                formula_display=formula,
+                public_docs_source="QuREKA / QubeStack public billing docs (https://docs.qureka.io/en/credits/ & ionq-billing/)",
+                unit="QuREKA credits",
+                reference_billable_cost=ref_cr,
+                effective_cost_under_mw_lock=0.0 if is_free else ref_cr,
+                allowed_under_zero_cost_lock=allowed,
+                finops_verdict=(
+                    f"FINOPS-PASS: 0.00 QuREKA credits local simulator '{bk}' permitted."
+                    if is_free
+                    else (
+                        f"FINOPS-BLOCK: QuREKA cloud target '{bk}' (~{ref_cr:.2f} QuREKA credits; FAILED/CANCELLED non-refundable) blocked under 0.00 default lock."
+                        if not allow_paid_qpu
+                        else f"FINOPS-AUTHORIZED: QuREKA '{bk}' (~{ref_cr:.2f} QuREKA credits) explicitly authorized."
+                    )
+                ),
+            )
+
         raise ValueError(
             f"Unsupported vendor_model {vendor_model!r}. Choose from: "
-            "quantinuum_hqc, iqm_resonance_cr, ibm_quantum_ru, ionq_cloud_usd."
+            "quantinuum_hqc, iqm_resonance_cr, ibm_quantum_ru, ionq_cloud_usd, qureka_credits."
         )
