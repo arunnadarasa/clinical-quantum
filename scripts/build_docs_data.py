@@ -43,7 +43,11 @@ from clinical_quantum.qrattle import (
 )
 from clinical_quantum.recipes import TOP_10_CLINICAL_QUANTUM_RECIPES, run_all_recipes_via_middleware
 from clinical_quantum.rung3_real_data import summarize_rung3_real_data_suite
-from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
+from clinical_quantum.sdk_hygiene_and_qcec import (
+    run_external_qcec_and_pyzx_suite,
+    run_local_qcec_verification_suite,
+    summarize_sdk_hygiene_catalog,
+)
 from clinical_quantum.sensing_biophysics import run_day1_sensing_biophysics_suite
 from clinical_quantum.skqd import run_skqd_dual_regime_suite
 from clinical_quantum.standards_qsn import run_uk_qsn_standards_conformance_suite
@@ -53,6 +57,7 @@ from clinical_quantum.terminology import SNOMED_PRESETS
 def main() -> int:
     mw_test = run_middleware_adversarial_self_test()
     qcec = run_local_qcec_verification_suite()
+    external_qcec_pyzx = run_external_qcec_and_pyzx_suite(live_only=False)
     sdk_cat = summarize_sdk_hygiene_catalog()
     radar = summarize_biotech_radar()
     recipes_run = run_all_recipes_via_middleware(seed=42)
@@ -128,6 +133,7 @@ def main() -> int:
         "lean4_proof_inventory": lean4_proof_inventory,
         "cost_and_data_disclosure": cost_and_data_disclosure,
         "qcec_suite": qcec,
+        "external_qcec_pyzx": external_qcec_pyzx,
         "sdk_catalog": sdk_cat,
         "biotech_radar": radar,
         "recipes": recipes_combined,

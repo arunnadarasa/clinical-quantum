@@ -43,10 +43,18 @@ from clinical_quantum.qrattle import (
     score_qrattle_rlvr_source,
 )
 from clinical_quantum.recipes import VALID_RECIPE_IDS, run_all_recipes_via_middleware, run_recipe_via_middleware
-from clinical_quantum.rung3_real_data import evaluate_cpic_pgx_l9_guardrail, summarize_rung3_real_data_suite
+from clinical_quantum.rung3_real_data import (
+    evaluate_cpic_pgx_l9_guardrail,
+    load_ludb_fiducial_benchmark_receipt,
+    summarize_rung3_real_data_suite,
+)
 from clinical_quantum.safety import WireRouter
 from clinical_quantum.sde_gate import run_nhs_sde_gate
-from clinical_quantum.sdk_hygiene_and_qcec import run_local_qcec_verification_suite, summarize_sdk_hygiene_catalog
+from clinical_quantum.sdk_hygiene_and_qcec import (
+    run_external_qcec_and_pyzx_suite,
+    run_local_qcec_verification_suite,
+    summarize_sdk_hygiene_catalog,
+)
 from clinical_quantum.sensing_biophysics import run_day1_sensing_biophysics_suite
 from clinical_quantum.skqd import run_skqd_dual_regime_suite
 from clinical_quantum.standards_qsn import run_uk_qsn_standards_conformance_suite
@@ -103,8 +111,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("middleware", help="Run 8-case OpenMedQ-MW adversarial safety self-test (Python + Rust + Lean 4)")
 
-    p_sdk = sub.add_parser("sdk-hygiene", help="Run live MQT QCEC/exact unitary verification & Dec 2026 Dead-SDK catalog")
+    p_sdk = sub.add_parser("sdk-hygiene", help="Run live MQT QCEC/PyZX/exact unitary verification & Dec 2026 Dead-SDK catalog")
     p_sdk.add_argument("--catalog", action="store_true", help="Output full archived/renamed/active SDK catalog")
+    p_sdk.add_argument("--external", action="store_true", help="Run >8q MQT QCEC (12q/16q DD) + PyZX T-reduction suite (live if installed, else sealed replay)")
+    p_sdk.add_argument("--live-only", action="store_true", help="Fail if mqt.qcec/pyzx are not installed when using --external")
+    p_sdk.add_argument("--save-snapshot", action="store_true", help="Seal v170_external_qcec_pyzx_receipt.json when --external runs live")
 
     sub.add_parser("biotech-radar", help="Show arXiv:2612.07508 27 Quantum Biotechnologies & Qubie anti-hype radar")
 
@@ -184,10 +195,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_mg = sub.add_parser("medgemma-rlvr", help="Verify or export the 600-example 5-track Apache-2.0 MedGemma 2 + Q-Rattle RLVR dataset ($0.00)")
     p_mg.add_argument("--export-dir", help="Optional output directory to write train/validation/test JSONL + dataset_manifest.json")
 
-    p_r3 = sub.add_parser("rung3", help="Run Rung-3 real public de-identified data audit (OpenNeuro OPM-MEG/TD-fNIRS, CPIC PGx, PhysioNet PTB-XL ECG & MedCalc AST)")
+    p_r3 = sub.add_parser("rung3", help="Run Rung-3 real public de-identified data audit (OpenNeuro OPM-MEG/TD-fNIRS, 21,813 CPIC PGx, PTB-XL + LUDB 200-ECG & MedCalc AST)")
     p_r3.add_argument("--cpic-gene", help="Optional CPIC PGx gene to check via Layer-9 MonotonicCONCORD (e.g. CYP2C19)")
-    p_r3.add_argument("--cpic-phenotype", default="Poor Metabolizer", help="CPIC phenotype (default: Poor Metabolizer)")
+    p_r3.add_argument("--cpic-phenotype", default="Poor Metabolizer", help="CPIC phenotype or star-allele diplotype (default: Poor Metabolizer)")
     p_r3.add_argument("--cpic-drug", default="Clopidogrel", help="Drug name (default: Clopidogrel)")
+    p_r3.add_argument("--ludb", action="store_true", help="Print the sealed PhysioNet LUDB v1.0.1 (N=200) millisecond fiducial benchmark receipt")
 
     p_srv = sub.add_parser("serve", help="Serve the offline zero-dependency Docs Portal & Interactive Workbench")
     p_srv.add_argument("--host", default="127.0.0.1")
@@ -303,8 +315,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "sdk-hygiene":
         if args.catalog:
             _print_json(summarize_sdk_hygiene_catalog())
-        else:
-            _print_json(run_local_qcec_verification_suite())
+            return 0
+        if args.external:
+            res = run_external_qcec_and_pyzx_suite(
+                live_only=bool(args.live_only),
+                save_snapshot=bool(args.save_snapshot),
+            )
+            _print_json(res)
+            return 0 if res.get("all_external_checks_passed", False) else 1
+        _print_json(run_local_qcec_verification_suite())
         return 0
 
     if args.command == "biotech-radar":
@@ -458,6 +477,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if built["summary"]["all_verified"] else 1
 
     if args.command == "rung3":
+        if args.ludb:
+            _print_json(load_ludb_fiducial_benchmark_receipt())
+            return 0
         if args.cpic_gene:
             _print_json(
                 evaluate_cpic_pgx_l9_guardrail(

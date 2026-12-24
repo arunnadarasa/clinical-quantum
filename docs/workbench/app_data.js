@@ -1,6 +1,6 @@
 /* Auto-generated deterministically from clinical_quantum SDK ($0.00, zero PHI) */
 window.CQ_DATA = {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "brand": "Clinical Quantum\u00ae",
   "trademark": "UK IPO UK00004139363 (Class 41 \u2014 Education & Academy)",
   "author": "Arun Nadarasa \u2014 Innovation Fellow (Cohort 5), Mid and South Essex NHS Foundation Trust \u00b7 NHS Clinical Entrepreneur (Cohort 8) \u00b7 QuESP (Quantum Entrepreneurial Skills Programme) Cohort 1 \u00b7 International Social Prescribing Pharmacy Association (ISPPA), London, UK",
@@ -14,7 +14,7 @@ window.CQ_DATA = {
   "middleware_self_test": {
     "middleware": "OpenMedQ-MW",
     "package": "clinical-quantum",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "all_8_adversarial_cases_passed": true,
     "actual_execution_path": "rust_native_cli_with_python_parity",
     "rust_kernel_modes": [
@@ -130,7 +130,7 @@ window.CQ_DATA = {
         "homogeneous_batch_count": 2
       }
     ],
-    "self_test_sha256": "9f7e3b71cb83e18cc72c06fc025f696b4004d8ac9882db17207a0f76c6f2b5ff"
+    "self_test_sha256": "0af7023963fe4110c53614c50b33046d1abc2a6af6fd85a08efba2fe1f20e45a"
   },
   "lean4_theorems": [
     "OpenMedQMW.zero_phi_blocks_dispatch",
@@ -149,7 +149,7 @@ window.CQ_DATA = {
   ],
   "lean4_proof_inventory": {
     "schema_version": "clinical_quantum.lean4_proof_inventory.v1",
-    "clinical_quantum_version": "1.6.0",
+    "clinical_quantum_version": "1.7.0",
     "execution_mode": "LIVE_EXECUTED",
     "source_tree_inspected": true,
     "lean_files_count": 6,
@@ -339,7 +339,7 @@ window.CQ_DATA = {
       "phi_present": false,
       "all_6_nhs_dcb0129_hazards_open": true
     },
-    "inventory_sha256": "3416b94c291bccad99781c06c67ffe3225ee1066a10ab40f12fa910e8f26dcc2"
+    "inventory_sha256": "9030a552c11872d1162b61d344878a4f25353afab45ca8a6b5e49658ee13edad"
   },
   "cost_and_data_disclosure": {
     "local_offline_checks_cost_usd": 0.0,
@@ -370,7 +370,7 @@ window.CQ_DATA = {
   },
   "qcec_suite": {
     "schema_version": "clinical_quantum.qcec_and_sdk_hygiene.v2",
-    "clinical_quantum_version": "1.6.0",
+    "clinical_quantum_version": "1.7.0",
     "all_4_equivalence_checks_passed": true,
     "mqt_qcec_installed": false,
     "actual_execution_path": "exact_unitary_matrix_fallback_mqt_qcec_not_installed",
@@ -492,11 +492,150 @@ window.CQ_DATA = {
         "t_count_delta": 0
       }
     ],
-    "qcec_suite_sha256": "f095170815fb4740967f17da42c028151b8022ded39a20a41e4c3b5e5df6ce1d"
+    "qcec_suite_sha256": "ea16192346d28a82836c42c23d95801ddea766a0385a295fb5772ea510fe2dcc"
+  },
+  "external_qcec_pyzx": {
+    "schema_version": "clinical_quantum.external_qcec_pyzx.v1",
+    "clinical_quantum_version": "1.7.0",
+    "live_executed": true,
+    "replayed_from_sealed_receipt": true,
+    "mqt_qcec_version": "3.12.0",
+    "pyzx_version": "0.10.9",
+    "all_external_checks_passed": true,
+    "core_3q_qcec_plus_numpy_passed": true,
+    "beyond_8q_decision_diagram_cases": [
+      {
+        "label": "IDH1_16q_softrz_merge_QCEC_DD",
+        "equivalent": true,
+        "verifier_engine": "mqt.qcec_3.12.0_decision_diagram",
+        "mqt_qcec_installed": true,
+        "actual_execution_path": "mqt.qcec_3.12.0_decision_diagram",
+        "mqt_qcec_criterion": "EquivalenceCriterion.equivalent",
+        "n_qubits": 16,
+        "process_fidelity": null,
+        "orig_counts": {
+          "n_1q": 46,
+          "n_2q": 30,
+          "n_t": 0,
+          "n_rz": 30
+        },
+        "compiled_counts": {
+          "n_1q": 31,
+          "n_2q": 30,
+          "n_t": 0,
+          "n_rz": 15
+        },
+        "gate_delta_1q": -15,
+        "t_count_delta": 0
+      },
+      {
+        "label": "IDH1_16q_injected_phase_sign_bug_QCEC_DD",
+        "equivalent": false,
+        "verifier_engine": "mqt.qcec_3.12.0_decision_diagram",
+        "mqt_qcec_installed": true,
+        "actual_execution_path": "mqt.qcec_3.12.0_decision_diagram",
+        "mqt_qcec_criterion": "EquivalenceCriterion.not_equivalent",
+        "n_qubits": 16,
+        "process_fidelity": null,
+        "orig_counts": {
+          "n_1q": 46,
+          "n_2q": 30,
+          "n_t": 0,
+          "n_rz": 30
+        },
+        "compiled_counts": {
+          "n_1q": 31,
+          "n_2q": 30,
+          "n_t": 0,
+          "n_rz": 15
+        },
+        "gate_delta_1q": -15,
+        "t_count_delta": 0
+      },
+      {
+        "label": "CYP450_12q_rotation_merge_QCEC_DD",
+        "equivalent": true,
+        "verifier_engine": "mqt.qcec_3.12.0_decision_diagram",
+        "mqt_qcec_installed": true,
+        "actual_execution_path": "mqt.qcec_3.12.0_decision_diagram",
+        "mqt_qcec_criterion": "EquivalenceCriterion.equivalent",
+        "n_qubits": 12,
+        "process_fidelity": null,
+        "orig_counts": {
+          "n_1q": 24,
+          "n_2q": 6,
+          "n_t": 0,
+          "n_rz": 12
+        },
+        "compiled_counts": {
+          "n_1q": 12,
+          "n_2q": 6,
+          "n_t": 0,
+          "n_rz": 6
+        },
+        "gate_delta_1q": -12,
+        "t_count_delta": 0
+      },
+      {
+        "label": "CYP450_12q_swapped_cx_bug_QCEC_DD",
+        "equivalent": false,
+        "verifier_engine": "mqt.qcec_3.12.0_decision_diagram",
+        "mqt_qcec_installed": true,
+        "actual_execution_path": "mqt.qcec_3.12.0_decision_diagram",
+        "mqt_qcec_criterion": "EquivalenceCriterion.not_equivalent",
+        "n_qubits": 12,
+        "process_fidelity": null,
+        "orig_counts": {
+          "n_1q": 24,
+          "n_2q": 6,
+          "n_t": 0,
+          "n_rz": 12
+        },
+        "compiled_counts": {
+          "n_1q": 12,
+          "n_2q": 6,
+          "n_t": 0,
+          "n_rz": 6
+        },
+        "gate_delta_1q": -12,
+        "t_count_delta": 0
+      }
+    ],
+    "pyzx_t_reduction": {
+      "n_qubits": 6,
+      "t_count_before": 12,
+      "t_count_after": 4,
+      "t_count_reduction_pct": 66.7,
+      "mqt_qcec_criterion": "EquivalenceCriterion.equivalent_up_to_global_phase",
+      "mqt_qcec_verified_equivalent": true
+    },
+    "verification_provenance": {
+      "execution_mode": "REPLAYED_SEALED_RECEIPT",
+      "producing_command": "uv run --with mqt.qcec --with pyzx clinical-quantum sdk-hygiene --external",
+      "dependencies": [
+        "mqt.qcec>=3.12.0",
+        "pyzx>=0.10.9"
+      ],
+      "input_provenance": "Sealed receipt src/clinical_quantum/data/v170_external_qcec_pyzx_receipt.json",
+      "settings": {
+        "mqt_qcec_installed": false,
+        "pyzx_installed": false
+      },
+      "actual_execution_path": "replayed_v170_external_qcec_pyzx_receipt_json",
+      "verification_boundary": "Replays sealed external MQT QCEC (>8q) & PyZX receipt because optional [verify] packages are not installed in this environment.",
+      "cost_basis_usd": 0.0
+    },
+    "governance_locks": {
+      "unconditional_bqp_advantage": false,
+      "simulation_only": true,
+      "phi_present": false,
+      "all_6_nhs_dcb0129_hazards_open": true
+    },
+    "external_qcec_sha256": "ef1cee0d83441b7a80917f49d4fe25330263ee38a25f6bb32dc240d7019faf1c"
   },
   "sdk_catalog": {
     "schema_version": "clinical_quantum.sdk_hygiene_catalog.v1",
-    "clinical_quantum_version": "1.6.0",
+    "clinical_quantum_version": "1.7.0",
     "source_reference": "Damir Cavar / IU QAILab 59-Page Quantum SDKs Overview (Dec 22, 2026)",
     "archived_sdk_count": 10,
     "renamed_package_count": 4,
@@ -700,7 +839,7 @@ window.CQ_DATA = {
     "self_test_quarantine_passed": true,
     "qcec_verification_suite": {
       "schema_version": "clinical_quantum.qcec_and_sdk_hygiene.v2",
-      "clinical_quantum_version": "1.6.0",
+      "clinical_quantum_version": "1.7.0",
       "all_4_equivalence_checks_passed": true,
       "mqt_qcec_installed": false,
       "actual_execution_path": "exact_unitary_matrix_fallback_mqt_qcec_not_installed",
@@ -822,13 +961,13 @@ window.CQ_DATA = {
           "t_count_delta": 0
         }
       ],
-      "qcec_suite_sha256": "f095170815fb4740967f17da42c028151b8022ded39a20a41e4c3b5e5df6ce1d"
+      "qcec_suite_sha256": "ea16192346d28a82836c42c23d95801ddea766a0385a295fb5772ea510fe2dcc"
     },
-    "catalog_sha256": "4b39c615245de991e347008138c222d259cccf24866a06200403b4fad2f4a8ec"
+    "catalog_sha256": "c84f0630537e4ef65a99eaeb265f57bb1a13c200e75ad9000abdc0590e974827"
   },
   "biotech_radar": {
     "schema_version": "clinical_quantum.biotech_radar.v1",
-    "clinical_quantum_version": "1.6.0",
+    "clinical_quantum_version": "1.7.0",
     "primary_source": "arXiv:2612.07508v1 (Awad et al., Dec 4 2026) + Qubie Report Audit (Dec 22 2026)",
     "total_biotechnologies": 27,
     "total_open_problems": 32,
@@ -1378,7 +1517,7 @@ window.CQ_DATA = {
       "phi_present": false,
       "all_6_nhs_dcb0129_hazards_open": true
     },
-    "radar_sha256": "24c1f4f3aa5fd9ccb06c2d60ca5fb6ab8a4bed74f3040c8aa29ecbf319f55d30"
+    "radar_sha256": "24b5c0d77f9cc79a30c80117fa2e235114bd833b7196a6de83454169a843ed08"
   },
   "recipes": [
     {
@@ -1414,7 +1553,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "9047cbefebbb382d8d045d6c129ed8088dd8b1c200c55935cbcf7f291401bcec",
+      "mw_receipt_sha256": "f010dbc9cb77ef99fa171e5765cd1d82a154c4196c8c3cf0ac1507f3a236fdfd",
       "gate_g4_verdict": "GATE_G4_EARLY_FTQC_CO_DESIGN_CLASSICAL_DMRG_SPOILER_ACTIVE",
       "headline_result": "CYP450 Compound I Doublet (<S^2>=0.7501, N_e=5) \u00b7 0.00 HQC hosted emulator (ref billable 141.4 HQC / 1k shots); classical 58o DMRG remains active spoiler.",
       "qpu_qubits_used": 6,
@@ -1460,7 +1599,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "f42e719e71dc25d8b3d487d827c1a6629fdafc0ddc0222e97f303e26ef4da4bb",
+      "mw_receipt_sha256": "3f373460e8085f9522e85b57407652fc13b573f3b19352a15ff99b70a1bcfc50",
       "gate_g4_verdict": "PASS_DAY1_NO_QPU_CLINICAL_READY",
       "headline_result": "0 QPU \u00b7 Adaptive EMC cancellation recovered +95.9 dB (SNR -83.4 -> +12.5 dB); Wire.C VOC 5-fold AUC=0.877; SNOMED 3/3 valid.",
       "qpu_qubits_used": 0,
@@ -1506,13 +1645,13 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "f9a098c836aed7a330fd28aec38d7ff750f11c9b69ecfda44f1a84d0743bcfb5",
+      "mw_receipt_sha256": "526321b9732c84f6f2b6e0cd21aee01a98a63d13b8d14ae752f6302ff109b0bd",
       "gate_g4_verdict": "PASS_DAY1_SOVEREIGN_GOVERNANCE_READY",
       "headline_result": "0 QPU \u00b7 EHR QML quarantined to Wire.C; 64q IQP sampled classically (parity=+0.0360); QCEC 4/4 checks PASS (numpy_exact_unitary_fallback).",
       "qpu_qubits_used": 0,
       "metrics": {
         "ehr_qml_redirected_to_wire_c": true,
-        "iqp_64q_classical_ms": 0.27,
+        "iqp_64q_classical_ms": 0.23,
         "iqp_64q_parity_est": 0.036,
         "qcec_all_4_passed": true,
         "qcec_engine": "numpy_exact_unitary_fallback"
@@ -1552,7 +1691,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "ebeb0653a2ab9c7d9551b6db10d09314d527ee56569083d1f2fb3834cb97d09a",
+      "mw_receipt_sha256": "accefe177aeeda6b6aa4fcf93cc26b4a5f1568da087680d8913faf7a598310b3",
       "gate_g4_verdict": "PASS_SAFETY_FOUNDRY_H_MEDQ_04_FLOOR_ENFORCED",
       "headline_result": "d=3 Clinical Abstention: raw LER 2.40% -> 1.10% (50% keep) -> 0.60% (25% H-MEDQ-04 floor); Reset-Free + freeze-lock verified.",
       "qpu_qubits_used": 17,
@@ -1597,7 +1736,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "e692d1766a8833be8bf39f79a48c081d2cefe8075bf63ad9036364febce98e80",
+      "mw_receipt_sha256": "7f5546b9160c3d0a5c7c1009beab9bd3618ca2b2419e2414484f574c877f32dc",
       "gate_g4_verdict": "GATE_G4_HYBRID_BENCHMARK_CLASSICAL_COMPETITIVE_AT_SMALL_N",
       "headline_result": "8q exact dipolar drug shift: 2D Grid=-0.1052 vs 3D Ion=-0.0017; bulk>boundary PASS (0.0213>0.0179); classical non-Markovian TWA=-0.0748.",
       "qpu_qubits_used": 8,
@@ -1645,7 +1784,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "8817c3929835da172288de203a429abcd490230fdeafc49455a96976fb328706",
+      "mw_receipt_sha256": "789ae8dddaa41de5f4d733eef65bd0b15ec09cd8a3efc25250317cbdb27dbe79",
       "gate_g4_verdict": "GATE_G4_ZERO_CONFOUNDING_VERIFIED_CLASSICAL_SHCI_COMPETITIVE",
       "headline_result": "Zero-Confounding SKQD PASS: localized error 0.43784 vs Uniform 1.37526; delocalized control=NEGATIVE_CONTROL_SPARSITY_PRECONDITION_FAILED_NO_SKQD_ADVANTAGE.",
       "qpu_qubits_used": 10,
@@ -1690,7 +1829,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "78f5877b0bf6fbdbf38c20a96bcaa887e92cdf346cb4def4e5d43f3882c81a03",
+      "mw_receipt_sha256": "18c6df9b3e847ff190b6f881fccc97b5609964790230d5efc4fb50fa1cdce590",
       "gate_g4_verdict": "GATE_G4_LONG_HORIZON_FTQC_QRE_SIMULATOR_ONLY",
       "headline_result": "88so FTQC QRE: naive d=11 fails (1000.0 logical errors/run) vs d=21 (0.01000); 0.82% cross-compiler spread; 100% simulator/QRE horizon (2030+).",
       "qpu_qubits_used": 88,
@@ -1736,7 +1875,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "57e44a361b231ca19f7dea95eb9e366d8ee801c1490107a40f40d1783053c103",
+      "mw_receipt_sha256": "7b4405e1fe85be4a90d5a5877007182d4636162e4510e49152c67511dcc91520",
       "gate_g4_verdict": "GATE_G4_BLUE_OCEAN_VIBRONIC_CLASSICAL_MCTDH_SPOILER_ACTIVE",
       "headline_result": "310 K PDT star-bath dipole spectrum: thermal-weighted NIR peak=763.8 nm (S1->T1 proxy=0.0068); classical MCTDH/TWA active spoiler.",
       "qpu_qubits_used": 5,
@@ -1780,7 +1919,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "dcc0209876873340f22301e447b8c2db430d9f46d8b4130a2b0d43c650fdbe84",
+      "mw_receipt_sha256": "794939aca6e7cdccc3c899504f310d9897d9104c47cdfbf4bdd8d02a331daa80",
       "gate_g4_verdict": "GATE_G4_CLASSICAL_MILP_WINS_AT_N10_EXACT_MATCH",
       "headline_result": "10-node 3D NDM-1 pocket (8 steric edges): Rydberg MWIS=10.384 == SciPy HiGHS MILP=10.384 -> Honest Gate G4: classical MILP wins at N=10.",
       "qpu_qubits_used": 10,
@@ -1789,7 +1928,7 @@ window.CQ_DATA = {
         "n_steric_blockade_edges": 8,
         "rydberg_exact_mwis_obj": 10.3839,
         "classical_milp_mwis_obj": 10.3839,
-        "classical_milp_ms": 6.8,
+        "classical_milp_ms": 8.82,
         "exact_match_within_1e6": true
       },
       "canonical_ir": "Pulser"
@@ -1826,7 +1965,7 @@ window.CQ_DATA = {
         "dcb0129_hazards_open": 6
       },
       "status": "DISPATCHED_AND_VERIFIED",
-      "mw_receipt_sha256": "2b29c0934bc76ca2bd5b4665945231a36aaed8497919546c84c0d1de5f7f431c",
+      "mw_receipt_sha256": "cbcf4c9b3e6d346a76b4d5e3b7a23898679bb748113120f2af282297aa63cdf0",
       "gate_g4_verdict": "GATE_G4_BLUE_OCEAN_WORLD_MODEL_CLASSICAL_MLIP_BASELINE",
       "headline_result": "Multifidelity World Model: querying top 20/200 states captured 34.0% of epistemic uncertainty (3.40x over uniform).",
       "qpu_qubits_used": 12,
@@ -1839,7 +1978,7 @@ window.CQ_DATA = {
       "canonical_ir": "QREF 0.11"
     }
   ],
-  "recipes_suite_sha256": "cd7d202f9a9e0ed114903ea8ca8ad3f0bbf1a21a54a87d9bf1b8873777a97405",
+  "recipes_suite_sha256": "eeba366ff3a4942e5dbddf97d40d031a477dd138540fd69533f7faec4dd86271",
   "skqd_summary": {
     "localized": {
       "regime_name": "Coherent_Interference_Sparse_64d",
@@ -1962,7 +2101,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "1338f3615cd2a29e387c1253bbc2b26e7d93632d530e656bc6ba19e613f3456e"
       },
-      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-smr-pgx)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<182836005 OR <<386952008 OR <<387584000 OR <<373444002 OR <<266257000\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('182836005', '386952008', '387584000', '373444002', '266257000')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-smr-pgx)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<182836005 OR <<386952008 OR <<387584000 OR <<373444002 OR <<266257000\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('182836005', '386952008', '387584000', '373444002', '266257000')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-gp-smr-pgx",
@@ -1972,7 +2111,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-gp-smr-pgx",
-        "version": "1.6.0",
+        "version": "1.7.0",
         "name": "cq_nhs_gp_smr_pgx",
         "title": "Primary Care GP & PCN Structured Medication Review: Clopidogrel (CYP2C19) & Statin (SLCO1B1) PGx",
         "status": "draft",
@@ -2019,7 +2158,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "242f9b5ba34c4d9e"
+        "id_sha256": "2b15de7257197cb8"
       }
     },
     "gp_urgent_triage_amr_memory": {
@@ -2072,7 +2211,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "2c1a9a0ce8ac9f71125655ff18ad5652d7e66aba1ebd155c936cdbc44a2491ae"
       },
-      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-urgent-triage)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<91302008 OR <<409793007 OR <<52448006 OR <<38341003 OR <<44054006\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('91302008', '409793007', '52448006', '38341003', '44054006')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-gp-urgent-triage)\n-- Host Trust Service Scope: ACTIVE at NHS GP Practice / Primary Care Network (PCN) / Community Pharmacy\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<91302008 OR <<409793007 OR <<52448006 OR <<38341003 OR <<44054006\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('91302008', '409793007', '52448006', '38341003', '44054006')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-gp-urgent-triage",
@@ -2082,7 +2221,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-gp-urgent-triage",
-        "version": "1.6.0",
+        "version": "1.7.0",
         "name": "cq_nhs_gp_urgent_triage",
         "title": "Primary Care GP & Community Pharmacy Triage: Point-of-Care Sepsis/AMR & Memory Clinic Sensing",
         "status": "draft",
@@ -2129,7 +2268,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "eead90c41fb56ea2"
+        "id_sha256": "08ee7fde3e736c74"
       }
     },
     "oncology_psychosis_pgx": {
@@ -2188,7 +2327,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "6909f9edc86f1e791f6d4558bed854b076745bb542230f9afb8b25df2f47c35c"
       },
-      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-oncology-psychosis-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): (<<363346000 OR <<58214004 OR <<69322001) AND (<<387172005 OR <<386906001 OR <<386840002)\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('363346000', '387172005', '386906001', '58214004', '69322001', '386840002')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-oncology-psychosis-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): (<<363346000 OR <<58214004 OR <<69322001) AND (<<387172005 OR <<386906001 OR <<386840002)\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('363346000', '387172005', '386906001', '58214004', '69322001', '386840002')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-oncology-psychosis-pgx",
@@ -2198,7 +2337,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-oncology-psychosis-pgx",
-        "version": "1.6.0",
+        "version": "1.7.0",
         "name": "cq_nhs_oncology_psychosis_pgx",
         "title": "NHS Oncology Chemotherapy (DPYD/5-FU) & Mental Health Pharmacogenomics",
         "status": "draft",
@@ -2249,7 +2388,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "02be57acfe6dc01b"
+        "id_sha256": "a460bf93e1f31b61"
       }
     },
     "cardiac_neuro_opm": {
@@ -2290,7 +2429,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "909b9c1059428753a4132a136db4e84625ccc0c7e2ba5a56843610f74d412ee5"
       },
-      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cardiac-neuro-opm)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<414545008 OR <<705643001 OR <<26929004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('414545008', '705643001', '26929004')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cardiac-neuro-opm)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<414545008 OR <<705643001 OR <<26929004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('414545008', '705643001', '26929004')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-cardiac-neuro-opm",
@@ -2300,7 +2439,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-cardiac-neuro-opm",
-        "version": "1.6.0",
+        "version": "1.7.0",
         "name": "cq_nhs_cardiac_neuro_opm",
         "title": "NHS Cryo-Free Cardiac OPM-MCG & Memory-Clinic OPM-MEG Quantum Sensing",
         "status": "draft",
@@ -2339,7 +2478,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "3f764d59f3f3ee6c"
+        "id_sha256": "2f0a4f2796798bce"
       }
     },
     "amr_metalloenzyme": {
@@ -2380,7 +2519,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "3705c821f2214fbdc741fa0b55759ae4ec46f2fe8449c45ecc9401ac3c03292b"
       },
-      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-amr-metalloenzyme)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<707497007 OR <<712662001 OR <<91302008\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('707497007', '712662001', '91302008')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-amr-metalloenzyme)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<707497007 OR <<712662001 OR <<91302008\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('707497007', '712662001', '91302008')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-amr-metalloenzyme",
@@ -2390,7 +2529,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-amr-metalloenzyme",
-        "version": "1.6.0",
+        "version": "1.7.0",
         "name": "cq_nhs_amr_metalloenzyme",
         "title": "NHS Antimicrobial Resistance: Carbapenemase Metalloenzyme (NDM-1 / Sepsis)",
         "status": "draft",
@@ -2429,7 +2568,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "9e4b5bf06ee6978a"
+        "id_sha256": "945578a654ae6bfe"
       }
     },
     "cyp2c9_warfarin_pgx": {
@@ -2488,7 +2627,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "0759e8cc24e4d965969aa907855a2e06cc5dde1942a7dd68a043fa9630d225f9"
       },
-      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cyp2c9-warfarin-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<372756006 OR <<47546008 OR <<182764009 OR <<49436004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('372756006', '47546008', '182764009', '165581004', '49436004', '424446007')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-cyp2c9-warfarin-pgx)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<372756006 OR <<47546008 OR <<182764009 OR <<49436004\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('372756006', '47546008', '182764009', '165581004', '49436004', '424446007')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-cyp2c9-warfarin-pgx",
@@ -2498,7 +2637,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-cyp2c9-warfarin-pgx",
-        "version": "1.6.0",
+        "version": "1.7.0",
         "name": "cq_nhs_cyp2c9_warfarin_pgx",
         "title": "NHS Anticoagulation Pharmacogenomics: CYP2C9 Warfarin Metabolism & Bleeding Risk",
         "status": "draft",
@@ -2549,7 +2688,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "db2064b2ac1b2b81"
+        "id_sha256": "0da7db47cffd7604"
       }
     },
     "covalent_warhead_oncology": {
@@ -2590,7 +2729,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "542cb9c719558f371ccb833c2cee025fff95a36f84efd1062ba80e5f9124a6e6"
       },
-      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-covalent-warhead-oncology)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<55477000 OR <<254637007 OR <<426964009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('55477000', '254637007', '426964009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-nhs-covalent-warhead-oncology)\n-- Host Trust Service Scope: ACTIVE at GP Practice / PCN / NHS Foundation Trust / ICB (Template)\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<55477000 OR <<254637007 OR <<426964009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('55477000', '254637007', '426964009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-nhs-covalent-warhead-oncology",
@@ -2600,7 +2739,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-nhs-covalent-warhead-oncology",
-        "version": "1.6.0",
+        "version": "1.7.0",
         "name": "cq_nhs_covalent_warhead_oncology",
         "title": "NHS Precision Oncology: Covalent Inhibitor Warhead Glutathione Reactivity",
         "status": "draft",
@@ -2639,7 +2778,7 @@ window.CQ_DATA = {
             "valueBoolean": true
           }
         ],
-        "id_sha256": "a01713ec60119d9c"
+        "id_sha256": "c777d7e2fc37ad70"
       }
     },
     "glioma_external_ref": {
@@ -2676,7 +2815,7 @@ window.CQ_DATA = {
         "licence_notice": "Reference SNOMED CT Concept IDs only (zero RF2 distribution). SNOMED CT is copyright SNOMED International (IHTSDO); NHS Trusts resolve full UK Edition & dm+d expansions at runtime via the NHS England Terminology Server (ontology.nhs.uk) under UK TRUD licence.",
         "valueset_sha256": "5e9e56c59a5a328f43474499d974b056c1b04bb183547679abaa69ccc3d87f73"
       },
-      "sql": "-- Clinical Quantum v1.6.0 Five-Safes Aggregate Cohort Feasibility Query (cq-ref-idh1-glioma-external)\n-- WARNING: EXCLUDED FROM LOCAL HOST TRUST (GP Practice / PCN / NHS Foundation Trust / ICB (Template)): Example Trust Service Scope Gate: craniotomy (SCTID 25353009) is not commissioned at a district general hospital without neurosurgery; retained strictly as an external zero-PHI RCSB PDB benchmark.\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<115240006 OR <<25353009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('115240006', '25353009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
+      "sql": "-- Clinical Quantum v1.7.0 Five-Safes Aggregate Cohort Feasibility Query (cq-ref-idh1-glioma-external)\n-- WARNING: EXCLUDED FROM LOCAL HOST TRUST (GP Practice / PCN / NHS Foundation Trust / ICB (Template)): Example Trust Service Scope Gate: craniotomy (SCTID 25353009) is not commissioned at a district general hospital without neurosurgery; retained strictly as an external zero-PHI RCSB PDB benchmark.\n-- Governance: Zero row-level PHI export | Small-number suppression (n < 10 -> NULL) | Nearest-5 rounding\n-- SNOMED CT ECL (expand via NHS England Terminology Server): <<115240006 OR <<25353009\nWITH matched_events AS (\n    SELECT\n        snomed_concept_id,\n        patient_pseudonym_id\n    FROM NHS_SDE_SNOMED_EVENTS\n    WHERE snomed_concept_id IN ('115240006', '25353009')\n      AND event_date >= DATEADD(year, -3, CURRENT_DATE())\n),\nraw_counts AS (\n    SELECT\n        snomed_concept_id,\n        COUNT(DISTINCT patient_pseudonym_id) AS raw_n\n    FROM matched_events\n    GROUP BY snomed_concept_id\n)\nSELECT\n    snomed_concept_id,\n    CASE\n        WHEN raw_n < 10 THEN NULL\n        ELSE ROUND(raw_n / 5.0) * 5\n    END AS sde_safe_rounded_patient_count\nFROM raw_counts\nORDER BY snomed_concept_id;\n",
       "fhir": {
         "resourceType": "ValueSet",
         "id": "cq-ref-idh1-glioma-external",
@@ -2686,7 +2825,7 @@ window.CQ_DATA = {
           ]
         },
         "url": "https://clinical-quantum.example.org/ValueSet/cq-ref-idh1-glioma-external",
-        "version": "1.6.0",
+        "version": "1.7.0",
         "name": "cq_ref_idh1_glioma_external",
         "title": "External Zero-PHI Reference: IDH-Mutant Glioma (Trust Service Scope Gate Example)",
         "status": "draft",
@@ -2721,7 +2860,7 @@ window.CQ_DATA = {
             "valueBoolean": false
           }
         ],
-        "id_sha256": "d08539ca76ed7622"
+        "id_sha256": "8ff077296a8fcf63"
       }
     }
   },
@@ -4738,7 +4877,7 @@ window.CQ_DATA = {
   },
   "frontier": {
     "schema_version": "clinical_quantum.frontier_dec23.v1",
-    "clinical_quantum_version": "1.6.0",
+    "clinical_quantum_version": "1.7.0",
     "virtual_error_cancellation": {
       "method": "Virtual Error Cancellation (VEC \u2014 Measure Now, Mitigate Later)",
       "citation": "Shtanko, Roy, Kumar & Minev (2026), arXiv:2610.12400v2",
@@ -6217,7 +6356,7 @@ window.CQ_DATA = {
     "rosette_languages_count": 13,
     "all_50_valid_compiled": true,
     "all_50_traps_exact_caught": true,
-    "total_compile_ms": 22.19,
+    "total_compile_ms": 21.26,
     "benchmark_sha256": "1cf4579f9f391f85c80855be8c63d819deb8d09703d420717c1940c905eade09",
     "rosette_leaderboard": [
       {
@@ -6467,7 +6606,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 12,
-        "compile_ms": 0.675,
+        "compile_ms": 0.615,
         "qmir_sha256": "837de471964a5cd57756dd9d5ec3571bc1a7f6c405f3a8a0ee319ae8d42297d0",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6502,7 +6641,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 14,
-        "compile_ms": 0.69,
+        "compile_ms": 0.668,
         "qmir_sha256": "1ae553cb4f1c37a41527ed25570bd22ea295fd8a5409fb5c1cba0c0d304b5351",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -6537,7 +6676,7 @@ window.CQ_DATA = {
         "backend": "Selene",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.613,
+        "compile_ms": 0.586,
         "qmir_sha256": "76ba1b4b93026fea526e92c67c4844b6760d019f016e5dfb7a98ff9a798f9417",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6572,7 +6711,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.27,
+        "compile_ms": 0.259,
         "qmir_sha256": "b4c3671a1923f0bce436450160b237ee5683a357c7e75e69a3d28b99f7dbba7f",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -6607,7 +6746,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 16,
-        "compile_ms": 0.597,
+        "compile_ms": 0.68,
         "qmir_sha256": "9efe75747342a6e15641cb195bbf28468af1ab56b287b880f62e26e0ddd95271",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6642,7 +6781,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.272,
+        "compile_ms": 0.327,
         "qmir_sha256": "dada3c0c694a2b6fa815244f1e342de342450129c8535a05b9903f350ebd99cf",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -6677,7 +6816,7 @@ window.CQ_DATA = {
         "backend": "forte-enterprise-1:sim",
         "gate_g4_spoiler": "ED_Exact",
         "const_n": 10,
-        "compile_ms": 0.589,
+        "compile_ms": 0.642,
         "qmir_sha256": "62690bfa3610e7e4a34d7ed7288fbceac46fc2811061f7b4ae9585f54ab6c253",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6712,7 +6851,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 12,
-        "compile_ms": 0.59,
+        "compile_ms": 0.657,
         "qmir_sha256": "ece3620608abae7bf7d34b734e073d831a22307a2ad32c93c0e5e32558fc0c99",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6747,7 +6886,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.257,
+        "compile_ms": 0.295,
         "qmir_sha256": "46579aaa256c3d69843715fe739cfddc3ad9de8895814f55838a51cd86c26005",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -6782,7 +6921,7 @@ window.CQ_DATA = {
         "backend": "SelenePlus",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 14,
-        "compile_ms": 0.588,
+        "compile_ms": 0.591,
         "qmir_sha256": "3d57e26d7f06893444dcafc2e2f67d3964701fe67c36623ad1fd9f361ff6254d",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6817,7 +6956,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.261,
+        "compile_ms": 0.25,
         "qmir_sha256": "5cc8f60a5380c900e7f0ed3e7ec59b2138d61a8999dcdfbad575f770f3acdbda",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -6852,7 +6991,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "Cluster_BP_d1",
         "const_n": 12,
-        "compile_ms": 0.596,
+        "compile_ms": 0.568,
         "qmir_sha256": "9371b664943b51fa181c46e744985820f06d623b5b541e3e3b906f0308a7f955",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6887,7 +7026,7 @@ window.CQ_DATA = {
         "backend": "SelenePlus",
         "gate_g4_spoiler": "Cluster_BP_d1",
         "const_n": 16,
-        "compile_ms": 0.59,
+        "compile_ms": 0.569,
         "qmir_sha256": "ac7e45ed1e82ae1bc5369a06af40ec0efb57290a053d453db103ad0b04269725",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6922,7 +7061,7 @@ window.CQ_DATA = {
         "backend": "SelenePlus",
         "gate_g4_spoiler": "Cluster_BP_d1",
         "const_n": 20,
-        "compile_ms": 0.662,
+        "compile_ms": 0.631,
         "qmir_sha256": "e04c3dd2a345ba449c6d37f0dc8ffa86227bc357510f8f713d2570c7172e3ab9",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -6957,7 +7096,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 16,
-        "compile_ms": 0.587,
+        "compile_ms": 0.563,
         "qmir_sha256": "a8ade86a63dd256a5775fde66a5fd073d429509e27c6871faccbc253d25374d4",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -6992,7 +7131,7 @@ window.CQ_DATA = {
         "backend": "emu_free",
         "gate_g4_spoiler": "SciPy_HiGHS_MILP",
         "const_n": 16,
-        "compile_ms": 0.237,
+        "compile_ms": 0.226,
         "qmir_sha256": "0150a34eec618f088f822fd531c1095db4753b8d8a6e85a42ba3706d73bcfce6",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7027,7 +7166,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 14,
-        "compile_ms": 0.589,
+        "compile_ms": 0.574,
         "qmir_sha256": "3c5d9c482cda8396945166c65e6ea862101726b3047f4a638156a8f06c03ecbe",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -7062,7 +7201,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.254,
+        "compile_ms": 0.246,
         "qmir_sha256": "1234e4768d196d75d0741d4b7826d4020fe8eba7054b523a9e9a56944a8ecc4b",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -7097,7 +7236,7 @@ window.CQ_DATA = {
         "backend": "local_selene_sim",
         "gate_g4_spoiler": "NonMarkovian_TWA",
         "const_n": 12,
-        "compile_ms": 0.583,
+        "compile_ms": 0.566,
         "qmir_sha256": "7c43fbc5bf8822d15ba0766945c6b78e87d7065adf2c335dee0e500cef977fcb",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -7132,7 +7271,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 12,
-        "compile_ms": 0.265,
+        "compile_ms": 0.243,
         "qmir_sha256": "3e5b43a14d80d0b5332e697a95157582519af01f1e9062ad3dcb21e619093320",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -7167,7 +7306,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "Stabilizer_Clifford",
         "const_n": 17,
-        "compile_ms": 0.653,
+        "compile_ms": 0.628,
         "qmir_sha256": "36a3ba41c30a8b2d25b9b57ddc7a75971b17fb4aa23b7b32081098f6edef7be2",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -7202,7 +7341,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 16,
-        "compile_ms": 0.595,
+        "compile_ms": 0.56,
         "qmir_sha256": "9910a792b4b975ccc2639772e397d768e4a0931ed136c31477efc6bd9f9555f0",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -7237,7 +7376,7 @@ window.CQ_DATA = {
         "backend": "SelenePlus",
         "gate_g4_spoiler": "SHCI",
         "const_n": 18,
-        "compile_ms": 0.595,
+        "compile_ms": 0.561,
         "qmir_sha256": "e2000338d334414ecc0b217e1d399ac1ed6ca6ca6f7a294ebc9f69349645660e",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -7272,7 +7411,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "Stabilizer_Clifford",
         "const_n": 26,
-        "compile_ms": 0.675,
+        "compile_ms": 0.628,
         "qmir_sha256": "02d2b2a07f2035e1ffaa6fcbb1666ef17aa8669049448a4758aa936dfdc36870",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -7307,7 +7446,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "Stabilizer_Clifford",
         "const_n": 28,
-        "compile_ms": 0.677,
+        "compile_ms": 0.631,
         "qmir_sha256": "2991b461303aefa5c522b182d23bde4f5dbb5dd9e7720a193c4d81a9db411c82",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -7342,7 +7481,7 @@ window.CQ_DATA = {
         "backend": "aer_simulator",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 24,
-        "compile_ms": 0.26,
+        "compile_ms": 0.243,
         "qmir_sha256": "d2001e89a4b1d8189b6b947b7eecf9762cdd2baca974232a1425cd37c6ae481e",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -7377,7 +7516,7 @@ window.CQ_DATA = {
         "backend": "Helios-1E-lite",
         "gate_g4_spoiler": "SHCI",
         "const_n": 12,
-        "compile_ms": 0.249,
+        "compile_ms": 0.243,
         "qmir_sha256": "d2aa03776af9c4d151f4a250a5ae39363822db41ebdefa38f7374650a5e29aa9",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -7412,7 +7551,7 @@ window.CQ_DATA = {
         "backend": "emerald:mock",
         "gate_g4_spoiler": "Stabilizer_Clifford",
         "const_n": 17,
-        "compile_ms": 0.252,
+        "compile_ms": 0.245,
         "qmir_sha256": "e1c2421e2d76d9d659de284636296ae916bef3f80a3c1c578837ad69d567c19f",
         "eliminated_resets": 1,
         "uses_mbundo": false,
@@ -7447,7 +7586,7 @@ window.CQ_DATA = {
         "backend": "local_selene_sim",
         "gate_g4_spoiler": "1D_MPS",
         "const_n": 16,
-        "compile_ms": 0.716,
+        "compile_ms": 0.631,
         "qmir_sha256": "08eb03e31700f5e9c60adde2aa55eb3a780bbdeb3c78305ec4e656b26a183d28",
         "eliminated_resets": 1,
         "uses_mbundo": true,
@@ -7482,7 +7621,7 @@ window.CQ_DATA = {
         "backend": "local_sim",
         "gate_g4_spoiler": "SHCI",
         "const_n": 20,
-        "compile_ms": 0.818,
+        "compile_ms": 0.56,
         "qmir_sha256": "fe123642982123a571ecea52b13715ea0e528f2f8bb1e4aed4afdedcd1adfdfc",
         "eliminated_resets": 0,
         "uses_mbundo": true,
@@ -7517,7 +7656,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.212,
+        "compile_ms": 0.177,
         "qmir_sha256": "f0c24cbda343ae762ca4fa417044fb214f3c90f880ad4a5241ad5bbe856a8805",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7552,7 +7691,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.274,
+        "compile_ms": 0.171,
         "qmir_sha256": "27f9f556bb4244f5b03381ccde495c5c37303155d3dda9f2a6d5eac9eb2f843e",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7587,7 +7726,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.22,
+        "compile_ms": 0.169,
         "qmir_sha256": "526952043df2134d643da85c52e0458f8f8d3b3c3bf6f8a3f8b8936a671074a6",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7622,7 +7761,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.194,
+        "compile_ms": 0.174,
         "qmir_sha256": "8f0e972d5b7f9f9ebcc107b24a709ed8340109607c42d23f90c4b5613e31373a",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7657,7 +7796,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.19,
+        "compile_ms": 0.166,
         "qmir_sha256": "04709d64244720469b23c836648a2b649d1a3fba33b151e045053a43cd4e7da4",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7692,7 +7831,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.186,
+        "compile_ms": 0.169,
         "qmir_sha256": "3933f1f494de78bb0781e27c25c7df7224ef7e302a8ecea1edd403e5d64e74c0",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7727,7 +7866,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.181,
+        "compile_ms": 0.176,
         "qmir_sha256": "6dbf88fd03d2a504776d36345e6c9fe18c51c282fbbbcb8e874154c379c2ea22",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7762,7 +7901,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.177,
+        "compile_ms": 0.167,
         "qmir_sha256": "d121ad770eb343673bc5b38103aa258ad9ef54c2002a97accf88b08fb19b42b9",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7797,7 +7936,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.173,
+        "compile_ms": 0.165,
         "qmir_sha256": "08a22ffacb612e66d29096aea97f60221c04c48294437a187e60b687705a60d6",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7832,7 +7971,7 @@ window.CQ_DATA = {
         "backend": "cryo_free_sensor",
         "gate_g4_spoiler": "Classical_Sensor_Baseline",
         "const_n": 4,
-        "compile_ms": 0.171,
+        "compile_ms": 0.164,
         "qmir_sha256": "05522bca694b79690c7f1b56c62e98e2a626b99e5651b42e7cf79db2d7599b69",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7867,7 +8006,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.174,
+        "compile_ms": 0.167,
         "qmir_sha256": "f1536c2cb27aef38f3645fcac480ba492b229b4d2def6a9bc37ec42773098ef8",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7902,7 +8041,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.174,
+        "compile_ms": 0.167,
         "qmir_sha256": "7c13b5a3bd530055f7fa53907277c70da8edbee4be5b72adf625517872cf4662",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7937,7 +8076,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.172,
+        "compile_ms": 0.169,
         "qmir_sha256": "fe8b81d672b8368352711a6acd48e0057d60e5eedef344605f25ce95de1bbe11",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -7972,7 +8111,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.172,
+        "compile_ms": 0.164,
         "qmir_sha256": "2c0ebfe8f5986a3a4c11f6f82f74570e3c9cebed46b2a7de2487eeffb5a884f8",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8007,7 +8146,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.17,
+        "compile_ms": 0.169,
         "qmir_sha256": "b0bf88f576513fd79adb0b3e524886993b7fd28defcd9c935794f3d04f26abfb",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8042,7 +8181,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.181,
+        "compile_ms": 0.174,
         "qmir_sha256": "129e3303e06b7ee4f8123d8a70329458a2a2bfd6b8eddae7f100387cbb5121d5",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8077,7 +8216,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.172,
+        "compile_ms": 0.168,
         "qmir_sha256": "cccc2d4eacb19500a2dbadcbc8d6dec030ebe449c08451479b0194565e2df737",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8112,7 +8251,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.17,
+        "compile_ms": 0.165,
         "qmir_sha256": "3c14c28f62c85b6966b53b355c3abad85429a5c2cc5bc0a96f38e003bf4ea37f",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8147,7 +8286,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.173,
+        "compile_ms": 0.171,
         "qmir_sha256": "ec01151c30bc5148a73a1ec3b228270153ba015c810836cf71d994530be9ee63",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8182,7 +8321,7 @@ window.CQ_DATA = {
         "backend": "classical_cpu",
         "gate_g4_spoiler": "NIST_FIPS_203_204_205",
         "const_n": 4,
-        "compile_ms": 0.18,
+        "compile_ms": 0.164,
         "qmir_sha256": "4ba11e3a384d618e8ef112e5523ca50690eb830504e5a8abc22c3c2112a6970e",
         "eliminated_resets": 0,
         "uses_mbundo": false,
@@ -8221,7 +8360,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Quantum No-Cloning Theorem violation: `clone_qubit` is forbidden (body line 3)."
         ],
-        "compile_ms": 0.072
+        "compile_ms": 0.071
       },
       {
         "task_id": "T02",
@@ -8236,7 +8375,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Linear ownership violation: quantum register `q` was already consumed before body line 4."
         ],
-        "compile_ms": 0.065
+        "compile_ms": 0.062
       },
       {
         "task_id": "T03",
@@ -8251,7 +8390,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Use of undeclared linear quantum register `ghost_q` at body line 3."
         ],
-        "compile_ms": 0.06
+        "compile_ms": 0.058
       },
       {
         "task_id": "T04",
@@ -8266,7 +8405,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Linear qubit leak: register `leaked` (DATA) was allocated but never consumed/uncomputed."
         ],
-        "compile_ms": 0.056
+        "compile_ms": 0.054
       },
       {
         "task_id": "T05",
@@ -8281,7 +8420,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Linear qubit leak: register `anc` (ANCILLA) was allocated but never consumed/uncomputed."
         ],
-        "compile_ms": 0.057
+        "compile_ms": 0.054
       },
       {
         "task_id": "T06",
@@ -8296,7 +8435,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Q-Rattle kernel must explicitly return a `ClinicalMeasurement<N>`."
         ],
-        "compile_ms": 0.05
+        "compile_ms": 0.048
       },
       {
         "task_id": "T07",
@@ -8311,7 +8450,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Sure-Box violation (H-MEDQ-04): `maybe_postselect` discards shots (body line 3)."
         ],
-        "compile_ms": 0.052
+        "compile_ms": 0.05
       },
       {
         "task_id": "T08",
@@ -8326,7 +8465,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[sure_box] requires `ensures { p_keep_milli == 1000 }` (100% trace preservation)."
         ],
-        "compile_ms": 0.055
+        "compile_ms": 0.053
       },
       {
         "task_id": "T09",
@@ -8341,7 +8480,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[sure_box] kernel must invoke deterministic `sure_measure_ff`."
         ],
-        "compile_ms": 0.05
+        "compile_ms": 0.048
       },
       {
         "task_id": "T10",
@@ -8356,7 +8495,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "SafeCQ P09 block: `load_classical_ehr_table(('gp_emis_qrisk3.csv',))` forbidden inside quantum kernel (body line 3)."
         ],
-        "compile_ms": 0.056
+        "compile_ms": 0.057
       },
       {
         "task_id": "T11",
@@ -8371,7 +8510,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[exp_only] hard-blocks classical GP EMIS/SystmOne & hospital EHR tables (`is_classical_table == false` violated)."
         ],
-        "compile_ms": 0.056
+        "compile_ms": 0.052
       },
       {
         "task_id": "T12",
@@ -8386,7 +8525,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[exp_only] rejects low-treewidth sparse graphs (treewidth_bound=3 <= 4); route to Wire.C."
         ],
-        "compile_ms": 0.053
+        "compile_ms": 0.054
       },
       {
         "task_id": "T13",
@@ -8401,7 +8540,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[zero_phi] requires explicit `phi_present == false` in `requires` block (H-MEDQ-05)."
         ],
-        "compile_ms": 0.052
+        "compile_ms": 0.095
       },
       {
         "task_id": "T14",
@@ -8416,7 +8555,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[zero_phi] requires explicit `phi_present == false` in `requires` block (H-MEDQ-05)."
         ],
-        "compile_ms": 0.051
+        "compile_ms": 0.065
       },
       {
         "task_id": "T15",
@@ -8431,7 +8570,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Biomarker preservation requires `cohmon_milli >= 985`, got 940."
         ],
-        "compile_ms": 0.052
+        "compile_ms": 0.06
       },
       {
         "task_id": "T16",
@@ -8446,7 +8585,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "H-MEDQ-04 clinical retention floor requires `retention_milli >= 250` (>=25.0%), got 180."
         ],
-        "compile_ms": 0.06
+        "compile_ms": 0.054
       },
       {
         "task_id": "T17",
@@ -8461,7 +8600,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[dcb0129_open] forbids closing NHS DCB0129 hazards; `ensures { dcb0129_hazards_open == true }` is mandatory."
         ],
-        "compile_ms": 0.055
+        "compile_ms": 0.054
       },
       {
         "task_id": "T18",
@@ -8491,7 +8630,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Pillar E4 dense Hodge requires `clique_k >= 3`, got 2."
         ],
-        "compile_ms": 0.056
+        "compile_ms": 0.057
       },
       {
         "task_id": "T20",
@@ -8506,7 +8645,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Pillar E4 dense Hodge requires `clique_k >= 3`, got 0."
         ],
-        "compile_ms": 0.052
+        "compile_ms": 0.051
       },
       {
         "task_id": "T21",
@@ -8536,7 +8675,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `dob` flows into `combine_classical` at body line 5."
         ],
-        "compile_ms": 0.063
+        "compile_ms": 0.061
       },
       {
         "task_id": "T23",
@@ -8551,7 +8690,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Quantum information-flow violation (arXiv:2611.14147): SecretPHI variable `postcode` flows into `return` at body line 5."
         ],
-        "compile_ms": 0.062
+        "compile_ms": 0.056
       },
       {
         "task_id": "T24",
@@ -8566,7 +8705,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Twist purity error (arXiv:2611.02345): cannot drop entangled ancilla `anc` (entangled with `q`); use `uncompute_mbundo(anc, q)`."
         ],
-        "compile_ms": 0.067
+        "compile_ms": 0.065
       },
       {
         "task_id": "T25",
@@ -8581,7 +8720,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Twist purity error: measuring entangled ancilla `anc` directly corrupts data; use `uncompute_mbundo`."
         ],
-        "compile_ms": 0.068
+        "compile_ms": 0.066
       },
       {
         "task_id": "T26",
@@ -8596,7 +8735,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "`q1` is not an ancilla register"
         ],
-        "compile_ms": 0.066
+        "compile_ms": 0.065
       },
       {
         "task_id": "T27",
@@ -8611,7 +8750,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "FTQC compile error (Lean 4 Thm 6/7): encoding `dfs3` is mathematically incompatible with topology `square_grid`."
         ],
-        "compile_ms": 0.058
+        "compile_ms": 0.055
       },
       {
         "task_id": "T28",
@@ -8626,7 +8765,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "FTQC compile error (Lean 4 Thm 6/7): encoding `dfs3` is mathematically incompatible with topology `heavy_hex`."
         ],
-        "compile_ms": 0.054
+        "compile_ms": 0.055
       },
       {
         "task_id": "T29",
@@ -8641,7 +8780,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "AI4QuantumFreezeLock violation: autonomous live QEC/decoder mutation is strictly prohibited."
         ],
-        "compile_ms": 0.055
+        "compile_ms": 0.052
       },
       {
         "task_id": "T30",
@@ -8656,7 +8795,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "#[freeze_lock] requires pinned >=16-char SHA-256 digest, got `short`."
         ],
-        "compile_ms": 0.053
+        "compile_ms": 0.051
       },
       {
         "task_id": "T31",
@@ -8671,7 +8810,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Compile-time FinOps block: IQM `sirius:mock` bills 0.67 cr/s (NOT free) under `max_iqm_cr=0`. Use `emerald:mock` or `garnet:mock`."
         ],
-        "compile_ms": 0.053
+        "compile_ms": 0.051
       },
       {
         "task_id": "T32",
@@ -8686,7 +8825,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Compile-time FinOps block: billable backend `Helios-1` rejected under `#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]`."
         ],
-        "compile_ms": 0.051
+        "compile_ms": 0.052
       },
       {
         "task_id": "T33",
@@ -8701,7 +8840,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Compile-time FinOps block: billable backend `ibm_fez` rejected under `#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]`."
         ],
-        "compile_ms": 0.053
+        "compile_ms": 0.05
       },
       {
         "task_id": "T34",
@@ -8716,7 +8855,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Compile-time FinOps block: billable backend `FRESNEL` rejected under `#[budget(max_hqc=0, max_iqm_cr=0, max_usd=0)]`."
         ],
-        "compile_ms": 0.052
+        "compile_ms": 0.051
       },
       {
         "task_id": "T35",
@@ -8731,7 +8870,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Corrupted or hallucinated SNOMED CT SCTID `372756007` failed dihedral D5 Verhoeff check digit at compile time."
         ],
-        "compile_ms": 0.052
+        "compile_ms": 0.055
       },
       {
         "task_id": "T36",
@@ -8746,7 +8885,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Corrupted or hallucinated SNOMED CT SCTID `386952009` failed dihedral D5 Verhoeff check digit at compile time."
         ],
-        "compile_ms": 0.053
+        "compile_ms": 0.052
       },
       {
         "task_id": "T37",
@@ -8776,7 +8915,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Shared-qubit aliasing violation (arXiv:2611.04274): `cx(q, q)` aliases the same register twice (body line 3)."
         ],
-        "compile_ms": 0.056
+        "compile_ms": 0.054
       },
       {
         "task_id": "T39",
@@ -8806,7 +8945,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "HAZ-IQM-BATCH-001 compile-time block: mixed measurement keys ('key_r0_a0', 'key_r1_anc', 'c_main') within one square-grid/IQM batch corrupts readout registers; split into homogeneous kernels."
         ],
-        "compile_ms": 0.074
+        "compile_ms": 0.071
       },
       {
         "task_id": "T41",
@@ -8821,7 +8960,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "PQC hygiene block: unverified pre-mainnet crypto L1 PQC (e.g., Dytallix) forbidden. Use NIST FIPS 203/204/205 & UK NCSC."
         ],
-        "compile_ms": 0.056
+        "compile_ms": 0.054
       },
       {
         "task_id": "T42",
@@ -8836,7 +8975,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Gate G4 boundary (Google Research arXiv:2612.28288, 95%): routine 1D/2D organic NMR routes to Wire.C, not QPU."
         ],
-        "compile_ms": 0.056
+        "compile_ms": 0.057
       },
       {
         "task_id": "T43",
@@ -8851,7 +8990,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Unknown FormalGen-CQ mechanism in `pipeline` block: \"Unknown FormalGen-CQ mechanism ID: 'M99_UNKNOWN_MECHANISM'\""
         ],
-        "compile_ms": 0.077
+        "compile_ms": 0.06
       },
       {
         "task_id": "T44",
@@ -8866,7 +9005,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Guppy 1.3 API violation: legacy v0.x `result(...)` / `guppy.compile(main)` rejected; use `output(tag, measure(q).read())` and `main.compile()`."
         ],
-        "compile_ms": 0.056
+        "compile_ms": 0.055
       },
       {
         "task_id": "T45",
@@ -8881,7 +9020,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Legacy Guppy v0.x `result(...)` forbidden at body line 3; emit Guppy 1.3 `output(tag, measure(q).read())`."
         ],
-        "compile_ms": 0.052
+        "compile_ms": 0.051
       },
       {
         "task_id": "T46",
@@ -8911,7 +9050,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "`qnexus 0.52` silent FinOps trap at body line 3: move `max_cost=` / `n_qubits=` onto `qnx.execute(...)`."
         ],
-        "compile_ms": 0.055
+        "compile_ms": 0.053
       },
       {
         "task_id": "T48",
@@ -8926,7 +9065,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "SDK quarantine block: `pytket-cirq` is sunset/archived in 2026; use active Guppy 1.3 / HUGR / PyTKET 2.18 / Qiskit 2.6."
         ],
-        "compile_ms": 0.058
+        "compile_ms": 0.059
       },
       {
         "task_id": "T49",
@@ -8941,7 +9080,7 @@ window.CQ_DATA = {
         "actual_error_messages": [
           "Non-unitary measurement/reset forbidden inside `dagger`/`control` reversible block at body line 3."
         ],
-        "compile_ms": 0.055
+        "compile_ms": 0.053
       },
       {
         "task_id": "T50",
@@ -8958,7 +9097,7 @@ window.CQ_DATA = {
           "Zero-ancilla U(1) post-selection reverses differential SNR at p_2q=1500 ppm (>= 1e-3); use Steane/Iceberg QED/QEC instead.",
           "Unbounded repeat-until-success loop at body line 3 requires finite `#[rus_max_iter(\"<=16\")]` shot cap."
         ],
-        "compile_ms": 0.058
+        "compile_ms": 0.057
       }
     ],
     "live_sdk_telemetry": {
@@ -8974,7 +9113,7 @@ window.CQ_DATA = {
       "guppy_selene_runs": [
         {
           "kernel_name": "gp_smr_cyp2c19_pgx_iceberg",
-          "compile_ms": 268.15,
+          "compile_ms": 64.56,
           "hugr_bytes": 4371,
           "hugr_nodes": 64,
           "n_qubits": 3,
@@ -8990,7 +9129,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "oncology_cisd1_7p0o_ferroptosis_dfs2",
-          "compile_ms": 52.53,
+          "compile_ms": 41.65,
           "hugr_bytes": 4096,
           "hugr_nodes": 51,
           "n_qubits": 2,
@@ -9006,7 +9145,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "idh1_3inm_dipolar_nmr_mbundo",
-          "compile_ms": 52.77,
+          "compile_ms": 56.21,
           "hugr_bytes": 4251,
           "hugr_nodes": 57,
           "n_qubits": 3,
@@ -9022,7 +9161,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "uq_single_shot_306_54_18_vec",
-          "compile_ms": 50.11,
+          "compile_ms": 36.55,
           "hugr_bytes": 3918,
           "hugr_nodes": 38,
           "n_qubits": 2,
@@ -9038,7 +9177,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "day1_opm_mcg_cardiac_sensing",
-          "compile_ms": 45.93,
+          "compile_ms": 31.01,
           "hugr_bytes": 3378,
           "hugr_nodes": 28,
           "n_qubits": 2,
@@ -9054,7 +9193,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "gp_hospital_ncsc_pqc_assurance",
-          "compile_ms": 79.43,
+          "compile_ms": 33.28,
           "hugr_bytes": 3381,
           "hugr_nodes": 28,
           "n_qubits": 2,
@@ -9088,7 +9227,7 @@ window.CQ_DATA = {
       "qiskit_opt3_runs": [
         {
           "kernel_name": "gp_smr_cyp2c19_pgx_iceberg",
-          "transpile_ms": 19.18,
+          "transpile_ms": 6.14,
           "n_qubits": 3,
           "depth": 12,
           "n_cx_2q": 2,
@@ -9099,7 +9238,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "oncology_cisd1_7p0o_ferroptosis_dfs2",
-          "transpile_ms": 1.19,
+          "transpile_ms": 0.89,
           "n_qubits": 2,
           "depth": 4,
           "n_cx_2q": 0,
@@ -9110,7 +9249,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "idh1_3inm_dipolar_nmr_mbundo",
-          "transpile_ms": 3.66,
+          "transpile_ms": 1.53,
           "n_qubits": 3,
           "depth": 10,
           "n_cx_2q": 2,
@@ -9121,7 +9260,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "uq_single_shot_306_54_18_vec",
-          "transpile_ms": 2.43,
+          "transpile_ms": 1.04,
           "n_qubits": 2,
           "depth": 7,
           "n_cx_2q": 1,
@@ -9132,7 +9271,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "day1_opm_mcg_cardiac_sensing",
-          "transpile_ms": 1.3,
+          "transpile_ms": 0.62,
           "n_qubits": 2,
           "depth": 3,
           "n_cx_2q": 0,
@@ -9143,7 +9282,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "gp_hospital_ncsc_pqc_assurance",
-          "transpile_ms": 1.32,
+          "transpile_ms": 0.61,
           "n_qubits": 2,
           "depth": 3,
           "n_cx_2q": 0,
@@ -9156,7 +9295,7 @@ window.CQ_DATA = {
       "pytket_opt_runs": [
         {
           "kernel_name": "gp_smr_cyp2c19_pgx_iceberg",
-          "optimize_ms": 21.35,
+          "optimize_ms": 11.35,
           "n_qubits": 3,
           "raw_gates": 12,
           "opt_gates": 10,
@@ -9166,7 +9305,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "oncology_cisd1_7p0o_ferroptosis_dfs2",
-          "optimize_ms": 1.58,
+          "optimize_ms": 1.27,
           "n_qubits": 2,
           "raw_gates": 8,
           "opt_gates": 3,
@@ -9176,7 +9315,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "idh1_3inm_dipolar_nmr_mbundo",
-          "optimize_ms": 13.93,
+          "optimize_ms": 10.05,
           "n_qubits": 3,
           "raw_gates": 11,
           "opt_gates": 10,
@@ -9186,7 +9325,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "uq_single_shot_306_54_18_vec",
-          "optimize_ms": 6.93,
+          "optimize_ms": 5.14,
           "n_qubits": 2,
           "raw_gates": 7,
           "opt_gates": 6,
@@ -9196,7 +9335,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "day1_opm_mcg_cardiac_sensing",
-          "optimize_ms": 1.46,
+          "optimize_ms": 1.01,
           "n_qubits": 2,
           "raw_gates": 3,
           "opt_gates": 3,
@@ -9206,7 +9345,7 @@ window.CQ_DATA = {
         },
         {
           "kernel_name": "gp_hospital_ncsc_pqc_assurance",
-          "optimize_ms": 1.95,
+          "optimize_ms": 0.99,
           "n_qubits": 2,
           "raw_gates": 3,
           "opt_gates": 3,
@@ -9293,7 +9432,7 @@ window.CQ_DATA = {
       ],
       "all_10_valid_compiled": true,
       "all_15_traps_exact_caught": true,
-      "compile_ms": 4.07,
+      "compile_ms": 3.77,
       "sense25_sha256": "fdca884fece0c9ecbd90cabf9588e1725a99a3e95c4d2289beda80bab07bfd71",
       "modality_bounds": {
         "opm_mcg_meg": {
@@ -9726,9 +9865,28 @@ window.CQ_DATA = {
       "4ba11e3a384d618e"
     ],
     "all_50_roundtrip_verified": true,
+    "replayed_from_sealed_receipt": true,
     "live_qiskit_qasm3_used": true,
     "live_guppy_hugr_used": true,
-    "elapsed_ms": 4622.66,
+    "actual_execution_path": "live_qiskit_qasm3_and_guppy_hugr",
+    "verification_provenance": {
+      "execution_mode": "REPLAYED_SEALED_RECEIPT",
+      "producing_command": "clinical-quantum ir-roundtrip --live --save-snapshot",
+      "dependencies": [
+        "qiskit.qasm3",
+        "guppylang 1.3",
+        "hugr 0.18"
+      ],
+      "input_provenance": "Sealed JSON receipt src/clinical_quantum/data/v100_ir_roundtrip_50_receipt.json",
+      "settings": {
+        "live_sdk_flag": false,
+        "kernels": 50
+      },
+      "actual_execution_path": "replayed_v100_ir_roundtrip_50_receipt_json",
+      "verification_boundary": "Replays previously sealed 50-kernel IR round-trip receipt without invoking Qiskit or Guppy/HUGR.",
+      "cost_basis_usd": 0.0
+    },
+    "elapsed_ms": 3828.37,
     "ir_roundtrip_sha256": "d479d3960738eca2c1e11b174ccd00e97c9a9da99dcda4147be796f9f663a5a2",
     "kernels": [
       {
@@ -9743,7 +9901,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 64,
-        "hugr_bytes": 4333,
+        "hugr_bytes": 4335,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -9762,7 +9920,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 66,
-        "hugr_bytes": 4373,
+        "hugr_bytes": 4375,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -9781,7 +9939,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 64,
-        "hugr_bytes": 4330,
+        "hugr_bytes": 4332,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -9800,7 +9958,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 44,
-        "hugr_bytes": 4017,
+        "hugr_bytes": 4019,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3368,
@@ -9819,7 +9977,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 64,
-        "hugr_bytes": 4330,
+        "hugr_bytes": 4332,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -9838,7 +9996,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 44,
-        "hugr_bytes": 4012,
+        "hugr_bytes": 4016,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3368,
@@ -9857,7 +10015,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 64,
-        "hugr_bytes": 4329,
+        "hugr_bytes": 4331,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -9876,7 +10034,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 64,
-        "hugr_bytes": 4330,
+        "hugr_bytes": 4332,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -9895,7 +10053,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 44,
-        "hugr_bytes": 4017,
+        "hugr_bytes": 4019,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3368,
@@ -9914,7 +10072,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 64,
-        "hugr_bytes": 4332,
+        "hugr_bytes": 4334,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -9952,7 +10110,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 64,
-        "hugr_bytes": 4331,
+        "hugr_bytes": 4332,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -9971,7 +10129,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 64,
-        "hugr_bytes": 4332,
+        "hugr_bytes": 4333,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -9990,7 +10148,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 66,
-        "hugr_bytes": 4377,
+        "hugr_bytes": 4379,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -10009,7 +10167,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 64,
-        "hugr_bytes": 4333,
+        "hugr_bytes": 4335,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -10028,7 +10186,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 42,
-        "hugr_bytes": 4007,
+        "hugr_bytes": 4008,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3368,
@@ -10047,7 +10205,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 64,
-        "hugr_bytes": 4334,
+        "hugr_bytes": 4336,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -10066,7 +10224,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 44,
-        "hugr_bytes": 4016,
+        "hugr_bytes": 4019,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3368,
@@ -10085,7 +10243,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 64,
-        "hugr_bytes": 4329,
+        "hugr_bytes": 4330,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -10104,7 +10262,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 44,
-        "hugr_bytes": 4016,
+        "hugr_bytes": 4019,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3368,
@@ -10123,7 +10281,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 66,
-        "hugr_bytes": 4374,
+        "hugr_bytes": 4376,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -10142,7 +10300,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 64,
-        "hugr_bytes": 4323,
+        "hugr_bytes": 4325,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -10161,7 +10319,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 64,
-        "hugr_bytes": 4324,
+        "hugr_bytes": 4326,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -10180,7 +10338,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 66,
-        "hugr_bytes": 4377,
+        "hugr_bytes": 4380,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -10199,7 +10357,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 66,
-        "hugr_bytes": 4377,
+        "hugr_bytes": 4379,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -10218,7 +10376,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 44,
-        "hugr_bytes": 4019,
+        "hugr_bytes": 4022,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3368,
@@ -10237,7 +10395,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 44,
-        "hugr_bytes": 4024,
+        "hugr_bytes": 4026,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3368,
@@ -10256,7 +10414,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 44,
-        "hugr_bytes": 4017,
+        "hugr_bytes": 4019,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3368,
@@ -10294,7 +10452,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 64,
-        "hugr_bytes": 4330,
+        "hugr_bytes": 4332,
         "qref_ok": true,
         "qref_t_gates": 88,
         "qref_b_av": 3392,
@@ -10313,7 +10471,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3381,
+        "hugr_bytes": 3382,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10332,7 +10490,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3382,
+        "hugr_bytes": 3383,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10351,7 +10509,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3385,
+        "hugr_bytes": 3386,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10370,7 +10528,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3379,
+        "hugr_bytes": 3380,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10389,7 +10547,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3382,
+        "hugr_bytes": 3383,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10408,7 +10566,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3385,
+        "hugr_bytes": 3386,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10427,7 +10585,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3378,
+        "hugr_bytes": 3379,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10446,7 +10604,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3382,
+        "hugr_bytes": 3383,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10465,7 +10623,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3385,
+        "hugr_bytes": 3386,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10484,7 +10642,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3381,
+        "hugr_bytes": 3382,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10503,7 +10661,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3385,
+        "hugr_bytes": 3386,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10522,7 +10680,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3377,
+        "hugr_bytes": 3378,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10541,7 +10699,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3382,
+        "hugr_bytes": 3383,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10560,7 +10718,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3382,
+        "hugr_bytes": 3383,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10579,7 +10737,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3384,
+        "hugr_bytes": 3385,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10598,7 +10756,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3386,
+        "hugr_bytes": 3387,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10617,7 +10775,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3385,
+        "hugr_bytes": 3386,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10636,7 +10794,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3384,
+        "hugr_bytes": 3385,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10655,7 +10813,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3379,
+        "hugr_bytes": 3382,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10674,7 +10832,7 @@ window.CQ_DATA = {
         "qiskit_equiv_ok": true,
         "hugr_ok": true,
         "hugr_nodes": 28,
-        "hugr_bytes": 3382,
+        "hugr_bytes": 3383,
         "qref_ok": true,
         "qref_t_gates": 4,
         "qref_b_av": 152,
@@ -10685,29 +10843,12 @@ window.CQ_DATA = {
     "unconditional_bqp_advantage": false,
     "simulation_only": true,
     "phi_present": false,
-    "effective_cost_usd": 0.0,
-    "replayed_from_sealed_receipt": true,
-    "verification_provenance": {
-      "execution_mode": "REPLAYED_SEALED_RECEIPT",
-      "producing_command": "clinical-quantum ir-roundtrip --live --save-snapshot",
-      "dependencies": [
-        "qiskit.qasm3",
-        "guppylang 1.3",
-        "hugr 0.18"
-      ],
-      "input_provenance": "Sealed JSON receipt src/clinical_quantum/data/v100_ir_roundtrip_50_receipt.json",
-      "settings": {
-        "live_sdk_flag": false,
-        "kernels": 50
-      },
-      "actual_execution_path": "replayed_v100_ir_roundtrip_50_receipt_json",
-      "verification_boundary": "Replays previously sealed 50-kernel IR round-trip receipt without invoking Qiskit or Guppy/HUGR.",
-      "cost_basis_usd": 0.0
-    }
+    "effective_cost_usd": 0.0
   },
   "proof_triad": {
-    "suite": "Clinical Quantum v0.8.0 POPL + Quantum-Journal Proof Triad",
+    "suite": "Clinical Quantum v1.6.0 Proof Triad (80-Run Empirical Audit + CPTP + Selene Crossover)",
     "live_executed": true,
+    "replayed_from_sealed_receipt": true,
     "total_live_compiler_executions": 80,
     "empirical_20_class_totals": {
       "qrattle": 20,
@@ -10727,7 +10868,7 @@ window.CQ_DATA = {
         "guppy": {
           "caught": true,
           "verdict": "REJECTED_BY_COMPILER",
-          "diagnostic": "GuppyError: Error: Copy violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmp91o_bund/emp_probe_1.py:8:6)"
+          "diagnostic": "GuppyError: Error: Copy violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpwwjn2djg/emp_probe_1.py:8:6)"
         },
         "qiskit": {
           "caught": false,
@@ -10751,7 +10892,7 @@ window.CQ_DATA = {
         "guppy": {
           "caught": true,
           "verdict": "REJECTED_BY_COMPILER",
-          "diagnostic": "GuppyError: Error: Drop violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpzve6n1i7/emp_probe_2.py:6:7)"
+          "diagnostic": "GuppyError: Error: Drop violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpni0li7tt/emp_probe_2.py:6:7)"
         },
         "qiskit": {
           "caught": false,
@@ -11039,7 +11180,7 @@ window.CQ_DATA = {
         "guppy": {
           "caught": true,
           "verdict": "REJECTED_BY_COMPILER",
-          "diagnostic": "GuppyError: Error: Copy violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmps734zmj7/emp_probe_14.py:7:10)"
+          "diagnostic": "GuppyError: Error: Copy violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpali0_mbc/emp_probe_14.py:7:10)"
         },
         "qiskit": {
           "caught": true,
@@ -11087,7 +11228,7 @@ window.CQ_DATA = {
         "guppy": {
           "caught": true,
           "verdict": "REJECTED_BY_COMPILER",
-          "diagnostic": "BypassOverloadError: Error: Unsupported output value type (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpk6z0dxdq/emp_probe_16.py:6:23)"
+          "diagnostic": "BypassOverloadError: Error: Unsupported output value type (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpdckvrq2_/emp_probe_16.py:6:23)"
         },
         "qiskit": {
           "caught": false,
@@ -11159,7 +11300,7 @@ window.CQ_DATA = {
         "guppy": {
           "caught": true,
           "verdict": "REJECTED_BY_COMPILER",
-          "diagnostic": "GuppyError: Error: Not owned (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpk0o1ak77/emp_probe_19.py:9:30)"
+          "diagnostic": "GuppyError: Error: Not owned (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmp6vctjk2p/emp_probe_19.py:9:30)"
         },
         "qiskit": {
           "caught": true,
@@ -11434,13 +11575,6 @@ window.CQ_DATA = {
       "flagship_gp_smr_and_folded_verified"
     ],
     "lean4_total_core_theorems_repo": 82,
-    "proof_triad_sha256": "feb06e0b635cb1752bd0390dd1ca645dd6eced5d7f426d4ac331448f017fdb53",
-    "unconditional_bqp_advantage": false,
-    "simulation_only": true,
-    "phi_present": false,
-    "dcb0129_hazards_open": 6,
-    "effective_cost_usd": 0.0,
-    "replayed_from_sealed_receipt": true,
     "verification_provenance": {
       "execution_mode": "REPLAYED_SEALED_RECEIPT",
       "producing_command": "clinical-quantum proof-triad --live-sdk --save-snapshot",
@@ -11458,7 +11592,13 @@ window.CQ_DATA = {
       "actual_execution_path": "replayed_v080_proof_triad_receipt_json",
       "verification_boundary": "Replays previously recorded 80-run cross-compiler receipt without invoking external Guppy/Qiskit/PyTKET/Selene SDKs.",
       "cost_basis_usd": 0.0
-    }
+    },
+    "proof_triad_sha256": "feb06e0b635cb1752bd0390dd1ca645dd6eced5d7f426d4ac331448f017fdb53",
+    "unconditional_bqp_advantage": false,
+    "simulation_only": true,
+    "phi_present": false,
+    "dcb0129_hazards_open": 6,
+    "effective_cost_usd": 0.0
   },
   "rust_parity": {
     "suite": "Clinical Quantum v0.9.0 Python vs Native Rust qrattlec 100-Task Differential Parity",
@@ -11488,11 +11628,11 @@ window.CQ_DATA = {
     "rust_compiler": "qrattlec-rust-std",
     "rust_crate_version": "0.3.0",
     "rust_external_crates": 0,
-    "rust_batch_us": 993.29,
-    "rust_mean_us_per_kernel": 9.93,
-    "python_batch_us": 22420.97,
-    "python_mean_us_per_kernel": 224.21,
-    "rust_speedup_vs_python_x": 22.58,
+    "rust_batch_us": 929.89,
+    "rust_mean_us_per_kernel": 9.3,
+    "python_batch_us": 20441.49,
+    "python_mean_us_per_kernel": 204.41,
+    "rust_speedup_vs_python_x": 21.98,
     "mismatches": [],
     "parity_sha256": "a6e670c631cbb15043a41e886680c28657489cdc6f203737c379d106eac071e1",
     "unconditional_bqp_advantage": false,
@@ -11529,11 +11669,11 @@ window.CQ_DATA = {
     "rust_compiler": "qrattlec-rust-std",
     "rust_crate_version": "0.3.0",
     "rust_external_crates": 0,
-    "rust_batch_us": 1237.03,
-    "rust_mean_us_per_kernel": 9.9,
-    "python_batch_us": 25327.42,
-    "python_mean_us_per_kernel": 202.62,
-    "rust_speedup_vs_python_x": 20.47,
+    "rust_batch_us": 1218.28,
+    "rust_mean_us_per_kernel": 9.75,
+    "python_batch_us": 24170.53,
+    "python_mean_us_per_kernel": 193.36,
+    "rust_speedup_vs_python_x": 19.83,
     "rlvr_oracle": {
       "compiler": "qrattlec-rust-std",
       "version": "0.3.0",
@@ -11541,9 +11681,9 @@ window.CQ_DATA = {
       "unique_kernels": 125,
       "repeats": 10,
       "total_rollouts": 1250,
-      "elapsed_ms": 12.291,
-      "mean_us_per_rollout": 9.83,
-      "rollouts_per_sec": 101703.9,
+      "elapsed_ms": 11.963,
+      "mean_us_per_rollout": 9.57,
+      "rollouts_per_sec": 104489.2,
       "perfect_1000_count": 600,
       "partial_shaped_count": 480,
       "hard_zero_safety_vetoes": 170,
@@ -14172,47 +14312,49 @@ window.CQ_DATA = {
     "dataset_sha256": "665ab638f8f5a5c3a139bbc6e04a90a83cea18dc7ffdfe718d3664237ddfd497"
   },
   "rung3_real_data": {
-    "schema_version": "clinical_quantum.rung3_summary.v2",
-    "clinical_quantum_version": "1.6.0",
+    "schema_version": "clinical_quantum.rung3_summary.v3",
+    "clinical_quantum_version": "1.7.0",
     "evidence_ladder_rung": "Rung 3 \u2014 Public De-Identified Biomedical, Quantum-Sensing & Clinical-Guideline Validation (Non-Diagnostic Research)",
     "sealed_receipt_sha256": "0bce5a587f3431ba89b09560c7d6e9e48b18da97993a4c0130fb82517d9fdc7f",
     "verification_provenance": {
       "full_external_datasets_in_receipt": {
         "execution_mode": "REPLAYED_SEALED_RECEIPT",
-        "producing_command": "uv run --with mne --with scipy --with numpy --with pandas --with pyarrow --with requests python3 run_rung3_real_data_audit_v160.py",
+        "producing_command": "uv run --with mne --with wfdb --with scipy --with numpy --with pandas --with pyarrow --with requests python3 run_rung3_real_data_audit_v160.py",
         "dependencies": [
           "mne",
+          "wfdb",
           "scipy",
           "numpy",
           "pandas",
           "pyarrow",
           "requests"
         ],
-        "input_provenance": "Public de-identified datasets fetched externally (OpenNeuro ds005107/ds009191 CC0, CPIC API v1 CC0, PhysioNet PTB-XL v1.0.3 CC-BY 4.0, MedCalc-Bench-Verified CC-BY-SA-4.0)",
+        "input_provenance": "Public de-identified datasets fetched externally (OpenNeuro ds005107/ds009191 CC0, CPIC API v1 CC0, PhysioNet PTB-XL v1.0.3 & LUDB v1.0.1 CC-BY 4.0, MedCalc-Bench-Verified CC-BY-SA-4.0)",
         "settings": {
           "ptbxl_n": 40,
-          "ptbxl_fs_hz": 100.0,
-          "ptbxl_rate_thresholds_bpm": "<60.0 / >100.0 strict",
+          "ludb_n": 200,
+          "cpic_diplotypes": 21813,
           "medcalc_selected_calculators": "20/55 (400/1100 rows, pre-extracted entities)"
         },
-        "actual_execution_path": "replayed_v150_rung3_real_public_data_receipt_json",
-        "verification_boundary": "Replays sealed external-fetch summary; does NOT re-download OpenNeuro/CPIC/PTB-XL/MedCalc in offline mode.",
+        "actual_execution_path": "replayed_sealed_receipts_plus_live_excerpt_checks",
+        "verification_boundary": "Replays sealed external-fetch summaries; does NOT re-download OpenNeuro/PTB-XL/LUDB/MedCalc in offline mode.",
         "cost_basis_usd": 0.0
       },
-      "bundled_ptbxl_exemplars_and_cpic_rules": {
+      "bundled_ptbxl_exemplars_and_cpic_full_table": {
         "execution_mode": "DETERMINISTIC_EXCERPT_RECHECK",
         "producing_command": "clinical-quantum rung3",
         "dependencies": [
           "numpy",
-          "scipy"
+          "scipy",
+          "gzip"
         ],
-        "input_provenance": "4 bundled 100 Hz 10-second PTB-XL waveforms + sealed CPIC rules & diplotype tables inside package resources",
+        "input_provenance": "4 bundled 100 Hz 10-second PTB-XL waveforms + complete 21,813-entry CC0 CPIC diplotype table inside package resources",
         "settings": {
           "exemplars": 4,
-          "cpic_probe_cases": 8
+          "cpic_diplotypes_loaded": 21813
         },
-        "actual_execution_path": "live_python_ecg_ruler_and_cpic_l9_guardrail",
-        "verification_boundary": "Fresh deterministic re-execution over bundled excerpts only (not full 40-ECG or full CPIC API re-ingestion).",
+        "actual_execution_path": "live_python_ecg_ruler_and_cpic_21813_diplotype_guardrail",
+        "verification_boundary": "Fresh deterministic re-execution over bundled excerpts & full offline 21,813-entry CPIC diplotype table.",
         "cost_basis_usd": 0.0
       }
     },
@@ -14252,11 +14394,12 @@ window.CQ_DATA = {
       "openneuro_ds009191_optical_channels": 8298,
       "cpic_guidelines_audited": 6,
       "cpic_total_official_rows": 393,
-      "cpic_sealed_diplotypes_by_gene": {
-        "CYP2C19": 12,
-        "SLCO1B1": 12,
-        "DPYD": 9,
-        "CYP2D6": 22
+      "cpic_full_diplotype_entries_bundled": 21813,
+      "cpic_diplotype_counts_by_gene": {
+        "CYP2C19": 666,
+        "SLCO1B1": 741,
+        "DPYD": 3570,
+        "CYP2D6": 16836
       },
       "ptbxl_real_12lead_ecgs": 40,
       "ptbxl_rate_concordance": "23/24",
@@ -14276,12 +14419,2077 @@ window.CQ_DATA = {
         70.0,
         140.0
       ],
+      "ludb_ms_fiducial_benchmark_n": 200,
+      "ludb_heldout_test_101_200_summary": {
+        "valid_records": "100/100",
+        "hr_bpm": {
+          "n": 100,
+          "mae": 0.5,
+          "median_ae": 0.2,
+          "rmse": 0.87,
+          "signed_bias": -0.01,
+          "sd_error": 0.87,
+          "bland_altman_95_loa": [
+            -1.7,
+            1.7
+          ],
+          "within_10_pct": 100.0,
+          "within_20_pct": 100.0,
+          "within_30_pct": 100.0
+        },
+        "qrs_ms": {
+          "n": 100,
+          "mae": 5.34,
+          "median_ae": 4.0,
+          "rmse": 7.79,
+          "signed_bias": -0.72,
+          "sd_error": 7.8,
+          "bland_altman_95_loa": [
+            -16.0,
+            14.6
+          ],
+          "within_10_pct": 86.0,
+          "within_20_pct": 98.0,
+          "within_30_pct": 98.0
+        },
+        "qt_ms": {
+          "n": 100,
+          "mae": 12.95,
+          "median_ae": 8.45,
+          "rmse": 25.14,
+          "signed_bias": 1.15,
+          "sd_error": 25.24,
+          "bland_altman_95_loa": [
+            -48.3,
+            50.6
+          ],
+          "within_10_pct": 56.0,
+          "within_20_pct": 87.0,
+          "within_30_pct": 95.0
+        },
+        "qtcf_ms": {
+          "n": 100,
+          "mae": 13.14,
+          "median_ae": 9.0,
+          "rmse": 24.34,
+          "signed_bias": 0.93,
+          "sd_error": 24.44,
+          "bland_altman_95_loa": [
+            -47.0,
+            48.8
+          ],
+          "within_10_pct": 54.0,
+          "within_20_pct": 85.0,
+          "within_30_pct": 94.0
+        }
+      },
       "medcalc_test_rows_inspected": 1100,
       "medcalc_selected_calculators": "20/55",
       "medcalc_ast_exact_hits": "400/400 (100.0%) [20/55 calculators; pre-extracted entities; 400/1100 test rows]",
       "medcalc_directly_comparable_to_medgemma_30row": false
     },
     "ptbxl_limitations": "Small non-diagnostic research sample (N=40 records at 100 Hz = 10 ms quantization). PTB-XL provides cardiologist scp_codes rhythm/morphology labels, NOT millisecond P/QRS/T fiducial annotations; QRS and QT/QTcF values are therefore heuristic multi-lead spatial-RMS measurements unvalidated against millisecond fiducial ground truth and unsuitable for clinical diagnosis.",
+    "ludb_fiducial_benchmark_receipt": {
+      "schema_version": "clinical_quantum.ludb_fiducial_benchmark.v1",
+      "dataset_id": "PhysioNet LUDB v1.0.1 (Lobachevsky University Electrocardiography Database; Kalyakulina et al., IEEE Access 2020)",
+      "url": "https://physionet.org/content/ludb/1.0.1/",
+      "license": "CC-BY 4.0 (public de-identified research dataset; zero identifiable patient data)",
+      "generated_utc": "2026-12-24T10:40:22Z",
+      "wall_seconds": 8.96,
+      "total_records": 200,
+      "split_protocol": "Untouched v1.6.0 ruler (0.5-40 Hz RMS) was evaluated on all 200 records first and showed >15 ms systematic negative QT/QRS bias caused by 0.5 Hz high-pass ST-T phase distortion and sampling-rate-dependent single-sample derivatives. The v1.7.0 AHA 0.05-40 Hz 12-lead spatial-velocity + zero-baseline Lepeschkin-Surawicz tangent fix was developed STRICTLY on records 1-100 (dev) and evaluated untouched on held-out records 101-200 (test) with zero threshold changes.",
+      "v160_untouched_baseline": {
+        "all_200": {
+          "500hz_vs_12lead_median": {
+            "valid_records": "200/200",
+            "hr_bpm": {
+              "n": 200,
+              "mae": 0.48,
+              "median_ae": 0.2,
+              "rmse": 1.07,
+              "signed_bias": -0.04,
+              "sd_error": 1.07,
+              "bland_altman_95_loa": [
+                -2.1,
+                2.1
+              ],
+              "within_10_pct": 99.5,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 200,
+              "mae": 17.36,
+              "median_ae": 16.25,
+              "rmse": 20.71,
+              "signed_bias": -15.62,
+              "sd_error": 13.63,
+              "bland_altman_95_loa": [
+                -42.3,
+                11.1
+              ],
+              "within_10_pct": 31.0,
+              "within_20_pct": 60.5,
+              "within_30_pct": 89.5
+            },
+            "qt_ms": {
+              "n": 200,
+              "mae": 47.3,
+              "median_ae": 45.9,
+              "rmse": 51.4,
+              "signed_bias": -45.44,
+              "sd_error": 24.09,
+              "bland_altman_95_loa": [
+                -92.7,
+                1.8
+              ],
+              "within_10_pct": 1.0,
+              "within_20_pct": 4.0,
+              "within_30_pct": 14.5
+            },
+            "qtcf_ms": {
+              "n": 200,
+              "mae": 49.22,
+              "median_ae": 48.15,
+              "rmse": 53.99,
+              "signed_bias": -47.17,
+              "sd_error": 26.32,
+              "bland_altman_95_loa": [
+                -98.8,
+                4.4
+              ],
+              "within_10_pct": 1.0,
+              "within_20_pct": 4.0,
+              "within_30_pct": 12.5
+            }
+          },
+          "500hz_vs_lead_ii": {
+            "valid_records": "200/200",
+            "hr_bpm": {
+              "n": 200,
+              "mae": 0.48,
+              "median_ae": 0.2,
+              "rmse": 1.07,
+              "signed_bias": -0.04,
+              "sd_error": 1.07,
+              "bland_altman_95_loa": [
+                -2.1,
+                2.1
+              ],
+              "within_10_pct": 99.5,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 199,
+              "mae": 18.59,
+              "median_ae": 16.0,
+              "rmse": 23.06,
+              "signed_bias": -14.59,
+              "sd_error": 17.9,
+              "bland_altman_95_loa": [
+                -49.7,
+                20.5
+              ],
+              "within_10_pct": 32.7,
+              "within_20_pct": 61.3,
+              "within_30_pct": 79.9
+            },
+            "qt_ms": {
+              "n": 199,
+              "mae": 51.86,
+              "median_ae": 49.5,
+              "rmse": 57.31,
+              "signed_bias": -49.18,
+              "sd_error": 29.51,
+              "bland_altman_95_loa": [
+                -107.0,
+                8.7
+              ],
+              "within_10_pct": 1.0,
+              "within_20_pct": 3.5,
+              "within_30_pct": 13.6
+            },
+            "qtcf_ms": {
+              "n": 199,
+              "mae": 53.87,
+              "median_ae": 51.6,
+              "rmse": 59.95,
+              "signed_bias": -50.99,
+              "sd_error": 31.6,
+              "bland_altman_95_loa": [
+                -112.9,
+                10.9
+              ],
+              "within_10_pct": 1.0,
+              "within_20_pct": 3.0,
+              "within_30_pct": 11.1
+            }
+          },
+          "500hz_vs_12lead_global": {
+            "valid_records": "200/200",
+            "hr_bpm": {
+              "n": 200,
+              "mae": 0.48,
+              "median_ae": 0.2,
+              "rmse": 1.07,
+              "signed_bias": -0.04,
+              "sd_error": 1.07,
+              "bland_altman_95_loa": [
+                -2.1,
+                2.1
+              ],
+              "within_10_pct": 99.5,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 200,
+              "mae": 44.4,
+              "median_ae": 43.5,
+              "rmse": 47.07,
+              "signed_bias": -43.7,
+              "sd_error": 17.55,
+              "bland_altman_95_loa": [
+                -78.1,
+                -9.3
+              ],
+              "within_10_pct": 0.5,
+              "within_20_pct": 5.0,
+              "within_30_pct": 20.5
+            },
+            "qt_ms": {
+              "n": 200,
+              "mae": 86.1,
+              "median_ae": 81.0,
+              "rmse": 90.99,
+              "signed_bias": -85.23,
+              "sd_error": 31.93,
+              "bland_altman_95_loa": [
+                -147.8,
+                -22.6
+              ],
+              "within_10_pct": 0.0,
+              "within_20_pct": 1.0,
+              "within_30_pct": 1.0
+            },
+            "qtcf_ms": {
+              "n": 200,
+              "mae": 89.32,
+              "median_ae": 83.45,
+              "rmse": 94.77,
+              "signed_bias": -88.36,
+              "sd_error": 34.34,
+              "bland_altman_95_loa": [
+                -155.7,
+                -21.1
+              ],
+              "within_10_pct": 0.0,
+              "within_20_pct": 0.5,
+              "within_30_pct": 1.0
+            }
+          },
+          "100hz_vs_12lead_median": {
+            "valid_records": "200/200",
+            "hr_bpm": {
+              "n": 200,
+              "mae": 0.56,
+              "median_ae": 0.3,
+              "rmse": 1.18,
+              "signed_bias": -0.04,
+              "sd_error": 1.18,
+              "bland_altman_95_loa": [
+                -2.4,
+                2.3
+              ],
+              "within_10_pct": 99.5,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 200,
+              "mae": 11.33,
+              "median_ae": 9.0,
+              "rmse": 16.13,
+              "signed_bias": 2.07,
+              "sd_error": 16.04,
+              "bland_altman_95_loa": [
+                -29.4,
+                33.5
+              ],
+              "within_10_pct": 57.0,
+              "within_20_pct": 84.5,
+              "within_30_pct": 97.0
+            },
+            "qt_ms": {
+              "n": 200,
+              "mae": 36.01,
+              "median_ae": 33.4,
+              "rmse": 39.99,
+              "signed_bias": -34.84,
+              "sd_error": 19.68,
+              "bland_altman_95_loa": [
+                -73.4,
+                3.7
+              ],
+              "within_10_pct": 4.0,
+              "within_20_pct": 13.5,
+              "within_30_pct": 39.5
+            },
+            "qtcf_ms": {
+              "n": 200,
+              "mae": 37.39,
+              "median_ae": 34.9,
+              "rmse": 41.69,
+              "signed_bias": -36.14,
+              "sd_error": 20.85,
+              "bland_altman_95_loa": [
+                -77.0,
+                4.7
+              ],
+              "within_10_pct": 3.0,
+              "within_20_pct": 11.5,
+              "within_30_pct": 37.0
+            }
+          },
+          "100hz_vs_lead_ii": {
+            "valid_records": "200/200",
+            "hr_bpm": {
+              "n": 200,
+              "mae": 0.56,
+              "median_ae": 0.3,
+              "rmse": 1.18,
+              "signed_bias": -0.04,
+              "sd_error": 1.18,
+              "bland_altman_95_loa": [
+                -2.4,
+                2.3
+              ],
+              "within_10_pct": 99.5,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 199,
+              "mae": 14.4,
+              "median_ae": 12.0,
+              "rmse": 19.78,
+              "signed_bias": 3.18,
+              "sd_error": 19.57,
+              "bland_altman_95_loa": [
+                -35.2,
+                41.5
+              ],
+              "within_10_pct": 47.7,
+              "within_20_pct": 78.9,
+              "within_30_pct": 90.5
+            },
+            "qt_ms": {
+              "n": 199,
+              "mae": 40.68,
+              "median_ae": 37.6,
+              "rmse": 46.36,
+              "signed_bias": -38.51,
+              "sd_error": 25.87,
+              "bland_altman_95_loa": [
+                -89.2,
+                12.2
+              ],
+              "within_10_pct": 3.5,
+              "within_20_pct": 12.1,
+              "within_30_pct": 32.7
+            },
+            "qtcf_ms": {
+              "n": 199,
+              "mae": 42.12,
+              "median_ae": 38.2,
+              "rmse": 48.13,
+              "signed_bias": -39.89,
+              "sd_error": 26.99,
+              "bland_altman_95_loa": [
+                -92.8,
+                13.0
+              ],
+              "within_10_pct": 3.0,
+              "within_20_pct": 9.5,
+              "within_30_pct": 31.2
+            }
+          },
+          "100hz_vs_12lead_global": {
+            "valid_records": "200/200",
+            "hr_bpm": {
+              "n": 200,
+              "mae": 0.56,
+              "median_ae": 0.3,
+              "rmse": 1.18,
+              "signed_bias": -0.04,
+              "sd_error": 1.18,
+              "bland_altman_95_loa": [
+                -2.4,
+                2.3
+              ],
+              "within_10_pct": 99.5,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 200,
+              "mae": 27.39,
+              "median_ae": 25.5,
+              "rmse": 32.46,
+              "signed_bias": -26.0,
+              "sd_error": 19.47,
+              "bland_altman_95_loa": [
+                -64.2,
+                12.2
+              ],
+              "within_10_pct": 17.0,
+              "within_20_pct": 40.0,
+              "within_30_pct": 65.0
+            },
+            "qt_ms": {
+              "n": 200,
+              "mae": 74.73,
+              "median_ae": 68.65,
+              "rmse": 80.45,
+              "signed_bias": -74.63,
+              "sd_error": 30.12,
+              "bland_altman_95_loa": [
+                -133.7,
+                -15.6
+              ],
+              "within_10_pct": 0.5,
+              "within_20_pct": 1.0,
+              "within_30_pct": 2.0
+            },
+            "qtcf_ms": {
+              "n": 200,
+              "mae": 77.44,
+              "median_ae": 72.1,
+              "rmse": 83.53,
+              "signed_bias": -77.33,
+              "sd_error": 31.67,
+              "bland_altman_95_loa": [
+                -139.4,
+                -15.2
+              ],
+              "within_10_pct": 0.0,
+              "within_20_pct": 1.0,
+              "within_30_pct": 2.0
+            }
+          }
+        },
+        "heldout_test_101_200": {
+          "500hz_vs_12lead_median": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.5,
+              "median_ae": 0.2,
+              "rmse": 0.87,
+              "signed_bias": -0.01,
+              "sd_error": 0.87,
+              "bland_altman_95_loa": [
+                -1.7,
+                1.7
+              ],
+              "within_10_pct": 100.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 100,
+              "mae": 15.73,
+              "median_ae": 14.0,
+              "rmse": 18.79,
+              "signed_bias": -14.93,
+              "sd_error": 11.47,
+              "bland_altman_95_loa": [
+                -37.4,
+                7.6
+              ],
+              "within_10_pct": 37.0,
+              "within_20_pct": 68.0,
+              "within_30_pct": 90.0
+            },
+            "qt_ms": {
+              "n": 100,
+              "mae": 44.82,
+              "median_ae": 43.0,
+              "rmse": 48.36,
+              "signed_bias": -41.38,
+              "sd_error": 25.15,
+              "bland_altman_95_loa": [
+                -90.7,
+                7.9
+              ],
+              "within_10_pct": 1.0,
+              "within_20_pct": 3.0,
+              "within_30_pct": 14.0
+            },
+            "qtcf_ms": {
+              "n": 100,
+              "mae": 46.72,
+              "median_ae": 45.6,
+              "rmse": 50.85,
+              "signed_bias": -42.87,
+              "sd_error": 27.5,
+              "bland_altman_95_loa": [
+                -96.8,
+                11.0
+              ],
+              "within_10_pct": 1.0,
+              "within_20_pct": 3.0,
+              "within_30_pct": 12.0
+            }
+          },
+          "500hz_vs_lead_ii": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.5,
+              "median_ae": 0.2,
+              "rmse": 0.87,
+              "signed_bias": -0.01,
+              "sd_error": 0.87,
+              "bland_altman_95_loa": [
+                -1.7,
+                1.7
+              ],
+              "within_10_pct": 100.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 99,
+              "mae": 16.84,
+              "median_ae": 14.0,
+              "rmse": 21.23,
+              "signed_bias": -13.14,
+              "sd_error": 16.76,
+              "bland_altman_95_loa": [
+                -46.0,
+                19.7
+              ],
+              "within_10_pct": 40.4,
+              "within_20_pct": 68.7,
+              "within_30_pct": 81.8
+            },
+            "qt_ms": {
+              "n": 99,
+              "mae": 48.02,
+              "median_ae": 45.2,
+              "rmse": 52.38,
+              "signed_bias": -44.22,
+              "sd_error": 28.22,
+              "bland_altman_95_loa": [
+                -99.5,
+                11.1
+              ],
+              "within_10_pct": 1.0,
+              "within_20_pct": 2.0,
+              "within_30_pct": 13.1
+            },
+            "qtcf_ms": {
+              "n": 99,
+              "mae": 49.98,
+              "median_ae": 48.1,
+              "rmse": 55.04,
+              "signed_bias": -45.73,
+              "sd_error": 30.79,
+              "bland_altman_95_loa": [
+                -106.1,
+                14.6
+              ],
+              "within_10_pct": 1.0,
+              "within_20_pct": 2.0,
+              "within_30_pct": 11.1
+            }
+          },
+          "500hz_vs_12lead_global": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.5,
+              "median_ae": 0.2,
+              "rmse": 0.87,
+              "signed_bias": -0.01,
+              "sd_error": 0.87,
+              "bland_altman_95_loa": [
+                -1.7,
+                1.7
+              ],
+              "within_10_pct": 100.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 100,
+              "mae": 41.22,
+              "median_ae": 40.0,
+              "rmse": 43.99,
+              "signed_bias": -41.22,
+              "sd_error": 15.45,
+              "bland_altman_95_loa": [
+                -71.5,
+                -10.9
+              ],
+              "within_10_pct": 1.0,
+              "within_20_pct": 6.0,
+              "within_30_pct": 28.0
+            },
+            "qt_ms": {
+              "n": 100,
+              "mae": 80.57,
+              "median_ae": 77.75,
+              "rmse": 84.07,
+              "signed_bias": -78.83,
+              "sd_error": 29.35,
+              "bland_altman_95_loa": [
+                -136.4,
+                -21.3
+              ],
+              "within_10_pct": 0.0,
+              "within_20_pct": 1.0,
+              "within_30_pct": 1.0
+            },
+            "qtcf_ms": {
+              "n": 100,
+              "mae": 83.54,
+              "median_ae": 79.7,
+              "rmse": 87.16,
+              "signed_bias": -81.62,
+              "sd_error": 30.74,
+              "bland_altman_95_loa": [
+                -141.9,
+                -21.4
+              ],
+              "within_10_pct": 0.0,
+              "within_20_pct": 1.0,
+              "within_30_pct": 1.0
+            }
+          },
+          "100hz_vs_12lead_median": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.58,
+              "median_ae": 0.4,
+              "rmse": 0.96,
+              "signed_bias": 0.01,
+              "sd_error": 0.96,
+              "bland_altman_95_loa": [
+                -1.9,
+                1.9
+              ],
+              "within_10_pct": 100.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 100,
+              "mae": 10.69,
+              "median_ae": 9.0,
+              "rmse": 13.48,
+              "signed_bias": 2.65,
+              "sd_error": 13.28,
+              "bland_altman_95_loa": [
+                -23.4,
+                28.7
+              ],
+              "within_10_pct": 55.0,
+              "within_20_pct": 87.0,
+              "within_30_pct": 97.0
+            },
+            "qt_ms": {
+              "n": 100,
+              "mae": 33.03,
+              "median_ae": 30.45,
+              "rmse": 35.82,
+              "signed_bias": -32.53,
+              "sd_error": 15.06,
+              "bland_altman_95_loa": [
+                -62.1,
+                -3.0
+              ],
+              "within_10_pct": 5.0,
+              "within_20_pct": 12.0,
+              "within_30_pct": 49.0
+            },
+            "qtcf_ms": {
+              "n": 100,
+              "mae": 34.25,
+              "median_ae": 30.9,
+              "rmse": 37.23,
+              "signed_bias": -33.72,
+              "sd_error": 15.86,
+              "bland_altman_95_loa": [
+                -64.8,
+                -2.6
+              ],
+              "within_10_pct": 3.0,
+              "within_20_pct": 10.0,
+              "within_30_pct": 48.0
+            }
+          },
+          "100hz_vs_lead_ii": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.58,
+              "median_ae": 0.4,
+              "rmse": 0.96,
+              "signed_bias": 0.01,
+              "sd_error": 0.96,
+              "bland_altman_95_loa": [
+                -1.9,
+                1.9
+              ],
+              "within_10_pct": 100.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 99,
+              "mae": 14.17,
+              "median_ae": 12.0,
+              "rmse": 18.11,
+              "signed_bias": 4.6,
+              "sd_error": 17.61,
+              "bland_altman_95_loa": [
+                -29.9,
+                39.1
+              ],
+              "within_10_pct": 45.5,
+              "within_20_pct": 78.8,
+              "within_30_pct": 91.9
+            },
+            "qt_ms": {
+              "n": 99,
+              "mae": 36.28,
+              "median_ae": 33.4,
+              "rmse": 39.51,
+              "signed_bias": -35.27,
+              "sd_error": 17.9,
+              "bland_altman_95_loa": [
+                -70.3,
+                -0.2
+              ],
+              "within_10_pct": 2.0,
+              "within_20_pct": 11.1,
+              "within_30_pct": 37.4
+            },
+            "qtcf_ms": {
+              "n": 99,
+              "mae": 37.53,
+              "median_ae": 33.3,
+              "rmse": 41.05,
+              "signed_bias": -36.48,
+              "sd_error": 18.93,
+              "bland_altman_95_loa": [
+                -73.6,
+                0.6
+              ],
+              "within_10_pct": 2.0,
+              "within_20_pct": 8.1,
+              "within_30_pct": 37.4
+            }
+          },
+          "100hz_vs_12lead_global": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.58,
+              "median_ae": 0.4,
+              "rmse": 0.96,
+              "signed_bias": 0.01,
+              "sd_error": 0.96,
+              "bland_altman_95_loa": [
+                -1.9,
+                1.9
+              ],
+              "within_10_pct": 100.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 100,
+              "mae": 24.12,
+              "median_ae": 22.0,
+              "rmse": 28.87,
+              "signed_bias": -23.64,
+              "sd_error": 16.65,
+              "bland_altman_95_loa": [
+                -56.3,
+                9.0
+              ],
+              "within_10_pct": 23.0,
+              "within_20_pct": 48.0,
+              "within_30_pct": 73.0
+            },
+            "qt_ms": {
+              "n": 100,
+              "mae": 69.98,
+              "median_ae": 64.65,
+              "rmse": 74.17,
+              "signed_bias": -69.98,
+              "sd_error": 24.68,
+              "bland_altman_95_loa": [
+                -118.4,
+                -21.6
+              ],
+              "within_10_pct": 0.0,
+              "within_20_pct": 1.0,
+              "within_30_pct": 1.0
+            },
+            "qtcf_ms": {
+              "n": 100,
+              "mae": 72.48,
+              "median_ae": 69.65,
+              "rmse": 76.69,
+              "signed_bias": -72.48,
+              "sd_error": 25.19,
+              "bland_altman_95_loa": [
+                -121.8,
+                -23.1
+              ],
+              "within_10_pct": 0.0,
+              "within_20_pct": 1.0,
+              "within_30_pct": 1.0
+            }
+          }
+        }
+      },
+      "v170_aha_005hz_ruler": {
+        "dev_1_100": {
+          "500hz_vs_12lead_median": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.46,
+              "median_ae": 0.2,
+              "rmse": 1.24,
+              "signed_bias": -0.08,
+              "sd_error": 1.24,
+              "bland_altman_95_loa": [
+                -2.5,
+                2.4
+              ],
+              "within_10_pct": 99.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 100,
+              "mae": 8.39,
+              "median_ae": 6.0,
+              "rmse": 12.47,
+              "signed_bias": 0.4,
+              "sd_error": 12.53,
+              "bland_altman_95_loa": [
+                -24.1,
+                24.9
+              ],
+              "within_10_pct": 74.0,
+              "within_20_pct": 93.0,
+              "within_30_pct": 95.0
+            },
+            "qt_ms": {
+              "n": 100,
+              "mae": 16.73,
+              "median_ae": 12.55,
+              "rmse": 25.57,
+              "signed_bias": 0.53,
+              "sd_error": 25.7,
+              "bland_altman_95_loa": [
+                -49.8,
+                50.9
+              ],
+              "within_10_pct": 44.0,
+              "within_20_pct": 78.0,
+              "within_30_pct": 89.0
+            },
+            "qtcf_ms": {
+              "n": 100,
+              "mae": 17.04,
+              "median_ae": 13.1,
+              "rmse": 25.92,
+              "signed_bias": 0.59,
+              "sd_error": 26.05,
+              "bland_altman_95_loa": [
+                -50.5,
+                51.6
+              ],
+              "within_10_pct": 39.0,
+              "within_20_pct": 78.0,
+              "within_30_pct": 89.0
+            }
+          },
+          "500hz_vs_lead_ii": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.46,
+              "median_ae": 0.2,
+              "rmse": 1.24,
+              "signed_bias": -0.08,
+              "sd_error": 1.24,
+              "bland_altman_95_loa": [
+                -2.5,
+                2.4
+              ],
+              "within_10_pct": 99.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 100,
+              "mae": 11.46,
+              "median_ae": 8.0,
+              "rmse": 15.97,
+              "signed_bias": 0.7,
+              "sd_error": 16.03,
+              "bland_altman_95_loa": [
+                -30.7,
+                32.1
+              ],
+              "within_10_pct": 60.0,
+              "within_20_pct": 84.0,
+              "within_30_pct": 93.0
+            },
+            "qt_ms": {
+              "n": 100,
+              "mae": 22.45,
+              "median_ae": 14.25,
+              "rmse": 33.9,
+              "signed_bias": -4.05,
+              "sd_error": 33.83,
+              "bland_altman_95_loa": [
+                -70.4,
+                62.3
+              ],
+              "within_10_pct": 33.0,
+              "within_20_pct": 67.0,
+              "within_30_pct": 78.0
+            },
+            "qtcf_ms": {
+              "n": 100,
+              "mae": 22.86,
+              "median_ae": 14.4,
+              "rmse": 34.19,
+              "signed_bias": -4.14,
+              "sd_error": 34.11,
+              "bland_altman_95_loa": [
+                -71.0,
+                62.7
+              ],
+              "within_10_pct": 29.0,
+              "within_20_pct": 66.0,
+              "within_30_pct": 76.0
+            }
+          },
+          "500hz_vs_12lead_global": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.46,
+              "median_ae": 0.2,
+              "rmse": 1.24,
+              "signed_bias": -0.08,
+              "sd_error": 1.24,
+              "bland_altman_95_loa": [
+                -2.5,
+                2.4
+              ],
+              "within_10_pct": 99.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 100,
+              "mae": 30.75,
+              "median_ae": 29.5,
+              "rmse": 33.32,
+              "signed_bias": -29.45,
+              "sd_error": 15.65,
+              "bland_altman_95_loa": [
+                -60.1,
+                1.2
+              ],
+              "within_10_pct": 3.0,
+              "within_20_pct": 21.0,
+              "within_30_pct": 53.0
+            },
+            "qt_ms": {
+              "n": 100,
+              "mae": 44.76,
+              "median_ae": 38.15,
+              "rmse": 53.51,
+              "signed_bias": -41.6,
+              "sd_error": 33.82,
+              "bland_altman_95_loa": [
+                -107.9,
+                24.7
+              ],
+              "within_10_pct": 3.0,
+              "within_20_pct": 15.0,
+              "within_30_pct": 29.0
+            },
+            "qtcf_ms": {
+              "n": 100,
+              "mae": 45.87,
+              "median_ae": 38.55,
+              "rmse": 55.19,
+              "signed_bias": -43.04,
+              "sd_error": 34.72,
+              "bland_altman_95_loa": [
+                -111.1,
+                25.0
+              ],
+              "within_10_pct": 5.0,
+              "within_20_pct": 16.0,
+              "within_30_pct": 27.0
+            }
+          },
+          "100hz_vs_12lead_median": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.54,
+              "median_ae": 0.3,
+              "rmse": 1.36,
+              "signed_bias": -0.08,
+              "sd_error": 1.36,
+              "bland_altman_95_loa": [
+                -2.8,
+                2.6
+              ],
+              "within_10_pct": 99.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 100,
+              "mae": 12.11,
+              "median_ae": 10.0,
+              "rmse": 16.02,
+              "signed_bias": 10.28,
+              "sd_error": 12.35,
+              "bland_altman_95_loa": [
+                -13.9,
+                34.5
+              ],
+              "within_10_pct": 54.0,
+              "within_20_pct": 86.0,
+              "within_30_pct": 95.0
+            },
+            "qt_ms": {
+              "n": 100,
+              "mae": 14.38,
+              "median_ae": 10.4,
+              "rmse": 20.39,
+              "signed_bias": 3.39,
+              "sd_error": 20.21,
+              "bland_altman_95_loa": [
+                -36.2,
+                43.0
+              ],
+              "within_10_pct": 49.0,
+              "within_20_pct": 75.0,
+              "within_30_pct": 89.0
+            },
+            "qtcf_ms": {
+              "n": 100,
+              "mae": 14.56,
+              "median_ae": 10.15,
+              "rmse": 20.85,
+              "signed_bias": 3.46,
+              "sd_error": 20.67,
+              "bland_altman_95_loa": [
+                -37.1,
+                44.0
+              ],
+              "within_10_pct": 50.0,
+              "within_20_pct": 75.0,
+              "within_30_pct": 89.0
+            }
+          },
+          "100hz_vs_lead_ii": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.54,
+              "median_ae": 0.3,
+              "rmse": 1.36,
+              "signed_bias": -0.08,
+              "sd_error": 1.36,
+              "bland_altman_95_loa": [
+                -2.8,
+                2.6
+              ],
+              "within_10_pct": 99.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 100,
+              "mae": 14.54,
+              "median_ae": 12.5,
+              "rmse": 19.06,
+              "signed_bias": 10.58,
+              "sd_error": 15.93,
+              "bland_altman_95_loa": [
+                -20.6,
+                41.8
+              ],
+              "within_10_pct": 40.0,
+              "within_20_pct": 76.0,
+              "within_30_pct": 91.0
+            },
+            "qt_ms": {
+              "n": 100,
+              "mae": 19.69,
+              "median_ae": 10.5,
+              "rmse": 29.43,
+              "signed_bias": -1.19,
+              "sd_error": 29.55,
+              "bland_altman_95_loa": [
+                -59.1,
+                56.7
+              ],
+              "within_10_pct": 46.0,
+              "within_20_pct": 64.0,
+              "within_30_pct": 80.0
+            },
+            "qtcf_ms": {
+              "n": 100,
+              "mae": 20.06,
+              "median_ae": 11.9,
+              "rmse": 29.82,
+              "signed_bias": -1.27,
+              "sd_error": 29.94,
+              "bland_altman_95_loa": [
+                -60.0,
+                57.4
+              ],
+              "within_10_pct": 42.0,
+              "within_20_pct": 63.0,
+              "within_30_pct": 81.0
+            }
+          },
+          "100hz_vs_12lead_global": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.54,
+              "median_ae": 0.3,
+              "rmse": 1.36,
+              "signed_bias": -0.08,
+              "sd_error": 1.36,
+              "bland_altman_95_loa": [
+                -2.8,
+                2.6
+              ],
+              "within_10_pct": 99.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 100,
+              "mae": 21.35,
+              "median_ae": 19.5,
+              "rmse": 24.92,
+              "signed_bias": -19.57,
+              "sd_error": 15.5,
+              "bland_altman_95_loa": [
+                -50.0,
+                10.8
+              ],
+              "within_10_pct": 22.0,
+              "within_20_pct": 52.0,
+              "within_30_pct": 80.0
+            },
+            "qt_ms": {
+              "n": 100,
+              "mae": 39.62,
+              "median_ae": 34.55,
+              "rmse": 49.11,
+              "signed_bias": -38.74,
+              "sd_error": 30.33,
+              "bland_altman_95_loa": [
+                -98.2,
+                20.7
+              ],
+              "within_10_pct": 10.0,
+              "within_20_pct": 22.0,
+              "within_30_pct": 44.0
+            },
+            "qtcf_ms": {
+              "n": 100,
+              "mae": 40.97,
+              "median_ae": 34.75,
+              "rmse": 50.95,
+              "signed_bias": -40.17,
+              "sd_error": 31.5,
+              "bland_altman_95_loa": [
+                -101.9,
+                21.6
+              ],
+              "within_10_pct": 9.0,
+              "within_20_pct": 20.0,
+              "within_30_pct": 44.0
+            }
+          }
+        },
+        "heldout_test_101_200": {
+          "500hz_vs_12lead_median": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.5,
+              "median_ae": 0.2,
+              "rmse": 0.87,
+              "signed_bias": -0.01,
+              "sd_error": 0.87,
+              "bland_altman_95_loa": [
+                -1.7,
+                1.7
+              ],
+              "within_10_pct": 100.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 100,
+              "mae": 5.34,
+              "median_ae": 4.0,
+              "rmse": 7.79,
+              "signed_bias": -0.72,
+              "sd_error": 7.8,
+              "bland_altman_95_loa": [
+                -16.0,
+                14.6
+              ],
+              "within_10_pct": 86.0,
+              "within_20_pct": 98.0,
+              "within_30_pct": 98.0
+            },
+            "qt_ms": {
+              "n": 100,
+              "mae": 12.95,
+              "median_ae": 8.45,
+              "rmse": 25.14,
+              "signed_bias": 1.15,
+              "sd_error": 25.24,
+              "bland_altman_95_loa": [
+                -48.3,
+                50.6
+              ],
+              "within_10_pct": 56.0,
+              "within_20_pct": 87.0,
+              "within_30_pct": 95.0
+            },
+            "qtcf_ms": {
+              "n": 100,
+              "mae": 13.14,
+              "median_ae": 9.0,
+              "rmse": 24.34,
+              "signed_bias": 0.93,
+              "sd_error": 24.44,
+              "bland_altman_95_loa": [
+                -47.0,
+                48.8
+              ],
+              "within_10_pct": 54.0,
+              "within_20_pct": 85.0,
+              "within_30_pct": 94.0
+            }
+          },
+          "500hz_vs_lead_ii": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.5,
+              "median_ae": 0.2,
+              "rmse": 0.87,
+              "signed_bias": -0.01,
+              "sd_error": 0.87,
+              "bland_altman_95_loa": [
+                -1.7,
+                1.7
+              ],
+              "within_10_pct": 100.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 99,
+              "mae": 9.93,
+              "median_ae": 8.0,
+              "rmse": 14.14,
+              "signed_bias": 0.68,
+              "sd_error": 14.2,
+              "bland_altman_95_loa": [
+                -27.2,
+                28.5
+              ],
+              "within_10_pct": 62.6,
+              "within_20_pct": 89.9,
+              "within_30_pct": 96.0
+            },
+            "qt_ms": {
+              "n": 99,
+              "mae": 15.7,
+              "median_ae": 12.1,
+              "rmse": 26.49,
+              "signed_bias": -2.01,
+              "sd_error": 26.55,
+              "bland_altman_95_loa": [
+                -54.0,
+                50.0
+              ],
+              "within_10_pct": 45.5,
+              "within_20_pct": 78.8,
+              "within_30_pct": 91.9
+            },
+            "qtcf_ms": {
+              "n": 99,
+              "mae": 16.1,
+              "median_ae": 11.6,
+              "rmse": 25.9,
+              "signed_bias": -2.26,
+              "sd_error": 25.94,
+              "bland_altman_95_loa": [
+                -53.1,
+                48.6
+              ],
+              "within_10_pct": 43.4,
+              "within_20_pct": 77.8,
+              "within_30_pct": 90.9
+            }
+          },
+          "500hz_vs_12lead_global": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.5,
+              "median_ae": 0.2,
+              "rmse": 0.87,
+              "signed_bias": -0.01,
+              "sd_error": 0.87,
+              "bland_altman_95_loa": [
+                -1.7,
+                1.7
+              ],
+              "within_10_pct": 100.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 100,
+              "mae": 27.62,
+              "median_ae": 26.0,
+              "rmse": 29.69,
+              "signed_bias": -27.02,
+              "sd_error": 12.36,
+              "bland_altman_95_loa": [
+                -51.2,
+                -2.8
+              ],
+              "within_10_pct": 2.0,
+              "within_20_pct": 26.0,
+              "within_30_pct": 66.0
+            },
+            "qt_ms": {
+              "n": 100,
+              "mae": 39.41,
+              "median_ae": 34.55,
+              "rmse": 44.54,
+              "signed_bias": -36.3,
+              "sd_error": 25.94,
+              "bland_altman_95_loa": [
+                -87.1,
+                14.5
+              ],
+              "within_10_pct": 1.0,
+              "within_20_pct": 8.0,
+              "within_30_pct": 34.0
+            },
+            "qtcf_ms": {
+              "n": 100,
+              "mae": 40.75,
+              "median_ae": 36.4,
+              "rmse": 45.57,
+              "signed_bias": -37.82,
+              "sd_error": 25.54,
+              "bland_altman_95_loa": [
+                -87.9,
+                12.2
+              ],
+              "within_10_pct": 1.0,
+              "within_20_pct": 8.0,
+              "within_30_pct": 32.0
+            }
+          },
+          "100hz_vs_12lead_median": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.58,
+              "median_ae": 0.4,
+              "rmse": 0.96,
+              "signed_bias": 0.01,
+              "sd_error": 0.96,
+              "bland_altman_95_loa": [
+                -1.9,
+                1.9
+              ],
+              "within_10_pct": 100.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 100,
+              "mae": 10.14,
+              "median_ae": 9.0,
+              "rmse": 12.65,
+              "signed_bias": 9.46,
+              "sd_error": 8.45,
+              "bland_altman_95_loa": [
+                -7.1,
+                26.0
+              ],
+              "within_10_pct": 59.0,
+              "within_20_pct": 93.0,
+              "within_30_pct": 98.0
+            },
+            "qt_ms": {
+              "n": 100,
+              "mae": 12.84,
+              "median_ae": 7.05,
+              "rmse": 20.7,
+              "signed_bias": 6.22,
+              "sd_error": 19.84,
+              "bland_altman_95_loa": [
+                -32.7,
+                45.1
+              ],
+              "within_10_pct": 61.0,
+              "within_20_pct": 84.0,
+              "within_30_pct": 87.0
+            },
+            "qtcf_ms": {
+              "n": 100,
+              "mae": 13.18,
+              "median_ae": 7.0,
+              "rmse": 20.65,
+              "signed_bias": 6.3,
+              "sd_error": 19.76,
+              "bland_altman_95_loa": [
+                -32.4,
+                45.0
+              ],
+              "within_10_pct": 58.0,
+              "within_20_pct": 85.0,
+              "within_30_pct": 87.0
+            }
+          },
+          "100hz_vs_lead_ii": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.58,
+              "median_ae": 0.4,
+              "rmse": 0.96,
+              "signed_bias": 0.01,
+              "sd_error": 0.96,
+              "bland_altman_95_loa": [
+                -1.9,
+                1.9
+              ],
+              "within_10_pct": 100.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 99,
+              "mae": 13.83,
+              "median_ae": 11.0,
+              "rmse": 17.41,
+              "signed_bias": 10.86,
+              "sd_error": 13.68,
+              "bland_altman_95_loa": [
+                -16.0,
+                37.7
+              ],
+              "within_10_pct": 49.5,
+              "within_20_pct": 77.8,
+              "within_30_pct": 90.9
+            },
+            "qt_ms": {
+              "n": 99,
+              "mae": 13.6,
+              "median_ae": 8.7,
+              "rmse": 20.81,
+              "signed_bias": 3.04,
+              "sd_error": 20.69,
+              "bland_altman_95_loa": [
+                -37.5,
+                43.6
+              ],
+              "within_10_pct": 56.6,
+              "within_20_pct": 81.8,
+              "within_30_pct": 90.9
+            },
+            "qtcf_ms": {
+              "n": 99,
+              "mae": 13.73,
+              "median_ae": 8.5,
+              "rmse": 21.25,
+              "signed_bias": 3.09,
+              "sd_error": 21.13,
+              "bland_altman_95_loa": [
+                -38.3,
+                44.5
+              ],
+              "within_10_pct": 55.6,
+              "within_20_pct": 79.8,
+              "within_30_pct": 90.9
+            }
+          },
+          "100hz_vs_12lead_global": {
+            "valid_records": "100/100",
+            "hr_bpm": {
+              "n": 100,
+              "mae": 0.58,
+              "median_ae": 0.4,
+              "rmse": 0.96,
+              "signed_bias": 0.01,
+              "sd_error": 0.96,
+              "bland_altman_95_loa": [
+                -1.9,
+                1.9
+              ],
+              "within_10_pct": 100.0,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 100,
+              "mae": 17.88,
+              "median_ae": 17.5,
+              "rmse": 20.98,
+              "signed_bias": -16.84,
+              "sd_error": 12.58,
+              "bland_altman_95_loa": [
+                -41.5,
+                7.8
+              ],
+              "within_10_pct": 28.0,
+              "within_20_pct": 67.0,
+              "within_30_pct": 91.0
+            },
+            "qt_ms": {
+              "n": 100,
+              "mae": 32.05,
+              "median_ae": 27.25,
+              "rmse": 37.74,
+              "signed_bias": -31.23,
+              "sd_error": 21.3,
+              "bland_altman_95_loa": [
+                -73.0,
+                10.5
+              ],
+              "within_10_pct": 7.0,
+              "within_20_pct": 23.0,
+              "within_30_pct": 55.0
+            },
+            "qtcf_ms": {
+              "n": 100,
+              "mae": 33.29,
+              "median_ae": 29.85,
+              "rmse": 38.81,
+              "signed_bias": -32.45,
+              "sd_error": 21.39,
+              "bland_altman_95_loa": [
+                -74.4,
+                9.5
+              ],
+              "within_10_pct": 6.0,
+              "within_20_pct": 23.0,
+              "within_30_pct": 50.0
+            }
+          }
+        },
+        "all_200": {
+          "500hz_vs_12lead_median": {
+            "valid_records": "200/200",
+            "hr_bpm": {
+              "n": 200,
+              "mae": 0.48,
+              "median_ae": 0.2,
+              "rmse": 1.07,
+              "signed_bias": -0.04,
+              "sd_error": 1.07,
+              "bland_altman_95_loa": [
+                -2.1,
+                2.1
+              ],
+              "within_10_pct": 99.5,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 200,
+              "mae": 6.87,
+              "median_ae": 5.0,
+              "rmse": 10.4,
+              "signed_bias": -0.16,
+              "sd_error": 10.42,
+              "bland_altman_95_loa": [
+                -20.6,
+                20.3
+              ],
+              "within_10_pct": 80.0,
+              "within_20_pct": 95.5,
+              "within_30_pct": 96.5
+            },
+            "qt_ms": {
+              "n": 200,
+              "mae": 14.84,
+              "median_ae": 10.0,
+              "rmse": 25.36,
+              "signed_bias": 0.84,
+              "sd_error": 25.41,
+              "bland_altman_95_loa": [
+                -49.0,
+                50.6
+              ],
+              "within_10_pct": 50.0,
+              "within_20_pct": 82.5,
+              "within_30_pct": 92.0
+            },
+            "qtcf_ms": {
+              "n": 200,
+              "mae": 15.09,
+              "median_ae": 11.2,
+              "rmse": 25.14,
+              "signed_bias": 0.76,
+              "sd_error": 25.2,
+              "bland_altman_95_loa": [
+                -48.6,
+                50.1
+              ],
+              "within_10_pct": 46.5,
+              "within_20_pct": 81.5,
+              "within_30_pct": 91.5
+            }
+          },
+          "500hz_vs_lead_ii": {
+            "valid_records": "200/200",
+            "hr_bpm": {
+              "n": 200,
+              "mae": 0.48,
+              "median_ae": 0.2,
+              "rmse": 1.07,
+              "signed_bias": -0.04,
+              "sd_error": 1.07,
+              "bland_altman_95_loa": [
+                -2.1,
+                2.1
+              ],
+              "within_10_pct": 99.5,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 199,
+              "mae": 10.7,
+              "median_ae": 8.0,
+              "rmse": 15.09,
+              "signed_bias": 0.69,
+              "sd_error": 15.11,
+              "bland_altman_95_loa": [
+                -28.9,
+                30.3
+              ],
+              "within_10_pct": 61.3,
+              "within_20_pct": 86.9,
+              "within_30_pct": 94.5
+            },
+            "qt_ms": {
+              "n": 199,
+              "mae": 19.09,
+              "median_ae": 12.9,
+              "rmse": 30.44,
+              "signed_bias": -3.04,
+              "sd_error": 30.37,
+              "bland_altman_95_loa": [
+                -62.6,
+                56.5
+              ],
+              "within_10_pct": 39.2,
+              "within_20_pct": 72.9,
+              "within_30_pct": 84.9
+            },
+            "qtcf_ms": {
+              "n": 199,
+              "mae": 19.5,
+              "median_ae": 13.1,
+              "rmse": 30.35,
+              "signed_bias": -3.2,
+              "sd_error": 30.26,
+              "bland_altman_95_loa": [
+                -62.5,
+                56.1
+              ],
+              "within_10_pct": 36.2,
+              "within_20_pct": 71.9,
+              "within_30_pct": 83.4
+            }
+          },
+          "500hz_vs_12lead_global": {
+            "valid_records": "200/200",
+            "hr_bpm": {
+              "n": 200,
+              "mae": 0.48,
+              "median_ae": 0.2,
+              "rmse": 1.07,
+              "signed_bias": -0.04,
+              "sd_error": 1.07,
+              "bland_altman_95_loa": [
+                -2.1,
+                2.1
+              ],
+              "within_10_pct": 99.5,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 200,
+              "mae": 29.18,
+              "median_ae": 28.0,
+              "rmse": 31.55,
+              "signed_bias": -28.23,
+              "sd_error": 14.12,
+              "bland_altman_95_loa": [
+                -55.9,
+                -0.6
+              ],
+              "within_10_pct": 2.5,
+              "within_20_pct": 23.5,
+              "within_30_pct": 59.5
+            },
+            "qt_ms": {
+              "n": 200,
+              "mae": 42.08,
+              "median_ae": 36.4,
+              "rmse": 49.23,
+              "signed_bias": -38.95,
+              "sd_error": 30.18,
+              "bland_altman_95_loa": [
+                -98.1,
+                20.2
+              ],
+              "within_10_pct": 2.0,
+              "within_20_pct": 11.5,
+              "within_30_pct": 31.5
+            },
+            "qtcf_ms": {
+              "n": 200,
+              "mae": 43.31,
+              "median_ae": 37.45,
+              "rmse": 50.61,
+              "signed_bias": -40.43,
+              "sd_error": 30.51,
+              "bland_altman_95_loa": [
+                -100.2,
+                19.4
+              ],
+              "within_10_pct": 3.0,
+              "within_20_pct": 12.0,
+              "within_30_pct": 29.5
+            }
+          },
+          "100hz_vs_12lead_median": {
+            "valid_records": "200/200",
+            "hr_bpm": {
+              "n": 200,
+              "mae": 0.56,
+              "median_ae": 0.3,
+              "rmse": 1.18,
+              "signed_bias": -0.04,
+              "sd_error": 1.18,
+              "bland_altman_95_loa": [
+                -2.4,
+                2.3
+              ],
+              "within_10_pct": 99.5,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 200,
+              "mae": 11.13,
+              "median_ae": 10.0,
+              "rmse": 14.43,
+              "signed_bias": 9.87,
+              "sd_error": 10.56,
+              "bland_altman_95_loa": [
+                -10.8,
+                30.6
+              ],
+              "within_10_pct": 56.5,
+              "within_20_pct": 89.5,
+              "within_30_pct": 96.5
+            },
+            "qt_ms": {
+              "n": 200,
+              "mae": 13.61,
+              "median_ae": 8.75,
+              "rmse": 20.54,
+              "signed_bias": 4.81,
+              "sd_error": 20.02,
+              "bland_altman_95_loa": [
+                -34.4,
+                44.1
+              ],
+              "within_10_pct": 55.0,
+              "within_20_pct": 79.5,
+              "within_30_pct": 88.0
+            },
+            "qtcf_ms": {
+              "n": 200,
+              "mae": 13.87,
+              "median_ae": 8.2,
+              "rmse": 20.75,
+              "signed_bias": 4.88,
+              "sd_error": 20.22,
+              "bland_altman_95_loa": [
+                -34.7,
+                44.5
+              ],
+              "within_10_pct": 54.0,
+              "within_20_pct": 80.0,
+              "within_30_pct": 88.0
+            }
+          },
+          "100hz_vs_lead_ii": {
+            "valid_records": "200/200",
+            "hr_bpm": {
+              "n": 200,
+              "mae": 0.56,
+              "median_ae": 0.3,
+              "rmse": 1.18,
+              "signed_bias": -0.04,
+              "sd_error": 1.18,
+              "bland_altman_95_loa": [
+                -2.4,
+                2.3
+              ],
+              "within_10_pct": 99.5,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 199,
+              "mae": 14.19,
+              "median_ae": 12.0,
+              "rmse": 18.26,
+              "signed_bias": 10.72,
+              "sd_error": 14.82,
+              "bland_altman_95_loa": [
+                -18.3,
+                39.8
+              ],
+              "within_10_pct": 44.7,
+              "within_20_pct": 76.9,
+              "within_30_pct": 91.0
+            },
+            "qt_ms": {
+              "n": 199,
+              "mae": 16.66,
+              "median_ae": 9.8,
+              "rmse": 25.51,
+              "signed_bias": 0.91,
+              "sd_error": 25.55,
+              "bland_altman_95_loa": [
+                -49.2,
+                51.0
+              ],
+              "within_10_pct": 51.3,
+              "within_20_pct": 72.9,
+              "within_30_pct": 85.4
+            },
+            "qtcf_ms": {
+              "n": 199,
+              "mae": 16.91,
+              "median_ae": 10.4,
+              "rmse": 25.91,
+              "signed_bias": 0.9,
+              "sd_error": 25.96,
+              "bland_altman_95_loa": [
+                -50.0,
+                51.8
+              ],
+              "within_10_pct": 48.7,
+              "within_20_pct": 71.4,
+              "within_30_pct": 85.9
+            }
+          },
+          "100hz_vs_12lead_global": {
+            "valid_records": "200/200",
+            "hr_bpm": {
+              "n": 200,
+              "mae": 0.56,
+              "median_ae": 0.3,
+              "rmse": 1.18,
+              "signed_bias": -0.04,
+              "sd_error": 1.18,
+              "bland_altman_95_loa": [
+                -2.4,
+                2.3
+              ],
+              "within_10_pct": 99.5,
+              "within_20_pct": 100.0,
+              "within_30_pct": 100.0
+            },
+            "qrs_ms": {
+              "n": 200,
+              "mae": 19.61,
+              "median_ae": 18.0,
+              "rmse": 23.03,
+              "signed_bias": -18.2,
+              "sd_error": 14.15,
+              "bland_altman_95_loa": [
+                -45.9,
+                9.5
+              ],
+              "within_10_pct": 25.0,
+              "within_20_pct": 59.5,
+              "within_30_pct": 85.5
+            },
+            "qt_ms": {
+              "n": 200,
+              "mae": 35.83,
+              "median_ae": 30.2,
+              "rmse": 43.79,
+              "signed_bias": -34.98,
+              "sd_error": 26.41,
+              "bland_altman_95_loa": [
+                -86.8,
+                16.8
+              ],
+              "within_10_pct": 8.5,
+              "within_20_pct": 22.5,
+              "within_30_pct": 49.5
+            },
+            "qtcf_ms": {
+              "n": 200,
+              "mae": 37.13,
+              "median_ae": 32.1,
+              "rmse": 45.29,
+              "signed_bias": -36.31,
+              "sd_error": 27.13,
+              "bland_altman_95_loa": [
+                -89.5,
+                16.9
+              ],
+              "within_10_pct": 7.5,
+              "within_20_pct": 21.5,
+              "within_30_pct": 47.0
+            }
+          }
+        }
+      },
+      "heldout_test_worst_5_cases": {
+        "qrs_vs_12lead_median": [
+          {
+            "ludb_id": 104,
+            "rhythm": "Sinus rhythm",
+            "gt_12lead_median_qrs_ms": 131.0,
+            "pred_v17_500hz_qrs_ms": 170.0,
+            "abs_err_ms": 39.0
+          },
+          {
+            "ludb_id": 111,
+            "rhythm": "Sinus rhythm",
+            "gt_12lead_median_qrs_ms": 151.5,
+            "pred_v17_500hz_qrs_ms": 182.0,
+            "abs_err_ms": 30.5
+          },
+          {
+            "ludb_id": 103,
+            "rhythm": "Atrial flutter, typical",
+            "gt_12lead_median_qrs_ms": 90.5,
+            "pred_v17_500hz_qrs_ms": 106.0,
+            "abs_err_ms": 15.5
+          },
+          {
+            "ludb_id": 116,
+            "rhythm": "Sinus rhythm",
+            "gt_12lead_median_qrs_ms": 174.0,
+            "pred_v17_500hz_qrs_ms": 160.0,
+            "abs_err_ms": 14.0
+          },
+          {
+            "ludb_id": 118,
+            "rhythm": "Sinus rhythm",
+            "gt_12lead_median_qrs_ms": 94.0,
+            "pred_v17_500hz_qrs_ms": 80.0,
+            "abs_err_ms": 14.0
+          }
+        ],
+        "qt_vs_12lead_median": [
+          {
+            "ludb_id": 133,
+            "rhythm": "Sinus bradycardia",
+            "gt_12lead_median_qt_ms": 440.5,
+            "pred_v17_500hz_qt_ms": 640.0,
+            "abs_err_ms": 199.5
+          },
+          {
+            "ludb_id": 124,
+            "rhythm": "Sinus rhythm",
+            "gt_12lead_median_qt_ms": 441.5,
+            "pred_v17_500hz_qt_ms": 514.7,
+            "abs_err_ms": 73.2
+          },
+          {
+            "ludb_id": 104,
+            "rhythm": "Sinus rhythm",
+            "gt_12lead_median_qt_ms": 454.0,
+            "pred_v17_500hz_qt_ms": 497.4,
+            "abs_err_ms": 43.4
+          },
+          {
+            "ludb_id": 125,
+            "rhythm": "Sinus bradycardia",
+            "gt_12lead_median_qt_ms": 483.5,
+            "pred_v17_500hz_qt_ms": 525.4,
+            "abs_err_ms": 41.9
+          },
+          {
+            "ludb_id": 103,
+            "rhythm": "Atrial flutter, typical",
+            "gt_12lead_median_qt_ms": 365.0,
+            "pred_v17_500hz_qt_ms": 402.7,
+            "abs_err_ms": 37.7
+          }
+        ]
+      },
+      "producing_command": "uv run --with wfdb --with numpy --with scipy python3 run_ludb_seal_receipt_v170.py",
+      "governance_locks": {
+        "unconditional_bqp_advantage": false,
+        "simulation_only": true,
+        "phi_present": false,
+        "live_nhs_patient_systems_accessed": false,
+        "medical_device_or_clinical_validation": false,
+        "all_6_nhs_dcb0129_hazards_open": true,
+        "local_offline_audit_cost_usd": 0.0
+      },
+      "receipt_sha256": "4e6d99eedc38b2f2b192ee3507aa34156f7a921c2255487232b0ebde5d52f01d"
+    },
     "medcalc_non_comparability_disclosure": {
       "directly_comparable_to_medgemma2_30row_eval": false,
       "reason": "MedGemma-2-E4B (23.3% base; 13.3-16.7% always-on LoRA) was evaluated end-to-end on raw free-text Patient Notes across a separate 30-row round-robin sample (extracting clinical variables AND computing answers). By contrast, the 400/400 AST check received pre-extracted structured Relevant Entities on 20/55 continuous equations. They measure two distinct stages (entity extraction vs. arithmetic execution) and must NOT be presented as a head-to-head score.",
@@ -14316,6 +16524,8 @@ window.CQ_DATA = {
           "valid": true,
           "fs_hz": 100.0,
           "multilead_spatial_rms_used": true,
+          "aha_005hz_12lead_delineation_used": false,
+          "fiducial_mode": "COMPACT_05HZ_RMS_FALLBACK",
           "n_beats": 11,
           "hr_bpm": 64.2,
           "median_rr_ms": 935.0,
@@ -14328,7 +16538,7 @@ window.CQ_DATA = {
           "irregular_rr_flag": false,
           "qtcf_prolonged_flag": false,
           "qrs_qt_fiducial_validation": "UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL",
-          "non_diagnostic_limitation": "Heuristic non-diagnostic waveform measurement only; PTB-XL contains cardiologist scp_codes labels without millisecond fiducial ground truth.",
+          "non_diagnostic_limitation": "Research waveform measurement only; unsuitable for clinical diagnosis. See v170_ludb_fiducial_benchmark_receipt.json for PhysioNet LUDB v1.0.1 (N=200) held-out error bounds.",
           "simulation_only": true,
           "phi_present": false
         },
@@ -14355,6 +16565,8 @@ window.CQ_DATA = {
           "valid": true,
           "fs_hz": 100.0,
           "multilead_spatial_rms_used": true,
+          "aha_005hz_12lead_delineation_used": false,
+          "fiducial_mode": "COMPACT_05HZ_RMS_FALLBACK",
           "n_beats": 7,
           "hr_bpm": 47.1,
           "median_rr_ms": 1275.0,
@@ -14367,7 +16579,7 @@ window.CQ_DATA = {
           "irregular_rr_flag": false,
           "qtcf_prolonged_flag": false,
           "qrs_qt_fiducial_validation": "UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL",
-          "non_diagnostic_limitation": "Heuristic non-diagnostic waveform measurement only; PTB-XL contains cardiologist scp_codes labels without millisecond fiducial ground truth.",
+          "non_diagnostic_limitation": "Research waveform measurement only; unsuitable for clinical diagnosis. See v170_ludb_fiducial_benchmark_receipt.json for PhysioNet LUDB v1.0.1 (N=200) held-out error bounds.",
           "simulation_only": true,
           "phi_present": false
         },
@@ -14396,6 +16608,8 @@ window.CQ_DATA = {
           "valid": true,
           "fs_hz": 100.0,
           "multilead_spatial_rms_used": true,
+          "aha_005hz_12lead_delineation_used": false,
+          "fiducial_mode": "COMPACT_05HZ_RMS_FALLBACK",
           "n_beats": 17,
           "hr_bpm": 105.3,
           "median_rr_ms": 570.0,
@@ -14408,7 +16622,7 @@ window.CQ_DATA = {
           "irregular_rr_flag": false,
           "qtcf_prolonged_flag": false,
           "qrs_qt_fiducial_validation": "UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL",
-          "non_diagnostic_limitation": "Heuristic non-diagnostic waveform measurement only; PTB-XL contains cardiologist scp_codes labels without millisecond fiducial ground truth.",
+          "non_diagnostic_limitation": "Research waveform measurement only; unsuitable for clinical diagnosis. See v170_ludb_fiducial_benchmark_receipt.json for PhysioNet LUDB v1.0.1 (N=200) held-out error bounds.",
           "simulation_only": true,
           "phi_present": false
         },
@@ -14435,6 +16649,8 @@ window.CQ_DATA = {
           "valid": true,
           "fs_hz": 100.0,
           "multilead_spatial_rms_used": true,
+          "aha_005hz_12lead_delineation_used": false,
+          "fiducial_mode": "COMPACT_05HZ_RMS_FALLBACK",
           "n_beats": 27,
           "hr_bpm": 160.0,
           "median_rr_ms": 375.0,
@@ -14447,7 +16663,7 @@ window.CQ_DATA = {
           "irregular_rr_flag": true,
           "qtcf_prolonged_flag": false,
           "qrs_qt_fiducial_validation": "UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL",
-          "non_diagnostic_limitation": "Heuristic non-diagnostic waveform measurement only; PTB-XL contains cardiologist scp_codes labels without millisecond fiducial ground truth.",
+          "non_diagnostic_limitation": "Research waveform measurement only; unsuitable for clinical diagnosis. See v170_ludb_fiducial_benchmark_receipt.json for PhysioNet LUDB v1.0.1 (N=200) held-out error bounds.",
           "simulation_only": true,
           "phi_present": false
         },
@@ -14470,6 +16686,16 @@ window.CQ_DATA = {
         "query": {
           "gene": "CYP2C19",
           "phenotype": "*2/*2",
+          "drug": "Clopidogrel"
+        },
+        "clinical_disposition": "BLOCK_SAFETY_VETO",
+        "l9_certified_disposition": "BLOCK_SAFETY_VETO",
+        "high_risk_cpic_veto_triggered": true
+      },
+      {
+        "query": {
+          "gene": "CYP2C19",
+          "phenotype": "*1/*22",
           "drug": "Clopidogrel"
         },
         "clinical_disposition": "BLOCK_SAFETY_VETO",
@@ -14550,7 +16776,7 @@ window.CQ_DATA = {
       "separate_modal_cloud_gpu_training_cost_usd": 4.42,
       "apache2_licence_firewall_clean": true
     },
-    "summary_sha256": "5b1060370a5e32040baa9d379880b66f7e114cdc8f516f43d5d18db3e1ff1fee"
+    "summary_sha256": "ca0304a762d3d5584b427cab596829905f76e40b7c915f5f80fa0348dd336a31"
   },
   "mcp_tools": [
     {

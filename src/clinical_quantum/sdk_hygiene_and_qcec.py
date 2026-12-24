@@ -22,6 +22,8 @@ import importlib.util
 import math
 import re
 from dataclasses import asdict, dataclass
+import json
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -370,6 +372,31 @@ def parse_qasm2_to_unitary(qasm: str) -> tuple[int, np.ndarray, dict[str, int]]:
     return n_qubits, u, counts
 
 
+def _count_qasm2_ops_lightweight(qasm: str) -> tuple[int, dict[str, int]]:
+    """Lightweight OpenQASM 2 qubit & gate counter working for any circuit width (>8q)."""
+    n_qubits = 0
+    counts = {"n_1q": 0, "n_2q": 0, "n_t": 0, "n_rz": 0}
+    for raw_line in qasm.splitlines():
+        line = raw_line.split("//", 1)[0].strip().rstrip(";").strip()
+        if not line or line.startswith(("OPENQASM", "include", "creg", "measure", "barrier")):
+            continue
+        m_reg = re.match(r"^qreg\s+[a-zA-Z_]\w*\[(\d+)\]$", line)
+        if m_reg:
+            n_qubits = int(m_reg.group(1))
+            continue
+        if re.match(r"^(cx|cz)\s+", line):
+            counts["n_2q"] += 1
+        elif re.match(r"^(t|tdg)\s+", line):
+            counts["n_1q"] += 1
+            counts["n_t"] += 1
+        elif re.match(r"^rz\(", line):
+            counts["n_1q"] += 1
+            counts["n_rz"] += 1
+        elif re.match(r"^(h|x|y|z|s|sdg|rx|ry|u1|u2|u3)\b", line):
+            counts["n_1q"] += 1
+    return n_qubits, counts
+
+
 def verify_clinical_circuit_equivalence(
     qasm_original: str,
     qasm_compiled: str,
@@ -377,25 +404,57 @@ def verify_clinical_circuit_equivalence(
     label: str = "clinical_circuit",
     tol: float = 1e-10,
 ) -> dict[str, Any]:
-    """Verify U_original == e^(i*phi) U_compiled via MQT QCEC (if installed) + exact NumPy fallback."""
+    """Verify U_original == e^(i*phi) U_compiled via MQT QCEC (any width, incl. >8q) + exact NumPy fallback (<=8q)."""
     has_qcec = False
     try:
         has_qcec = importlib.util.find_spec("mqt.qcec") is not None
     except Exception:
         has_qcec = False
 
-    n1, u1, c1 = parse_qasm2_to_unitary(qasm_original)
-    n2, u2, c2 = parse_qasm2_to_unitary(qasm_compiled)
-    if n1 != n2:
+    n1_light, c1_light = _count_qasm2_ops_lightweight(qasm_original)
+    n2_light, c2_light = _count_qasm2_ops_lightweight(qasm_compiled)
+    if n1_light != n2_light:
         return {
             "label": label,
             "equivalent": False,
-            "verifier_engine": "numpy_exact_unitary_fallback",
-            "n_qubits": max(n1, n2),
+            "verifier_engine": "lightweight_width_check",
+            "mqt_qcec_installed": has_qcec,
+            "actual_execution_path": "qubit_count_mismatch",
+            "n_qubits": max(n1_light, n2_light),
             "process_fidelity": 0.0,
-            "reason": f"Qubit count mismatch: {n1} != {n2}",
+            "reason": f"Qubit count mismatch: {n1_light} != {n2_light}",
         }
 
+    # For >8q circuits, delegate directly to external MQT QCEC decision-diagram verifier (no 2^n dense matrix!)
+    if n1_light > 8:
+        if not has_qcec:
+            raise ValueError(
+                f"Circuit width {n1_light} > 8 qubits exceeds dense NumPy fallback cap; "
+                "install optional `clinical-quantum[verify]` (`mqt.qcec`)."
+            )
+        import mqt.qcec as qcec  # type: ignore[import-not-found]
+
+        res = qcec.verify(qasm_original, qasm_compiled)
+        qcec_verdict = str(res.equivalence)
+        qcec_eq = "equivalent" in qcec_verdict.lower() and "not_equivalent" not in qcec_verdict.lower()
+        engine = f"mqt.qcec_{getattr(qcec, '__version__', '3.x')}_decision_diagram"
+        return {
+            "label": label,
+            "equivalent": bool(qcec_eq),
+            "verifier_engine": engine,
+            "mqt_qcec_installed": True,
+            "actual_execution_path": engine,
+            "mqt_qcec_criterion": qcec_verdict,
+            "n_qubits": n1_light,
+            "process_fidelity": None,
+            "orig_counts": c1_light,
+            "compiled_counts": c2_light,
+            "gate_delta_1q": c2_light["n_1q"] - c1_light["n_1q"],
+            "t_count_delta": c2_light["n_t"] - c1_light["n_t"],
+        }
+
+    n1, u1, c1 = parse_qasm2_to_unitary(qasm_original)
+    n2, u2, c2 = parse_qasm2_to_unitary(qasm_compiled)
     dim = float(1 << n1)
     overlap = abs(np.trace(u1.conj().T @ u2)) / dim
     numpy_eq = bool(abs(1.0 - overlap) <= tol)
@@ -428,6 +487,178 @@ def verify_clinical_circuit_equivalence(
         "gate_delta_1q": c2["n_1q"] - c1["n_1q"],
         "t_count_delta": c2["n_t"] - c1["n_t"],
     }
+
+
+def _load_sealed_external_qcec_pyzx_receipt() -> dict[str, Any] | None:
+    p = Path(__file__).resolve().parent / "data" / "v170_external_qcec_pyzx_receipt.json"
+    if p.is_file():
+        return json.loads(p.read_text(encoding="utf-8"))
+    return None
+
+
+def run_external_qcec_and_pyzx_suite(
+    *,
+    live_only: bool = False,
+    save_snapshot: bool = False,
+) -> dict[str, Any]:
+    """Run external MQT QCEC (>8q decision-diagram equivalence) + PyZX ZX-calculus T-reduction verification.
+
+    Executes LIVE when `mqt.qcec` and `pyzx` are installed (`pip install "clinical-quantum[verify]"`);
+    otherwise explicitly replays `data/v170_external_qcec_pyzx_receipt.json` tagged `REPLAYED_SEALED_RECEIPT`.
+    """
+    try:
+        has_qcec = importlib.util.find_spec("mqt.qcec") is not None
+    except Exception:
+        has_qcec = False
+    try:
+        has_pyzx = importlib.util.find_spec("pyzx") is not None
+    except Exception:
+        has_pyzx = False
+
+    if not (has_qcec and has_pyzx):
+        if live_only:
+            raise RuntimeError(
+                f"External verification requires both mqt.qcec (found={has_qcec}) and pyzx (found={has_pyzx})."
+            )
+        snap = _load_sealed_external_qcec_pyzx_receipt()
+        if snap is not None:
+            out_snap = dict(snap)
+            out_snap["replayed_from_sealed_receipt"] = True
+            out_snap["verification_provenance"] = make_verification_provenance(
+                execution_mode="REPLAYED_SEALED_RECEIPT",
+                producing_command="uv run --with mqt.qcec --with pyzx clinical-quantum sdk-hygiene --external",
+                dependencies=["mqt.qcec>=3.12.0", "pyzx>=0.10.9"],
+                input_provenance="Sealed receipt src/clinical_quantum/data/v170_external_qcec_pyzx_receipt.json",
+                settings={"mqt_qcec_installed": has_qcec, "pyzx_installed": has_pyzx},
+                actual_execution_path="replayed_v170_external_qcec_pyzx_receipt_json",
+                verification_boundary=(
+                    "Replays sealed external MQT QCEC (>8q) & PyZX receipt because optional [verify] packages "
+                    "are not installed in this environment."
+                ),
+                cost_basis_usd=0.0,
+            )
+            return out_snap
+        return {
+            "schema_version": "clinical_quantum.external_qcec_pyzx.v1",
+            "live_executed": False,
+            "replayed_from_sealed_receipt": False,
+            "mqt_qcec_installed": has_qcec,
+            "pyzx_installed": has_pyzx,
+            "all_external_checks_passed": False,
+        }
+
+    import mqt.qcec as qcec  # type: ignore[import-not-found]
+    import pyzx as zx  # type: ignore[import-not-found]
+
+    # 1. 16-qubit IDH1 Spin-Lock Echo (2^16 = 65,536 state dim — impossible for dense NumPy matrix!)
+    q16_orig = ['OPENQASM 2.0;', 'include "qelib1.inc";', 'qreg q[16];']
+    q16_opt = ['OPENQASM 2.0;', 'include "qelib1.inc";', 'qreg q[16];']
+    q16_bug = ['OPENQASM 2.0;', 'include "qelib1.inc";', 'qreg q[16];']
+    for i in range(16):
+        q16_orig.append(f"h q[{i}];")
+        q16_opt.append(f"h q[{i}];")
+        q16_bug.append(f"h q[{i}];")
+    for i in range(15):
+        q16_orig += [f"cx q[{i}],q[{i+1}];", f"rz(0.11) q[{i+1}];", f"rz(0.11) q[{i+1}];", f"cx q[{i}],q[{i+1}];"]
+        q16_opt += [f"cx q[{i}],q[{i+1}];", f"rz(0.22) q[{i+1}];", f"cx q[{i}],q[{i+1}];"]
+        ang = "-0.22" if i == 7 else "0.22"
+        q16_bug += [f"cx q[{i}],q[{i+1}];", f"rz({ang}) q[{i+1}];", f"cx q[{i}],q[{i+1}];"]
+
+    # 2. 12-qubit CYP450 Active-Space Rotation Merge & Swapped-Control Bug Catch
+    q12_orig = ['OPENQASM 2.0;', 'include "qelib1.inc";', 'qreg q[12];']
+    q12_opt = ['OPENQASM 2.0;', 'include "qelib1.inc";', 'qreg q[12];']
+    q12_bug = ['OPENQASM 2.0;', 'include "qelib1.inc";', 'qreg q[12];']
+    for i in range(0, 12, 2):
+        q12_orig += [f"ry(0.35) q[{i}];", f"ry(0.35) q[{i}];", f"cx q[{i}],q[{i+1}];", f"rz(0.25) q[{i+1}];", f"rz(0.25) q[{i+1}];"]
+        q12_opt += [f"ry(0.70) q[{i}];", f"cx q[{i}],q[{i+1}];", f"rz(0.50) q[{i+1}];"]
+        cx_line = f"cx q[{i+1}],q[{i}];" if i == 4 else f"cx q[{i}],q[{i+1}];"
+        q12_bug += [f"ry(0.70) q[{i}];", cx_line, f"rz(0.50) q[{i+1}];"]
+
+    c_16_eq = verify_clinical_circuit_equivalence("\n".join(q16_orig), "\n".join(q16_opt), label="IDH1_16q_softrz_merge_QCEC_DD")
+    c_16_bug = verify_clinical_circuit_equivalence("\n".join(q16_orig), "\n".join(q16_bug), label="IDH1_16q_injected_phase_sign_bug_QCEC_DD")
+    c_12_eq = verify_clinical_circuit_equivalence("\n".join(q12_orig), "\n".join(q12_opt), label="CYP450_12q_rotation_merge_QCEC_DD")
+    c_12_bug = verify_clinical_circuit_equivalence("\n".join(q12_orig), "\n".join(q12_bug), label="CYP450_12q_swapped_cx_bug_QCEC_DD")
+
+    # 3. Live PyZX ZX-calculus T-count reduction + independent MQT QCEC equivalence verification
+    qasm_zx_in = """OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[6];
+h q[0]; h q[1]; h q[2];
+t q[0]; cx q[0],q[1]; tdg q[1]; t q[1]; t q[1]; cx q[0],q[1];
+t q[2]; cx q[2],q[3]; tdg q[3]; t q[3]; cx q[2],q[3];
+t q[4]; tdg q[4]; t q[5]; cx q[4],q[5]; t q[5]; tdg q[5]; cx q[4],q[5];
+h q[0];
+"""
+    circ_in = zx.Circuit.from_qasm(qasm_zx_in)
+    g_zx = circ_in.to_graph()
+    zx.full_reduce(g_zx)
+    circ_out = zx.extract_circuit(g_zx.copy()).to_basic_gates()
+    qasm_zx_out = circ_out.to_qasm()
+    r_zx_qcec = qcec.verify(qasm_zx_in, qasm_zx_out)
+    zx_eq_str = str(r_zx_qcec.equivalence)
+    zx_eq_ok = "equivalent" in zx_eq_str.lower() and "not_equivalent" not in zx_eq_str.lower()
+
+    # Also run the 4 core 3q circuits with live MQT QCEC + NumPy cross-parity
+    core_suite = run_local_qcec_verification_suite()
+
+    all_ok = bool(
+        core_suite["all_4_equivalence_checks_passed"]
+        and c_16_eq["equivalent"]
+        and (not c_16_bug["equivalent"])
+        and c_12_eq["equivalent"]
+        and (not c_12_bug["equivalent"])
+        and zx_eq_ok
+        and circ_out.tcount() < circ_in.tcount()
+    )
+    qcec_ver = str(getattr(qcec, "__version__", "3.x"))
+    pyzx_ver = str(getattr(zx, "__version__", "0.10.x"))
+
+    result = {
+        "schema_version": "clinical_quantum.external_qcec_pyzx.v1",
+        "clinical_quantum_version": __version__,
+        "live_executed": True,
+        "replayed_from_sealed_receipt": False,
+        "mqt_qcec_version": qcec_ver,
+        "pyzx_version": pyzx_ver,
+        "all_external_checks_passed": all_ok,
+        "core_3q_qcec_plus_numpy_passed": core_suite["all_4_equivalence_checks_passed"],
+        "beyond_8q_decision_diagram_cases": [c_16_eq, c_16_bug, c_12_eq, c_12_bug],
+        "pyzx_t_reduction": {
+            "n_qubits": 6,
+            "t_count_before": int(circ_in.tcount()),
+            "t_count_after": int(circ_out.tcount()),
+            "t_count_reduction_pct": round(100.0 * (circ_in.tcount() - circ_out.tcount()) / max(1, circ_in.tcount()), 1),
+            "mqt_qcec_criterion": zx_eq_str,
+            "mqt_qcec_verified_equivalent": zx_eq_ok,
+        },
+        "verification_provenance": make_verification_provenance(
+            execution_mode="LIVE_EXECUTED",
+            producing_command="uv run --with mqt.qcec --with pyzx clinical-quantum sdk-hygiene --external",
+            dependencies=[f"mqt.qcec=={qcec_ver}", f"pyzx=={pyzx_ver}", "numpy"],
+            input_provenance="4 core 3q circuits + 12q CYP450 & 16q IDH1 beyond-8q circuits + 6q Clifford+T PyZX circuit",
+            settings={"max_width_qubits": 16, "zx_pass": "pyzx.full_reduce"},
+            actual_execution_path=f"live_mqt_qcec_{qcec_ver}_and_pyzx_{pyzx_ver}",
+            verification_boundary=(
+                "Live independent external verification using TUM MQT QCEC decision diagrams (up to 16 qubits) "
+                "and PyZX ZX-calculus rewriting."
+            ),
+            cost_basis_usd=0.0,
+        ),
+        "governance_locks": {
+            "unconditional_bqp_advantage": False,
+            "simulation_only": True,
+            "phi_present": False,
+            "all_6_nhs_dcb0129_hazards_open": True,
+        },
+    }
+    result["external_qcec_sha256"] = canonical_sha256(result)
+
+    if save_snapshot and all_ok:
+        out = Path(__file__).resolve().parent / "data" / "v170_external_qcec_pyzx_receipt.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+
+    return result
 
 
 def run_local_qcec_verification_suite() -> dict[str, Any]:

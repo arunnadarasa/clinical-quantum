@@ -1,0 +1,140 @@
+{
+  "schema_version": "clinical_quantum.external_qcec_pyzx.v1",
+  "clinical_quantum_version": "1.7.0",
+  "live_executed": true,
+  "replayed_from_sealed_receipt": false,
+  "mqt_qcec_version": "3.12.0",
+  "pyzx_version": "0.10.9",
+  "all_external_checks_passed": true,
+  "core_3q_qcec_plus_numpy_passed": true,
+  "beyond_8q_decision_diagram_cases": [
+    {
+      "label": "IDH1_16q_softrz_merge_QCEC_DD",
+      "equivalent": true,
+      "verifier_engine": "mqt.qcec_3.12.0_decision_diagram",
+      "mqt_qcec_installed": true,
+      "actual_execution_path": "mqt.qcec_3.12.0_decision_diagram",
+      "mqt_qcec_criterion": "EquivalenceCriterion.equivalent",
+      "n_qubits": 16,
+      "process_fidelity": null,
+      "orig_counts": {
+        "n_1q": 46,
+        "n_2q": 30,
+        "n_t": 0,
+        "n_rz": 30
+      },
+      "compiled_counts": {
+        "n_1q": 31,
+        "n_2q": 30,
+        "n_t": 0,
+        "n_rz": 15
+      },
+      "gate_delta_1q": -15,
+      "t_count_delta": 0
+    },
+    {
+      "label": "IDH1_16q_injected_phase_sign_bug_QCEC_DD",
+      "equivalent": false,
+      "verifier_engine": "mqt.qcec_3.12.0_decision_diagram",
+      "mqt_qcec_installed": true,
+      "actual_execution_path": "mqt.qcec_3.12.0_decision_diagram",
+      "mqt_qcec_criterion": "EquivalenceCriterion.not_equivalent",
+      "n_qubits": 16,
+      "process_fidelity": null,
+      "orig_counts": {
+        "n_1q": 46,
+        "n_2q": 30,
+        "n_t": 0,
+        "n_rz": 30
+      },
+      "compiled_counts": {
+        "n_1q": 31,
+        "n_2q": 30,
+        "n_t": 0,
+        "n_rz": 15
+      },
+      "gate_delta_1q": -15,
+      "t_count_delta": 0
+    },
+    {
+      "label": "CYP450_12q_rotation_merge_QCEC_DD",
+      "equivalent": true,
+      "verifier_engine": "mqt.qcec_3.12.0_decision_diagram",
+      "mqt_qcec_installed": true,
+      "actual_execution_path": "mqt.qcec_3.12.0_decision_diagram",
+      "mqt_qcec_criterion": "EquivalenceCriterion.equivalent",
+      "n_qubits": 12,
+      "process_fidelity": null,
+      "orig_counts": {
+        "n_1q": 24,
+        "n_2q": 6,
+        "n_t": 0,
+        "n_rz": 12
+      },
+      "compiled_counts": {
+        "n_1q": 12,
+        "n_2q": 6,
+        "n_t": 0,
+        "n_rz": 6
+      },
+      "gate_delta_1q": -12,
+      "t_count_delta": 0
+    },
+    {
+      "label": "CYP450_12q_swapped_cx_bug_QCEC_DD",
+      "equivalent": false,
+      "verifier_engine": "mqt.qcec_3.12.0_decision_diagram",
+      "mqt_qcec_installed": true,
+      "actual_execution_path": "mqt.qcec_3.12.0_decision_diagram",
+      "mqt_qcec_criterion": "EquivalenceCriterion.not_equivalent",
+      "n_qubits": 12,
+      "process_fidelity": null,
+      "orig_counts": {
+        "n_1q": 24,
+        "n_2q": 6,
+        "n_t": 0,
+        "n_rz": 12
+      },
+      "compiled_counts": {
+        "n_1q": 12,
+        "n_2q": 6,
+        "n_t": 0,
+        "n_rz": 6
+      },
+      "gate_delta_1q": -12,
+      "t_count_delta": 0
+    }
+  ],
+  "pyzx_t_reduction": {
+    "n_qubits": 6,
+    "t_count_before": 12,
+    "t_count_after": 4,
+    "t_count_reduction_pct": 66.7,
+    "mqt_qcec_criterion": "EquivalenceCriterion.equivalent_up_to_global_phase",
+    "mqt_qcec_verified_equivalent": true
+  },
+  "verification_provenance": {
+    "execution_mode": "LIVE_EXECUTED",
+    "producing_command": "uv run --with mqt.qcec --with pyzx clinical-quantum sdk-hygiene --external",
+    "dependencies": [
+      "mqt.qcec==3.12.0",
+      "pyzx==0.10.9",
+      "numpy"
+    ],
+    "input_provenance": "4 core 3q circuits + 12q CYP450 & 16q IDH1 beyond-8q circuits + 6q Clifford+T PyZX circuit",
+    "settings": {
+      "max_width_qubits": 16,
+      "zx_pass": "pyzx.full_reduce"
+    },
+    "actual_execution_path": "live_mqt_qcec_3.12.0_and_pyzx_0.10.9",
+    "verification_boundary": "Live independent external verification using TUM MQT QCEC decision diagrams (up to 16 qubits) and PyZX ZX-calculus rewriting.",
+    "cost_basis_usd": 0.0
+  },
+  "governance_locks": {
+    "unconditional_bqp_advantage": false,
+    "simulation_only": true,
+    "phi_present": false,
+    "all_6_nhs_dcb0129_hazards_open": true
+  },
+  "external_qcec_sha256": "ef1cee0d83441b7a80917f49d4fe25330263ee38a25f6bb32dc240d7019faf1c"
+}

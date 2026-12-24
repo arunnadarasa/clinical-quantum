@@ -74,7 +74,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "1.6.0"
+    assert __version__ == "1.7.0"
     assert (ROOT / "CITATION.cff").is_file()
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
@@ -1191,6 +1191,93 @@ def test_v160_independent_external_reference_cases() -> None:
     res_tt = verify_clinical_circuit_equivalence(q_t, q_tdg, label="NC_T_neq_Tdg")
     assert res_tt["equivalent"] is False
     assert abs(res_tt["process_fidelity"] - math.cos(math.pi / 4.0)) < 1e-9
+
+
+def test_v170_ludb_fiducial_cpic_21813_and_external_qcec_pyzx() -> None:
+    """Verify v1.7.0 scientific closure: LUDB N=200 held-out ms fiducials, 21,813 CPIC diplotypes & >8q MQT QCEC/PyZX."""
+    import numpy as np
+    from clinical_quantum import (
+        evaluate_cpic_pgx_l9_guardrail,
+        load_cpic_full_diplotype_table,
+        load_ludb_fiducial_benchmark_receipt,
+        run_external_qcec_and_pyzx_suite,
+        run_python_ecg_waveform_ruler,
+        summarize_rung3_real_data_suite,
+    )
+
+    # 1. 100.0% (21,813 / 21,813) official CC0 CPIC API v1 diplotype table packaged in data/cpic_diplotypes_v1.json.gz
+    tbl = load_cpic_full_diplotype_table()
+    assert tbl["total_entries"] == 21813
+    assert tbl["counts_by_gene"] == {
+        "CYP2C19": 666,
+        "SLCO1B1": 741,
+        "DPYD": 3570,
+        "CYP2D6": 16836,
+    }
+    # Rare official CPIC diplotypes + reversed allele order + HGVS notation + unmapped safety guard
+    r_22 = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="*1/*22", drug="Clopidogrel")
+    assert r_22["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    assert r_22["phenotype_resolution"]["canonical_phenotype"] == "Intermediate Metabolizer"
+    r_22_rev = evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="*22/*1", drug="Clopidogrel")
+    assert r_22_rev["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    r_slco = evaluate_cpic_pgx_l9_guardrail(gene="SLCO1B1", phenotype="*1/*14", drug="Simvastatin")
+    assert r_slco["clinical_disposition"] == "ALLOW_SIMULATION"
+    r_dpyd = evaluate_cpic_pgx_l9_guardrail(gene="DPYD", phenotype="c.1905+1G>A (*2A)/Reference", drug="Fluorouracil")
+    assert r_dpyd["clinical_disposition"] == "BLOCK_SAFETY_VETO"
+    r_2d6 = evaluate_cpic_pgx_l9_guardrail(gene="CYP2D6", phenotype="*1/*17", drug="Codeine")
+    assert r_2d6["clinical_disposition"] == "ALLOW_SIMULATION"
+    assert evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="*99/*99", drug="Clopidogrel")["clinical_disposition"] == "UNCERTAIN_REQUIRE_CLINICIAN_REVIEW"
+
+    # 2. PhysioNet LUDB v1.0.1 (N=200) millisecond fiducial receipt preserves BOTH raw v1.6.0 & untouched held-out 101-200
+    ludb = load_ludb_fiducial_benchmark_receipt()
+    assert ludb["total_records"] == 200
+    assert ludb["governance_locks"]["phi_present"] is False
+    assert ludb["governance_locks"]["medical_device_or_clinical_validation"] is False
+    raw_all = ludb["v160_untouched_baseline"]["all_200"]["500hz_vs_12lead_median"]
+    assert raw_all["qt_ms"]["mae"] > 40.0  # Honest preservation of raw v1.6.0 negative bias
+    ho_500 = ludb["v170_aha_005hz_ruler"]["heldout_test_101_200"]["500hz_vs_12lead_median"]
+    assert ho_500["qrs_ms"]["mae"] < 10.0 and ho_500["qt_ms"]["mae"] < 15.0
+    assert len(ludb["heldout_test_worst_5_cases"]["qt_vs_12lead_median"]) == 5
+    # Verify worst-case QT outlier (#133) is honestly documented, never hidden
+    assert ludb["heldout_test_worst_5_cases"]["qt_vs_12lead_median"][0]["ludb_id"] == 133
+
+    # Verify live 12-lead AHA 0.05-40 Hz path executes cleanly on a deterministic 500 Hz 12-lead synthetic ECG
+    fs = 500.0
+    t = np.arange(int(10.0 * fs), dtype=np.float64) / fs
+    base = np.zeros_like(t)
+    bt = 0.6
+    while bt < 9.4:
+        dt = t - bt
+        base += 1.1 * np.exp(-0.5 * (dt / 0.015) ** 2) - 0.22 * np.exp(-0.5 * ((dt - 0.030) / 0.012) ** 2)
+        base += 0.32 * np.exp(-0.5 * ((dt - 0.240) / 0.045) ** 2)
+        bt += 0.80  # 75 bpm
+    leads_12 = np.stack([base * (0.6 + 0.05 * i) for i in range(12)], axis=1)
+    r_12 = run_python_ecg_waveform_ruler(leads_12[:, 1], fs_hz=fs, leads_12_mv=leads_12)
+    assert r_12["valid"] is True
+    assert r_12["aha_005hz_12lead_delineation_used"] is True
+    assert r_12["fiducial_mode"] == "AHA_005HZ_12LEAD_SPATIAL_VELOCITY_AND_ZERO_TANGENT"
+    assert abs(r_12["hr_bpm"] - 75.0) <= 1.0
+    assert 60.0 <= r_12["qrs_ms"] <= 130.0
+    assert 300.0 <= r_12["qt_ms"] <= 460.0
+
+    # 3. External >8q MQT QCEC (12q CYP450 + 16q IDH1) & PyZX T-reduction suite (live or explicit sealed replay)
+    ext = run_external_qcec_and_pyzx_suite(live_only=False)
+    assert ext["all_external_checks_passed"] is True
+    assert len(ext["beyond_8q_decision_diagram_cases"]) == 4
+    dd_map = {c["label"]: c for c in ext["beyond_8q_decision_diagram_cases"]}
+    assert dd_map["IDH1_16q_softrz_merge_QCEC_DD"]["equivalent"] is True
+    assert dd_map["IDH1_16q_injected_phase_sign_bug_QCEC_DD"]["equivalent"] is False
+    assert dd_map["CYP450_12q_rotation_merge_QCEC_DD"]["equivalent"] is True
+    assert dd_map["CYP450_12q_swapped_cx_bug_QCEC_DD"]["equivalent"] is False
+    assert ext["pyzx_t_reduction"]["t_count_before"] == 12
+    assert ext["pyzx_t_reduction"]["t_count_after"] == 4
+    assert ext["pyzx_t_reduction"]["mqt_qcec_verified_equivalent"] is True
+    assert ext["verification_provenance"]["execution_mode"] in ("LIVE_EXECUTED", "REPLAYED_SEALED_RECEIPT")
+
+    # 4. Rung-3 summary reflects both 21,813 CPIC diplotypes & LUDB N=200
+    r3 = summarize_rung3_real_data_suite()
+    assert r3["headline_metrics"]["cpic_full_diplotype_entries_bundled"] == 21813
+    assert r3["headline_metrics"]["ludb_ms_fiducial_benchmark_n"] == 200
 
 
 def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:

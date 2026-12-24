@@ -1,7 +1,7 @@
 {
   "name": "clinical-quantum",
-  "version": "1.6.0",
-  "description": "Clinical Quantum® — Open-source NHS Clinical Quantum Middleware (OpenMedQ-MW), Q-Rattle 2.3 verified language (q-rattlec), Rung-3 real public biomedical/quantum-sensing validation (OpenNeuro, CPIC, PhysioNet PTB-XL, MedCalc AST), Layer-9 ACCORD/CONCORD/RADAR governance, 24 zero-PII skills, and fail-closed Zero-PHI + $0.00 FinOps safety hooks.",
+  "version": "1.7.0",
+  "description": "Clinical Quantum® — Open-source NHS Clinical Quantum Middleware (OpenMedQ-MW), Q-Rattle 2.3 verified language (q-rattlec), Rung-3 public biomedical/quantum-sensing validation (OpenNeuro, 21,813-diplotype CPIC, PhysioNet PTB-XL + LUDB 200-ECG ms fiducials, MedCalc AST), live MQT QCEC (>8q)/PyZX, Layer-9 ACCORD/CONCORD/RADAR governance, 24 zero-PII skills, and fail-closed Zero-PHI + $0.00 FinOps safety hooks.",
   "author": {
     "name": "Arun Nadarasa"
   },

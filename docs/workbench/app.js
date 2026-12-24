@@ -541,6 +541,26 @@
   document.getElementById("qcec-wrap").innerHTML =
     '<table><thead><tr><th>Clinical Circuit Check</th><th>Verdict</th><th>Fidelity</th><th>Engine</th></tr></thead><tbody>' + qcecRows + '</tbody></table>';
 
+  var extQ = DATA.external_qcec_pyzx || {};
+  var extWrap = document.getElementById("ext-qcec-wrap");
+  if (extWrap && extQ.beyond_8q_decision_diagram_cases) {
+    var ddRows = extQ.beyond_8q_decision_diagram_cases.map(function (c) {
+      return '<tr><td><code>' + esc(c.label) + '</code> (' + esc(c.n_qubits) + 'q)</td>' +
+        '<td><span class="badge ' + (c.equivalent ? "pass" : "block") + '">' + (c.equivalent ? "DD EQUIVALENT" : "BUG CAUGHT") + '</span></td>' +
+        '<td><code>' + esc(c.mqt_qcec_criterion || "") + '</code></td>' +
+        '<td><code>' + esc(c.verifier_engine || "") + '</code></td></tr>';
+    }).join("");
+    var pzx = extQ.pyzx_t_reduction || {};
+    var extMode = (extQ.verification_provenance && extQ.verification_provenance.execution_mode) || "REPLAYED_SEALED_RECEIPT";
+    extWrap.innerHTML =
+      '<div class="verdict-box pass" style="margin-bottom:8px;">' +
+      '<span class="badge pass">EXTERNAL MQT QCEC ' + esc(extQ.mqt_qcec_version || "3.12.0") + ' (&gt;8q DD) + PYZX ' + esc(extQ.pyzx_version || "0.10.9") + '</span>' +
+      '<span class="badge blue">PyZX T-Count: ' + esc(pzx.t_count_before) + ' → ' + esc(pzx.t_count_after) + ' (-' + esc(pzx.t_count_reduction_pct) + '%) · QCEC Verified</span>' +
+      '<span class="badge blue">Snapshot Mode: ' + esc(extMode) + ' (Live in GitHub Actions CI)</span>' +
+      '</div>' +
+      '<table><thead><tr><th>Beyond-8q Clinical Circuit (Impossible for Dense Matrix)</th><th>Verdict</th><th>MQT QCEC Criterion</th><th>Verifier Engine</th></tr></thead><tbody>' + ddRows + '</tbody></table>';
+  }
+
   // Tab 5 Frontier VEC, OrcheQ Comparison & Sovereign FDP / PQC Hygiene
   var vec = fr.virtual_error_cancellation || {};
   var vecSumEl = document.getElementById("vec-summary-box");
@@ -2294,6 +2314,46 @@
       '<tr><td><strong>TOTAL (80/10/10 Train/Val/Test)</strong></td><td><strong><code>' + esc(mgData.total_examples) + '</code></strong></td><td><code>' +
       esc(mgData.verified_ground_truth_passes) + '/' + esc(mgData.total_examples) + ' ground-truth PASS · ' +
       esc(mgData.adversarial_hard_veto_blocks) + ' hard safety vetoes blocked (0.000)</code></td></tr></tbody></table>';
+  }
+
+  var r3Wrap = document.getElementById("rung3-ludb-cpic-wrap");
+  var r3Data = DATA.rung3_real_data || {};
+  if (r3Wrap && r3Data.ludb_fiducial_benchmark_receipt) {
+    var ludb = r3Data.ludb_fiducial_benchmark_receipt;
+    var r3hm = r3Data.headline_metrics || {};
+    var ho16 = ludb.v160_untouched_baseline && ludb.v160_untouched_baseline.heldout_test_101_200;
+    var ho17 = ludb.v170_aha_005hz_ruler && ludb.v170_aha_005hz_ruler.heldout_test_101_200;
+    var rowsL = [];
+    if (ho16 && ho17) {
+      [
+        ["500 Hz vs 12-Lead Median (CSE Consensus)", "500hz_vs_12lead_median"],
+        ["100 Hz vs 12-Lead Median (10 ms/sample)", "100hz_vs_12lead_median"],
+        ["500 Hz vs Lead-II Single-Lead", "500hz_vs_lead_ii"],
+        ["500 Hz vs 12-Lead Global Extremum (min..max)", "500hz_vs_12lead_global"]
+      ].forEach(function (pair) {
+        var b = ho16[pair[1]];
+        var n = ho17[pair[1]];
+        if (!b || !n) return;
+        rowsL.push(
+          '<tr><td><strong>' + esc(pair[0]) + '</strong></td>' +
+          '<td><code>' + esc(b.qrs_ms.mae) + ' ms</code> (bias ' + esc(b.qrs_ms.signed_bias) + ')</td>' +
+          '<td><strong><code>' + esc(n.qrs_ms.mae) + ' ms</code></strong> (bias ' + esc(n.qrs_ms.signed_bias) + ')</td>' +
+          '<td><code>' + esc(b.qt_ms.mae) + ' ms</code> (bias ' + esc(b.qt_ms.signed_bias) + ')</td>' +
+          '<td><strong><code>' + esc(n.qt_ms.mae) + ' ms</code></strong> (bias ' + esc(n.qt_ms.signed_bias) + ')</td></tr>'
+        );
+      });
+    }
+    var wQt = (ludb.heldout_test_worst_5_cases && ludb.heldout_test_worst_5_cases.qt_vs_12lead_median) || [];
+    var worstNote = wQt.length
+      ? "Worst held-out QT outlier (honestly preserved): LUDB #" + wQt[0].ludb_id + " (" + wQt[0].rhythm + ", GT " + wQt[0].gt_12lead_median_qt_ms + " ms vs pred " + wQt[0].pred_v17_500hz_qt_ms + " ms, err " + wQt[0].abs_err_ms + " ms)."
+      : "";
+    r3Wrap.innerHTML =
+      '<div class="verdict-box pass" style="margin-bottom:8px;">' +
+      '<span class="badge pass">CPIC 100.0%: ' + Number(r3hm.cpic_full_diplotype_entries_bundled || 21813).toLocaleString() + ' OFFICIAL DIPLOTYPES (CYP2C19/SLCO1B1/DPYD/CYP2D6)</span>' +
+      '<span class="badge blue">LUDB v1.0.1: N=' + esc(ludb.total_records) + ' (Strict Held-Out 101–200)</span>' +
+      '<span class="badge warn">NON-DIAGNOSTIC RESEARCH ONLY · NOT A MEDICAL DEVICE</span>' +
+      '<p style="margin:6px 0 0;">' + esc(worstNote) + '</p></div>' +
+      '<table><thead><tr><th>Held-Out Test Reference (LUDB 101–200, Untouched)</th><th>v1.6.0 Raw QRS MAE</th><th>v1.7.0 AHA 0.05Hz QRS MAE</th><th>v1.6.0 Raw QT MAE</th><th>v1.7.0 AHA 0.05Hz QT MAE</th></tr></thead><tbody>' + rowsL.join("") + '</tbody></table>';
   }
 
   if (DATA.author) {

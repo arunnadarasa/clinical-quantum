@@ -1,4 +1,4 @@
-name: "Clinical Quantum CI: Dual-Seed Python, Rust, Katas & Privacy Audit"
+name: "Clinical Quantum CI: Dual-Seed Python, Rust, External QCEC/SDKs & Lean 4"
 
 on:
   push:
@@ -60,4 +60,45 @@ jobs:
           python3 scripts/eval_medgemma2_antiregression.py --backend mock_oracle --limit-per-track 12
           python3 scripts/train_medgemma2_grpo_hf_jobs.py --dry-run-config
           clinical-quantum sde-gate qrattle_kernels/valid qrattle_kernels/sensing --sarif-out /tmp/sde.sarif.json
-          python3 scripts/build_qrattle_vsix.py --out /tmp/clinical-quantum-qrattle-1.3.0.vsix
+          python3 scripts/build_qrattle_vsix.py --out /tmp/clinical-quantum-qrattle-1.7.0.vsix
+
+  external-sdk-qcec-pyzx-and-lean4:
+    name: "External Verification: Live MQT QCEC (>8q), PyZX, Guppy/HUGR/Selene/Qiskit/PyTKET & Lean 4"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Set up Python 3.12"
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: "Install clinical-quantum with live external verifiers & quantum SDKs"
+        run: |
+          pip install -e ".[dev,verify]"
+          pip install "guppylang>=1.3.0" "hugr>=0.18.8" "selene-sim>=0.3.8" qiskit qiskit-qasm3-import pytket
+      - name: "Run LIVE external MQT QCEC (>8q DD) + PyZX + Guppy/HUGR/Selene/Qiskit/PyTKET checks"
+        run: |
+          python3 -c '
+          import clinical_quantum as cq
+          ext = cq.run_external_qcec_and_pyzx_suite(live_only=True)
+          assert ext["live_executed"] is True and ext["replayed_from_sealed_receipt"] is False
+          assert ext["all_external_checks_passed"] is True
+          assert ext["pyzx_t_reduction"]["t_count_before"] == 12 and ext["pyzx_t_reduction"]["t_count_after"] == 4
+          tri = cq.run_proof_triad_suite(live_sdk=True)
+          assert tri["replayed_from_sealed_receipt"] is False
+          assert tri["empirical_20_class_totals"]["qrattle"] == 20
+          ir = cq.run_50_kernel_ir_roundtrip_suite(live_sdk=True)
+          assert ir["replayed_from_sealed_receipt"] is False
+          assert ir["all_50_roundtrip_verified"] is True and ir["openqasm3_passed"] == 50 and ir["hugr_passed"] == 50
+          print("LIVE_EXTERNAL_CI_OK:", ext["mqt_qcec_version"], ext["pyzx_version"])
+          '
+      - name: "Install Lean 4 (elan) & compile all 6 formal/*.lean modules (82 theorems, 0 sorry)"
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain stable
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          clinical-quantum proofs
+          for f in formal/ClinicalQuantumMiddleware.lean formal/FormalGenCQ.lean formal/QRattleV2.lean formal/QRattleOperationalSemantics.lean formal/QRattleQuantumSensing.lean formal/ClinicalCognitionL9.lean; do
+            echo "Compiling $f"
+            lean "$f"
+          done

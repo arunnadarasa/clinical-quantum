@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Clinical Quantum® v1.6.0: Open-Source NHS Clinical Quantum Middleware, Rung-3 Public De-Identified Biomedical & Quantum-Sensing Verification, Layer-9 ACCORD/Monotonic CONCORD Governance, MedGemma 2 + Q-Rattle RLVR & Class-41 Academy"
+title: "Clinical Quantum® v1.7.0: Open-Source NHS Clinical Quantum Middleware, PhysioNet LUDB 200-ECG & 21,813-Diplotype CPIC Verification, Live External MQT QCEC/PyZX, Layer-9 ACCORD/Monotonic CONCORD Governance & Class-41 Academy"
 message: "If you use Clinical Quantum®, OpenMedQ-MW, Q-Rattle 2.3, QRB-125, Rung-3 Public De-Identified Data Verification, Layer-9 Monotonic CONCORD, or the MedGemma 2 + Q-Rattle RLVR dataset in academic research, NHS clinical governance, or AI4Quantum benchmarking, please cite this software."
 type: software
 authors:
@@ -9,7 +9,7 @@ authors:
 repository-code: "https://github.com/arunnadarasa/clinical-quantum"
 url: "https://arunnadarasa.github.io/clinical-quantum/"
 license: Apache-2.0
-version: "1.6.0"
+version: "1.7.0"
 date-released: "2026-12-24"
 keywords:
   - clinical-quantum
@@ -27,15 +27,18 @@ keywords:
   - rlvr
   - mcp
 abstract: >-
-  Clinical Quantum® v1.6.0 is an open-source, vendor-neutral Python + 0-crate Rust + Q-Rattle 2.3
+  Clinical Quantum® v1.7.0 is an open-source, vendor-neutral Python + 0-crate Rust + Q-Rattle 2.3
   + Lean 4 clinical-quantum safety middleware, verified 13-language compiler, Day-1 NHS quantum
   sensing biophysical simulation & public-dataset verification suite, and composable 125-task
   benchmark (QRB-125 = frozen QRB-100 + QRB-Sense-25). Across 6 Lean 4 files it contains 82
   machine-checked theorem declarations on abstract formal models (0 lemmas, 0 sorry, 0 custom
-  axioms), internal Python-vs-Rust 125/125 dual-implementation parity, explicit provenance tagging
-  separating live execution from sealed-receipt replay, strict CPIC drug-gene matching with
-  4-way clinical dispositions, and explicit cost disclosure ($0.00 local offline verification;
-  ~$4.42 separate paid Modal A100-80GB AI training experiments whose 0/5 runs were blocked by
-  the external MedCalc-Bench-Verified anti-regression gate). No quantum advantage is demonstrated,
-  this software is not a medical device, zero identifiable patient data or live NHS patient systems
-  are accessed, and all 6 NHS DCB0129 hazards remain strictly OPEN.
+  axioms), live external TUM MQT QCEC decision-diagram equivalence up to 16 qubits + PyZX
+  ZX-calculus T-reduction (12 -> 4 T gates), 100.0% (21,813 / 21,813) official CC0 CPIC API v1
+  gene-specific diplotype tables across CYP2C19/SLCO1B1/DPYD/CYP2D6, PhysioNet LUDB v1.0.1
+  (N=200) millisecond ECG fiducial validation with strict dev (1-100) / untouched held-out test
+  (101-200) split, internal Python-vs-Rust 125/125 parity, explicit provenance tagging separating
+  live execution from sealed-receipt replay, and explicit cost disclosure ($0.00 local offline
+  verification; ~$4.42 separate paid Modal A100-80GB AI training experiments whose 0/5 runs were
+  blocked by the external MedCalc-Bench-Verified anti-regression gate). No quantum advantage is
+  demonstrated, this software is not a medical device, zero identifiable patient data or live NHS
+  patient systems are accessed, and all 6 NHS DCB0129 hazards remain strictly OPEN.

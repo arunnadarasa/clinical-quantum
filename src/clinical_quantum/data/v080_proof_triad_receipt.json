@@ -1,6 +1,7 @@
 {
-  "suite": "Clinical Quantum v0.8.0 POPL + Quantum-Journal Proof Triad",
+  "suite": "Clinical Quantum v1.6.0 Proof Triad (80-Run Empirical Audit + CPTP + Selene Crossover)",
   "live_executed": true,
+  "replayed_from_sealed_receipt": false,
   "total_live_compiler_executions": 80,
   "empirical_20_class_totals": {
     "qrattle": 20,
@@ -20,7 +21,7 @@
       "guppy": {
         "caught": true,
         "verdict": "REJECTED_BY_COMPILER",
-        "diagnostic": "GuppyError: Error: Copy violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmp91o_bund/emp_probe_1.py:8:6)"
+        "diagnostic": "GuppyError: Error: Copy violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpwwjn2djg/emp_probe_1.py:8:6)"
       },
       "qiskit": {
         "caught": false,
@@ -44,7 +45,7 @@
       "guppy": {
         "caught": true,
         "verdict": "REJECTED_BY_COMPILER",
-        "diagnostic": "GuppyError: Error: Drop violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpzve6n1i7/emp_probe_2.py:6:7)"
+        "diagnostic": "GuppyError: Error: Drop violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpni0li7tt/emp_probe_2.py:6:7)"
       },
       "qiskit": {
         "caught": false,
@@ -332,7 +333,7 @@
       "guppy": {
         "caught": true,
         "verdict": "REJECTED_BY_COMPILER",
-        "diagnostic": "GuppyError: Error: Copy violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmps734zmj7/emp_probe_14.py:7:10)"
+        "diagnostic": "GuppyError: Error: Copy violation (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpali0_mbc/emp_probe_14.py:7:10)"
       },
       "qiskit": {
         "caught": true,
@@ -380,7 +381,7 @@
       "guppy": {
         "caught": true,
         "verdict": "REJECTED_BY_COMPILER",
-        "diagnostic": "BypassOverloadError: Error: Unsupported output value type (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpk6z0dxdq/emp_probe_16.py:6:23)"
+        "diagnostic": "BypassOverloadError: Error: Unsupported output value type (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpdckvrq2_/emp_probe_16.py:6:23)"
       },
       "qiskit": {
         "caught": false,
@@ -452,7 +453,7 @@
       "guppy": {
         "caught": true,
         "verdict": "REJECTED_BY_COMPILER",
-        "diagnostic": "GuppyError: Error: Not owned (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmpk0o1ak77/emp_probe_19.py:9:30)"
+        "diagnostic": "GuppyError: Error: Not owned (at /var/folders/sx/l8swj2xj6t597d059qmt6vj80000gp/T/tmp6vctjk2p/emp_probe_19.py:9:30)"
       },
       "qiskit": {
         "caught": true,
@@ -726,7 +727,25 @@
     "closed_kernel_zero_leak_and_noninterference",
     "flagship_gp_smr_and_folded_verified"
   ],
-  "lean4_total_core_theorems_repo": 56,
+  "lean4_total_core_theorems_repo": 82,
+  "verification_provenance": {
+    "execution_mode": "LIVE_EXECUTED",
+    "producing_command": "clinical-quantum proof-triad --live-sdk",
+    "dependencies": [
+      "q-rattlec",
+      "guppylang=True",
+      "selene_sim=True",
+      "qiskit=True",
+      "pytket=True"
+    ],
+    "input_provenance": "20 adversarial probes (E001-E020) across installed compilers",
+    "settings": {
+      "live_sdk_flag": true
+    },
+    "actual_execution_path": "live_all_4_compilers",
+    "verification_boundary": "Fresh execution against whichever compilers are installed in this Python environment.",
+    "cost_basis_usd": 0.0
+  },
   "proof_triad_sha256": "feb06e0b635cb1752bd0390dd1ca645dd6eced5d7f426d4ac331448f017fdb53",
   "unconditional_bqp_advantage": false,
   "simulation_only": true,

@@ -215,8 +215,9 @@
         <div id="mw-kpis" class="grid-4"></div>
         <h3>8/8 Adversarial Middleware Safety Checks</h3>
         <div id="mw-cases-wrap" class="table-wrap"></div>
-        <h3>4/4 Formal Circuit Equivalence Verification (Silent Compiler Bug Catch)</h3>
+        <h3>4/4 Core Circuit Equivalence + Live External <code>MQT QCEC</code> (<code>12q</code>/<code>16q</code> DD) &amp; <code>PyZX</code> (<code>12→4</code> T-Gates)</h3>
         <div id="qcec-wrap" class="table-wrap"></div>
+        <div id="ext-qcec-wrap" class="table-wrap" style="margin-top: 10px;"></div>
         <h3>Virtual Error Cancellation (VEC · <code>arXiv:2610.12400v2</code> · 0 Extra Qubits · 1/F Scaling)</h3>
         <div id="vec-summary-box"></div>
         <div id="vec-wrap" class="table-wrap" style="margin-top: 8px;"></div>
@@ -735,6 +736,14 @@ clinical-quantum mcp</pre>
         <div id="mc-calc-output" style="margin-top: 10px;"></div>
         <h4 style="margin-top: 14px;">5-Track Apache-2.0 Hugging Face Dataset Breakdown (<code>socialprescribing/clinical-quantum-qrattle-medgemma2</code>)</h4>
         <div id="mg-dataset-wrap" class="table-wrap" style="margin-top: 8px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>3. Rung-3 Public De-Identified Validation: PhysioNet <code>LUDB v1.0.1</code> (<code>N=200</code> ms Fiducials) &amp; <code>21,813</code> Official CPIC Diplotypes (<code>v1.7.0</code>)</h3>
+        <p class="sub">
+          Independent millisecond cardiologist-annotated ECG benchmark (strict <code>dev 1–100</code> / untouched held-out <code>test 101–200</code> split; raw <code>v1.6.0</code> negative bias and worst-5 held-out failure cases openly preserved) alongside <strong>100.0% (<code>21,813 / 21,813</code>) official CC0 CPIC API v1 diplotype tables</strong>. Non-diagnostic research only; not a medical device.
+        </p>
+        <div id="rung3-ludb-cpic-wrap" class="table-wrap"></div>
       </div>
     </section>
 

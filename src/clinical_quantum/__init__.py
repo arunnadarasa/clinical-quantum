@@ -163,6 +163,8 @@ from clinical_quantum.recipes import (
 )
 from clinical_quantum.rung3_real_data import (
     evaluate_cpic_pgx_l9_guardrail,
+    load_cpic_full_diplotype_table,
+    load_ludb_fiducial_benchmark_receipt,
     load_rung3_real_data_receipt,
     run_python_ecg_waveform_ruler,
     summarize_rung3_real_data_suite,
@@ -183,6 +185,7 @@ from clinical_quantum.sdk_hygiene_and_qcec import (
     RENAMED_QUANTUM_PACKAGES,
     VERIFIED_COMPANION_SDKS,
     audit_sdk_hygiene,
+    run_external_qcec_and_pyzx_suite,
     run_local_qcec_verification_suite,
     summarize_sdk_hygiene_catalog,
     verify_clinical_circuit_equivalence,
@@ -316,6 +319,8 @@ __all__ = [
     "format_qrattle_source",
     "generate_reproducible_paper_tables",
     "lint_qrattle_paths",
+    "load_cpic_full_diplotype_table",
+    "load_ludb_fiducial_benchmark_receipt",
     "load_rung3_real_data_receipt",
     "make_verification_provenance",
     "migrate_legacy_guppy_v0_to_qrattle",
@@ -326,6 +331,7 @@ __all__ = [
     "run_all_recipes_via_middleware",
     "run_compositional_mutations",
     "run_day1_sensing_biophysics_suite",
+    "run_external_qcec_and_pyzx_suite",
     "run_fast_entanglement_spectroscopy_probe",
     "run_fetal_mcg_biophysical_separation",
     "run_formalgen_cq_suite",

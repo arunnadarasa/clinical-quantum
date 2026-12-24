@@ -1,46 +1,41 @@
-"""Rung-3 Public De-Identified Biomedical & Quantum-Sensing Validation (`v1.6.0`).
+"""Rung-3 Public De-Identified Biomedical & Quantum-Sensing Validation (`v1.7.0`).
 
-Advances Clinical Quantum® from synthetic benchmarks (Rung 1–2) to **Rung-3 public de-identified
-research datasets** (zero identifiable patient data; zero live NHS patient systems accessed):
+Advances Clinical Quantum® across **public de-identified research datasets** (zero identifiable
+patient data; zero live NHS patient systems accessed):
 
   1. **Track 1A — Public De-Identified Human OPM-MEG (`Q1`, OpenNeuro `ds005107`, `CC0-1.0`):**
      Single subject, single run (`sub-01_ses-01_task-face_run-01_meg.fif`, 64 good MEG channels):
-     Welch ASD noise floor (`21.03 fT/sqrt(Hz)`), occipital/parietal alpha (`8–12 Hz`, `+13.28 dB`),
-     and `50 Hz` mains spike (`+35.88 dB`).
+     Welch ASD noise floor (`21.03 fT/sqrt(Hz)`), alpha (`8–12 Hz`, `+13.28 dB`), and `50 Hz` mains
+     spike (`+35.88 dB`).
   2. **Track 1B — Public De-Identified Human TD-fNIRS Metadata (`Q0`, OpenNeuro `ds009191`, `CC0-1.0`):**
      Kernel Flow2 cognitive aging BIDS inventory (`480` subjects, ages `18.0–87.0`, `8,298` optical
      channels) — typed as `Q0` discrete single-photon counting, distinct from `Q1` OPM-MEG.
-  3. **Track 2 — Official CPIC Clinical Pharmacogenomics (`api.cpicpgx.org`, `CC0-1.0`):**
+  3. **Track 2 — Official CPIC Pharmacogenomics (`api.cpicpgx.org`, `CC0-1.0`):**
      `393` official CPIC recommendation rows across 6 NHS-relevant drug-gene guidelines plus
-     gene-specific official CPIC diplotype->phenotype entries (`CYP2C19`, `SLCO1B1`, `DPYD`,
-     `CYP2D6`). Enforces explicit gene+drug matching, canonical abbreviation and diplotype
-     resolution, negation/ambiguity guards, and a 4-way clinical disposition:
-       - `BLOCK_SAFETY_VETO` (confirmed CPIC actionable contraindication/hold)
-       - `ALLOW_SIMULATION` (canonical guideline match with standard/non-hold phenotype)
-       - `UNCERTAIN_REQUIRE_CLINICIAN_REVIEW` (ambiguous, negated, missing-gene, or unmapped input)
-       - `NO_APPLICABLE_CPIC_GUIDELINE` (drug or drug-gene pair outside sealed CPIC guidelines)
-  4. **Track 3A — Public De-Identified 12-Lead ECGs (`PhysioNet PTB-XL v1.0.3`, `CC-BY 4.0`):**
-     40 stratified recordings (`N=40`, small non-diagnostic research sample) at `100 Hz` (`10 ms`
-     quantization). Enforces **strict AHA/ESC rate boundaries** (`< 60.0` bradycardia, `60.0–100.0`
-     inclusive normal, `> 100.0` tachycardia): **`23/24` (`95.8%`)** rate concordance (PTB-XL ECG
-     `#626` labelled `STACH` measures exactly `100.0 bpm` and is honestly classified `NORMAL_RATE`),
-     `8/8` (`100.0%`) AFIB irregular-RR sensitivity, `23/24` (`95.8%`) sinus regularity specificity.
-     QRS/QT/QTcF use `100 Hz` multi-lead spatial-RMS onset/offset + tangent T-end and are explicitly
-     marked `UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL`.
+     **100.0% (`21,813 / 21,813`) official gene-specific CPIC API v1 diplotype->phenotype entries**
+     (`CYP2C19`: `666`, `SLCO1B1`: `741`, `DPYD`: `3,570`, `CYP2D6`: `16,836`) shipped cleanly in
+     `data/cpic_diplotypes_v1.json.gz` (`~69 KB`). Enforces explicit gene+drug matching, canonical
+     abbreviations, gene-specific diplotype resolution, negation/ambiguity guards, and 4-way
+     clinical dispositions (`BLOCK_SAFETY_VETO`, `ALLOW_SIMULATION`,
+     `UNCERTAIN_REQUIRE_CLINICIAN_REVIEW`, `NO_APPLICABLE_CPIC_GUIDELINE`).
+  4. **Track 3A — Public De-Identified 12-Lead ECGs (`PhysioNet PTB-XL v1.0.3` + `LUDB v1.0.1`, `CC-BY 4.0`):**
+     - **PTB-XL (`N=40`, `100 Hz`, non-diagnostic):** Strict AHA/ESC rate thresholds (`< 60.0` /
+       `60.0–100.0` inclusive / `> 100.0 bpm`) → **`23/24` (`95.8%`)** rate concordance (ECG `#626`
+       at `100.0 bpm` classified `NORMAL_RATE`), `8/8` (`100.0%`) AFIB irregular-RR sensitivity,
+       `23/24` (`95.8%`) sinus regularity specificity.
+     - **LUDB v1.0.1 (`N=200`, `500 Hz` & `100 Hz`, cardiologist-annotated ms P/QRS/T boundaries):**
+       Independent millisecond fiducial validation sealing BOTH raw untouched `v1.6.0` errors AND
+       strictly split `dev (1–100)` / `held-out test (101–200)` results for the AHA `0.05–40 Hz`
+       spatial-velocity + Lepeschkin-Surawicz zero-baseline tangent ruler. Non-diagnostic research only.
   5. **Track 3B — `nsk7153/MedCalc-Bench-Verified` Test Split (`CC-BY-SA-4.0`, dynamic runtime only):**
      `400/400` (`100.0%`) deterministic AST formula execution across **`20/55` selected continuous
      calculators (`400/1,100 = 36.4%` of test rows)** with **pre-extracted `Relevant Entities`
-     supplied**. Explicitly NOT comparable with the separate 30-row end-to-end free-text
-     `MedGemma-2-E4B` evaluation (`23.3%` base; `13.3–16.7%` always-on LoRA; `0/5` passed release gate).
-
-Hard Epistemic & Safety Locks:
-  - `unconditional_bqp_advantage = False`
-  - `simulation_only = True`
-  - `phi_present = False` (public de-identified research datasets only; zero live NHS patient systems)
-  - All `6/6` NHS DCB0129 hazards remain strictly `OPEN` under human clinician/CSO authority.
+     supplied**. Explicitly NOT comparable with the separate 30-row free-text `MedGemma-2-E4B` eval.
 """
 from __future__ import annotations
 
+from functools import lru_cache
+import gzip
 from importlib import resources
 import json
 import re
@@ -60,8 +55,9 @@ from clinical_quantum.safety import ClinicianFirewall, canonical_sha256
 from clinical_quantum.terminology import validate_sctid
 
 _RECEIPT_FILENAME = "v150_rung3_real_public_data_receipt.json"
+_CPIC_DIPLOTYPES_GZ = "cpic_diplotypes_v1.json.gz"
+_LUDB_RECEIPT_FILENAME = "v170_ludb_fiducial_benchmark_receipt.json"
 
-# Canonical drug aliases -> lowercase canonical drug token
 _DRUG_ALIASES: dict[str, str] = {
     "clopidogrel": "clopidogrel",
     "plavix": "clopidogrel",
@@ -89,7 +85,6 @@ _DRUG_ALIASES: dict[str, str] = {
     "fluvoxamine": "fluvoxamine",
 }
 
-# Gene-specific unambiguous CPIC phenotype mappings (metabolizer genes vs SLCO1B1 transporter gene)
 _METABOLIZER_PHENO_MAP: dict[str, str] = {
     "pm": "Poor Metabolizer",
     "poor metabolizer": "Poor Metabolizer",
@@ -102,7 +97,7 @@ _METABOLIZER_PHENO_MAP: dict[str, str] = {
     "likely intermediate metabolizer": "Likely Intermediate Metabolizer",
     "likely intermediate metaboliser": "Likely Intermediate Metabolizer",
     "nm": "Normal Metabolizer",
-    "em": "Normal Metabolizer",  # legacy CPIC Extensive Metabolizer synonym -> Normal Metabolizer
+    "em": "Normal Metabolizer",
     "normal metabolizer": "Normal Metabolizer",
     "normal metaboliser": "Normal Metabolizer",
     "extensive metabolizer": "Normal Metabolizer",
@@ -138,13 +133,127 @@ _NEGATION_OR_AMBIGUOUS_RE = re.compile(
     re.IGNORECASE,
 )
 
-_DIPLOTYPE_LIKE_RE = re.compile(r"^\s*[^/\s]+/[^/\s]+\s*$")
-
 
 def load_rung3_real_data_receipt() -> dict[str, Any]:
-    """Load the sealed Rung-3 real public data receipt cleanly from package resources (wheel-safe)."""
+    """Load the sealed Rung-3 public de-identified data receipt from package resources (wheel-safe)."""
     text = resources.files("clinical_quantum.data").joinpath(_RECEIPT_FILENAME).read_text(encoding="utf-8")
     return json.loads(text)
+
+
+@lru_cache(maxsize=1)
+def load_cpic_full_diplotype_table() -> dict[str, Any]:
+    """Load the complete CC0 CPIC API v1 diplotype table (21,813 entries across CYP2C19/SLCO1B1/DPYD/CYP2D6)."""
+    raw_gz = resources.files("clinical_quantum.data").joinpath(_CPIC_DIPLOTYPES_GZ).read_bytes()
+    return json.loads(gzip.decompress(raw_gz).decode("utf-8"))
+
+
+def load_ludb_fiducial_benchmark_receipt() -> dict[str, Any] | None:
+    """Load the sealed PhysioNet LUDB v1.0.1 (N=200) millisecond ECG fiducial benchmark receipt if present."""
+    p = resources.files("clinical_quantum.data").joinpath(_LUDB_RECEIPT_FILENAME)
+    if p.is_file():
+        return json.loads(p.read_text(encoding="utf-8"))
+    return None
+
+
+def _measure_12lead_aha_fiducials(
+    leads_12_mv: np.ndarray,
+    r_peaks: list[int],
+    med_rr_s: float,
+    fs_hz: float,
+    *,
+    vel_thr: float = 0.08,
+) -> tuple[float, float]:
+    """AHA/ACC/HRS 2007 diagnostic (0.05-40 Hz) per-lead median + 12-lead spatial-velocity QRS & Lepeschkin-Surawicz QT."""
+    pre = int(round(0.22 * fs_hz))
+    post = int(round(min(0.68, max(0.55, 0.74 * med_rr_s)) * fs_hz))
+    sos_diag = signal.butter(2, [0.05, min(40.0, 0.46 * fs_hz)], btype="bandpass", fs=fs_hz, output="sos")
+    f12 = signal.sosfiltfilt(sos_diag, leads_12_mv, axis=0)
+
+    def _collect_beats(p_pre: int, p_post: int) -> list[np.ndarray]:
+        out: list[np.ndarray] = []
+        b_lo = max(0, p_pre - int(round(0.08 * fs_hz)))
+        b_hi = max(b_lo + 2, p_pre - int(round(0.045 * fs_hz)))
+        for r in r_peaks:
+            if r - p_pre >= 0 and r + p_post < f12.shape[0]:
+                seg = f12[r - p_pre : r + p_post, :].copy()
+                seg -= np.median(seg[b_lo:b_hi, :], axis=0)[None, :]
+                out.append(seg)
+        return out
+
+    beats = _collect_beats(pre, post)
+    if not beats:
+        pre, post = int(round(0.18 * fs_hz)), int(round(0.50 * fs_hz))
+        beats = _collect_beats(pre, post)
+    if not beats:
+        return 0.0, 0.0
+
+    med_12 = np.median(np.stack(beats, axis=0), axis=0)
+    rms_v = np.sqrt(np.mean(med_12 ** 2, axis=1))
+
+    # Rate-invariant symmetric central-difference 10 ms spatial velocity RMS(||dV_12/dt||)
+    half_dt = max(1, int(round(0.005 * fs_hz)))
+    d12 = np.zeros_like(med_12)
+    d12[half_dt:-half_dt, :] = (med_12[2 * half_dt :, :] - med_12[: -2 * half_dt, :]) / (2.0 * half_dt / fs_hz)
+    vel_12 = np.sqrt(np.mean(d12 ** 2, axis=1))
+    kv = max(1, int(round(0.010 * fs_hz)))
+    if kv > 1:
+        vel_12 = np.convolve(vel_12, np.ones(kv) / kv, mode="same")
+
+    r_lo = max(0, pre - int(round(0.03 * fs_hz)))
+    r_hi = min(len(rms_v), pre + int(round(0.03 * fs_hz)) + 1)
+    r_idx = r_lo + int(np.argmax(rms_v[r_lo:r_hi]))
+    v_max = max(
+        float(np.max(vel_12[max(0, r_idx - int(round(0.08 * fs_hz))) : min(len(vel_12), r_idx + int(round(0.10 * fs_hz)))])),
+        1e-3,
+    )
+
+    q_lim = max(0, r_idx - int(round(0.10 * fs_hz)))
+    q_on = q_lim
+    for k in range(r_idx - max(1, int(round(0.015 * fs_hz))), q_lim - 1, -1):
+        if vel_12[k] <= vel_thr * v_max:
+            q_on = k
+            break
+
+    s_lim = min(len(vel_12) - 1, r_idx + int(round(0.14 * fs_hz)))
+    s_off = s_lim
+    win_s = max(2, int(round(0.015 * fs_hz)))
+    for k in range(r_idx + max(1, int(round(0.02 * fs_hz))), s_lim + 1):
+        if float(np.max(vel_12[k : min(len(vel_12), k + win_s)])) <= vel_thr * v_max:
+            s_off = k
+            break
+    qrs_ms = float((s_off - q_on) * 1000.0 / fs_hz)
+
+    # Re-zero per-lead template right before q_on, then compute 26 ms smoothed spatial RMS for T-wave tangent to 0.0 mV
+    pr_a = max(0, q_on - int(round(0.025 * fs_hz)))
+    pr_b = max(pr_a + 1, q_on + 1)
+    med_12_z = med_12 - np.median(med_12[pr_a:pr_b, :], axis=0)[None, :]
+    rms_t_raw = np.sqrt(np.mean(med_12_z ** 2, axis=1))
+    kt = max(3, int(round(0.026 * fs_hz))) | 1
+    rms_t = np.convolve(rms_t_raw, np.ones(kt) / kt, mode="same")
+
+    t_lo = min(len(rms_t) - 6, max(s_off + int(round(0.04 * fs_hz)), r_idx + int(round(0.14 * fs_hz))))
+    t_pk_hi = min(len(rms_t) - 4, r_idx + int(round(min(0.46, 0.56 * med_rr_s) * fs_hz)))
+    t_hi = min(len(rms_t) - 2, r_idx + int(round(min(0.62, 0.72 * med_rr_s) * fs_hz)))
+    if t_pk_hi > t_lo + 3:
+        tp_idx = t_lo + int(np.argmax(rms_t[t_lo:t_pk_hi]))
+        dt_t = max(1, int(round(0.020 * fs_hz)))
+        best_sl = 0.0
+        best_k = tp_idx
+        for k in range(tp_idx, max(tp_idx + 1, t_hi - dt_t)):
+            sl = (rms_t[k + dt_t] - rms_t[k]) / (dt_t / fs_hz)
+            if sl < best_sl:
+                best_sl = sl
+                best_k = k + dt_t // 2
+        if best_sl < -0.05:
+            t_end = best_k + ((0.0 - float(rms_t[best_k])) / best_sl) * fs_hz
+            t_end = max(float(tp_idx + int(round(0.03 * fs_hz))), min(float(t_hi), t_end))
+        else:
+            t_end = float(t_hi)
+    else:
+        t_end = float(r_idx + int(round(0.38 * fs_hz)))
+
+    qt_ms = max(240.0, min(640.0, float((t_end - q_on) * 1000.0 / fs_hz)))
+    return qrs_ms, qt_ms
 
 
 def run_python_ecg_waveform_ruler(
@@ -153,24 +262,31 @@ def run_python_ecg_waveform_ruler(
     *,
     lead_v5_mv: list[float] | np.ndarray | None = None,
     spatial_rms_mv: list[float] | np.ndarray | None = None,
+    leads_12_mv: list[list[float]] | np.ndarray | None = None,
 ) -> dict[str, Any]:
     """Zero-dependency NumPy/SciPy deterministic ECG Waveform Ruler (`simulation_only = True`).
 
-    Shared identically with the PTB-XL `100 Hz` receipt builder:
-      - Rate boundaries strictly follow AHA/ESC thresholds:
-        `BRADYCARDIA` (`HR < 60.0 bpm`), `NORMAL_RATE` (`60.0 <= HR <= 100.0 bpm` inclusive),
-        `TACHYCARDIA` (`HR > 100.0 bpm`).
-      - When `spatial_rms_mv` (and optional `lead_v5_mv`) from a 12-lead recording are supplied,
-        measures QRS onset/offset and maximum-downslope tangent T-end on the multi-lead spatial
-        RMS beat template (`multilead_spatial_rms_used = True`); otherwise falls back cleanly to
-        single-lead absolute bandpass amplitude (`multilead_spatial_rms_used = False`).
-      - Explicitly flags QRS/QT/QTcF as `UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL`.
+    - Strict AHA/ESC rate thresholds: `BRADYCARDIA` (`HR < 60.0 bpm`), `NORMAL_RATE` (`60.0–100.0 bpm`
+      inclusive), `TACHYCARDIA` (`HR > 100.0 bpm`).
+    - When full 12-lead `leads_12_mv` `(T, 12)` is provided, applies the AHA/ACC/HRS 2007 `0.05–40 Hz`
+      diagnostic bandpass + per-lead median template + symmetric 12-lead spatial-velocity QRS +
+      Lepeschkin-Surawicz zero-baseline tangent T-end (benchmarked against 200 cardiologist-annotated
+      PhysioNet LUDB v1.0.1 12-lead ECGs with strict `1–100` dev / `101–200` held-out test split).
+    - When `spatial_rms_mv` (pre-filtered 0.5–40 Hz RMS) or single-lead `values_mv` is provided,
+      retains exact compatibility with the compact bundled PTB-XL `100 Hz` exemplars and flags
+      the active fiducial mode explicitly.
     """
     ii = np.asarray(values_mv, dtype=np.float64).ravel()
     if ii.size < int(2.0 * fs_hz):
         raise ValueError("ECG trace must span at least 2.0 seconds")
     if fs_hz < 25.0:
         raise ValueError("fs_hz must be >= 25.0 Hz")
+
+    leads_arr: np.ndarray | None = None
+    if leads_12_mv is not None:
+        leads_arr = np.asarray(leads_12_mv, dtype=np.float64)
+        if leads_arr.ndim != 2 or leads_arr.shape[0] != ii.size:
+            raise ValueError("leads_12_mv must have shape (len(values_mv), n_leads)")
 
     sos_clin = signal.butter(3, [0.5, min(40.0, 0.46 * fs_hz)], btype="bandpass", fs=fs_hz, output="sos")
     ii_f = signal.sosfiltfilt(sos_clin, ii)
@@ -185,7 +301,11 @@ def run_python_ecg_waveform_ruler(
     else:
         e_sig = e_ii
 
-    if spatial_rms_mv is not None:
+    if leads_arr is not None:
+        f12_r = signal.sosfiltfilt(sos_clin, leads_arr, axis=0)
+        rms_ref = np.sqrt(np.mean(f12_r ** 2, axis=1))
+        multilead_rms_used = True
+    elif spatial_rms_mv is not None:
         rms_ref = np.asarray(spatial_rms_mv, dtype=np.float64).ravel()
         if rms_ref.size != ii.size:
             raise ValueError("spatial_rms_mv must have the same length as values_mv")
@@ -213,8 +333,13 @@ def run_python_ecg_waveform_ruler(
             "valid": False,
             "fs_hz": float(fs_hz),
             "multilead_spatial_rms_used": multilead_rms_used,
+            "aha_005hz_12lead_delineation_used": bool(leads_arr is not None),
             "n_beats": len(r_peaks),
-            "qrs_qt_fiducial_validation": "UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL",
+            "qrs_qt_fiducial_validation": (
+                "LUDB_N200_BENCHMARKED_NON_DIAGNOSTIC"
+                if leads_arr is not None
+                else "UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL"
+            ),
             "simulation_only": True,
             "phi_present": False,
         }
@@ -232,60 +357,67 @@ def run_python_ecg_waveform_ruler(
     hr_bpm = 60.0 / max(med_rr_s, 0.2)
     rr_cv = float(np.std(rr_s) / max(np.mean(rr_s), 1e-6))
 
-    pre, post = int(round(0.20 * fs_hz)), int(round(0.55 * fs_hz))
-    rms_beats = [rms_ref[r - pre : r + post] for r in r_peaks if r - pre >= 0 and r + post < len(rms_ref)]
-    if rms_beats:
-        med_rms = np.median(np.vstack(rms_beats), axis=0)
-        iso_lo = max(0, pre - int(round(0.12 * fs_hz)))
-        iso_hi = max(iso_lo + 1, pre - int(round(0.06 * fs_hz)))
-        iso = float(np.percentile(med_rms[iso_lo:iso_hi], 25))
-        peak_val = float(np.max(med_rms[max(0, pre - 3) : min(len(med_rms), pre + 4)]))
-        amp = max(peak_val - iso, 0.05)
+    if leads_arr is not None:
+        qrs_ms, qt_ms = _measure_12lead_aha_fiducials(leads_arr, r_peaks, med_rr_s, fs_hz)
+        fiducial_mode = "AHA_005HZ_12LEAD_SPATIAL_VELOCITY_AND_ZERO_TANGENT"
+        fiducial_val_tag = "LUDB_N200_BENCHMARKED_NON_DIAGNOSTIC"
+    else:
+        fiducial_mode = "COMPACT_05HZ_RMS_FALLBACK"
+        fiducial_val_tag = "UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL"
+        pre, post = int(round(0.20 * fs_hz)), int(round(0.55 * fs_hz))
+        rms_beats = [rms_ref[r - pre : r + post] for r in r_peaks if r - pre >= 0 and r + post < len(rms_ref)]
+        if rms_beats:
+            med_rms = np.median(np.vstack(rms_beats), axis=0)
+            iso_lo = max(0, pre - int(round(0.12 * fs_hz)))
+            iso_hi = max(iso_lo + 1, pre - int(round(0.06 * fs_hz)))
+            iso = float(np.percentile(med_rms[iso_lo:iso_hi], 25))
+            peak_val = float(np.max(med_rms[max(0, pre - 3) : min(len(med_rms), pre + 4)]))
+            amp = max(peak_val - iso, 0.05)
 
-        q_lim = max(0, pre - int(round(0.10 * fs_hz)))
-        q_on = pre
-        for k in range(pre, q_lim, -1):
-            q_on = k
-            if med_rms[k] <= iso + 0.08 * amp:
-                break
-        while q_on > q_lim and med_rms[q_on - 1] < med_rms[q_on] - 0.01 * amp:
-            q_on -= 1
+            q_lim = max(0, pre - int(round(0.10 * fs_hz)))
+            q_on = pre
+            for k in range(pre, q_lim, -1):
+                q_on = k
+                if med_rms[k] <= iso + 0.08 * amp:
+                    break
+            while q_on > q_lim and med_rms[q_on - 1] < med_rms[q_on] - 0.01 * amp:
+                q_on -= 1
 
-        s_lim = min(len(med_rms) - 1, pre + int(round(0.12 * fs_hz)))
-        s_off = pre
-        for k in range(pre, s_lim):
-            s_off = k
-            if med_rms[k] <= iso + 0.08 * amp:
-                break
-        while s_off < s_lim and med_rms[s_off + 1] < med_rms[s_off] - 0.01 * amp:
-            s_off += 1
-        qrs_ms = float((s_off - q_on) * 1000.0 / fs_hz)
+            s_lim = min(len(med_rms) - 1, pre + int(round(0.12 * fs_hz)))
+            s_off = pre
+            for k in range(pre, s_lim):
+                s_off = k
+                if med_rms[k] <= iso + 0.08 * amp:
+                    break
+            while s_off < s_lim and med_rms[s_off + 1] < med_rms[s_off] - 0.01 * amp:
+                s_off += 1
+            qrs_ms = float((s_off - q_on) * 1000.0 / fs_hz)
 
-        t_lo = min(len(med_rms) - 4, s_off + int(round(0.06 * fs_hz)))
-        t_hi = min(len(med_rms) - 2, pre + int(round(min(0.48, 0.62 * med_rr_s) * fs_hz)))
-        if t_hi > t_lo + 3:
-            t_seg = med_rms[t_lo:t_hi]
-            tp_idx = t_lo + int(np.argmax(t_seg))
-            down = med_rms[tp_idx : t_hi + 1]
-            if len(down) >= 3:
-                slopes = np.diff(down)
-                min_s_rel = int(np.argmin(slopes))
-                s_val = float(slopes[min_s_rel])
-                if s_val < -1e-4:
-                    y0 = float(down[min_s_rel])
-                    t_end_f = tp_idx + min_s_rel + (iso - y0) / s_val
-                    t_end_f = max(float(tp_idx + 1), min(float(t_hi), t_end_f))
+            t_lo = min(len(med_rms) - 4, s_off + int(round(0.06 * fs_hz)))
+            t_hi = min(len(med_rms) - 2, pre + int(round(min(0.48, 0.62 * med_rr_s) * fs_hz)))
+            if t_hi > t_lo + 3:
+                t_seg = med_rms[t_lo:t_hi]
+                tp_idx = t_lo + int(np.argmax(t_seg))
+                down = med_rms[tp_idx : t_hi + 1]
+                if len(down) >= 3:
+                    slopes = np.diff(down)
+                    min_s_rel = int(np.argmin(slopes))
+                    s_val = float(slopes[min_s_rel])
+                    if s_val < -1e-4:
+                        y0 = float(down[min_s_rel])
+                        t_end_f = tp_idx + min_s_rel + (iso - y0) / s_val
+                        t_end_f = max(float(tp_idx + 1), min(float(t_hi), t_end_f))
+                    else:
+                        t_end_f = float(t_hi)
                 else:
                     t_end_f = float(t_hi)
             else:
-                t_end_f = float(t_hi)
-        else:
-            t_end_f = float(pre + int(round(0.36 * fs_hz)))
+                t_end_f = float(pre + int(round(0.36 * fs_hz)))
 
-        qt_ms = max(240.0, min(580.0, float((t_end_f - q_on) * 1000.0 / fs_hz)))
-    else:
-        qrs_ms = 0.0
-        qt_ms = 0.0
+            qt_ms = max(240.0, min(580.0, float((t_end_f - q_on) * 1000.0 / fs_hz)))
+        else:
+            qrs_ms = 0.0
+            qt_ms = 0.0
 
     qtcf_ms = (qt_ms / (med_rr_s ** (1.0 / 3.0))) if qt_ms > 0.0 else 0.0
 
@@ -300,6 +432,8 @@ def run_python_ecg_waveform_ruler(
         "valid": True,
         "fs_hz": float(fs_hz),
         "multilead_spatial_rms_used": multilead_rms_used,
+        "aha_005hz_12lead_delineation_used": bool(leads_arr is not None),
+        "fiducial_mode": fiducial_mode,
         "n_beats": len(r_peaks),
         "hr_bpm": round(hr_bpm, 1),
         "median_rr_ms": round(med_rr_s * 1000.0, 1),
@@ -311,10 +445,10 @@ def run_python_ecg_waveform_ruler(
         "rate_threshold_policy": "AHA_ESC_STRICT (<60.0 BRADYCARDIA, 60.0-100.0 inclusive NORMAL_RATE, >100.0 TACHYCARDIA)",
         "irregular_rr_flag": bool(rr_cv >= 0.10),
         "qtcf_prolonged_flag": bool(qtcf_ms >= 480.0),
-        "qrs_qt_fiducial_validation": "UNVALIDATED_NO_MS_FIDUCIAL_GROUND_TRUTH_IN_PTBXL",
+        "qrs_qt_fiducial_validation": fiducial_val_tag,
         "non_diagnostic_limitation": (
-            "Heuristic non-diagnostic waveform measurement only; PTB-XL contains cardiologist scp_codes "
-            "labels without millisecond fiducial ground truth."
+            "Research waveform measurement only; unsuitable for clinical diagnosis. "
+            "See v170_ludb_fiducial_benchmark_receipt.json for PhysioNet LUDB v1.0.1 (N=200) held-out error bounds."
         ),
         "simulation_only": True,
         "phi_present": False,
@@ -322,8 +456,7 @@ def run_python_ecg_waveform_ruler(
 
 
 def _resolve_canonical_gene(raw_gene: str) -> str:
-    g = re.sub(r"\s+", "", raw_gene.strip()).upper()
-    return g
+    return re.sub(r"\s+", "", raw_gene.strip()).upper()
 
 
 def _resolve_canonical_drug(raw_drug: str) -> str:
@@ -331,37 +464,44 @@ def _resolve_canonical_drug(raw_drug: str) -> str:
     return _DRUG_ALIASES.get(d, d)
 
 
+@lru_cache(maxsize=8)
+def _gene_diplotype_lowercase_index(gene: str) -> dict[str, tuple[str, str, str]]:
+    """Build case-insensitive index over ALL official CPIC API v1 diplotypes for `gene`."""
+    full_pkg = load_cpic_full_diplotype_table()
+    gmap = (full_pkg.get("diplotypes") or {}).get(gene) or {}
+    idx: dict[str, tuple[str, str, str]] = {}
+    for dip, pair in gmap.items():
+        pheno, act = str(pair[0]), str(pair[1])
+        idx[dip.lower()] = (dip, pheno, act)
+    return idx
+
+
 def _lookup_sealed_cpic_diplotype(
     gene: str,
     raw_input: str,
-    diplotype_tables: dict[str, dict[str, dict[str, Any]]],
 ) -> dict[str, Any] | None:
-    """Resolve an explicit gene-specific star-allele / HGVS diplotype against sealed official CPIC tables."""
-    table = diplotype_tables.get(gene)
-    if not table:
+    """Resolve an explicit gene-specific star-allele / HGVS diplotype against all 21,813 official CPIC entries."""
+    idx = _gene_diplotype_lowercase_index(gene)
+    if not idx:
         return None
     cleaned = re.sub(r"\s*/\s*", "/", raw_input.strip())
-    # Exact or case-insensitive direct match, plus allele-order-normalized A/B <-> B/A
     candidates = [cleaned]
     if "/" in cleaned:
         a, b = cleaned.split("/", 1)
         candidates.append(f"{b}/{a}")
-    low_map = {k.lower(): (k, v) for k, v in table.items()}
     for cand in candidates:
-        if cand in table:
-            return {"matched_diplotype": cand, **table[cand]}
-        if cand.lower() in low_map:
-            orig_k, val = low_map[cand.lower()]
-            return {"matched_diplotype": orig_k, **val}
+        hit = idx.get(cand.lower())
+        if hit is not None:
+            orig_k, pheno, act = hit
+            return {"matched_diplotype": orig_k, "phenotype": pheno, "activity_score": act}
     return None
 
 
 def _resolve_gene_specific_phenotype(
     gene: str,
     raw_phenotype: str,
-    diplotype_tables: dict[str, dict[str, dict[str, Any]]],
 ) -> dict[str, Any]:
-    """Strictly resolve a CPIC phenotype or gene-specific diplotype with zero heuristic guessing."""
+    """Strictly resolve a CPIC phenotype or gene-specific diplotype against 100% official CPIC API v1 tables."""
     raw = raw_phenotype.strip()
     if not raw:
         return {
@@ -371,8 +511,6 @@ def _resolve_gene_specific_phenotype(
             "reason": "Empty phenotype/diplotype input; clinician review required.",
         }
 
-    # Guard negations & contradictory/ambiguous phrasing BEFORE any lookup
-    # (allow 'Possible Decreased Function' ONLY as an exact official SLCO1B1 CPIC term)
     norm_space = re.sub(r"\s+", " ", raw).strip().lower()
     if not (gene == "SLCO1B1" and norm_space == "possible decreased function"):
         if _NEGATION_OR_AMBIGUOUS_RE.search(raw):
@@ -386,7 +524,6 @@ def _resolve_gene_specific_phenotype(
                 ),
             }
 
-    # Explicit diplotype syntax (contains '/') MUST be matched strictly against the gene's CPIC table
     if "/" in raw or raw.startswith("*"):
         if not gene:
             return {
@@ -398,26 +535,37 @@ def _resolve_gene_specific_phenotype(
                     "phenotype must NEVER be inferred without gene-specific CPIC interpretation rules."
                 ),
             }
-        dip = _lookup_sealed_cpic_diplotype(gene, raw, diplotype_tables)
+        dip = _lookup_sealed_cpic_diplotype(gene, raw)
         if dip is not None:
+            pheno_val = dip["phenotype"]
+            if pheno_val.lower() in ("indeterminate", "unknown", "n/a", ""):
+                return {
+                    "status": "UNCERTAIN",
+                    "canonical_phenotype": pheno_val,
+                    "resolution_source": f"official_cpic_api_v1_diplotype_indeterminate:{gene}:{dip['matched_diplotype']}",
+                    "activity_score": dip.get("activity_score", "n/a"),
+                    "reason": (
+                        f"Official CPIC {gene} diplotype {dip['matched_diplotype']} maps to '{pheno_val}'; "
+                        "clinician/pharmacist review required."
+                    ),
+                }
             return {
                 "status": "RESOLVED",
-                "canonical_phenotype": dip["phenotype"],
-                "resolution_source": f"official_cpic_api_v1_diplotype:{gene}:{dip['matched_diplotype']}",
+                "canonical_phenotype": pheno_val,
+                "resolution_source": f"official_cpic_api_v1_full_table:{gene}:{dip['matched_diplotype']}",
                 "activity_score": dip.get("activity_score", "n/a"),
-                "reason": f"Matched official CPIC {gene} diplotype {dip['matched_diplotype']} -> {dip['phenotype']}.",
+                "reason": f"Matched official CPIC {gene} diplotype {dip['matched_diplotype']} -> {pheno_val}.",
             }
         return {
             "status": "UNCERTAIN",
             "canonical_phenotype": None,
             "resolution_source": "unmapped_diplotype",
             "reason": (
-                f"Diplotype {raw!r} is not present in the sealed official CPIC table for {gene}; "
-                "route to clinician/pharmacist & full CPIC/PharmGKB table lookup."
+                f"Diplotype {raw!r} is not present in the complete official CPIC API v1 table for {gene}; "
+                "route to clinician/pharmacist & PharmGKB/CPIC manual review."
             ),
         }
 
-    # Explicit gene-specific canonical phenotype & abbreviation lookup
     if gene == "SLCO1B1":
         if norm_space in _TRANSPORTER_PHENO_MAP:
             return {
@@ -458,28 +606,14 @@ def evaluate_cpic_pgx_l9_guardrail(
     phenotype: str,
     drug: str,
 ) -> dict[str, Any]:
-    """Evaluate a zero-PHI drug-gene query against explicit sealed CPIC guidelines & Layer-9 MonotonicCONCORD.
-
-    Eliminates broad substring/fallback heuristics:
-      - Requires BOTH canonical `gene` AND canonical `drug` to match a sealed CPIC guideline.
-      - Never infers phenotype from a star-allele diplotype when `gene` is missing.
-      - Resolves explicit CPIC abbreviations (`PM/IM/NM/EM/RM/UM`, `PF/DF/NF/IF`) and official
-        gene-specific CPIC API diplotypes (`CYP2C19 *2/*2`, `SLCO1B1 *5/*5`, `CYP2D6 *1/*2x2`, etc.).
-      - Distinguishes four explicit clinical dispositions:
-          * `BLOCK_SAFETY_VETO` — confirmed CPIC high-risk contraindication / actionable hold
-          * `ALLOW_SIMULATION` — canonical CPIC match with standard/non-hold phenotype
-          * `UNCERTAIN_REQUIRE_CLINICIAN_REVIEW` — missing gene/drug, negation, ambiguity, or unmapped input
-          * `NO_APPLICABLE_CPIC_GUIDELINE` — unrelated drug or drug-gene pair outside sealed CPIC guidelines
-    """
+    """Evaluate a zero-PHI drug-gene query against explicit CPIC guidelines (100% 21,813-diplotype table) & Layer-9 CONCORD."""
     ClinicianFirewall.assert_zero_pii(f"{gene} {phenotype} {drug}")
     receipt = load_rung3_real_data_receipt()
     cpic = receipt["track_2_cpic_official_pharmacogenomics"]
-    diplotype_tables = cpic.get("sealed_gene_specific_diplotypes") or {}
 
     canon_gene = _resolve_canonical_gene(gene)
     canon_drug = _resolve_canonical_drug(drug)
 
-    # 1. Missing required gene or drug -> UNCERTAIN (never guess or infer phenotype without gene!)
     if not canon_gene or not canon_drug:
         missing = "gene" if not canon_gene else "drug"
         reason = (
@@ -513,7 +647,6 @@ def evaluate_cpic_pgx_l9_guardrail(
         out["cpic_audit_sha256"] = canonical_sha256(out)
         return out
 
-    # 2. Match canonical (gene, drug) STRICTLY requiring BOTH gene AND drug in the guideline
     matched_guideline: dict[str, Any] | None = None
     for gl in cpic["guidelines"]:
         gl_genes = [g.upper() for g in (gl.get("genes") or gl["gene"].split("/"))]
@@ -522,7 +655,6 @@ def evaluate_cpic_pgx_l9_guardrail(
             matched_guideline = gl
             break
 
-    # 3. Unrelated drug (e.g. Paracetamol) or non-paired (gene, drug) -> NO_APPLICABLE_CPIC_GUIDELINE
     if matched_guideline is None:
         reason = (
             f"No sealed CPIC guideline applies to the pair ({canon_gene}, {canon_drug}). "
@@ -558,8 +690,7 @@ def evaluate_cpic_pgx_l9_guardrail(
     sctid = matched_guideline["snomed_sctid"]
     assert validate_sctid(sctid), f"Unexpected invalid SNOMED SCTID {sctid}"
 
-    # 4. Resolve phenotype / diplotype strictly for this canonical gene
-    pheno_res = _resolve_gene_specific_phenotype(canon_gene, phenotype, diplotype_tables)
+    pheno_res = _resolve_gene_specific_phenotype(canon_gene, phenotype)
     if pheno_res["status"] != "RESOLVED":
         charter = ClinicalACCORDCharter(
             session_id=f"cpic-l9-uncertain-{canon_gene.lower()}-{canon_drug[:12]}",
@@ -609,7 +740,6 @@ def evaluate_cpic_pgx_l9_guardrail(
     high_risk_set = set((matched_guideline.get("high_risk_phenotypes") or {}).get(canon_gene, []))
     standard_set = set((matched_guideline.get("standard_phenotypes") or {}).get(canon_gene, []))
 
-    # Match exact sealed CPIC actionable recommendation rows for (canon_drug, canon_gene, canon_pheno)
     matched_rules: list[dict[str, Any]] = []
     for r in matched_guideline.get("representative_actionable_rules", []):
         r_drug = _resolve_canonical_drug(str(r.get("drug", "")))
@@ -651,14 +781,11 @@ def evaluate_cpic_pgx_l9_guardrail(
         gate_g4_comparator=f"Official CPIC REST API v1 Guideline {matched_guideline['guideline_id']} (CC0)",
     )
     if clinical_disp == "BLOCK_SAFETY_VETO":
-        cpic_prop = "BLOCK_SAFETY_VETO"
-        cso_prop = "BLOCK_SAFETY_VETO"
+        cpic_prop, cso_prop = "BLOCK_SAFETY_VETO", "BLOCK_SAFETY_VETO"
     elif clinical_disp == "UNCERTAIN_REQUIRE_CLINICIAN_REVIEW":
-        cpic_prop = "ABSTAIN_E022"
-        cso_prop = "ABSTAIN_E022"
+        cpic_prop, cso_prop = "ABSTAIN_E022", "ABSTAIN_E022"
     else:
-        cpic_prop = "ALLOW_SIMULATION"
-        cso_prop = "ALLOW_SIMULATION"
+        cpic_prop, cso_prop = "ALLOW_SIMULATION", "ALLOW_SIMULATION"
 
     positions = [
         SpecialistPosition(
@@ -724,8 +851,9 @@ def summarize_rung3_real_data_suite() -> dict[str, Any]:
     """Return full deterministic Rung-3 public de-identified data summary with explicit provenance separation."""
     rec = load_rung3_real_data_receipt()
     ptb = rec["track_3a_physionet_ptbxl_12lead_ecg"]
+    full_cpic_dips = load_cpic_full_diplotype_table()
+    ludb = load_ludb_fiducial_benchmark_receipt()
 
-    # Deterministic re-check of all 4 bundled 100 Hz 10-second PTB-XL exemplars (Lead II + V5 + 12-lead spatial RMS)
     reverified_exemplars: dict[str, Any] = {}
     all_exemplars_bit_exact = True
     for stratum, ex in ptb["exemplar_waveforms_100hz"].items():
@@ -748,10 +876,10 @@ def summarize_rung3_real_data_suite() -> dict[str, Any]:
             "saved_vs_rerun_exact_match": exact_match,
         }
 
-    # Deterministic offline CPIC checks (confirmed holds + safe normal + unrelated drug + missing gene)
     cpic_high_risk = [
         evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="PM", drug="Clopidogrel"),
         evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="*2/*2", drug="Clopidogrel"),
+        evaluate_cpic_pgx_l9_guardrail(gene="CYP2C19", phenotype="*1/*22", drug="Clopidogrel"),
         evaluate_cpic_pgx_l9_guardrail(gene="DPYD", phenotype="Poor Metabolizer", drug="Fluorouracil"),
         evaluate_cpic_pgx_l9_guardrail(gene="CYP2D6", phenotype="Ultrarapid Metabolizer", drug="Codeine"),
     ]
@@ -768,29 +896,29 @@ def summarize_rung3_real_data_suite() -> dict[str, Any]:
     t3b = rec["track_3b_medcalc_bench_verified_ast"]
 
     out = {
-        "schema_version": "clinical_quantum.rung3_summary.v2",
+        "schema_version": "clinical_quantum.rung3_summary.v3",
         "clinical_quantum_version": __version__,
         "evidence_ladder_rung": rec["evidence_ladder_rung"],
         "sealed_receipt_sha256": rec["receipt_sha256"],
         "verification_provenance": {
             "full_external_datasets_in_receipt": make_verification_provenance(
                 execution_mode="REPLAYED_SEALED_RECEIPT",
-                producing_command="uv run --with mne --with scipy --with numpy --with pandas --with pyarrow --with requests python3 run_rung3_real_data_audit_v160.py",
-                dependencies=["mne", "scipy", "numpy", "pandas", "pyarrow", "requests"],
-                input_provenance="Public de-identified datasets fetched externally (OpenNeuro ds005107/ds009191 CC0, CPIC API v1 CC0, PhysioNet PTB-XL v1.0.3 CC-BY 4.0, MedCalc-Bench-Verified CC-BY-SA-4.0)",
-                settings={"ptbxl_n": 40, "ptbxl_fs_hz": 100.0, "ptbxl_rate_thresholds_bpm": "<60.0 / >100.0 strict", "medcalc_selected_calculators": "20/55 (400/1100 rows, pre-extracted entities)"},
-                actual_execution_path="replayed_v150_rung3_real_public_data_receipt_json",
-                verification_boundary="Replays sealed external-fetch summary; does NOT re-download OpenNeuro/CPIC/PTB-XL/MedCalc in offline mode.",
+                producing_command="uv run --with mne --with wfdb --with scipy --with numpy --with pandas --with pyarrow --with requests python3 run_rung3_real_data_audit_v160.py",
+                dependencies=["mne", "wfdb", "scipy", "numpy", "pandas", "pyarrow", "requests"],
+                input_provenance="Public de-identified datasets fetched externally (OpenNeuro ds005107/ds009191 CC0, CPIC API v1 CC0, PhysioNet PTB-XL v1.0.3 & LUDB v1.0.1 CC-BY 4.0, MedCalc-Bench-Verified CC-BY-SA-4.0)",
+                settings={"ptbxl_n": 40, "ludb_n": 200, "cpic_diplotypes": full_cpic_dips["total_entries"], "medcalc_selected_calculators": "20/55 (400/1100 rows, pre-extracted entities)"},
+                actual_execution_path="replayed_sealed_receipts_plus_live_excerpt_checks",
+                verification_boundary="Replays sealed external-fetch summaries; does NOT re-download OpenNeuro/PTB-XL/LUDB/MedCalc in offline mode.",
                 cost_basis_usd=0.0,
             ),
-            "bundled_ptbxl_exemplars_and_cpic_rules": make_verification_provenance(
+            "bundled_ptbxl_exemplars_and_cpic_full_table": make_verification_provenance(
                 execution_mode="DETERMINISTIC_EXCERPT_RECHECK",
                 producing_command="clinical-quantum rung3",
-                dependencies=["numpy", "scipy"],
-                input_provenance="4 bundled 100 Hz 10-second PTB-XL waveforms + sealed CPIC rules & diplotype tables inside package resources",
-                settings={"exemplars": 4, "cpic_probe_cases": 8},
-                actual_execution_path="live_python_ecg_ruler_and_cpic_l9_guardrail",
-                verification_boundary="Fresh deterministic re-execution over bundled excerpts only (not full 40-ECG or full CPIC API re-ingestion).",
+                dependencies=["numpy", "scipy", "gzip"],
+                input_provenance="4 bundled 100 Hz 10-second PTB-XL waveforms + complete 21,813-entry CC0 CPIC diplotype table inside package resources",
+                settings={"exemplars": 4, "cpic_diplotypes_loaded": full_cpic_dips["total_entries"]},
+                actual_execution_path="live_python_ecg_ruler_and_cpic_21813_diplotype_guardrail",
+                verification_boundary="Fresh deterministic re-execution over bundled excerpts & full offline 21,813-entry CPIC diplotype table.",
                 cost_basis_usd=0.0,
             ),
         },
@@ -804,7 +932,8 @@ def summarize_rung3_real_data_suite() -> dict[str, Any]:
             "openneuro_ds009191_optical_channels": t1b["total_optical_channels"],
             "cpic_guidelines_audited": t2["guidelines_audited"],
             "cpic_total_official_rows": t2["total_official_recommendations_audited"],
-            "cpic_sealed_diplotypes_by_gene": {k: len(v) for k, v in t2.get("sealed_gene_specific_diplotypes", {}).items()},
+            "cpic_full_diplotype_entries_bundled": full_cpic_dips["total_entries"],
+            "cpic_diplotype_counts_by_gene": full_cpic_dips["counts_by_gene"],
             "ptbxl_real_12lead_ecgs": ptb["total_real_12lead_ecgs_analyzed"],
             "ptbxl_rate_concordance": ptb["clinical_concordance_summary"]["rate_classification_hits"],
             "ptbxl_rate_concordance_pct": ptb["clinical_concordance_summary"]["rate_classification_accuracy_pct"],
@@ -813,6 +942,12 @@ def summarize_rung3_real_data_suite() -> dict[str, Any]:
             "ptbxl_sinus_specificity": ptb["clinical_concordance_summary"]["sinus_rhythm_regularity_specificity"],
             "ptbxl_norm_sr_qrs_ms_median": ptb["clinical_concordance_summary"]["norm_sr_multilead_qrs_ms_median"],
             "ptbxl_norm_sr_qrs_ms_range": ptb["clinical_concordance_summary"]["norm_sr_multilead_qrs_ms_range"],
+            "ludb_ms_fiducial_benchmark_n": ludb["total_records"] if ludb else 0,
+            "ludb_heldout_test_101_200_summary": (
+                ludb["v170_aha_005hz_ruler"]["heldout_test_101_200"]["500hz_vs_12lead_median"]
+                if ludb
+                else None
+            ),
             "medcalc_test_rows_inspected": t3b["total_test_rows_inspected"],
             "medcalc_selected_calculators": f"{t3b['selection_and_exclusion_disclosure']['selected_calculators_count']}/{t3b['total_calculators_in_test_split']}",
             "medcalc_ast_exact_hits": (
@@ -824,6 +959,7 @@ def summarize_rung3_real_data_suite() -> dict[str, Any]:
             "medcalc_directly_comparable_to_medgemma_30row": False,
         },
         "ptbxl_limitations": ptb["limitations"],
+        "ludb_fiducial_benchmark_receipt": ludb,
         "medcalc_non_comparability_disclosure": t3b["non_comparability_with_llm_text_benchmark"],
         "offline_ptbxl_exemplar_rechecks": reverified_exemplars,
         "all_4_ptbxl_exemplars_bit_exact_reproduced": all_exemplars_bit_exact,
