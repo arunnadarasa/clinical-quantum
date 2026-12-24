@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "clinical-quantum": {
+      "command": "clinical-quantum",
+      "args": ["mcp"],
+      "description": "Clinical Quantum® zero-dependency offline stdio MCP server (14 clinical-quantum verification, 8-gate safety harness, typed Knowledge Graph & DCB0129 tools; $0.00, zero PHI)."
+    }
+  }
+}

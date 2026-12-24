@@ -16,6 +16,12 @@ from clinical_quantum.costing import MultiVendorFinOpsEstimator
 from clinical_quantum.dcb0129 import CARE_SETTING_PROFILES, build_dcb0129_safety_pack
 from clinical_quantum.formalgen import compose_and_verify_pipeline, run_formalgen_cq_suite
 from clinical_quantum.frontier_qec_and_diagnostics import run_frontier_dec23_suite
+from clinical_quantum.harness import (
+    render_harness_markdown,
+    render_harness_sarif,
+    run_clinical_safety_harness,
+)
+from clinical_quantum.knowledge_graph import build_clinical_quantum_knowledge_graph
 from clinical_quantum.mcp_server import run_stdio_mcp_server
 from clinical_quantum.medgemma_rlvr import build_medgemma2_qrattle_dataset, export_medgemma2_dataset_jsonl
 from clinical_quantum.middleware import run_middleware_adversarial_self_test
@@ -165,7 +171,26 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("lsp", help="Start the zero-dependency Q-Rattle 2.3 LSP 3.17 JSON-RPC stdio server")
 
-    sub.add_parser("mcp", help="Start the zero-dependency Clinical Quantum stdio MCP server (9 clinical tools)")
+    sub.add_parser("mcp", help="Start the zero-dependency Clinical Quantum stdio MCP server (14 tools, 4 resources & 2 prompts)")
+
+    p_har = sub.add_parser("harness", help="Run the unified 8-Gate Clinical Safety & Engineering Attestation Harness (G1-G8, $0.00)")
+    p_har.add_argument("--require-external", action="store_true", help="Fail unless live external MQT QCEC, PyZX, Rust qrattlec & Lean 4 compiler all execute")
+    p_har.add_argument("--with-lean", action="store_true", help="Also run `lean` compiler across all 6 formal/*.lean modules when available")
+    p_har.add_argument("--format", choices=("json", "markdown", "sarif"), default="json")
+    p_har.add_argument("--sarif-out", help="Optional path to write SARIF 2.1.0 JSON report")
+
+    p_kg = sub.add_parser("kg", help="Query, audit, or export the zero-dep Typed Clinical Quantum Knowledge Graph (safe paths & BLOCKED anti-patterns)")
+    p_kg.add_argument("--summary", action="store_true", help="Print graph summary counts, BLOCKED anti-pattern totals & SHA-256")
+    p_kg.add_argument("--query", help="Zero-PHI full-text search across nodes and edges")
+    p_kg.add_argument("--node-type", help="Filter query results to a specific node type (e.g. BioAISkill, ClinicalRecipe, BlockedAntiPattern)")
+    p_kg.add_argument("--neighbors", help="Inspect safe and blocked incident edges for a node ID (e.g. recipe:R4)")
+    p_kg.add_argument("--safe-path", nargs=2, metavar=("SOURCE_ID", "TARGET_ID"), help="Compute shortest safe path traversing ONLY SAFE edges")
+    p_kg.add_argument("--pathway-audit", action="store_true", help="Audit a complete care_setting x recipe subgraph (SNOMED, CPIC, Bio-AI, Gate G4, Lean 4, DCB0129 & BLOCKED vetoes)")
+    p_kg.add_argument("--setting", default="gp_practice_pcn", help="Care setting ID for --pathway-audit (default: gp_practice_pcn)")
+    p_kg.add_argument("--recipe", default="R1", help="Recipe ID for --pathway-audit (default: R1)")
+    p_kg.add_argument("--export", choices=("json", "jsonld", "mermaid", "graphml"), help="Export full KG or focused Mermaid subgraph")
+    p_kg.add_argument("--focus", help="Optional node ID to center --export mermaid (e.g. recipe:R4)")
+    p_kg.add_argument("--limit", type=int, default=25, help="Max nodes returned by --query (default: 25)")
 
     p_q125 = sub.add_parser("qrb125", help="Run composable QRB-125 = Frozen QRB-100 + Day-1 NHS Sensing QRB-Sense-25 (E001-E025)")
     p_q125.add_argument("--live-rust", action="store_true", help="Also execute live 125/125 Rust parity + RLVR throughput benchmark")
@@ -422,6 +447,51 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "mcp":
         return run_stdio_mcp_server()
+
+    if args.command == "harness":
+        rep = run_clinical_safety_harness(
+            require_external=bool(args.require_external),
+            with_lean_compile=bool(args.with_lean),
+        )
+        if args.sarif_out:
+            Path(args.sarif_out).write_text(json.dumps(render_harness_sarif(rep), indent=2) + "\n", encoding="utf-8")
+        if args.format == "markdown":
+            print(render_harness_markdown(rep), end="")
+        elif args.format == "sarif":
+            _print_json(render_harness_sarif(rep))
+        else:
+            _print_json(rep)
+        return 0 if rep["all_8_gates_passed"] else 1
+
+    if args.command == "kg":
+        kg = build_clinical_quantum_knowledge_graph()
+        if args.export == "json":
+            _print_json(kg.to_dict())
+            return 0
+        if args.export == "jsonld":
+            _print_json(kg.to_jsonld())
+            return 0
+        if args.export == "mermaid":
+            print(kg.to_mermaid(focus_node=args.focus), end="")
+            return 0
+        if args.export == "graphml":
+            print(kg.to_graphml(), end="")
+            return 0
+        if args.pathway_audit:
+            _print_json(kg.audit_clinical_pathway(care_setting=args.setting, recipe_id=args.recipe))
+            return 0
+        if args.safe_path:
+            res = kg.shortest_safe_path(args.safe_path[0], args.safe_path[1])
+            _print_json(res)
+            return 0 if res["safe_path_found"] else 1
+        if args.neighbors:
+            _print_json(kg.neighbors(args.neighbors))
+            return 0
+        if args.query is not None or args.node_type is not None:
+            _print_json(kg.query(args.query or "", node_type=args.node_type, limit=args.limit))
+            return 0
+        _print_json(kg.summary())
+        return 0
 
     if args.command == "qrb125":
         res = run_qrb125_benchmark(live_sdk=False)

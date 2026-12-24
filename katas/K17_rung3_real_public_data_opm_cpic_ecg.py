@@ -6,7 +6,7 @@ excerpts across four public de-identified research datasets (zero identifiable p
 zero live NHS patient system access):
   1. OpenNeuro ds005107 (CC0, single-subject 64-ch human OPM-MEG Q1: 21.03 fT/rtHz, +13.28 dB alpha, +35.88 dB 50 Hz)
   2. OpenNeuro ds009191 (CC0, 480-subject Kernel Flow2 TD-fNIRS Q0 BIDS metadata inventory)
-  3. Official CPIC API v1 (CC0, 393 recommendation rows + 100.0% 21,813-diplotype official tables across CYP2C19/SLCO1B1/DPYD/CYP2D6)
+  3. Official CPIC API v1 (CC0, 393 recommendation rows + 100.0% 24,663-diplotype official tables across 5 NHS genes: CYP2C19/SLCO1B1/DPYD/CYP2D6/CYP2C9)
   4. PhysioNet PTB-XL v1.0.3 (CC-BY 4.0, N=40 small non-diagnostic 12-lead ECGs: strict <60/>100 bpm 23/24 rate, 8/8 AFIB)
      + PhysioNet LUDB v1.0.1 (CC-BY 4.0, N=200 cardiologist-annotated 500 Hz 12-lead ECGs: strict dev 1-100 / untouched held-out
      test 101-200 AHA 0.05-40 Hz ms fiducial benchmark: 500 Hz 12-lead median QRS MAE 5.34 ms, QT MAE 12.95 ms)

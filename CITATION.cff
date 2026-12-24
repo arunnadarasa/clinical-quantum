@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Clinical Quantum® v1.8.0: Open-Source NHS Clinical Quantum Middleware, Hardened Zero-PHI & Pure-AST MedCalc Sandbox, 5-Gene 24,663-Diplotype CPIC, PhysioNet LUDB 200-ECG Abstention, Live External MQT QCEC/PyZX & 32 Bio-AI/Quantum Skills"
+title: "Clinical Quantum® v1.9.0: Open-Source NHS Clinical Quantum Middleware, 8-Gate Safety Attestation Harness, Typed Knowledge Graph with Formal Anti-Pattern Vetoes, 14-Tool MCP Server, 5-Gene 24,663-Diplotype CPIC, LUDB 200-ECG Abstention & 32 Bio-AI/Quantum Skills"
 message: "If you use Clinical Quantum®, OpenMedQ-MW, Q-Rattle 2.3, QRB-125, Rung-3 Public De-Identified Data Verification, Layer-9 Monotonic CONCORD, or the MedGemma 2 + Q-Rattle RLVR dataset in academic research, NHS clinical governance, or AI4Quantum benchmarking, please cite this software."
 type: software
 authors:
@@ -9,7 +9,7 @@ authors:
 repository-code: "https://github.com/arunnadarasa/clinical-quantum"
 url: "https://arunnadarasa.github.io/clinical-quantum/"
 license: Apache-2.0
-version: "1.8.0"
+version: "1.9.0"
 date-released: "2026-12-24"
 keywords:
   - clinical-quantum
@@ -27,10 +27,13 @@ keywords:
   - rlvr
   - mcp
 abstract: >-
-  Clinical Quantum® v1.8.0 is an open-source, vendor-neutral Python + 0-crate Rust + Q-Rattle 2.3
-  + Lean 4 clinical-quantum safety middleware, verified 13-language compiler, Day-1 NHS quantum
-  sensing biophysical simulation & public-dataset verification suite, 32-skill Bio-AI & quantum
-  agent pack, and composable 125-task benchmark (QRB-125 = frozen QRB-100 + QRB-Sense-25). Across
+  Clinical Quantum® v1.9.0 is an open-source, vendor-neutral Python + 0-crate Rust + Q-Rattle 2.3
+  + Lean 4 clinical-quantum safety middleware, unified 8-gate safety attestation harness,
+  zero-dependency typed Clinical Quantum Knowledge Graph with explicit BLOCKED_ANTI_PATTERN formal
+  veto edges, 14-tool stdio MCP server (with resources, prompts & .mcp.json), verified 13-language
+  compiler, Day-1 NHS quantum sensing biophysical simulation & public-dataset verification suite,
+  32-skill Bio-AI & quantum agent pack, and composable 125-task benchmark (QRB-125 = frozen QRB-100
+  + QRB-Sense-25). Across
   6 Lean 4 files it contains 82 machine-checked theorem declarations on abstract formal models
   (0 lemmas, 0 sorry, 0 custom axioms), hardened Zero-PHI parity across Python/Rust/hook/JS (incl.
   dot/Unicode-obfuscated NHS numbers, spaceless UK postcodes, DOB/MRN), a zero-exec pure-AST

@@ -81,7 +81,7 @@ CSC_QT_FIVE_DOMAINS: tuple[dict[str, str], ...] = (
     {
         "domain_id": "D4",
         "domain": "Controls & Evidence",
-        "clinical_quantum_mapping": "Executable Python + Rust + 13 Lean 4 theorems, Gate G4 classical spoilers, MQT QCEC circuit equivalence, Dead-SDK quarantine & SHA-256 receipts.",
+        "clinical_quantum_mapping": "Executable Python + Rust + 82 Lean 4 theorem declarations across 6 files (13 Middleware, 15 Composition, 22 Q-Rattle, 16 OpSem, 10 Sensing, 6 L9), Gate G4 classical spoilers, MQT QCEC circuit equivalence, Dead-SDK quarantine & SHA-256 receipts.",
     },
     {
         "domain_id": "D5",

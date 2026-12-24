@@ -52,17 +52,19 @@ jobs:
       - name: "Run cargo test & build release qrattlec (zero external crates)"
         working-directory: rust/clinical-quantum-core
         run: cargo test --verbose && cargo build --release --bin qrattlec
-      - name: "Verify 100/100 QRB-100, 125/125 QRB-125 Rust parity, L9 Cognition & MedGemma 2 RLVR"
+      - name: "Verify 100/100 QRB-100, 125/125 QRB-125 Rust parity, 8-Gate Harness, KG, L9 Cognition & MedGemma 2 RLVR"
         run: |
           clinical-quantum rust-parity --live
           clinical-quantum qrb125 --live-rust
+          clinical-quantum kg --summary
+          clinical-quantum harness --format markdown --sarif-out /tmp/harness_core.sarif.json
           clinical-quantum cognition-l9
           clinical-quantum medgemma-rlvr
           python3 scripts/check_internal_links.py
           python3 scripts/eval_medgemma2_antiregression.py --backend mock_oracle --limit-per-track 12
           python3 scripts/train_medgemma2_grpo_hf_jobs.py --dry-run-config
           clinical-quantum sde-gate qrattle_kernels/valid qrattle_kernels/sensing --sarif-out /tmp/sde.sarif.json
-          python3 scripts/build_qrattle_vsix.py --out /tmp/clinical-quantum-qrattle-1.8.0.vsix
+          python3 scripts/build_qrattle_vsix.py --out /tmp/clinical-quantum-qrattle-1.9.0.vsix
 
   external-sdk-qcec-pyzx-and-lean4:
     name: "External Verification: Live MQT QCEC (>8q), PyZX, Guppy/HUGR/Selene/Qiskit/PyTKET & Lean 4"
@@ -93,7 +95,7 @@ jobs:
           assert ir["all_50_roundtrip_verified"] is True and ir["openqasm3_passed"] == 50 and ir["hugr_passed"] == 50
           print("LIVE_EXTERNAL_CI_OK:", ext["mqt_qcec_version"], ext["pyzx_version"])
           '
-      - name: "Install Lean 4 (elan) & compile all 6 formal/*.lean modules (82 theorems, 0 sorry)"
+      - name: "Install Lean 4 (elan), compile all 6 formal/*.lean modules & run strict 8-Gate Safety Harness"
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain stable
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
@@ -104,3 +106,5 @@ jobs:
             echo "Compiling $f"
             lean "$f"
           done
+          (cd rust/clinical-quantum-core && cargo build --release --bin qrattlec)
+          clinical-quantum harness --require-external --with-lean --format markdown --sarif-out /tmp/harness_full.sarif.json

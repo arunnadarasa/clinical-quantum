@@ -255,6 +255,12 @@ textarea { min-height: 88px; resize: vertical; }
   border: 1px solid var(--border);
   background: var(--bg);
   margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.verdict-box code,
+.verdict-box li {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .verdict-box.pass { background: #f0fdfa; border-color: #5eead4; border-left: 5px solid var(--teal); }
 .verdict-box.block { background: #fff1f2; border-color: #fda4af; border-left: 5px solid var(--crimson); }

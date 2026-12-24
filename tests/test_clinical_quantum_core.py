@@ -71,7 +71,7 @@ from clinical_quantum.safety import ClinicianFirewall, PHIViolationError, WireRo
 def test_version_and_trademark_files_present() -> None:
     import xml.etree.ElementTree as ET
 
-    assert __version__ == "1.8.0"
+    assert __version__ == "1.9.0"
     assert (ROOT / "CITATION.cff").is_file()
     tm = (ROOT / "TRADEMARK.md").read_text(encoding="utf-8")
     assert "UK00004139363" in tm
@@ -762,7 +762,7 @@ def test_v100_nhs_sensing_qrb125_ir50_rlvr_mcp_sde_gate_and_vsix() -> None:
     replies = [json.loads(line) for line in out_buf.getvalue().decode("utf-8").splitlines() if line.strip()]
     assert len(replies) == 4
     assert replies[0]["result"]["serverInfo"]["name"] == "clinical-quantum-mcp"
-    assert len(replies[1]["result"]["tools"]) == 9
+    assert len(replies[1]["result"]["tools"]) == 14
     assert json.loads(replies[2]["result"]["content"][0]["text"])["compiled"] is True
     assert json.loads(replies[3]["result"]["content"][0]["text"])["verhoeff_valid"] is False
 
@@ -1542,6 +1542,155 @@ def test_agent_plugin_manifests_and_fail_closed_grok_build_hooks() -> None:
         extra_env={"CLINICAL_QUANTUM_ALLOW_PAID_QPU": "1"},
     )
     assert rc == 2 and out["permission"] == "deny" and "H-MEDQ-05" in out["user_message"]
+
+
+def test_v190_knowledge_graph_8gate_harness_and_14tool_mcp() -> None:
+    """Verify v1.9.0 Unified Triad: Typed Knowledge Graph, 8-Gate Safety Harness & 14-Tool MCP Server."""
+    import xml.etree.ElementTree as ET
+    from clinical_quantum import (
+        ClinicalQuantumMCPServer,
+        MCP_PROMPTS_MANIFEST,
+        MCP_RESOURCES_MANIFEST,
+        MCP_TOOLS_MANIFEST,
+        build_clinical_quantum_knowledge_graph,
+        query_clinical_knowledge_graph,
+        render_harness_markdown,
+        render_harness_sarif,
+        run_clinical_safety_harness,
+    )
+
+    # 1. Root .mcp.json validity
+    mcp_cfg = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))
+    assert mcp_cfg["mcpServers"]["clinical-quantum"]["command"] == "clinical-quantum"
+    assert mcp_cfg["mcpServers"]["clinical-quantum"]["args"] == ["mcp"]
+
+    # 2. Zero-Dependency Typed Clinical Quantum Knowledge Graph
+    kg = build_clinical_quantum_knowledge_graph()
+    s = kg.summary()
+    assert s["derivation_mode"] == "LIVE_DERIVED_FROM_SOURCE_MODULES"
+    assert s["skills_disk_verified"] is True
+    assert s["total_nodes"] >= 140
+    assert s["safe_edges_count"] >= 150
+    assert s["blocked_anti_pattern_edges_count"] >= 20
+    assert s["node_type_counts"]["CareSetting"] == 5
+    assert s["node_type_counts"]["SNOMEDPreset"] == 8
+    assert s["node_type_counts"]["CPICGuideline"] == 7
+    assert s["node_type_counts"]["BioAISkill"] == 8
+    assert s["node_type_counts"]["QuantumSkill"] == 24
+    assert s["node_type_counts"]["ClinicalRecipe"] == 10
+    assert s["node_type_counts"]["BiotechModality"] == 27
+    assert s["node_type_counts"]["Lean4ProofModule"] == 6
+    assert s["node_type_counts"]["DCB0129Hazard"] == 6
+    assert s["node_type_counts"]["BlockedAntiPattern"] == 8
+    assert s["governance_locks"]["unconditional_bqp_advantage"] is False
+    assert s["governance_locks"]["all_6_nhs_dcb0129_hazards_open"] is True
+
+    # Zero-PHI guard on KG search
+    with pytest.raises(PHIViolationError):
+        kg.query("NHS 943.476.5919")
+
+    # Search, neighbors, safe path (never traverses BLOCKED edges) & clinical pathway audit
+    q_res = query_clinical_knowledge_graph("Warfarin")
+    assert q_res["total_matching_nodes"] >= 2
+
+    sp = kg.shortest_safe_path("setting:gp_practice_pcn", "recipe:R4")
+    assert sp["safe_path_found"] is True
+    assert sp["traverses_blocked_edges"] is False
+    assert all(e["polarity"] == "SAFE" for e in sp["edge_path"])
+    assert len(sp["blocked_anti_patterns_on_endpoints"]) >= 2
+
+    audit = kg.audit_clinical_pathway(care_setting="gp_practice_pcn", recipe_id="R4")
+    assert len(audit["applicable_cpic_guidelines"]) >= 4
+    assert any(sk["attributes"]["skill_id"] == "cq-alphagenome" for sk in audit["wire_c_bio_ai_skills"])
+    assert len(audit["gate_g4_classical_spoilers"]) >= 1
+    assert len(audit["open_dcb0129_hazards"]) >= 4
+    ap_ids = {b["attributes"]["anti_pattern_id"] for b in audit["blocked_anti_patterns"]}
+    assert {"AP_TABULAR_EHR_QML", "AP_PLANAR_DFS3", "AP_PHI_EGRESS"}.issubset(ap_ids)
+
+    # Exports: JSON-LD, Mermaid (with BLOCKED_ANTI_PATTERN), GraphML XML
+    jld = kg.to_jsonld()
+    assert "@context" in jld and len(jld["@graph"]) == s["total_nodes"]
+    mmd = kg.to_mermaid(focus_node="recipe:R4")
+    assert mmd.startswith("flowchart LR") and "BLOCKED_ANTI_PATTERN" in mmd
+    gml = kg.to_graphml()
+    gml_root = ET.fromstring(gml)
+    assert gml_root.tag.endswith("graphml")
+
+    # 3. Unified 8-Gate Clinical Safety & Engineering Attestation Harness
+    rep1 = run_clinical_safety_harness(require_external=False, with_lean_compile=False)
+    rep2 = run_clinical_safety_harness(require_external=False, with_lean_compile=False)
+    assert rep1["all_8_gates_passed"] is True
+    assert rep1["gates_passed"] == 8 and rep1["gates_failed"] == 0
+    assert rep1["harness_sha256"] == rep2["harness_sha256"]
+    md = render_harness_markdown(rep1)
+    assert "PASS (8/8)" in md and "| **G1**" in md and "| **G8**" in md
+    sarif = render_harness_sarif(rep1)
+    assert sarif["version"] == "2.1.0" and len(sarif["runs"][0]["results"]) == 0
+
+    # 4. Upgraded 14-Tool MCP Server + Fixed generate_dcb0129_pack JSON + Resources + Prompts
+    assert len(MCP_TOOLS_MANIFEST) == 14
+    assert len(MCP_RESOURCES_MANIFEST) == 4
+    assert len(MCP_PROMPTS_MANIFEST) == 2
+
+    srv = ClinicalQuantumMCPServer()
+    init_r = srv.handle_message({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
+    assert init_r is not None
+    assert "resources" in init_r["result"]["capabilities"]
+    assert "prompts" in init_r["result"]["capabilities"]
+
+    # Fixed bug regression: generate_dcb0129_pack MUST serialize cleanly to JSON!
+    dcb_r = srv.handle_message(
+        {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "tools/call",
+            "params": {"name": "generate_dcb0129_pack", "arguments": {"care_setting": "gp_practice_pcn"}},
+        }
+    )
+    assert dcb_r is not None and dcb_r["result"]["isError"] is False
+    dcb_payload = json.loads(dcb_r["result"]["content"][0]["text"])
+    assert dcb_payload["epistemic_and_safety_locks"]["all_6_hazards_open"] is True
+    assert len(dcb_payload["hazards"]) == 6
+
+    # New MCP tools 10-14
+    for call_id, tname, targs in (
+        (10, "verify_circuit_qcec_pyzx", {"mode": "local"}),
+        (11, "measure_ecg_waveform_ruler", {}),
+        (12, "estimate_multivendor_finops", {"vendor_model": "iqm_resonance_cr", "backend": "sirius:mock", "est_runtime_s": 10.0}),
+        (13, "run_clinical_harness", {"format": "markdown"}),
+        (14, "query_knowledge_graph", {"action": "pathway_audit", "care_setting": "gp_practice_pcn", "recipe_id": "R4"}),
+    ):
+        resp = srv.handle_message(
+            {"jsonrpc": "2.0", "id": call_id, "method": "tools/call", "params": {"name": tname, "arguments": targs}}
+        )
+        assert resp is not None and resp["result"]["isError"] is False, f"MCP tool {tname} errored: {resp}"
+        parsed = json.loads(resp["result"]["content"][0]["text"])
+        if tname == "estimate_multivendor_finops":
+            assert parsed["allowed_under_zero_cost_lock"] is False
+        elif tname == "run_clinical_harness":
+            assert parsed["all_8_gates_passed"] is True
+        elif tname == "query_knowledge_graph":
+            assert len(parsed["blocked_anti_patterns"]) >= 3
+
+    # Resources & Prompts
+    res_list = srv.handle_message({"jsonrpc": "2.0", "id": 20, "method": "resources/list", "params": {}})
+    assert len(res_list["result"]["resources"]) == 4
+    for r_item in res_list["result"]["resources"]:
+        rr = srv.handle_message({"jsonrpc": "2.0", "id": 21, "method": "resources/read", "params": {"uri": r_item["uri"]}})
+        assert rr is not None and "contents" in rr["result"]
+        assert json.loads(rr["result"]["contents"][0]["text"])
+
+    pr_list = srv.handle_message({"jsonrpc": "2.0", "id": 22, "method": "prompts/list", "params": {}})
+    assert len(pr_list["result"]["prompts"]) == 2
+    pr_get = srv.handle_message(
+        {
+            "jsonrpc": "2.0",
+            "id": 23,
+            "method": "prompts/get",
+            "params": {"name": "clinical-pathway-safety-audit", "arguments": {"care_setting": "gp_practice_pcn", "recipe_id": "R4"}},
+        }
+    )
+    assert pr_get is not None and "messages" in pr_get["result"]
 
 
 def test_zero_leak_privacy_firewall_across_entire_public_repo() -> None:

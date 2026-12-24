@@ -7,6 +7,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Sem
 
 ---
 
+## [1.9.0] — 2026-12-24 (Unified Triad: Typed Knowledge Graph, 8-Gate Safety Harness & 14-Tool MCP Server)
+
+### Added
+- **Zero-Dependency Typed Clinical Quantum Knowledge Graph (`src/clinical_quantum/knowledge_graph.py`, `clinical-quantum kg`):** Derived live from all 7 SDK domain modules (`CareSetting`, `SNOMEDPreset`, `CPICGuideline`, `BioAISkill`, `QuantumSkill`, `ClinicalRecipe`, `BiotechModality`, `Mechanism`, `ClassicalSpoiler`, `Lean4ProofModule`, `DCB0129Hazard`, and `BlockedAntiPattern`) — zero external graph database required. Explicitly models formal **`BLOCKED_ANTI_PATTERN`** veto edges (e.g., `GP EMIS Tabular EHR -> QML/QRAM`, `Planar Heavy-Hex/Square-Grid -> DFS-3`, `sirius:mock 0.67 cr/s`, `Archived SDKs`, `Unverified Circuits`, `PHI Egress`, `Unsupervised LLM Dosing`, `AGPL In-Process Linkage`) linked directly to Lean 4 theorems and `H-MEDQ-01..06`. Supports Zero-PHI search, `shortest_safe_path()` strictly refusing blocked edges, `audit_clinical_pathway()`, and deterministic **JSON-LD**, **Mermaid**, and **GraphML** exports.
+- **Unified 8-Gate Clinical Safety & Verification Attestation Harness (`src/clinical_quantum/harness.py`, `clinical-quantum harness`):** Single deterministic command executing `G1` (Zero-PHI + Middleware + FinOps) through `G8` (Anti-Drift + Internal Links + Privacy Firewall) into a signed SHA-256 JSON, Markdown, or SARIF 2.1.0 attestation scorecard with honest `LIVE_EXECUTED` vs `DETERMINISTIC_EXCERPT_RECHECK` vs `OPTIONAL_NOT_INSTALLED` provenance tags. Wired into GitHub Actions CI (`--require-external --with-lean` in full external verification).
+- **Interactive Workbench Tab 13 & HF Space Sync:** Added a mobile-first (`390px`, `0px` overflow) **Knowledge Graph, 8-Gate Harness & 14-Tool MCP Explorer** tab in `docs/workbench/` (with safe-vs-blocked SVG pathway spine, client-side Zero-PHI search guard, JSON-LD download, and Mermaid copy) and synchronized the Hugging Face Space (`socialprescribing/clinical-quantum`).
+- **Plug-and-Play Root `.mcp.json` & MCP Resources/Prompts:** Added `.mcp.json` for Google Antigravity, Claude Code, Grok Build, OpenCode, OpenClaw, and Hermes Agent, plus MCP `resources/list`, `resources/read` (4 resources), `prompts/list`, and `prompts/get` (2 clinician/engineer prompts).
+
+### Fixed & Upgraded
+- **Fixed Live MCP Serialization Bug (`src/clinical_quantum/mcp_server.py`):** Fixed `generate_dcb0129_pack` returning a raw `DCB0129SafetyPack` dataclass instead of `.to_dict()`, which previously raised `TypeError` during JSON serialization; upgraded MCP from 9 to **14 tools** adding `verify_circuit_qcec_pyzx`, `measure_ecg_waveform_ruler`, `estimate_multivendor_finops`, `run_clinical_harness`, and `query_knowledge_graph`.
+- **Anti-Drift Cleanup:** Eliminated remaining stale `21,813` CPIC count, `9-tool MCP`, and `13 Lean 4 theorems` references across `rung3_real_data.py`, `dcb0129.py`, `docs/index.html`, `skills/README.md`, `skills/cq-clinical-evidence-trials/SKILL.md`, `skills/cq-qrattle-lang/SKILL.md`, `AGENTS.md`, and `katas/K17`.
+
+---
+
 ## [1.8.0] — 2026-12-24 (Security Hardening, 5-Gene CPIC, ECG Flat-T Abstention & Repo Hygiene)
 
 ### Security

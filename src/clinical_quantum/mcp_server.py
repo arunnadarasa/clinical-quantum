@@ -1,20 +1,26 @@
 """Zero-Dependency Stdio MCP Server (`clinical-quantum mcp`) for AI Coding Agents & NHS SDEs.
 
 Implements JSON-RPC 2.0 Model Context Protocol (`initialize`, `notifications/initialized`, `ping`,
-`tools/list`, `tools/call`) over stdin/stdout supporting both newline-delimited JSON-RPC (MCP
-2025-03-26 stdio transport) and `Content-Length` framing — using Python stdlib ONLY (`$0.00`,
-100% air-gap safe).
+`tools/list`, `tools/call`, `resources/list`, `resources/read`, `prompts/list`, `prompts/get`)
+over stdin/stdout supporting both newline-delimited JSON-RPC (MCP 2025-03-26 stdio transport) and
+`Content-Length` framing — using Python stdlib ONLY (`$0.00`, 100% air-gap safe).
 
-Exposes 8 clinical-quantum verification & governance tools natively to Google Antigravity,
-Claude Code, GitHub Copilot, OpenCode, OpenClaw, Hermes Agent, and Grok Build:
-  1. `qrattle_verify`           — Compile & check `.qrattle` against all 25 error classes (`E001`–`E025`)
-  2. `qrattle_rlvr_score`       — Deterministic `[0.0, 1.0]` RLVR verifiable reward + safety veto flags
-  3. `triage_vendor_pitch`      — Zero-PHI + SafeCQ P09 + Dead-SDK + Verhoeff SNOMED + Gate G4 triage
-  4. `validate_snomed_sde_sql`  — SNOMED CT Verhoeff check-digit validation + Five-Safes NHS SDE SQL
-  5. `generate_dcb0129_pack`    — Care-setting NHS DCB0129 / CSC-QT safety pack (`6/6 OPEN`)
-  6. `sde_gate_scan`            — Scan `.qrattle`/`.py` paths for PHI, dead SDKs, FinOps & `E001`–`E025`
-  7. `medcalc_ast_verify`       — Execute AST-isolated zero-egress NHS clinical dosing formulas
-  8. `ioc_cognition_evaluate`   — Layer-9 Clinical ACCORD / Monotonic CONCORD / ClinicalRADAR CE gate
+Exposes 14 clinical-quantum verification, governance, harness & knowledge-graph tools natively to
+Google Antigravity, Claude Code, GitHub Copilot, OpenCode, OpenClaw, Hermes Agent, and Grok Build:
+  1. `qrattle_verify`             — Compile & check `.qrattle` against all 25 error classes (`E001`–`E025`)
+  2. `qrattle_rlvr_score`         — Deterministic `[0.0, 1.0]` RLVR verifiable reward + safety veto flags
+  3. `triage_vendor_pitch`        — Zero-PHI + SafeCQ P09 + Dead-SDK + Verhoeff SNOMED + Gate G4 triage
+  4. `validate_snomed_sde_sql`    — SNOMED CT Verhoeff check-digit validation + Five-Safes NHS SDE SQL
+  5. `generate_dcb0129_pack`      — Care-setting NHS DCB0129 / CSC-QT safety pack (`6/6 OPEN`, JSON dict)
+  6. `sde_gate_scan`              — Scan `.qrattle`/`.py` paths for PHI, dead SDKs, FinOps & `E001`–`E025`
+  7. `medcalc_ast_verify`         — Execute pure-AST zero-`exec()` zero-egress NHS clinical dosing formulas
+  8. `ioc_cognition_evaluate`     — Layer-9 Clinical ACCORD / Monotonic CONCORD / ClinicalRADAR CE gate
+  9. `rung3_real_data_audit`      — Inspect Rung-3 public dataset audits or 5-gene (`24,663`) CPIC PGx veto
+ 10. `verify_circuit_qcec_pyzx`   — Local exact QCEC + live external `MQT QCEC >8q` (12q/16q DD) & `PyZX`
+ 11. `measure_ecg_waveform_ruler` — AHA `0.05–40 Hz` ECG ruler + `H-MEDQ-04` flat-T abstention / LUDB receipt
+ 12. `estimate_multivendor_finops`— Pre-flight `$0.00` FinOps lock & public Quantinuum/IQM/IBM/IonQ quote
+ 13. `run_clinical_harness`       — Execute 8-Gate Clinical Safety & Verification Attestation Harness (`G1`–`G8`)
+ 14. `query_knowledge_graph`      — Query Typed Clinical Quantum KG (safe paths, pathway audit, BLOCKED vetoes)
 """
 from __future__ import annotations
 
@@ -23,18 +29,35 @@ from pathlib import Path
 import sys
 from typing import Any, BinaryIO
 
+import numpy as np
+
 from clinical_quantum._version import __version__
 from clinical_quantum.cognition_l9 import (
     ClinicalACCORDCharter,
     IoCCognitionEngine,
     SpecialistPosition,
 )
+from clinical_quantum.costing import MultiVendorFinOpsEstimator
 from clinical_quantum.dcb0129 import build_dcb0129_safety_pack
+from clinical_quantum.harness import render_harness_markdown, run_clinical_safety_harness
+from clinical_quantum.knowledge_graph import build_clinical_quantum_knowledge_graph
 from clinical_quantum.medgemma_rlvr import execute_ast_medcalc_sandbox
+from clinical_quantum.proof_inventory import audit_lean4_proof_inventory
+from clinical_quantum.provenance import build_cost_and_data_disclosure
 from clinical_quantum.qrattle.compiler import QRattleCompileError, compile_qrattle_source
 from clinical_quantum.qrattle.differential import score_qrattle_rlvr_source
-from clinical_quantum.rung3_real_data import evaluate_cpic_pgx_l9_guardrail, summarize_rung3_real_data_suite
+from clinical_quantum.rung3_real_data import (
+    evaluate_cpic_pgx_l9_guardrail,
+    load_ludb_fiducial_benchmark_receipt,
+    run_python_ecg_waveform_ruler,
+    summarize_rung3_real_data_suite,
+)
+from clinical_quantum.safety import ClinicianFirewall, NHS_DCB0129_HAZARDS
 from clinical_quantum.sde_gate import run_nhs_sde_gate
+from clinical_quantum.sdk_hygiene_and_qcec import (
+    run_external_qcec_and_pyzx_suite,
+    run_local_qcec_verification_suite,
+)
 from clinical_quantum.terminology import SNOMED_PRESETS, validate_sctid
 from clinical_quantum.triage import evaluate_proposal_triage
 
@@ -86,10 +109,15 @@ MCP_TOOLS_MANIFEST: list[dict[str, Any]] = [
     },
     {
         "name": "generate_dcb0129_pack",
-        "description": "Generate an NHS DCB0129 / Curistica CSC-QT safety pack for a care setting with all 6 hazards strictly OPEN.",
+        "description": "Generate a JSON-serializable NHS DCB0129 / Curistica CSC-QT safety pack for a care setting with all 6 hazards strictly OPEN.",
         "inputSchema": {
             "type": "object",
-            "properties": {"care_setting": {"type": "string"}},
+            "properties": {
+                "care_setting": {"type": "string"},
+                "study_title": {"type": "string"},
+                "assigned_wire": {"type": "string"},
+                "snomed_codes": {"type": "array", "items": {"type": "string"}},
+            },
         },
     },
     {
@@ -105,7 +133,7 @@ MCP_TOOLS_MANIFEST: list[dict[str, Any]] = [
     },
     {
         "name": "medcalc_ast_verify",
-        "description": "Execute AST-whitelisted zero-egress Python clinical dosing equations (CrCl, Calvert Carboplatin, Mosteller BSA, Fridericia QTcF, CKD-EPI 2021) for MedGemma 2 shadow-mode verification.",
+        "description": "Execute pure-AST (zero exec()) zero-egress Python clinical dosing equations (CrCl, Calvert Carboplatin, Mosteller BSA, Fridericia QTcF, CKD-EPI 2021) for MedGemma 2 shadow-mode verification.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -134,15 +162,141 @@ MCP_TOOLS_MANIFEST: list[dict[str, Any]] = [
     },
     {
         "name": "rung3_real_data_audit",
-        "description": "Inspect Rung-3 real public de-identified data audit (OpenNeuro ds005107 OPM-MEG, ds009191 TD-fNIRS, official CPIC PGx, PhysioNet PTB-XL ECG ruler, MedCalc AST) or evaluate a CPIC drug-gene phenotype via Layer-9 MonotonicCONCORD.",
+        "description": "Inspect Rung-3 real public de-identified data audit (OpenNeuro ds005107 OPM-MEG, ds009191 TD-fNIRS, 5-gene 24,663 CPIC PGx, PhysioNet PTB-XL + LUDB ECG ruler, MedCalc AST) or evaluate a CPIC drug-gene phenotype via Layer-9 MonotonicCONCORD.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "gene": {"type": "string", "description": "Optional CPIC gene (e.g. CYP2C19, DPYD, CYP2D6, SLCO1B1)"},
-                "phenotype": {"type": "string", "description": "Optional CPIC phenotype (e.g. Poor Metabolizer, Ultrarapid Metabolizer)"},
-                "drug": {"type": "string", "description": "Optional drug name (e.g. Clopidogrel, Fluorouracil, Codeine, Simvastatin)"},
+                "gene": {"type": "string", "description": "Optional CPIC gene (CYP2C19, DPYD, CYP2D6, SLCO1B1, CYP2C9, VKORC1)"},
+                "phenotype": {"type": "string", "description": "Optional CPIC phenotype, diplotype (e.g. *2/*2), or Activity Score (e.g. AS 0.5)"},
+                "drug": {"type": "string", "description": "Optional drug name (Clopidogrel, Warfarin, Co-codamol, Fluorouracil, Simvastatin)"},
             },
         },
+    },
+    {
+        "name": "verify_circuit_qcec_pyzx",
+        "description": "Run local exact unitary QCEC equivalence plus external >8q MQT QCEC (12q/16q DD) & PyZX T-gate reduction (live when installed, else transparently marked replay).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "mode": {"type": "string", "enum": ["local", "external", "both"], "description": "Verification scope (default: both)"},
+                "live_only": {"type": "boolean", "description": "Require live mqt.qcec/pyzx execution (default: false)"},
+            },
+        },
+    },
+    {
+        "name": "measure_ecg_waveform_ruler",
+        "description": "Run the non-diagnostic AHA 0.05-40 Hz ECG fiducial ruler + dev-calibrated H-MEDQ-04 flat-T abstention on a zero-PHI numeric waveform array, or inspect the sealed PhysioNet LUDB v1.0.1 (N=200) benchmark receipt.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "waveform": {
+                    "type": "array",
+                    "items": {"type": "number"},
+                    "description": "Optional 1D numeric ECG Lead-II waveform in mV (omit to return LUDB N=200 benchmark receipt)",
+                },
+                "fs_hz": {"type": "number", "description": "Sampling rate in Hz (default: 500.0)"},
+            },
+        },
+    },
+    {
+        "name": "estimate_multivendor_finops",
+        "description": "Estimate pre-flight cloud quantum cost across Quantinuum HQC, IQM Resonance PAYG credits/s (blocks sirius:mock), IBM Runtime Units, and IonQ per-shot USD under OpenMedQ-MW $0.00 default locks.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "vendor_model": {
+                    "type": "string",
+                    "enum": ["quantinuum_hqc", "iqm_resonance_cr", "ibm_quantum_ru", "ionq_cloud_usd"],
+                },
+                "backend": {"type": "string"},
+                "n_1q": {"type": "integer"},
+                "n_2q": {"type": "integer"},
+                "n_m": {"type": "integer"},
+                "shots": {"type": "integer"},
+                "est_runtime_s": {"type": "number"},
+            },
+            "required": ["vendor_model", "backend"],
+        },
+    },
+    {
+        "name": "run_clinical_harness",
+        "description": "Execute the full 8-Gate Clinical Safety & Verification Attestation Harness (G1-G8) at $0.00 offline, returning signed SHA-256 JSON or Markdown scorecard.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "require_external": {"type": "boolean", "description": "Fail if optional mqt.qcec/pyzx/rust/lean external verifiers are absent (default: false)"},
+                "with_lean_compile": {"type": "boolean", "description": "Also invoke lean compiler on formal/*.lean when available (default: false)"},
+                "format": {"type": "string", "enum": ["json", "markdown"]},
+            },
+        },
+    },
+    {
+        "name": "query_knowledge_graph",
+        "description": "Query the zero-dependency Typed Clinical Quantum Knowledge Graph (care settings, SNOMED, CPIC, 32 Bio-AI & Quantum skills, R1-R10, Gate G4 spoilers, Lean 4 proofs, DCB0129 hazards, and explicit BLOCKED_ANTI_PATTERN vetoes).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "enum": ["summary", "query", "neighbors", "safe_path", "pathway_audit", "mermaid", "jsonld"],
+                    "description": "KG operation to perform (default: query)",
+                },
+                "text": {"type": "string", "description": "Zero-PHI search text (for action=query)"},
+                "node_type": {"type": "string", "description": "Optional node type filter (e.g. BioAISkill, ClinicalRecipe, BlockedAntiPattern)"},
+                "node_id": {"type": "string", "description": "Node ID for action=neighbors or action=mermaid (e.g. recipe:R4, setting:gp_practice_pcn)"},
+                "source_id": {"type": "string", "description": "Source node ID for action=safe_path"},
+                "target_id": {"type": "string", "description": "Target node ID for action=safe_path"},
+                "care_setting": {"type": "string", "description": "Care setting for action=pathway_audit (default: gp_practice_pcn)"},
+                "recipe_id": {"type": "string", "description": "Recipe ID for action=pathway_audit (default: R1)"},
+                "limit": {"type": "integer", "description": "Max nodes returned (default: 25)"},
+            },
+        },
+    },
+]
+
+MCP_RESOURCES_MANIFEST: list[dict[str, Any]] = [
+    {
+        "uri": "clinical-quantum://invariants",
+        "name": "Clinical Quantum Safety & Epistemic Invariants",
+        "description": "Hard zero-PHI, Gate G4, cost disclosure, and NHS DCB0129 6/6 OPEN invariants.",
+        "mimeType": "application/json",
+    },
+    {
+        "uri": "clinical-quantum://knowledge-graph/summary",
+        "name": "Typed Clinical Quantum Knowledge Graph Summary",
+        "description": "Node/edge counts, explicit BLOCKED_ANTI_PATTERN edge totals, and canonical SHA-256 digest.",
+        "mimeType": "application/json",
+    },
+    {
+        "uri": "clinical-quantum://lean4/inventory",
+        "name": "Source-Recounted Lean 4 Proof Inventory (82 Theorems)",
+        "description": "Live source count across all 6 formal/*.lean modules plus explicit scope boundaries.",
+        "mimeType": "application/json",
+    },
+    {
+        "uri": "clinical-quantum://dcb0129/hazards",
+        "name": "NHS DCB0129 / DCB0160 Core Hazards (6/6 OPEN)",
+        "description": "All 6 canonical clinical safety hazards (H-MEDQ-01..06) strictly OPEN under human authority.",
+        "mimeType": "application/json",
+    },
+]
+
+MCP_PROMPTS_MANIFEST: list[dict[str, Any]] = [
+    {
+        "name": "nhs-pitch-triage",
+        "description": "Triage a vendor or research clinical-quantum pitch for an NHS CCIO/CSO using Zero-PHI, SafeCQ P09, Dead-SDK quarantine, and Gate G4.",
+        "arguments": [
+            {"name": "care_setting", "description": "NHS care setting (e.g. gp_practice_pcn, acute_hospital_trust)", "required": True},
+            {"name": "pitch_summary", "description": "Zero-PHI pitch summary text", "required": True},
+        ],
+    },
+    {
+        "name": "clinical-pathway-safety-audit",
+        "description": "Audit an NHS clinical-quantum pathway using the Knowledge Graph, 8-Gate Harness, and DCB0129 Safety Pack.",
+        "arguments": [
+            {"name": "care_setting", "description": "NHS care setting ID", "required": True},
+            {"name": "recipe_id", "description": "Recipe ID (R1..R10)", "required": True},
+        ],
     },
 ]
 
@@ -152,6 +306,73 @@ class ClinicalQuantumMCPServer:
 
     def __init__(self) -> None:
         self.initialized = False
+
+    def _read_resource(self, uri: str) -> dict[str, Any]:
+        if uri == "clinical-quantum://invariants":
+            return {
+                "version": __version__,
+                "unconditional_bqp_advantage": False,
+                "simulation_only": True,
+                "phi_present": False,
+                "live_nhs_patient_systems_accessed": False,
+                "all_6_nhs_dcb0129_hazards_open": True,
+                "cost_and_data_disclosure": build_cost_and_data_disclosure(),
+            }
+        if uri == "clinical-quantum://knowledge-graph/summary":
+            return build_clinical_quantum_knowledge_graph().summary()
+        if uri == "clinical-quantum://lean4/inventory":
+            return audit_lean4_proof_inventory()
+        if uri == "clinical-quantum://dcb0129/hazards":
+            return {
+                "all_6_hazards_open": True,
+                "hazards": list(NHS_DCB0129_HAZARDS),
+            }
+        raise KeyError(f"Unknown MCP resource URI: {uri}")
+
+    def _get_prompt(self, name: str, args: dict[str, Any]) -> dict[str, Any]:
+        ClinicianFirewall.assert_zero_pii(args)
+        if name == "nhs-pitch-triage":
+            setting = str(args.get("care_setting", "acute_hospital_trust"))
+            pitch = str(args.get("pitch_summary", ""))
+            return {
+                "description": "Zero-PHI NHS CCIO/CSO pitch triage workflow",
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": {
+                            "type": "text",
+                            "text": (
+                                f"Run `triage_vendor_pitch` and `query_knowledge_graph` (action='query') "
+                                f"for care_setting='{setting}' on this zero-PHI pitch: {pitch}. "
+                                "Report Gate G4 classical spoilers, BLOCKED_ANTI_PATTERN vetoes, "
+                                "$0.00 FinOps locks, and keep all 6/6 NHS DCB0129 hazards strictly OPEN."
+                            ),
+                        },
+                    }
+                ],
+            }
+        if name == "clinical-pathway-safety-audit":
+            setting = str(args.get("care_setting", "gp_practice_pcn"))
+            recipe = str(args.get("recipe_id", "R1"))
+            return {
+                "description": "End-to-end pathway safety audit via Knowledge Graph + 8-Gate Harness + DCB0129",
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": {
+                            "type": "text",
+                            "text": (
+                                f"Call `query_knowledge_graph` with action='pathway_audit', "
+                                f"care_setting='{setting}', recipe_id='{recipe}', then call "
+                                f"`generate_dcb0129_pack` for '{setting}' and `run_clinical_harness`. "
+                                "Summarize Wire.C Bio-AI skills, Gate G4 spoilers, Lean 4 scope boundaries, "
+                                "and all blocked anti-patterns."
+                            ),
+                        },
+                    }
+                ],
+            }
+        raise KeyError(f"Unknown MCP prompt: {name}")
 
     def _dispatch_tool(self, name: str, args: dict[str, Any]) -> dict[str, Any]:
         if name == "qrattle_verify":
@@ -209,7 +430,15 @@ class ClinicalQuantumMCPServer:
 
         if name == "generate_dcb0129_pack":
             cs = str(args.get("care_setting", "acute_hospital_trust"))
-            return build_dcb0129_safety_pack(care_setting=cs)
+            study = str(args.get("study_title", "Clinical Quantum Feasibility Study"))
+            wire = str(args.get("assigned_wire", "WIRE_C_CLASSICAL_ONLY"))
+            snomed = tuple(str(c) for c in args.get("snomed_codes", []))
+            return build_dcb0129_safety_pack(
+                care_setting=cs,
+                study_title=study,
+                assigned_wire=wire,
+                snomed_codes=snomed,
+            ).to_dict()
 
         if name == "sde_gate_scan":
             raw_paths = [Path(str(p)) for p in args.get("paths", [])]
@@ -274,6 +503,86 @@ class ClinicalQuantumMCPServer:
                 )
             return summarize_rung3_real_data_suite()
 
+        if name == "verify_circuit_qcec_pyzx":
+            mode = str(args.get("mode", "both")).lower()
+            live_only = bool(args.get("live_only", False))
+            if mode == "local":
+                return run_local_qcec_verification_suite()
+            if mode == "external":
+                return run_external_qcec_and_pyzx_suite(live_only=live_only)
+            return {
+                "local_exact_qcec": run_local_qcec_verification_suite(),
+                "external_mqt_qcec_pyzx": run_external_qcec_and_pyzx_suite(live_only=live_only),
+            }
+
+        if name == "measure_ecg_waveform_ruler":
+            wf = args.get("waveform")
+            if wf:
+                arr = np.asarray(wf, dtype=float)
+                fs_hz = float(args.get("fs_hz", 500.0))
+                return run_python_ecg_waveform_ruler(arr, fs_hz=fs_hz)
+            return {
+                "note": "No waveform array passed; returning sealed PhysioNet LUDB v1.0.1 (N=200) millisecond fiducial benchmark receipt.",
+                "ludb_receipt": load_ludb_fiducial_benchmark_receipt(),
+            }
+
+        if name == "estimate_multivendor_finops":
+            q = MultiVendorFinOpsEstimator.estimate(
+                vendor_model=str(args.get("vendor_model", "quantinuum_hqc")),
+                backend=str(args.get("backend", "local_selene_sim")),
+                n_1q=int(args.get("n_1q", 112)),
+                n_2q=int(args.get("n_2q", 48)),
+                n_m=int(args.get("n_m", 18)),
+                shots=int(args.get("shots", 1000)),
+                est_runtime_s=float(args.get("est_runtime_s", 12.0)),
+            )
+            return q.to_dict()
+
+        if name == "run_clinical_harness":
+            rep = run_clinical_safety_harness(
+                require_external=bool(args.get("require_external", False)),
+                with_lean_compile=bool(args.get("with_lean_compile", False)),
+            )
+            if str(args.get("format", "json")).lower() == "markdown":
+                return {
+                    "all_8_gates_passed": rep["all_8_gates_passed"],
+                    "harness_sha256": rep["harness_sha256"],
+                    "markdown": render_harness_markdown(rep),
+                }
+            return rep
+
+        if name == "query_knowledge_graph":
+            kg = build_clinical_quantum_knowledge_graph()
+            action = str(args.get("action", "query")).lower()
+            if action == "summary":
+                return kg.summary()
+            if action == "neighbors":
+                return kg.neighbors(str(args.get("node_id", "")))
+            if action == "safe_path":
+                return kg.shortest_safe_path(
+                    str(args.get("source_id", "")),
+                    str(args.get("target_id", "")),
+                )
+            if action == "pathway_audit":
+                return kg.audit_clinical_pathway(
+                    care_setting=str(args.get("care_setting", "gp_practice_pcn")),
+                    recipe_id=str(args.get("recipe_id", "R1")),
+                )
+            if action == "mermaid":
+                focus = args.get("node_id")
+                return {
+                    "focus_node": focus,
+                    "mermaid": kg.to_mermaid(focus_node=str(focus) if focus else None),
+                    "graph_sha256": kg.graph_sha256,
+                }
+            if action == "jsonld":
+                return kg.to_jsonld()
+            return kg.query(
+                text=str(args.get("text", "")),
+                node_type=str(args["node_type"]) if args.get("node_type") else None,
+                limit=int(args.get("limit", 25)),
+            )
+
         raise KeyError(f"Unknown MCP tool: {name}")
 
     def handle_message(self, msg: dict[str, Any]) -> dict[str, Any] | None:
@@ -288,7 +597,11 @@ class ClinicalQuantumMCPServer:
                 "id": req_id,
                 "result": {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
-                    "capabilities": {"tools": {"listChanged": False}},
+                    "capabilities": {
+                        "tools": {"listChanged": False},
+                        "resources": {"subscribe": False, "listChanged": False},
+                        "prompts": {"listChanged": False},
+                    },
                     "serverInfo": {"name": "clinical-quantum-mcp", "version": __version__},
                 },
             }
@@ -327,6 +640,57 @@ class ClinicalQuantumMCPServer:
                         "content": [{"type": "text", "text": json.dumps({"error": str(exc)})}],
                         "isError": True,
                     },
+                }
+
+        if method == "resources/list":
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": {"resources": MCP_RESOURCES_MANIFEST},
+            }
+
+        if method == "resources/read":
+            uri = str(params.get("uri", ""))
+            try:
+                payload = self._read_resource(uri)
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "contents": [
+                            {
+                                "uri": uri,
+                                "mimeType": "application/json",
+                                "text": json.dumps(payload, indent=2),
+                            }
+                        ]
+                    },
+                }
+            except Exception as exc:
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {"code": -32002, "message": str(exc)},
+                }
+
+        if method == "prompts/list":
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": {"prompts": MCP_PROMPTS_MANIFEST},
+            }
+
+        if method == "prompts/get":
+            pname = str(params.get("name", ""))
+            pargs = params.get("arguments") or {}
+            try:
+                res = self._get_prompt(pname, pargs)
+                return {"jsonrpc": "2.0", "id": req_id, "result": res}
+            except Exception as exc:
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {"code": -32602, "message": str(exc)},
                 }
 
         if req_id is not None:

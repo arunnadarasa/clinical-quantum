@@ -2362,6 +2362,241 @@
       '<table><thead><tr><th>Held-Out Test Reference (LUDB 101–200, Untouched)</th><th>v1.6.0 Raw QRS MAE</th><th>v1.7.0 AHA 0.05Hz QRS MAE</th><th>v1.6.0 Raw QT MAE</th><th>v1.7.0 AHA 0.05Hz QT MAE</th></tr></thead><tbody>' + rowsL.join("") + '</tbody></table>';
   }
 
+  // ---- TAB 13: TYPED KNOWLEDGE GRAPH, 8-GATE HARNESS & 14-TOOL MCP (v1.9.0) ----
+  var kgData = DATA.knowledge_graph || {};
+  var kgSum = kgData.summary || {};
+  var kgNodes = kgData.nodes || [];
+  var kgEdges = kgData.edges || [];
+  var kgNodeMap = {};
+  kgNodes.forEach(function (n) { kgNodeMap[n.node_id] = n; });
+
+  var kgBanner = document.getElementById("kg-summary-banner");
+  if (kgBanner && kgSum.total_nodes) {
+    kgBanner.innerHTML =
+      '<div class="verdict-box pass">' +
+      '<span class="badge pass">NODES: ' + esc(kgSum.total_nodes) + ' (12 TYPES)</span>' +
+      '<span class="badge blue">SAFE EDGES: ' + esc(kgSum.safe_edges_count) + '</span>' +
+      '<span class="badge block">BLOCKED ANTI-PATTERNS: ' + esc(kgSum.blocked_anti_pattern_edges_count) + ' FORMAL VETO EDGES</span>' +
+      '<span class="badge blue">SHA-256: ' + esc(String(kgSum.graph_sha256 || "").slice(0, 16)) + '</span>' +
+      '<p style="margin:6px 0 0;">Derived live from all 7 Python SDK modules (zero external graph DB). <code>unconditional_bqp_advantage=False</code> · <code>simulation_only=True</code> · <code>phi_present=False</code> · All <code>6/6</code> NHS DCB0129 hazards OPEN.</p></div>';
+  }
+
+  function renderKGPathway() {
+    var setEl = document.getElementById("kg-setting");
+    var recEl = document.getElementById("kg-recipe");
+    var svgStage = document.getElementById("kg-svg-stage");
+    var cardsEl = document.getElementById("kg-pathway-cards");
+    if (!setEl || !recEl || !svgStage || !cardsEl || !kgNodes.length) return;
+
+    var settingId = "setting:" + setEl.value;
+    var recipeId = "recipe:" + recEl.value;
+    var settingNode = kgNodeMap[settingId];
+    var recipeNode = kgNodeMap[recipeId];
+    if (!settingNode || !recipeNode) return;
+
+    function linkedByType(nid, targetType, polarity) {
+      var seen = {};
+      var res = [];
+      kgEdges.forEach(function (e) {
+        if (e.polarity !== polarity) return;
+        var other = e.source === nid ? e.target : (e.target === nid ? e.source : null);
+        if (!other || seen[other]) return;
+        var obj = kgNodeMap[other];
+        if (obj && obj.node_type === targetType) {
+          seen[other] = true;
+          res.push(obj);
+        }
+      });
+      return res;
+    }
+
+    var spoilers = linkedByType(recipeId, "ClassicalSpoiler", "SAFE");
+    var bioSkills = linkedByType(recipeId, "BioAISkill", "SAFE");
+    var cpicList = linkedByType(recipeId, "CPICGuideline", "SAFE");
+    var snomedList = linkedByType(recipeId, "SNOMEDPreset", "SAFE");
+    var leanMods = linkedByType(recipeId, "Lean4ProofModule", "SAFE");
+    var hazards = linkedByType(recipeId, "DCB0129Hazard", "SAFE");
+    var blockedRaw = linkedByType(settingId, "BlockedAntiPattern", "BLOCKED")
+      .concat(linkedByType(recipeId, "BlockedAntiPattern", "BLOCKED"));
+    var blockedSeen = {};
+    var blockedList = blockedRaw.filter(function (b) {
+      if (blockedSeen[b.node_id]) return false;
+      blockedSeen[b.node_id] = true;
+      return true;
+    });
+
+    var trunc = function (s, n) {
+      s = String(s || "");
+      return s.length > n ? s.slice(0, n - 1) + "…" : s;
+    };
+
+    var spLabel = spoilers.length ? trunc(spoilers[0].label, 34) : "Classical Gold Standard";
+    var bioLabel = bioSkills.length ? bioSkills.map(function (b) { return b.attributes.skill_id; }).slice(0, 3).join(", ") : "Wire.C Classical Prep";
+    var hzLabel = hazards.map(function (h) { return h.attributes.hazard_id; }).join(", ") || "H-MEDQ-01..06 OPEN";
+    var leanLabel = leanMods.length ? leanMods.map(function (l) { return l.attributes.category; }).slice(0, 2).join(" + ") : "Formal Lean 4";
+    var apLabel = blockedList.length ? trunc(blockedList[0].label, 38) : "Zero-PHI & P09 Veto Active";
+
+    svgStage.innerHTML =
+      '<svg viewBox="0 0 820 235" width="100%" role="img" aria-label="Clinical Quantum Knowledge Graph Safe vs Blocked Pathway" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;display:block;">' +
+      '<defs>' +
+      '<marker id="kg-arr-safe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#005EB8"/></marker>' +
+      '<marker id="kg-arr-blk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#be123c"/></marker>' +
+      '</defs>' +
+      '<line x1="210" y1="62" x2="275" y2="62" stroke="#005EB8" stroke-width="2" marker-end="url(#kg-arr-safe)"/>' +
+      '<line x1="525" y1="45" x2="578" y2="45" stroke="#005EB8" stroke-width="2" marker-end="url(#kg-arr-safe)"/>' +
+      '<line x1="525" y1="78" x2="578" y2="112" stroke="#0f766e" stroke-width="2" marker-end="url(#kg-arr-safe)"/>' +
+      '<line x1="115" y1="95" x2="275" y2="180" stroke="#be123c" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#kg-arr-blk)"/>' +
+      '<line x1="400" y1="95" x2="400" y2="152" stroke="#be123c" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#kg-arr-blk)"/>' +
+      '<rect x="16" y="26" width="194" height="68" rx="8" fill="#eff6ff" stroke="#005EB8" stroke-width="1.5"/>' +
+      '<text x="26" y="47" font-size="10" font-weight="700" fill="#005EB8">CARE SETTING</text>' +
+      '<text x="26" y="66" font-size="11.5" font-weight="600" fill="#0f172a">' + esc(trunc(settingNode.label, 24)) + '</text>' +
+      '<text x="26" y="83" font-size="10" fill="#475569">SNOMED: ' + esc(snomedList.length) + ' · CPIC: ' + esc(cpicList.length) + '</text>' +
+      '<rect x="278" y="22" width="247" height="74" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>' +
+      '<text x="290" y="42" font-size="10" font-weight="700" fill="#0f766e">CLINICAL RECIPE (' + esc(recipeNode.attributes.horizon) + ')</text>' +
+      '<text x="290" y="61" font-size="11.5" font-weight="700" fill="#0f172a">' + esc(trunc(recipeNode.label, 31)) + '</text>' +
+      '<text x="290" y="80" font-size="10" fill="#475569">Wire.C Bio-AI: ' + esc(trunc(bioLabel, 30)) + '</text>' +
+      '<rect x="582" y="16" width="222" height="58" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>' +
+      '<text x="593" y="34" font-size="10" font-weight="700" fill="#047857">GATE G4 CLASSICAL SPOILER</text>' +
+      '<text x="593" y="54" font-size="10.5" font-weight="600" fill="#0f172a">' + esc(spLabel) + '</text>' +
+      '<rect x="582" y="86" width="222" height="62" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>' +
+      '<text x="593" y="104" font-size="10" font-weight="700" fill="#b45309">DCB0129 OPEN &amp; LEAN 4</text>' +
+      '<text x="593" y="122" font-size="10" font-weight="600" fill="#0f172a">' + esc(trunc(hzLabel, 32)) + '</text>' +
+      '<text x="593" y="138" font-size="9.5" fill="#78350f">Proofs: ' + esc(trunc(leanLabel, 28)) + '</text>' +
+      '<rect x="278" y="155" width="526" height="62" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.8" stroke-dasharray="5,3"/>' +
+      '<text x="290" y="175" font-size="10" font-weight="700" fill="#be123c">BLOCKED_ANTI_PATTERN FORMAL VETOES (' + esc(blockedList.length) + ' ACTIVE — NEVER TRAVERSED)</text>' +
+      '<text x="290" y="194" font-size="11" font-weight="600" fill="#881337">' + esc(apLabel) + '</text>' +
+      '<text x="290" y="209" font-size="9.5" fill="#9f1239">' + esc(blockedList.length > 1 ? ("+ " + (blockedList.length - 1) + " additional formal anti-pattern vetoes enforced for this setting/recipe") : "Linked directly to Lean 4 proof & NHS DCB0129 hazard") + '</text>' +
+      '</svg>';
+
+    var blkHtml = blockedList.map(function (b) {
+      return '<li><strong>' + esc(b.label) + '</strong> (<code>' + esc(b.attributes.hazard_id) + '</code> · <code>' + esc(b.attributes.blocking_theorem) + '</code>): ' + esc(b.attributes.remediation) + '</li>';
+    }).join("");
+    cardsEl.innerHTML =
+      '<div class="verdict-box block">' +
+      '<span class="badge block">EXPLICIT BLOCKED_ANTI_PATTERN VETOES (' + esc(blockedList.length) + ')</span>' +
+      '<span class="badge blue">BIO-AI WIRE.C SKILLS: ' + esc(bioSkills.length) + '</span>' +
+      '<span class="badge pass">GATE G4 SPOILERS: ' + esc(spoilers.length) + '</span>' +
+      '<ul style="margin:6px 0 0 18px;">' + blkHtml + '</ul></div>';
+  }
+
+  function renderKGSearchTable() {
+    var qEl = document.getElementById("kg-search");
+    var tEl = document.getElementById("kg-type-filter");
+    var phiEl = document.getElementById("kg-phi-alert");
+    var wrap = document.getElementById("kg-results-wrap");
+    if (!qEl || !tEl || !wrap) return;
+    var qRaw = qEl.value || "";
+    var phiHits = scanPHI(qRaw);
+    if (phiHits.length > 0) {
+      if (phiEl) {
+        phiEl.innerHTML = '<div class="verdict-box block"><span class="badge block">BLOCKED · H-MEDQ-05 ZERO-PHI</span> Query halted in browser: detected <code>' + esc(phiHits.join(", ")) + '</code>.</div>';
+      }
+      wrap.innerHTML = "";
+      return;
+    }
+    if (phiEl) phiEl.innerHTML = "";
+
+    var q = qRaw.trim().toLowerCase();
+    var tFilter = tEl.value || "ALL";
+    var matches = kgNodes.filter(function (n) {
+      if (tFilter !== "ALL" && n.node_type !== tFilter) return false;
+      if (!q) return true;
+      return (n.node_id + " " + n.node_type + " " + n.label + " " + JSON.stringify(n.attributes || {})).toLowerCase().indexOf(q) !== -1;
+    });
+
+    wrap.innerHTML =
+      '<p class="sub" style="margin:0 0 6px;">Showing <strong>' + esc(Math.min(matches.length, 30)) + '</strong> of <strong>' + esc(matches.length) + '</strong> matching typed nodes:</p>' +
+      '<table><thead><tr><th>Node Type</th><th>Node ID</th><th>Label</th><th>Key Governance / Technical Attributes</th></tr></thead><tbody>' +
+      matches.slice(0, 30).map(function (n) {
+        var bCls = n.node_type === "BlockedAntiPattern" ? "block" : (n.node_type === "BioAISkill" || n.node_type === "ClassicalSpoiler" ? "pass" : "blue");
+        var attrStr = Object.keys(n.attributes || {}).slice(0, 3).map(function (k) {
+          var v = n.attributes[k];
+          return k + "=" + (Array.isArray(v) ? v.slice(0, 3).join("/") : String(v));
+        }).join(" · ");
+        return '<tr><td><span class="badge ' + bCls + '">' + esc(n.node_type) + '</span></td>' +
+          '<td><code>' + esc(n.node_id) + '</code></td>' +
+          '<td><strong>' + esc(n.label) + '</strong></td>' +
+          '<td><code>' + esc(attrStr.slice(0, 120)) + '</code></td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+
+  if (document.getElementById("kg-setting")) {
+    document.getElementById("kg-setting").addEventListener("change", renderKGPathway);
+    document.getElementById("kg-recipe").addEventListener("change", renderKGPathway);
+    document.getElementById("kg-search").addEventListener("input", renderKGSearchTable);
+    document.getElementById("kg-type-filter").addEventListener("change", renderKGSearchTable);
+    renderKGPathway();
+    renderKGSearchTable();
+
+    var dlBtn = document.getElementById("btn-kg-dl-jsonld");
+    if (dlBtn) {
+      dlBtn.addEventListener("click", function () {
+        var jsonld = {
+          "@context": { "cq": "https://arunnadarasa.github.io/clinical-quantum/kg#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#" },
+          "cq:version": DATA.version,
+          "cq:graphSha256": kgSum.graph_sha256,
+          "@graph": kgNodes.map(function (n) {
+            return { "@id": "cq:" + n.node_id, "@type": "cq:" + n.node_type, "rdfs:label": n.label, "cq:attributes": n.attributes };
+          })
+        };
+        var blob = new Blob([JSON.stringify(jsonld, null, 2)], { type: "application/ld+json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "clinical-quantum-kg-v" + (DATA.version || "1.9.0") + ".jsonld";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+    var cpMermaid = document.getElementById("btn-kg-copy-mermaid");
+    if (cpMermaid) {
+      cpMermaid.addEventListener("click", function () {
+        if (navigator.clipboard && kgData.mermaid_spine) {
+          navigator.clipboard.writeText(kgData.mermaid_spine);
+          cpMermaid.textContent = "Copied Mermaid Spine ✓";
+          setTimeout(function () { cpMermaid.textContent = "Copy Mermaid Spine"; }, 1800);
+        }
+      });
+    }
+  }
+
+  var harWrap = document.getElementById("harness-scorecard-wrap");
+  var harData = DATA.harness_report || {};
+  if (harWrap && harData.gates) {
+    harWrap.innerHTML =
+      '<div class="verdict-box ' + (harData.all_8_gates_passed ? "pass" : "block") + '" style="margin-bottom:8px;">' +
+      '<span class="badge ' + (harData.all_8_gates_passed ? "pass" : "block") + '">8-GATE HARNESS: ' + esc(harData.gates_passed) + '/' + esc(harData.total_gates) + ' PASS</span>' +
+      '<span class="badge blue">SHA-256: ' + esc(String(harData.harness_sha256 || "").slice(0, 16)) + '</span>' +
+      '<span class="badge blue">LOCAL COST: $0.00</span>' +
+      '<p style="margin:6px 0 0;">Run locally via <code>clinical-quantum harness --format markdown</code> (or <code>--require-external --with-lean</code> in full CI).</p></div>' +
+      '<table><thead><tr><th>Gate</th><th>Verification &amp; Safety Scope</th><th>Status</th><th>Provenance</th><th>Key Evidence</th></tr></thead><tbody>' +
+      harData.gates.map(function (g) {
+        var ev = Object.keys(g.metrics || {}).slice(0, 3).map(function (k) { return k + "=" + JSON.stringify(g.metrics[k]); }).join(", ");
+        return '<tr><td><strong><code>' + esc(g.gate_id) + '</code></strong></td>' +
+          '<td>' + esc(g.name) + '</td>' +
+          '<td><span class="badge ' + (g.status === "PASS" ? "pass" : "block") + '">' + esc(g.status) + '</span></td>' +
+          '<td><code>' + esc(g.execution_mode) + '</code></td>' +
+          '<td><code>' + esc(ev.slice(0, 130)) + '</code></td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+
+  var mcpWrap = document.getElementById("mcp-tools-wrap");
+  var mcpTools = DATA.mcp_tools || [];
+  var mcpRes = DATA.mcp_resources || [];
+  var mcpPrompts = DATA.mcp_prompts || [];
+  if (mcpWrap && mcpTools.length) {
+    mcpWrap.innerHTML =
+      '<div class="verdict-box pass" style="margin-bottom:8px;">' +
+      '<span class="badge pass">TOOLS: ' + esc(mcpTools.length) + '</span>' +
+      '<span class="badge blue">RESOURCES: ' + esc(mcpRes.length) + '</span>' +
+      '<span class="badge blue">PROMPTS: ' + esc(mcpPrompts.length) + '</span>' +
+      '<span class="badge blue">PROTOCOL: 2025-03-26 (STDLIB-ONLY STDIO)</span></div>' +
+      '<table><thead><tr><th>#</th><th>MCP Tool Name</th><th>Clinical / Formal Capability</th></tr></thead><tbody>' +
+      mcpTools.map(function (t, i) {
+        return '<tr><td><code>' + esc(i + 1) + '</code></td><td><code>' + esc(t.name) + '</code></td><td>' + esc(t.description) + '</td></tr>';
+      }).join("") + '</tbody></table>';
+  }
+
   if (DATA.author) {
     document.getElementById("wb-author").textContent = DATA.author;
   }

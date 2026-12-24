@@ -31,6 +31,7 @@
       <button class="tab-btn" type="button" role="tab" data-tab="blueocean">10. NHS Sensing, IR &amp; RLVR</button>
       <button class="tab-btn" type="button" role="tab" data-tab="sensinglab">11. Day-1 Sensing Lab</button>
       <button class="tab-btn" type="button" role="tab" data-tab="l9medgemma">12. L9 Cognition &amp; MedGemma 2</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="kgmcp">13. Knowledge Graph, Harness &amp; MCP</button>
     </div>
   </nav>
 
@@ -741,6 +742,110 @@ clinical-quantum mcp</pre>
           Independent millisecond cardiologist-annotated ECG benchmark (strict <code>dev 1–100</code> / untouched held-out <code>test 101–200</code> split + dev-calibrated <code>H-MEDQ-04</code> flat-T abstention retaining <code>95/100</code> at <code>9.61 ms</code> QT MAE while flagging <code>#133</code>/<code>#124</code>/<code>#125</code>) alongside <strong>100.0% (<code>24,663 / 24,663</code>) official CC0 CPIC API v1 diplotype tables across 5 NHS genes</strong> (incl. Warfarin <code>CYP2C9</code>/<code>VKORC1</code>, <code>Co-codamol</code> &amp; <code>DPYD</code> Activity Scores). Non-diagnostic research only; not a medical device.
         </p>
         <div id="rung3-ludb-cpic-wrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 13: TYPED KNOWLEDGE GRAPH, 8-GATE SAFETY HARNESS & 14-TOOL MCP (v1.9.0) -->
+    <section id="tab-kgmcp" class="panel">
+      <div class="card">
+        <h2>Typed Clinical Quantum Knowledge Graph, 8-Gate Safety Harness &amp; 14-Tool MCP (<code>v1.9.0</code>)</h2>
+        <p class="sub">
+          Zero-dependency, derived-from-source <strong>Clinical Quantum Knowledge Graph</strong> unifying all 7 live domain modules with explicit
+          <strong><code>BLOCKED_ANTI_PATTERN</code></strong> formal veto edges (linked to <code>Lean 4</code> theorems &amp; <code>NHS DCB0129</code> hazards),
+          paired with the unified <strong>8-Gate Clinical Safety Attestation Harness (<code>G1</code>–<code>G8</code>)</strong> and our upgraded
+          <strong>14-Tool Stdio MCP Server</strong> (<code>.mcp.json</code> + 4 resources + 2 prompts). 100% client-side, zero PHI, <code>$0.00</code> offline.
+        </p>
+        <div id="kg-summary-banner"></div>
+      </div>
+
+      <div class="card">
+        <h3>1. Interactive Clinical Pathway Audit &amp; Safe-vs-Blocked SVG Graph Explorer</h3>
+        <p class="sub">Select any NHS Care Setting and Clinical Quantum Recipe (<code>R1</code>–<code>R10</code>) to inspect verified Wire.C Bio-AI skills, SNOMED/CPIC anchors, Gate G4 classical spoilers, Lean 4 proof modules, OPEN DCB0129 hazards, and explicit <code>BLOCKED_ANTI_PATTERN</code> vetoes.</p>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="kg-setting">NHS Care Setting</label>
+            <select id="kg-setting">
+              <option value="gp_practice_pcn" selected>GP Practice / Primary Care Network (PCN)</option>
+              <option value="community_pharmacy">Community Pharmacy / Clinical Pharmacy</option>
+              <option value="cdc">Community Diagnostic Centre (CDC)</option>
+              <option value="acute_hospital_trust">Acute NHS Foundation Trust / Hospital</option>
+              <option value="icb_sde">Integrated Care Board (ICB) / NHS SDE</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="kg-recipe">Clinical Quantum Recipe (R1–R10)</label>
+            <select id="kg-recipe">
+              <option value="R1">R1 — Cryo-Free Quantum Sensing (Day-1, 0 QPU)</option>
+              <option value="R2">R2 — Dual-Modality Clinical NMR</option>
+              <option value="R3">R3 — Sovereign NHS Anti-Hype &amp; PQC Control Plane</option>
+              <option value="R4" selected>R4 — Early-FTQC CYP450 Pharmacogenomics</option>
+              <option value="R5">R5 — Oncology Covalent / CISD1 Ferroptosis</option>
+              <option value="R6">R6 — Reset-Free QEC &amp; Clinical Abstention</option>
+              <option value="R7">R7 — AMR Analog-Digital Hybrid vs MILP</option>
+              <option value="R8">R8 — Photonic Active-Volume x qLDPC</option>
+              <option value="R9">R9 — Radical-Pair PDT Vibronic Spin Dynamics</option>
+              <option value="R10">R10 — Multifidelity Protein-Allostery World Model</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top: 12px;">
+          <div id="kg-svg-stage" style="min-width: 640px;"></div>
+        </div>
+        <div id="kg-pathway-cards" style="margin-top: 10px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>2. Zero-PHI Knowledge Graph Search &amp; Open Exports (JSON-LD / Mermaid)</h3>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="kg-search">Search Nodes, Genes, Skills, Spoilers or Blocked Anti-Patterns (Zero-PHI)</label>
+            <input id="kg-search" type="text" placeholder="e.g. Warfarin, AlphaGenome, DFS-3, sirius:mock, OPM-MCG" />
+          </div>
+          <div>
+            <label class="field-label" for="kg-type-filter">Filter by Node Type</label>
+            <select id="kg-type-filter">
+              <option value="ALL" selected>All 12 Node Types</option>
+              <option value="BlockedAntiPattern">BlockedAntiPattern (Formal Vetoes)</option>
+              <option value="BioAISkill">BioAISkill (8 Wire.C Bio-AI Skills)</option>
+              <option value="QuantumSkill">QuantumSkill (24 Quantum &amp; Formal Skills)</option>
+              <option value="ClinicalRecipe">ClinicalRecipe (R1–R10)</option>
+              <option value="ClassicalSpoiler">ClassicalSpoiler (Gate G4 Baselines)</option>
+              <option value="CPICGuideline">CPICGuideline (7 Official Guidelines)</option>
+              <option value="SNOMEDPreset">SNOMEDPreset (8 Verhoeff Presets)</option>
+              <option value="BiotechModality">BiotechModality (27 Q0/Q1/Q2 Methods)</option>
+              <option value="Mechanism">Mechanism (FormalGen-CQ)</option>
+              <option value="Lean4ProofModule">Lean4ProofModule (6 Files · 82 Theorems)</option>
+              <option value="DCB0129Hazard">DCB0129Hazard (6/6 OPEN)</option>
+              <option value="CareSetting">CareSetting (5 NHS Settings)</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-kg-dl-jsonld" class="btn btn-primary" type="button">Download Full JSON-LD</button>
+          <button id="btn-kg-copy-mermaid" class="btn btn-teal" type="button">Copy Mermaid Spine</button>
+        </div>
+        <div id="kg-phi-alert" style="margin-top: 8px;"></div>
+        <div id="kg-results-wrap" class="table-wrap" style="margin-top: 10px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>3. Unified 8-Gate Clinical Safety &amp; Verification Attestation Harness (<code>clinical-quantum harness</code>)</h3>
+        <p class="sub">Single deterministic release-readiness runner executing <code>G1</code>–<code>G8</code> at <code>$0.00</code> offline with explicit provenance separation (<code>LIVE_EXECUTED</code> vs <code>DETERMINISTIC_EXCERPT_RECHECK</code> vs <code>OPTIONAL_NOT_INSTALLED</code>) and SARIF 2.1.0 output.</p>
+        <div id="harness-scorecard-wrap" class="table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <h3>4. Upgraded 14-Tool Zero-Dep Stdio MCP Server (<code>clinical-quantum mcp</code> &amp; <code>.mcp.json</code>)</h3>
+        <p class="sub">Plug directly into Google Antigravity, Claude Code, Grok Build, OpenCode, OpenClaw, or Hermes Agent — zero cloud dependency, JSON-RPC 2.0 protocol <code>2025-03-26</code>, <strong>14 tools</strong>, <strong>4 resources</strong> &amp; <strong>2 prompts</strong>.</p>
+        <pre class="code-out">{
+  "mcpServers": {
+    "clinical-quantum": {
+      "command": "clinical-quantum",
+      "args": ["mcp"]
+    }
+  }
+}</pre>
+        <div id="mcp-tools-wrap" class="table-wrap" style="margin-top: 10px;"></div>
       </div>
     </section>
 
