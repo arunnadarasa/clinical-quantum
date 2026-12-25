@@ -1798,6 +1798,45 @@ def test_v192_primateria_bet4_bet5_metalloenzyme_nqs_gate() -> None:
     assert kg.get_node("spoiler:primateria_sate_mbgfnet_nqs_gw") is not None
 
 
+def test_v193_openqse_tc_sqd_kaapana_and_dft_qrc_guardrails() -> None:
+    """Verify openQSE (2604.20912), non-Hermitian TC-SQD (2612.37285v1), Kaapana AGPL-3.0 & DFT-QRC (2612.39327)."""
+    from clinical_quantum import (
+        KAAPANA_FEDERATED_INTEROP_PROFILE,
+        OPENQSE_REFERENCE_ALIGNMENT,
+        run_transcorrelated_nonhermitian_sqd_benchmark,
+    )
+
+    # 1. openQSE Reference Architecture + Kaapana AGPL-3.0 + DFT-QRC Gate G4 inside standards_qsn
+    std = run_uk_qsn_standards_conformance_suite()
+    assert OPENQSE_REFERENCE_ALIGNMENT["arxiv_id"] == "2604.20912"
+    assert len(std["openqse_reference_alignment"]["layer_mapping"]) == 5
+    assert KAAPANA_FEDERATED_INTEROP_PROFILE["license"] == "AGPL-3.0"
+    assert "OUT-OF-PROCESS" in std["kaapana_federated_interop"]["licence_firewall_rule"]
+    qrc = std["paper_domain_boundaries"]["arxiv_2612_39327_rydberg_dft_qrc"]
+    assert qrc["quarantined_for_clinical_qpu"] is True
+    assert qrc["assigned_wire"] == "WIRE_C_CLASSICAL_ONLY"
+
+    # 2. Exact 4-site Hubbard non-Hermitian TC-SQD (arXiv:2612.37285v1): isospectral, compact gain, non-variational probe & zero-confounding
+    tc1 = run_transcorrelated_nonhermitian_sqd_benchmark()
+    tc2 = run_transcorrelated_nonhermitian_sqd_benchmark()
+    assert tc1["tc_sqd_sha256"] == tc2["tc_sqd_sha256"]
+    assert tc1["extra_quantum_gates_required"] == 0
+    assert tc1["isospectral_max_diff"] < 1e-11
+    assert tc1["wavefunction_compactness_and_spread"]["spread_state_ipr"] > tc1["wavefunction_compactness_and_spread"]["hermitian_ipr"]
+    assert tc1["wavefunction_compactness_and_spread"]["compact_right_eigenvector_ipr"] < tc1["wavefunction_compactness_and_spread"]["hermitian_ipr"]
+    assert tc1["correlated_subspace_identical_determinants"]["tc_sqd_error_reduction_vs_hermitian_x"] > 3.0
+    assert tc1["non_variational_safety_probe"]["dipped_below_exact_ground_energy"] is True
+    assert tc1["non_variational_safety_probe"]["residual_gate_prefers_compact_j"] is True
+    assert tc1["non_variational_safety_probe"]["variational_bound_guaranteed"] is False
+    assert tc1["zero_confounding_uniform_control"]["correlated_tc_beats_uniform_tc"] is True
+    assert tc1["zero_confounding_uniform_control"]["identical_nonhermitian_recovery_enforced"] is True
+
+    # 3. Dec 24 frontier watchlist entries present in biotech_radar
+    radar = summarize_biotech_radar()
+    watch_ids = {w["id"] for w in radar["dec23_frontier_watchlist"]}
+    assert {"DEC24-01", "DEC24-02", "DEC24-03", "DEC24-04"}.issubset(watch_ids)
+
+
 def test_zero_leak_privacy_firewall_across_entire_public_repo() -> None:
     """Hard Public-Repo Firewall: guarantee ZERO private Trust/partner correspondence or secrets exist anywhere.
 

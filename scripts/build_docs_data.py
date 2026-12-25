@@ -162,6 +162,7 @@ def main() -> int:
         "skqd_summary": {
             "localized": skqd["localized_sparse_regime"],
             "delocalized": skqd["delocalized_negative_control"],
+            "transcorrelated_tc_sqd": skqd["transcorrelated_tc_sqd"],
             "suite_sha256": skqd["suite_sha256"],
         },
         "snomed_presets": snomed_data,

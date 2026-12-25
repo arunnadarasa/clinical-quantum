@@ -106,6 +106,64 @@ UK_QSN_STANDARDS_ALIGNMENT: tuple[dict[str, Any], ...] = (
     },
 )
 
+OPENQSE_REFERENCE_ALIGNMENT: dict[str, Any] = {
+    "arxiv_id": "2604.20912",
+    "title": "Quantum-HPC Software Stacks and the openQSE Reference Architecture: A Survey",
+    "authors_anchor": "Shehata, Austin, Beck, Burgholzer, Klymko, O'Riordan, Prawiroatmodjo et al. (2026)",
+    "surveyed_production_stacks_count": 9,
+    "clinical_quantum_role": "Healthcare Governance & Safety Profile of the openQSE Reference Architecture (NISQ -> FTQC interface invariance)",
+    "layer_mapping": (
+        {
+            "openqse_layer": "L1 · Upper-Layer Application & Regulated Domain Interface",
+            "clinical_quantum_component": "Q-Rattle 2.3 (.qrattle), SNOMED CT Verhoeff ValueSets, CPIC 5-Gene PGx & Bet 4->5 Metalloenzyme Triage",
+            "nisq_to_ftqc_invariance": "Clinical contracts (Zero-PHI, DCB0129 6/6 OPEN, Gate G4 spoilers) remain unchanged across NISQ and FTQC targets.",
+        },
+        {
+            "openqse_layer": "L2 · Hybrid HPC-QC Orchestration & Workflow Layer",
+            "clinical_quantum_component": "OpenMedQ-MW 6-Stage Pipeline, FormalGen-CQ Compositional Verifier & 15-Tool Stdio MCP Server",
+            "nisq_to_ftqc_invariance": "Typed interface contracts enforce MQT QCEC (>8q DD) and Gate G4 classical spoilers prior to backend dispatch.",
+        },
+        {
+            "openqse_layer": "L3 · Resource Management, Quota & FinOps Policy",
+            "clinical_quantum_component": "TrustBudgetPolicy ($0.00 / 0.00 HQC / 0.00 cr default lock), MultiVendorFinOpsEstimator & Fail-Closed Agent Hooks",
+            "nisq_to_ftqc_invariance": "Blocks billable mocks (sirius:mock, QuREKA MIMIQ) and unapproved paid QPUs regardless of backend vendor.",
+        },
+        {
+            "openqse_layer": "L4 · Runtime Abstraction & Hardware Abstraction Layer (HAL)",
+            "clinical_quantum_component": "Zero-Dep Rust `extern \"C\"` QDMI Gate (MQSC ibm-qdmi-device aligned) + OpenQASM 3.1 / HUGR 0.18 / QREF 0.11 Round-Trip",
+            "nisq_to_ftqc_invariance": "Decouples clinical verification from vendor-specific SDK lock-in and archived frameworks.",
+        },
+        {
+            "openqse_layer": "L5 · Interconnect Semantics, Verification & Observability",
+            "clinical_quantum_component": "8-Gate Clinical Safety Harness (G1-G8), Deterministic SHA-256 Receipts, SARIF 2.1.0 & AI4QuantumFreezeLock",
+            "nisq_to_ftqc_invariance": "Provides immutable audit trails and explicit execution-mode provenance (LIVE_EXECUTED vs REPLAYED_SEALED_RECEIPT).",
+        },
+    ),
+}
+
+KAAPANA_FEDERATED_INTEROP_PROFILE: dict[str, Any] = {
+    "platform": "Kaapana (DKFZ German Cancer Research Center)",
+    "url": "https://kaapana.ai/",
+    "license": "AGPL-3.0",
+    "medical_device_status": "Research software — not a certified medical device",
+    "assigned_wire": "WIRE_C_CLASSICAL_ONLY",
+    "licence_firewall_rule": (
+        "STRICT OUT-OF-PROCESS CONTAINER / HTTP BOUNDARY ONLY: Kaapana is AGPL-3.0 whereas Clinical Quantum® "
+        "is Apache-2.0 (`FormalGenCQ.agpl_copyleft_blocked_from_apache_inprocess`). Deploy Clinical Quantum® "
+        "exclusively as an isolated containerized extension or sidecar communicating over Zero-PHI JSON/HTTP."
+    ),
+    "multimodal_routing_guardrail": (
+        "Radiology (DICOM CT/MRI), radiotherapy, and WSI digital pathology inside Kaapana (nnU-Net, "
+        "TotalSegmentator, OHIF/SLIM) belong strictly on Wire.C classical AI — never quantum imaging QML "
+        "(SafeCQ P09) or few-pair linear text bridges where native medical vision models apply."
+    ),
+    "allowed_clinical_bridge": (
+        "Site-local federated oncology cohorts remain inside the hospital Kubernetes cluster; only Zero-PHI "
+        "aggregate cohort descriptors or de-identified structural molecular targets (e.g. CISD1 7P0O, R5/R9) "
+        "cross into OpenMedQ-MW."
+    ),
+}
+
 
 def audit_multiscale_qsci_vs_hci_2610_23108() -> dict[str, Any]:
     """Deterministic Gate G4 audit of arXiv:2610.23108 (1M-atom ADGRG1 GPCR, IQM Emerald 54q + CUDA-Q + 1,200 H100s).
@@ -185,6 +243,22 @@ def audit_graph_isomorphism_and_hep_boundaries() -> dict[str, Any]:
                 "post-selection shot discard) — cross-domain validation of Q-Rattle #[sure_box] p_keep_milli == 1000."
             ),
         },
+        "arxiv_2612_39327_rydberg_dft_qrc": {
+            "arxiv_id": "2612.39327",
+            "title": "Measurement-efficient hybrid quantum-classical reservoir computing on a Rydberg processor",
+            "hardware": "Pasqal Fresnel (8-atom registers multiplexed on 48-atom array)",
+            "assigned_wire": "WIRE_C_CLASSICAL_ONLY",
+            "quarantined_for_clinical_qpu": True,
+            "unconditional_bqp_advantage": False,
+            "scientific_rationale": (
+                "Conventional EV-QRC collapses under finite-shot sampling noise; the proposed DFT-QRC feature map "
+                "cuts shot budgets to tens-1,000 shots/step at shorter forecast horizons and explicitly depends "
+                "approximately on single-atom outcome probabilities. Under Gate G4, clinical time-series pitches "
+                "(ICU/ECG/EEG forecasting) must first defeat classical Echo State Networks (ESN), single-atom "
+                "marginal ablations, and state-space models (Mamba/S4) at $0.00."
+            ),
+            "primary_source_hygiene_note": "Always verify and cite primary arXiv:2612.39327 directly rather than third-party AI paper-summary aggregators.",
+        },
     }
 
 
@@ -207,6 +281,11 @@ def run_uk_qsn_standards_conformance_suite() -> dict[str, Any]:
         "unclear_owner_workstreams_addressed": ["QSN-W4"],
         "proposed_nhs_regulated_annex": "QSN-W7",
         "workstreams": list(UK_QSN_STANDARDS_ALIGNMENT),
+        "openqse_reference_alignment": {
+            **OPENQSE_REFERENCE_ALIGNMENT,
+            "layer_mapping": list(OPENQSE_REFERENCE_ALIGNMENT["layer_mapping"]),
+        },
+        "kaapana_federated_interop": dict(KAAPANA_FEDERATED_INTEROP_PROFILE),
         "multiscale_qsci_vs_hci_audit": qsci_audit,
         "paper_domain_boundaries": boundaries,
         "standards_sha256": sha,

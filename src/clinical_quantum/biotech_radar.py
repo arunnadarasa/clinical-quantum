@@ -223,6 +223,38 @@ DEC23_FRONTIER_WATCHLIST: tuple[dict[str, str], ...] = (
         "quantum_resource": "Multimodal Clinical AI + Deterministic Python/MCP Tooling (0 QPU)",
         "nhs_clinical_takeaway": "Across 12 benchmarks (11,359 tasks), Antigravity Multi-Agent Orchestrator/Critic + Python pixel-rulers lift flawed-premise (+13.9-21.5 pts) & 12-lead ECG (+11.4-13.7 pts) scores at 5-9x async MDT cost, while exposing the last-mile cliff (90-92% single-check -> 23.3-55.6% strict pass@1) & partner failure modes (lithium hold-and-resume omission, cross-assay overprediction) — reinforcing Layer-9 MonotonicCONCORD, AST MedCalc verification & mandatory prospective trials.",
     },
+    {
+        "id": "DEC24-01",
+        "title": "openQSE Reference Architecture for Quantum-HPC Software Stacks",
+        "citation": "Shehata, Austin, Beck, Burgholzer, Klymko et al. (2026), arXiv:2604.20912",
+        "wire": "WIRE_C_AND_Q",
+        "quantum_resource": "Quantum-HPC Reference Architecture (9 Production Stacks Surveyed)",
+        "nhs_clinical_takeaway": "Maps OpenMedQ-MW directly onto openQSE's upper-layer clinical governance, resource-management/FinOps, and QDMI/HAL boundaries so NHS safety contracts remain invariant from NISQ to FTQC.",
+    },
+    {
+        "id": "DEC24-02",
+        "title": "Transcorrelated Non-Hermitian Sample-Based Quantum Diagonalization (TC-SQD)",
+        "citation": "Ricci & Dobrautz (Dec 2026), arXiv:2612.37285v1",
+        "wire": "WIRE_Q_FTQC_TARGET",
+        "quantum_resource": "Dual-Jastrow (+J/-J) Non-Hermitian SQD (Up to 44q IBM Hardware, 0 Extra Gates)",
+        "nhs_clinical_takeaway": "Cuts SQD error 1-3 orders of magnitude on strongly correlated Hubbard systems with zero extra gates; mandates non-variational right-eigenvector residual checks & zero-confounding identical recovery in skqd.py.",
+    },
+    {
+        "id": "DEC24-03",
+        "title": "Kaapana (DKFZ) Open-Source Federated Hospital Imaging Platform (AGPL-3.0)",
+        "citation": "German Cancer Research Center (DKFZ), https://kaapana.ai/",
+        "wire": "WIRE_C_CLASSICAL_ONLY",
+        "quantum_resource": "On-Prem Federated Radiology/Pathology (DICOM/nnU-Net/TotalSegmentator, 0 QPU)",
+        "nhs_clinical_takeaway": "Battle-tested EU on-prem hospital deployment pattern keeping patient imaging on-site; AGPL-3.0 licence requires strict out-of-process container boundaries from Apache-2.0 OpenMedQ-MW, with imaging kept strictly on Wire.C.",
+    },
+    {
+        "id": "DEC24-04",
+        "title": "Measurement-Efficient Rydberg DFT-QRC on Pasqal Fresnel (Gate G4 Anti-Hype Guard)",
+        "citation": "Wudarski, Moro, Philip, Acheche, Gentile, Venturelli et al. (Dec 2026), arXiv:2612.39327",
+        "wire": "WIRE_C_CLASSICAL_ONLY",
+        "quantum_resource": "Hybrid Neutral-Atom Reservoir (8-Atom Multiplexed on 48-Atom Fresnel)",
+        "nhs_clinical_takeaway": "Documents EV-QRC finite-shot noise collapse and shows DFT-QRC depends approximately on single-atom outcome probabilities — requiring classical ESN / single-atom-marginal Gate G4 spoilers before any clinical ICU/ECG QRC pitch.",
+    },
 )
 
 

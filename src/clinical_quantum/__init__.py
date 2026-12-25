@@ -214,8 +214,13 @@ from clinical_quantum.sdk_hygiene_and_qcec import (
     summarize_sdk_hygiene_catalog,
     verify_clinical_circuit_equivalence,
 )
-from clinical_quantum.skqd import run_skqd_dual_regime_suite
+from clinical_quantum.skqd import (
+    run_skqd_dual_regime_suite,
+    run_transcorrelated_nonhermitian_sqd_benchmark,
+)
 from clinical_quantum.standards_qsn import (
+    KAAPANA_FEDERATED_INTEROP_PROFILE,
+    OPENQSE_REFERENCE_ALIGNMENT,
     UK_QSN_ROADMAP_CONSULTATION_DEADLINE,
     UK_QSN_STANDARDS_ALIGNMENT,
     audit_graph_isomorphism_and_hep_boundaries,
@@ -256,6 +261,7 @@ __all__ = [
     "FORMALGEN_CITATION",
     "HF_DATASET_REPO_ID",
     "IOC_ATTRIBUTION_NOTICE",
+    "KAAPANA_FEDERATED_INTEROP_PROFILE",
     "LEAN4_COGNITION_L9_THEOREMS",
     "LEAN4_FORMALGEN_THEOREMS",
     "LEAN4_MIDDLEWARE_THEOREMS",
@@ -264,6 +270,7 @@ __all__ = [
     "MCP_RESOURCES_MANIFEST",
     "MCP_TOOLS_MANIFEST",
     "NHS_DCB0129_HAZARDS",
+    "OPENQSE_REFERENCE_ALIGNMENT",
     "PINNED_JEV_MODEL",
     "PQC_CRYPTOGRAPHIC_HYGIENE",
     "PUBLISHED_PRIMATERIA_BENCHMARKS",
@@ -398,6 +405,7 @@ __all__ = [
     "score_qrattle_rlvr_source",
     "run_recipe_via_middleware",
     "run_skqd_dual_regime_suite",
+    "run_transcorrelated_nonhermitian_sqd_benchmark",
     "screen_biotech_dispatch_deterministic",
     "simulate_virtual_error_cancellation",
     "snomed_gp_smr_pgx",
